@@ -8,6 +8,8 @@ namespace RecetarioCafeteria.Back.Validators.Recetas;
 
 public class RecetaValidador : IValidador<Receta>
 {
+    public const decimal CantidadMaxima = 100_000;
+
     public Result<Receta, DomainError> Validar(Receta receta)
     {
         var errores = new List<string>();
@@ -16,6 +18,8 @@ public class RecetaValidador : IValidador<Receta>
         {
             if (ingrediente.Cantidad <= 0)
                 errores.Add($"La cantidad del ingrediente '{ingrediente.Nombre}' debe ser mayor que 0");
+            else if (ingrediente.Cantidad > CantidadMaxima)
+                errores.Add($"La cantidad del ingrediente '{ingrediente.Nombre}' no puede pasar de {CantidadMaxima:0}");
         }
 
         var ordenesDuplicados = receta.Pasos
