@@ -31,6 +31,9 @@ public class RecetaValidador : IValidador<Receta>
         if (!receta.Pasos.Any(p => p.Fase == FasePaso.Elaboracion))
             errores.Add("La receta debe tener al menos un paso de Elaboración");
 
+        if (!string.IsNullOrWhiteSpace(receta.FotoUrl) && !RutaFoto.EsValida(receta.FotoUrl))
+            errores.Add(RutaFoto.Ayuda);
+
         if (errores.Any())
             return Result.Failure<Receta, DomainError>(RecetaErrors.Validation(errores));
         return Result.Success<Receta, DomainError>(receta);
