@@ -4,7 +4,7 @@ Aplicación web local para consultar recetas de una cafetería (café, infusione
 
 ## Contexto
 
-El personal de la cafetería necesita consultar recetas de forma rápida durante el servicio, sin depender de un cuaderno en papel que se puede perder, mojar o quedar desactualizado. La aplicación está pensada para ejecutarse en tablets colocadas en la barra: el personal solo **consulta** recetas (listado, filtro por categoría, detalle paso a paso). La gestión de recetas (alta y edición) existe pero no está enlazada en la interfaz de las tablets — ver la nota de seguridad más abajo.
+El personal de la cafetería necesita consultar recetas de forma rápida durante el servicio, sin depender de un cuaderno en papel que se puede perder, mojar o quedar desactualizado. La aplicación está pensada para ejecutarse en tablets colocadas en la barra: el personal solo **consulta** recetas (listado, filtro por categoría, detalle paso a paso). La gestión de recetas (alta y edición) está protegida con un PIN — ver la nota de seguridad más abajo.
 
 ## Stack técnico
 
@@ -109,7 +109,19 @@ Cobertura actual: **22 tests** distribuidos entre repositorio, validador y servi
 
 ## Nota de seguridad
 
-Las rutas de gestión de recetas (`/recetas/nueva` y `/recetas/{id}/editar`) **no están enlazadas intencionalmente** en la navegación de la aplicación. Esto es una decisión de diseño, no una funcionalidad pendiente: las tablets de la cafetería solo deben permitir consulta (listado y detalle) al personal. La gestión de recetas es accesible únicamente mediante acceso directo por URL, para quien tenga permiso de editar el recetario.
+Consultar recetas está abierto a cualquiera que llegue a la aplicación. Crear, editar y borrar recetas o presentaciones pide un **PIN de edición**:
+
+- El PIN tiene que tener **6 caracteres o más**. Si no se configura, la edición queda cerrada para todos.
+- Se puede fallar 5 veces por minuto desde cada dispositivo.
+- La edición se bloquea sola a las 2 horas, o al pulsar **Bloquear edición** en la barra superior.
+
+El PIN no se guarda en el repositorio. En el ordenador de desarrollo se configura con:
+
+```bash
+dotnet user-secrets set "Edicion:Pin" "TU-PIN" --project RecetarioCafeteria.Blazor
+```
+
+En la Raspberry Pi se configura con la variable de entorno `Edicion__Pin`. Conviene servir la aplicación por HTTPS: por HTTP, el PIN viaja sin cifrar por la wifi.
 
 ## Roadmap futuro / v2
 
