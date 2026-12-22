@@ -4,6 +4,7 @@ using RecetarioCafeteria.Back.Models;
 using RecetarioCafeteria.Back.Repositories.Presentaciones.Base;
 using RecetarioCafeteria.Back.Repositories.Recetas.Base;
 using RecetarioCafeteria.Back.Seed;
+using RecetarioCafeteria.Back.Services.Copias;
 using RecetarioCafeteria.Back.Services.Presentaciones;
 using RecetarioCafeteria.Back.Services.Recetas;
 using RecetarioCafeteria.Back.Validators.Common;
@@ -56,6 +57,10 @@ try
     builder.Services.AddSingleton(provider.GetService<IPresentacionRepository>()!);
     builder.Services.AddScoped<IPresentacionService, PresentacionService>();
     builder.Services.AddScoped<IValidador<Presentacion>, PresentacionValidador>();
+
+    // Copia de seguridad diaria de la base de datos
+    builder.Services.AddSingleton(new CopiaSeguridad(connectionString, builder.Configuration["Copias:Carpeta"]));
+    builder.Services.AddHostedService<CopiaDiaria>();
 
     var app = builder.Build();
 
