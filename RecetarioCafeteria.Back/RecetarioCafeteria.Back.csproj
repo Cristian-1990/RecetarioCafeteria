@@ -10,6 +10,8 @@
     <PackageReference Include="CSharpFunctionalExtensions" Version="3.7.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.9" />
     <PackageReference Include="Serilog" Version="4.4.0" />
+    <!-- EF Core trae la 2.1.11, con el fallo CVE-2025-6965. Se puede quitar cuando EF Core traiga una más nueva. -->
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.14" />
   </ItemGroup>
 
 </Project>

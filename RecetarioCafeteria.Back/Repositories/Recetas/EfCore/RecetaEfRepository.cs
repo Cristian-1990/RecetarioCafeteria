@@ -56,9 +56,9 @@ public class RecetaEfRepository : IRecetaRepository
 
     public async Task<Result<Receta, DomainError>> CreateAsync(Receta receta)
     {
-        await InitializeAsync();
         try
         {
+            await InitializeAsync();
             using var context = CreateContext();
             var entity = receta.ToEntity();
             context.Recetas.Add(entity);
@@ -74,18 +74,18 @@ public class RecetaEfRepository : IRecetaRepository
 
     public async Task<Result<Receta, DomainError>> UpdateAsync(int id, Receta receta)
     {
-        await InitializeAsync();
-        using var context = CreateContext();
-        var entity = await context.Recetas
-            .Include(e => e.Ingredientes)
-            .Include(e => e.Pasos)
-            .FirstOrDefaultAsync(e => e.Id == id);
-        if (entity is null)
-            return Result.Failure<Receta, DomainError>(RecetaErrors.NotFound(id));
-        if (entity.Version != receta.Version)
-            return Result.Failure<Receta, DomainError>(RecetaErrors.Conflicto());
         try
         {
+            await InitializeAsync();
+            using var context = CreateContext();
+            var entity = await context.Recetas
+                .Include(e => e.Ingredientes)
+                .Include(e => e.Pasos)
+                .FirstOrDefaultAsync(e => e.Id == id);
+            if (entity is null)
+                return Result.Failure<Receta, DomainError>(RecetaErrors.NotFound(id));
+            if (entity.Version != receta.Version)
+                return Result.Failure<Receta, DomainError>(RecetaErrors.Conflicto());
             entity.Version++;
             entity.Titulo = receta.Titulo;
             entity.Categoria = receta.Categoria;
@@ -120,13 +120,13 @@ public class RecetaEfRepository : IRecetaRepository
 
     public async Task<Result<Receta, DomainError>> DeleteAsync(int id)
     {
-        await InitializeAsync();
-        using var context = CreateContext();
-        var entity = await context.Recetas.FindAsync(id);
-        if (entity is null)
-            return Result.Failure<Receta, DomainError>(RecetaErrors.NotFound(id));
         try
         {
+            await InitializeAsync();
+            using var context = CreateContext();
+            var entity = await context.Recetas.FindAsync(id);
+            if (entity is null)
+                return Result.Failure<Receta, DomainError>(RecetaErrors.NotFound(id));
             context.Recetas.Remove(entity);
             await context.SaveChangesAsync();
             return Result.Success<Receta, DomainError>(entity.ToReceta());
@@ -148,28 +148,5 @@ public class RecetaEfRepository : IRecetaRepository
             .Where(e => e.Categoria == categoria)
             .Select(e => e.ToReceta())
             .ToListAsync();
-    }
-
-    public async Task<Result<Receta, DomainError>> GuardarProgresoAsync(int id, int ultimoPasoIndice)
-    {
-        await InitializeAsync();
-        using var context = CreateContext();
-        var entity = await context.Recetas
-            .Include(e => e.Ingredientes)
-            .Include(e => e.Pasos)
-            .FirstOrDefaultAsync(e => e.Id == id);
-        if (entity is null)
-            return Result.Failure<Receta, DomainError>(RecetaErrors.NotFound(id));
-        try
-        {
-            entity.UltimoPasoIndice = ultimoPasoIndice;
-            await context.SaveChangesAsync();
-            return Result.Success<Receta, DomainError>(entity.ToReceta());
-        }
-        catch (Exception ex)
-        {
-            Log.Error(ex, "Error al guardar el progreso de la receta {Id}", id);
-            return Result.Failure<Receta, DomainError>(RecetaErrors.DatabaseError(ex.Message));
-        }
     }
 }

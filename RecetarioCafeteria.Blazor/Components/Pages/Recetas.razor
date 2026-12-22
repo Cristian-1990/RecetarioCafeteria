@@ -3,45 +3,43 @@
 
 <PageTitle>Recetas</PageTitle>
 
-<div class="mb-4" style="background-color:rgba(109,76,65,0.10); border-radius:12px; padding:16px 24px;">
-    <MudText Typo="Typo.h4" Style="color:#3E2723; margin:0;">Recetas</MudText>
-</div>
+<h1 class="titulo-pagina">Recetas</h1>
 
 <MudGrid Class="mb-4">
     <MudItem xs="6" sm="3">
-        <MudPaper Class="pa-4 d-flex flex-column align-center justify-center"
+        <MudPaper Class="pa-4 d-flex flex-column align-center justify-center tarjeta-categoria"
                   Elevation="@(EsCategoriaActiva(CategoriaReceta.Bebidas) ? 6 : 2)"
                   Style="@EstiloTarjetaCategoria(CategoriaReceta.Bebidas)"
                   @onclick="@(() => FiltrarAsync(CategoriaReceta.Bebidas))">
-            <MudIcon Icon="@Icons.Material.Filled.LocalDrink" Style="font-size:2.5rem; color:#6D4C41;" Class="mb-2"/>
-            <MudText Typo="Typo.subtitle1" Style="color:#3E2723; font-weight:600;">Bebidas</MudText>
+            <MudIcon Icon="@Icons.Material.Filled.LocalDrink" Style="font-size:2.5rem; color:var(--text-muted, #6D4C41);" Class="mb-2"/>
+            <MudText Typo="Typo.subtitle1" Style="color:var(--text-espresso, #3E2723); font-weight:600;">Bebidas</MudText>
         </MudPaper>
     </MudItem>
     <MudItem xs="6" sm="3">
-        <MudPaper Class="pa-4 d-flex flex-column align-center justify-center"
+        <MudPaper Class="pa-4 d-flex flex-column align-center justify-center tarjeta-categoria"
                   Elevation="@(EsCategoriaActiva(CategoriaReceta.Reposteria) ? 6 : 2)"
                   Style="@EstiloTarjetaCategoria(CategoriaReceta.Reposteria)"
                   @onclick="@(() => FiltrarAsync(CategoriaReceta.Reposteria))">
-            <MudIcon Icon="@Icons.Material.Filled.Cake" Style="font-size:2.5rem; color:#6D4C41;" Class="mb-2"/>
-            <MudText Typo="Typo.subtitle1" Style="color:#3E2723; font-weight:600;">Repostería</MudText>
+            <MudIcon Icon="@Icons.Material.Filled.Cake" Style="font-size:2.5rem; color:var(--text-muted, #6D4C41);" Class="mb-2"/>
+            <MudText Typo="Typo.subtitle1" Style="color:var(--text-espresso, #3E2723); font-weight:600;">Repostería</MudText>
         </MudPaper>
     </MudItem>
     <MudItem xs="6" sm="3">
-        <MudPaper Class="pa-4 d-flex flex-column align-center justify-center"
+        <MudPaper Class="pa-4 d-flex flex-column align-center justify-center tarjeta-categoria"
                   Elevation="@(EsCategoriaActiva(CategoriaReceta.Salados) ? 6 : 2)"
                   Style="@EstiloTarjetaCategoria(CategoriaReceta.Salados)"
                   @onclick="@(() => FiltrarAsync(CategoriaReceta.Salados))">
-            <MudIcon Icon="@Icons.Material.Filled.LunchDining" Style="font-size:2.5rem; color:#6D4C41;" Class="mb-2"/>
-            <MudText Typo="Typo.subtitle1" Style="color:#3E2723; font-weight:600;">Salados</MudText>
+            <MudIcon Icon="@Icons.Material.Filled.LunchDining" Style="font-size:2.5rem; color:var(--text-muted, #6D4C41);" Class="mb-2"/>
+            <MudText Typo="Typo.subtitle1" Style="color:var(--text-espresso, #3E2723); font-weight:600;">Salados</MudText>
         </MudPaper>
     </MudItem>
     <MudItem xs="6" sm="3">
-        <MudPaper Class="pa-4 d-flex flex-column align-center justify-center"
+        <MudPaper Class="pa-4 d-flex flex-column align-center justify-center tarjeta-categoria"
                   Elevation="@(EsCategoriaActiva(CategoriaReceta.Cafe) ? 6 : 2)"
                   Style="@EstiloTarjetaCategoria(CategoriaReceta.Cafe)"
                   @onclick="@(() => FiltrarAsync(CategoriaReceta.Cafe))">
-            <MudIcon Icon="@Icons.Material.Filled.LocalCafe" Style="font-size:2.5rem; color:#6D4C41;" Class="mb-2"/>
-            <MudText Typo="Typo.subtitle1" Style="color:#3E2723; font-weight:600;">Café</MudText>
+            <MudIcon Icon="@Icons.Material.Filled.LocalCafe" Style="font-size:2.5rem; color:var(--text-muted, #6D4C41);" Class="mb-2"/>
+            <MudText Typo="Typo.subtitle1" Style="color:var(--text-espresso, #3E2723); font-weight:600;">Café</MudText>
         </MudPaper>
     </MudItem>
 </MudGrid>
@@ -62,31 +60,31 @@
 <div class="d-flex flex-wrap justify-center gap-2 mb-4">
     <MudChip T="string" Color="@(_categoriaSeleccionada is null ? Color.Primary : Color.Default)"
              Variant="@(_categoriaSeleccionada is null ? Variant.Filled : Variant.Outlined)"
-             Style="font-size:1rem; padding:6px 4px;"
+             Style="font-size:1rem;"
              OnClick="@(() => FiltrarAsync(null))">
         Todas
     </MudChip>
     <MudChip T="string" Color="@(_categoriaSeleccionada == CategoriaReceta.Bebidas ? Color.Primary : Color.Default)"
              Variant="@(_categoriaSeleccionada == CategoriaReceta.Bebidas ? Variant.Filled : Variant.Outlined)"
-             Style="font-size:1rem; padding:6px 4px;"
+             Style="font-size:1rem;"
              OnClick="@(() => FiltrarAsync(CategoriaReceta.Bebidas))">
         Bebidas
     </MudChip>
     <MudChip T="string" Color="@(_categoriaSeleccionada == CategoriaReceta.Reposteria ? Color.Primary : Color.Default)"
              Variant="@(_categoriaSeleccionada == CategoriaReceta.Reposteria ? Variant.Filled : Variant.Outlined)"
-             Style="font-size:1rem; padding:6px 4px;"
+             Style="font-size:1rem;"
              OnClick="@(() => FiltrarAsync(CategoriaReceta.Reposteria))">
         Repostería
     </MudChip>
     <MudChip T="string" Color="@(_categoriaSeleccionada == CategoriaReceta.Salados ? Color.Primary : Color.Default)"
              Variant="@(_categoriaSeleccionada == CategoriaReceta.Salados ? Variant.Filled : Variant.Outlined)"
-             Style="font-size:1rem; padding:6px 4px;"
+             Style="font-size:1rem;"
              OnClick="@(() => FiltrarAsync(CategoriaReceta.Salados))">
         Salados
     </MudChip>
     <MudChip T="string" Color="@(_categoriaSeleccionada == CategoriaReceta.Cafe ? Color.Primary : Color.Default)"
              Variant="@(_categoriaSeleccionada == CategoriaReceta.Cafe ? Variant.Filled : Variant.Outlined)"
-             Style="font-size:1rem; padding:6px 4px;"
+             Style="font-size:1rem;"
              OnClick="@(() => FiltrarAsync(CategoriaReceta.Cafe))">
         Café
     </MudChip>
@@ -108,8 +106,8 @@ else
             <MudItem xs="12" sm="6" md="4">
                 <MudCard Elevation="2" Style="height:100%; display:flex; flex-direction:column;">
                     <MudCardContent Style="flex-grow:1;">
-                        <MudText Typo="Typo.h6" Style="color:#3E2723;">@receta.Titulo</MudText>
-                        <MudText Typo="Typo.body2" Style="color:#6D4C41;">@receta.Categoria</MudText>
+                        <MudText Typo="Typo.h6" Style="color:var(--text-espresso, #3E2723);">@receta.Titulo</MudText>
+                        <MudText Typo="Typo.body2" Style="color:var(--text-muted, #6D4C41);">@receta.Categoria</MudText>
                         <div class="d-flex align-center mt-2" style="gap:1rem;">
                             <div class="d-flex align-center">
                                 <MudIcon Icon="@Icons.Material.Filled.Schedule" Size="Size.Small" Class="mr-1"/>
@@ -156,9 +154,9 @@ else
 
     private string EstiloTarjetaCategoria(CategoriaReceta categoria)
     {
-        var estiloBase = "cursor:pointer; min-height:120px; border-radius:12px; transition:background-color 0.15s, border-color 0.15s;";
+        var estiloBase = "cursor:pointer; min-height:120px;";
         return EsCategoriaActiva(categoria)
-            ? $"{estiloBase} border:3px solid #6D4C41; background-color:rgba(109,76,65,0.15);"
+            ? $"{estiloBase} border:3px solid var(--color-primary, #6D4C41); background-color:rgba(var(--rgb-borde, 109, 76, 65), 0.15);"
             : $"{estiloBase} border:3px solid transparent;";
     }
 

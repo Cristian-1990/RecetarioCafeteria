@@ -13,6 +13,7 @@ using RecetarioCafeteria.Blazor.Components;
 using RecetarioCafeteria.Blazor.Seguridad;
 using MudBlazor.Services;
 using Serilog;
+using RecetarioCafeteria.Blazor.Services;
 
 // Logger de arranque: captura también los errores que puedan ocurrir antes de
 // que WebApplication.CreateBuilder termine de construir el host.
@@ -40,6 +41,8 @@ try
         .AddInteractiveServerComponents();
     builder.Services.AddMudServices();
     builder.AddAccesoEdicion();
+
+    builder.Services.AddScoped<TemaSettingsService>();
 
     // Configurar la base de datos
     var connectionString = Environment.ExpandEnvironmentVariables(
@@ -76,6 +79,7 @@ try
     }
     app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
     app.UseHttpsRedirection();
+    app.AvisarSiFaltaHttps();
 
     app.UseAuthentication();
     app.UseAuthorization();
@@ -92,6 +96,8 @@ try
 catch (Exception ex)
 {
     Log.Fatal(ex, "RecetarioCafeteria ha terminado de forma inesperada durante el arranque");
+    // Sin esto el proceso acaba con 0 ("todo bien") y nadie lo reinicia
+    Environment.ExitCode = 1;
 }
 finally
 {

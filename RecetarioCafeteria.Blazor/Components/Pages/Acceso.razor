@@ -1,5 +1,6 @@
 @page "/acceso"
 @inject PinEdicion PinEdicion
+@inject NavigationManager Navigation
 
 <PageTitle>Acceso a la edición</PageTitle>
 
@@ -29,6 +30,11 @@
             <MudAlert Severity="Severity.Info" Class="mb-4">La página llevaba mucho tiempo abierta. Escribe el PIN otra vez.</MudAlert>
         }
 
+        @if (_sinCifrar)
+        {
+            <MudAlert Severity="Severity.Warning" Class="mb-4">Esta conexión no va cifrada: otra persona en la misma wifi podría ver el PIN.</MudAlert>
+        }
+
         <form method="post" action="/acceso/entrar">
             <AntiforgeryToken/>
             <input type="hidden" name="volver" value="@PinEdicion.RutaSegura(Volver)"/>
@@ -49,4 +55,7 @@
 @code {
     [SupplyParameterFromQuery] private string? Error { get; set; }
     [SupplyParameterFromQuery] private string? Volver { get; set; }
+
+    // En el propio ordenador (localhost) el PIN no sale a la red
+    private bool _sinCifrar => new Uri(Navigation.Uri) is { Scheme: "http", IsLoopback: false };
 }

@@ -6,6 +6,7 @@
 @inject ISnackbar Snackbar
 
 <PageTitle>@(_esNueva ? "Nueva presentación" : "Editar presentación")</PageTitle>
+<AvisoCambios HayCambios="HayCambios"/>
 
 @if (_cargando)
 {
@@ -23,7 +24,7 @@ else if (_recetaNoEncontrada)
 }
 else
 {
-    <MudText Typo="Typo.h4" Class="mb-4" Style="color:#3E2723;">
+    <MudText Typo="Typo.h4" Class="mb-4" Style="color:var(--text-espresso, #3E2723);">
         @(_esNueva ? "Nueva presentación" : "Editar presentación") — @_receta!.Titulo
     </MudText>
 
@@ -36,14 +37,14 @@ else
         <MudTextField T="string" @bind-Value="_fotoUrl" Label="Ruta de la foto (opcional)" Variant="Variant.Outlined"/>
     </MudPaper>
 
-    <MudText Typo="Typo.h5" Class="mb-2" Style="color:#3E2723;">Pasos</MudText>
+    <MudText Typo="Typo.h5" Class="mb-2" Style="color:var(--text-espresso, #3E2723);">Pasos</MudText>
     <MudPaper Class="pa-4 mb-6" Elevation="1">
         @for (var i = 0; i < _filasPasos.Count; i++)
         {
             var fila = _filasPasos[i];
             var index = i;
             <div @key="fila.Clave" class="mb-2">
-                <div class="d-flex align-center gap-2">
+                <div class="d-flex align-center gap-2 fila-form">
                     <MudTextField T="string" @bind-Value="fila.Descripcion" Label="Descripción" Variant="Variant.Outlined" Class="flex-grow-1"/>
                     <MudIconButton Icon="@Icons.Material.Filled.ArrowUpward" Disabled="@(index == 0)" OnClick="@(() => SubirPaso(index))"/>
                     <MudIconButton Icon="@Icons.Material.Filled.ArrowDownward" Disabled="@(index == _filasPasos.Count - 1)" OnClick="@(() => BajarPaso(index))"/>
@@ -57,7 +58,7 @@ else
         </MudButton>
     </MudPaper>
 
-    <div class="d-flex gap-2">
+    <div class="d-flex flex-wrap gap-2">
         <MudButton Variant="Variant.Filled"
                    Color="Color.Primary"
                    Size="Size.Large"
@@ -89,6 +90,8 @@ else
     private bool _cargando = true;
     private bool _recetaNoEncontrada;
     private bool _guardando;
+    private bool _terminado;
+    private string _huellaInicial = string.Empty;
     private string? _error;
 
     protected override async Task OnInitializedAsync()
@@ -115,8 +118,14 @@ else
                 .ToList();
         }
 
+        _huellaInicial = Huella();
         _cargando = false;
     }
+
+    // Se compara con lo que había al abrir: si se deshace un cambio, ya no hace falta avisar
+    private bool HayCambios() => !_cargando && !_recetaNoEncontrada && !_terminado && Huella() != _huellaInicial;
+
+    private string Huella() => System.Text.Json.JsonSerializer.Serialize(ConstruirPresentacion());
 
     private void AgregarPaso() => _filasPasos.Add(new FilaPaso());
 
@@ -139,25 +148,14 @@ else
         _guardando = true;
         _error = null;
 
-        var pasos = _filasPasos
-            .Select((fila, index) => new PasoPresentacion { Orden = index + 1, Descripcion = fila.Descripcion, Consejo = fila.Consejo })
-            .ToList();
-
-        var presentacion = new Presentacion
-        {
-            Id = _presentacionId,
-            RecetaId = RecetaId,
-            FotoUrl = _fotoUrl,
-            Pasos = pasos,
-            Version = _version
-        };
-
+        var presentacion = ConstruirPresentacion();
         var resultado = _esNueva
             ? await PresentacionService.CreateAsync(presentacion)
             : await PresentacionService.UpdateAsync(_presentacionId, presentacion);
 
         if (resultado.IsSuccess)
         {
+            _terminado = true;
             Snackbar.Add(_esNueva ? "Presentación creada correctamente" : "Presentación actualizada correctamente", Severity.Success);
             Navigation.NavigateTo($"/recetas/{RecetaId}/presentacion");
         }
@@ -166,6 +164,22 @@ else
             _error = resultado.Error.Message;
             _guardando = false;
         }
+    }
+
+    private Presentacion ConstruirPresentacion()
+    {
+        var pasos = _filasPasos
+            .Select((fila, index) => new PasoPresentacion { Orden = index + 1, Descripcion = fila.Descripcion, Consejo = fila.Consejo })
+            .ToList();
+
+        return new Presentacion
+        {
+            Id = _presentacionId,
+            RecetaId = RecetaId,
+            FotoUrl = _fotoUrl,
+            Pasos = pasos,
+            Version = _version
+        };
     }
 
     private sealed class FilaPaso

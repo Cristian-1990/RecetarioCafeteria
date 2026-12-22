@@ -13,8 +13,9 @@ public abstract record RecetaError(string Message) : DomainError(Message)
     public sealed record Conflicto()
         : RecetaError("Otra persona ha cambiado la receta mientras la editabas, así que no se ha guardado para no borrar sus cambios. Copia lo que hayas escrito y vuelve a abrir la receta.");
 
+    // Details es para el log: al usuario no se le enseña el mensaje técnico
     public sealed record DatabaseError(string Details)
-        : RecetaError($"Error de base de datos: {Details}");
+        : RecetaError("No se han podido guardar los cambios de la receta. Espera un momento y vuelve a intentarlo.");
 }
 
 public static class RecetaErrors

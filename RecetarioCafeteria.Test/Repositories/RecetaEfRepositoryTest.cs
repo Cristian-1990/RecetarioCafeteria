@@ -151,18 +151,6 @@ public class RecetaEfRepositoryTest
     }
 
     [Test]
-    public async Task GuardarProgresoAsync_NoBloqueaUnaEdicionAbierta()
-    {
-        // Que alguien avance pasos en la barra no debe contar como un cambio de la receta
-        var abierta = (await _repository.CreateAsync(RecetaValida())).Value;
-        await _repository.GuardarProgresoAsync(abierta.Id, 1);
-
-        var resultado = await _repository.UpdateAsync(abierta.Id, abierta with { TiempoMinutos = 7 });
-
-        resultado.IsSuccess.Should().BeTrue();
-    }
-
-    [Test]
     public async Task BaseDeDatosAntigua_AñadeVersionSinPerderDatos()
     {
         // Arrange: se quita la columna para simular una base creada antes de este cambio

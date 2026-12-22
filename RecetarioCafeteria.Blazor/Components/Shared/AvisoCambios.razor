@@ -1,0 +1,25 @@
+@inject IDialogService DialogService
+
+@* Pregunta antes de salir si hay cambios sin guardar: dentro de la app con nuestro aviso, y al cerrar o
+   recargar la página con el del navegador. *@
+<NavigationLock OnBeforeInternalNavigation="PreguntarAsync" ConfirmExternalNavigation="@HayCambios()"/>
+
+@code {
+    [Parameter, EditorRequired] public Func<bool> HayCambios { get; set; } = null!;
+
+    private async Task PreguntarAsync(LocationChangingContext context)
+    {
+        if (!HayCambios()) return;
+
+        var parameters = new DialogParameters<ConfirmDialog>
+        {
+            { x => x.ContentText, "Tienes cambios sin guardar. Si sales ahora, se pierden." },
+            { x => x.ConfirmText, "Salir sin guardar" },
+            { x => x.CancelText, "Seguir editando" }
+        };
+        var dialog = await DialogService.ShowAsync<ConfirmDialog>("Cambios sin guardar", parameters);
+        var resultado = await dialog.Result;
+        if (resultado is null || resultado.Canceled)
+            context.PreventNavigation();
+    }
+}

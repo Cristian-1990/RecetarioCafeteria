@@ -25,7 +25,7 @@ public static class RecetaSeeder
                 Titulo = "Café con leche",
                 Categoria = CategoriaReceta.Cafe,
                 TiempoMinutos = 5,
-                FotoUrl = "https://example.com/fotos/cafe-con-leche.jpg",
+                FotoUrl = string.Empty,
                 Ingredientes =
                 [
                     new Ingrediente { Nombre = "Café molido", Cantidad = 18, Unidad = UnidadMedida.Gramos },
@@ -46,7 +46,7 @@ public static class RecetaSeeder
                 Titulo = "Té verde",
                 Categoria = CategoriaReceta.Bebidas,
                 TiempoMinutos = 4,
-                FotoUrl = "https://example.com/fotos/te-verde.jpg",
+                FotoUrl = string.Empty,
                 Ingredientes =
                 [
                     new Ingrediente { Nombre = "Hojas de té verde", Cantidad = 3, Unidad = UnidadMedida.Gramos },
@@ -64,7 +64,7 @@ public static class RecetaSeeder
                 Titulo = "Tostada con aguacate",
                 Categoria = CategoriaReceta.Salados,
                 TiempoMinutos = 10,
-                FotoUrl = "https://example.com/fotos/tostada-aguacate.jpg",
+                FotoUrl = string.Empty,
                 Ingredientes =
                 [
                     new Ingrediente { Nombre = "Pan", Cantidad = 80, Unidad = UnidadMedida.Gramos },

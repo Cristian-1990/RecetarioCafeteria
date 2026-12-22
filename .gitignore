@@ -16,3 +16,7 @@ publish/
 Thumbs.db
 *.lnk
 desktop.ini
+
+# Certificados y claves de HTTPS
+*.key
+*.pfx
