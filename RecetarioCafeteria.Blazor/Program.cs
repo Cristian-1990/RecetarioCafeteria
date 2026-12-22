@@ -76,6 +76,7 @@ try
     }
     app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
     app.UseHttpsRedirection();
+    app.AvisarSiFaltaHttps();
 
     app.UseAuthentication();
     app.UseAuthorization();
