@@ -26,7 +26,7 @@ public class PresentacionServiceTest
     private static Presentacion PresentacionValida() => new()
     {
         RecetaId = 1,
-        FotoUrl = "carrot-cake-frosting.jpg",
+        FotoUrl = "/images/carrot-cake-frosting.jpg",
         Pasos =
         [
             new PasoPresentacion { Orden = 1, Descripcion = "Cubrir con el frosting" }
@@ -110,7 +110,7 @@ public class PresentacionServiceTest
 
         // Assert
         resultado.IsSuccess.Should().BeTrue();
-        resultado.Value.FotoUrl.Should().Be("carrot-cake-frosting.jpg");
+        resultado.Value.FotoUrl.Should().Be("/images/carrot-cake-frosting.jpg");
     }
 
     [Test]

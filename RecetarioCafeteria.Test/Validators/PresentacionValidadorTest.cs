@@ -18,7 +18,7 @@ public class PresentacionValidadorTest
     private static Presentacion PresentacionValida() => new()
     {
         RecetaId = 1,
-        FotoUrl = "carrot-cake-frosting.jpg",
+        FotoUrl = "/images/carrot-cake-frosting.jpg",
         Pasos =
         [
             new PasoPresentacion { Orden = 1, Descripcion = "Cubrir con el frosting" },
