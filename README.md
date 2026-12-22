@@ -121,7 +121,27 @@ El PIN no se guarda en el repositorio. En el ordenador de desarrollo se configur
 dotnet user-secrets set "Edicion:Pin" "TU-PIN" --project RecetarioCafeteria.Blazor
 ```
 
-En la Raspberry Pi se configura con la variable de entorno `Edicion__Pin`. Conviene servir la aplicación por HTTPS: por HTTP, el PIN viaja sin cifrar por la wifi.
+En la Raspberry Pi se configura con la variable de entorno `Edicion__Pin`. Por HTTP, el PIN viaja sin cifrar por la wifi: sirve la aplicación por HTTPS.
+
+### Servir por HTTPS
+
+1. En la Raspberry Pi, crea un certificado. Cambia `192.168.1.50` por la IP fija de la Raspberry:
+
+   ```bash
+   openssl req -x509 -newkey rsa:2048 -nodes -days 825 -keyout recetario.key -out recetario.crt -subj "/CN=Recetario" -addext "subjectAltName=IP:192.168.1.50"
+   ```
+
+2. Arranca la aplicación con estas variables de entorno:
+
+   ```bash
+   ASPNETCORE_URLS="https://0.0.0.0:5443;http://0.0.0.0:5063"
+   Kestrel__Certificates__Default__Path="/ruta/recetario.crt"
+   Kestrel__Certificates__Default__KeyPath="/ruta/recetario.key"
+   ```
+
+3. Instala `recetario.crt` como certificado de confianza en cada tablet y entra en `https://192.168.1.50:5443`. Quien entre por la dirección antigua pasa solo a la segura.
+
+El archivo `recetario.key` es secreto: no lo copies a las tablets ni lo subas al repositorio.
 
 ## Roadmap futuro / v2
 
