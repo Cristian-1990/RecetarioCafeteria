@@ -75,23 +75,7 @@ else
         </MudButton>
     </div>
 
-    <MudExpansionPanels Class="mb-6" Elevation="1">
-        <MudExpansionPanel Text="Alérgenos" @bind-Expanded="_alergenosExpandido">
-            @if (_receta.Alergenos.Count == 0)
-            {
-                <MudText Typo="Typo.body2">Sin especificar</MudText>
-            }
-            else
-            {
-                <div class="d-flex flex-wrap gap-2">
-                    @foreach (var alergeno in _receta.Alergenos)
-                    {
-                        <MudChip T="string" Color="Color.Secondary" Variant="Variant.Filled">@NombreAlergeno(alergeno)</MudChip>
-                    }
-                </div>
-            }
-        </MudExpansionPanel>
-    </MudExpansionPanels>
+    <AlergenosReceta Alergenos="_receta.Alergenos"/>
 
     <MudGrid>
         <MudItem xs="12" md="4">
@@ -253,7 +237,6 @@ else
     private bool _progresoComprobado;
     private bool _ingredientesExpandido = true;
     private bool _preparacionExpandido = true;
-    private bool _alergenosExpandido;
     private bool _tienePresentacion;
 
     private bool _mostrarBotonListo =>
@@ -416,13 +399,4 @@ else
             : ingrediente.Cantidad.ToString();
         return $"{cantidad} {unidad}";
     }
-
-    private static string NombreAlergeno(Alergeno alergeno) => alergeno switch
-    {
-        Alergeno.FrutosDeCascara => "Frutos de cáscara",
-        Alergeno.Crustaceos => "Crustáceos",
-        Alergeno.Lacteos => "Lácteos",
-        Alergeno.Sesamo => "Sésamo",
-        _ => alergeno.ToString()
-    };
 }
