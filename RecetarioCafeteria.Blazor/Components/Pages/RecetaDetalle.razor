@@ -3,6 +3,8 @@
 @inject IPresentacionService PresentacionService
 @inject IDialogService DialogService
 @inject NavigationManager Navigation
+@inject IJSRuntime JS
+@using RecetarioCafeteria.Blazor.Services
 
 <PageTitle>@(_receta?.Titulo ?? "Receta")</PageTitle>
 
@@ -295,21 +297,22 @@ else
         // El diálogo de "continuar donde lo dejaste" depende de un circuito interactivo
         // activo (MudDialog necesita JS interop real), así que no puede dispararse desde
         // OnInitializedAsync: esa fase también se ejecuta durante el prerender estático,
-        // donde el diálogo no puede mostrarse ni resolverse. OnAfterRenderAsync(firstRender)
-        // solo se llama una vez el componente ya está vivo en el circuito interactivo.
-        if (!firstRender || _progresoComprobado || _receta is null)
+        // donde el diálogo no puede mostrarse ni resolverse. OnAfterRenderAsync solo se llama
+        // una vez el componente ya está vivo en el circuito interactivo. No se mira firstRender
+        // porque la receta puede llegar después del primer render.
+        if (_progresoComprobado || _receta is null)
             return;
 
         _progresoComprobado = true;
 
-        if (_receta.UltimoPasoIndice > 0 && _receta.UltimoPasoIndice < _pasosOrdenados.Count)
+        var pasoGuardado = await JS.LeerProgresoAsync(Id);
+        if (pasoGuardado > 0 && pasoGuardado < _pasosOrdenados.Count)
         {
-            var continuar = await PreguntarSiContinuarAsync();
-            _activeIndex = continuar ? _receta.UltimoPasoIndice : 0;
+            var continuar = await PreguntarSiContinuarAsync(pasoGuardado);
+            _activeIndex = continuar ? pasoGuardado : 0;
 
-            // Si elige "Empezar de nuevo", el reseteo debe persistir en la base de datos
-            // (no solo en memoria) o el diálogo volverá a aparecer la próxima vez, porque
-            // UltimoPasoIndice seguiría teniendo su valor anterior.
+            // Si elige "Empezar de nuevo", hay que borrar también lo guardado en la
+            // tablet (no solo en memoria) o el diálogo volverá a aparecer la próxima vez.
             if (!continuar)
                 await GuardarProgresoAsync();
         }
@@ -324,11 +327,11 @@ else
         StateHasChanged();
     }
 
-    private async Task<bool> PreguntarSiContinuarAsync()
+    private async Task<bool> PreguntarSiContinuarAsync(int pasoGuardado)
     {
         var parameters = new DialogParameters<ConfirmDialog>
         {
-            { x => x.ContentText, $"Dejaste esta receta en el paso {_receta!.UltimoPasoIndice + 1}. ¿Continuar donde lo dejaste, o empezar desde el principio?" },
+            { x => x.ContentText, $"Dejaste esta receta en el paso {pasoGuardado + 1}. ¿Continuar donde lo dejaste, o empezar desde el principio?" },
             { x => x.ConfirmText, "Continuar" },
             { x => x.CancelText, "Empezar de nuevo" },
             { x => x.ConfirmColor, Color.Primary }
@@ -387,12 +390,12 @@ else
 
     private async Task GuardarProgresoAsync()
     {
-        await RecetaService.GuardarProgresoAsync(Id, _activeIndex);
+        await JS.GuardarProgresoAsync(Id, _activeIndex);
     }
 
     private async Task MarcarComoTerminadaAsync()
     {
-        await RecetaService.GuardarProgresoAsync(Id, 0);
+        await JS.GuardarProgresoAsync(Id, 0);
         Navigation.NavigateTo("/");
     }
 
