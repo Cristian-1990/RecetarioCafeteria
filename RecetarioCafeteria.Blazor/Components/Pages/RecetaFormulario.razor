@@ -1,5 +1,6 @@
 @page "/recetas/nueva"
 @page "/recetas/{Id:int}/editar"
+@attribute [Authorize]
 @inject IRecetaService RecetaService
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar
@@ -206,6 +207,7 @@ else
     private string _fotoUrl = string.Empty;
     private IReadOnlyCollection<Alergeno> _alergenosSeleccionados = [];
     private string? _notaFinal;
+    private int _version;
 
     private List<FilaIngrediente> _filasIngredientes = [];
     private List<FilaUtensilio> _filasUtensilios = [];
@@ -234,6 +236,7 @@ else
                 _fotoUrl = receta.FotoUrl;
                 _alergenosSeleccionados = receta.Alergenos;
                 _notaFinal = receta.NotaFinal;
+                _version = receta.Version;
                 _filasIngredientes = receta.Ingredientes.Select(i => new FilaIngrediente { Valor = i }).ToList();
                 _filasUtensilios = receta.Utensilios.Select(u => new FilaUtensilio { Valor = u }).ToList();
                 _filasMiseEnPlace = receta.MiseEnPlace.Select(m => new FilaMiseEnPlace { Valor = m }).ToList();
@@ -327,7 +330,8 @@ else
             Alergenos = _alergenosSeleccionados.ToList(),
             Utensilios = _filasUtensilios.Select(f => f.Valor).ToList(),
             MiseEnPlace = _filasMiseEnPlace.Select(f => f.Valor).ToList(),
-            NotaFinal = _notaFinal
+            NotaFinal = _notaFinal,
+            Version = _version
         };
 
         var resultado = _esNuevo

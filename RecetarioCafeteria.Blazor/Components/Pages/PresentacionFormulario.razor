@@ -1,4 +1,5 @@
 @page "/recetas/{RecetaId:int}/presentacion/editar"
+@attribute [Authorize]
 @inject IRecetaService RecetaService
 @inject IPresentacionService PresentacionService
 @inject NavigationManager Navigation
@@ -79,6 +80,7 @@ else
 
     private bool _esNueva = true;
     private int _presentacionId;
+    private int _version;
 
     private Receta? _receta;
     private string _fotoUrl = string.Empty;
@@ -105,6 +107,7 @@ else
         {
             _esNueva = false;
             _presentacionId = presentacion.Value.Id;
+            _version = presentacion.Value.Version;
             _fotoUrl = presentacion.Value.FotoUrl;
             _filasPasos = presentacion.Value.Pasos
                 .OrderBy(p => p.Orden)
@@ -145,7 +148,8 @@ else
             Id = _presentacionId,
             RecetaId = RecetaId,
             FotoUrl = _fotoUrl,
-            Pasos = pasos
+            Pasos = pasos,
+            Version = _version
         };
 
         var resultado = _esNueva

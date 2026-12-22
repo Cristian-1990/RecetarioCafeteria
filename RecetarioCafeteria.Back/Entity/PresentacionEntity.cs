@@ -8,4 +8,6 @@ public class PresentacionEntity
 
     public int RecetaId { get; set; }
     public RecetaEntity Receta { get; set; } = null!;
+    // Sube en 1 con cada edición; sirve para detectar que otra tablet la cambió antes
+    public int Version { get; set; }
 }
