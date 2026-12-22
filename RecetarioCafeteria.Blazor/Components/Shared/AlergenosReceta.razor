@@ -1,0 +1,52 @@
+@* Alérgenos de una receta, siempre visibles. Compacto: una línea para las tarjetas del listado. *@
+
+@if (Compacto)
+{
+    <div class="d-flex mt-2" style="gap:0.25rem;">
+        <MudIcon Icon="@Icons.Material.Filled.WarningAmber" Size="Size.Small" Class="flex-shrink-0"/>
+        <MudText Typo="Typo.body2"><strong>Alérgenos:</strong> @Texto</MudText>
+    </div>
+}
+else
+{
+    <MudPaper Class="pa-4 mb-6" Elevation="1">
+        <div class="d-flex flex-wrap align-center" style="gap:0.5rem 1rem;">
+            <div class="d-flex align-center" style="gap:0.5rem;">
+                <MudIcon Icon="@Icons.Material.Filled.WarningAmber"/>
+                <h2 class="alergenos-titulo">Alérgenos</h2>
+            </div>
+            @if (Alergenos.Count == 0)
+            {
+                <MudText>Sin especificar. Compruébalo antes de responder a un cliente.</MudText>
+            }
+            else
+            {
+                <div class="d-flex flex-wrap gap-2">
+                    @foreach (var alergeno in Alergenos)
+                    {
+                        <MudChip T="string" Color="Color.Secondary" Variant="Variant.Filled" Size="Size.Large" Class="ma-0">@Nombre(alergeno)</MudChip>
+                    }
+                </div>
+            }
+        </div>
+    </MudPaper>
+}
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<Alergeno> Alergenos { get; set; } = [];
+    [Parameter] public bool Compacto { get; set; }
+
+    // Una lista vacía no significa "no lleva": puede que nadie los haya apuntado
+    private string Texto => Alergenos.Count == 0
+        ? "sin especificar"
+        : string.Join(", ", Alergenos.Select(Nombre));
+
+    private static string Nombre(Alergeno alergeno) => alergeno switch
+    {
+        Alergeno.FrutosDeCascara => "Frutos de cáscara",
+        Alergeno.Crustaceos => "Crustáceos",
+        Alergeno.Lacteos => "Lácteos",
+        Alergeno.Sesamo => "Sésamo",
+        _ => alergeno.ToString()
+    };
+}
