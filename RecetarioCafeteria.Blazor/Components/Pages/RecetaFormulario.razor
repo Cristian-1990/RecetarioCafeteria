@@ -7,6 +7,7 @@
 @inject IDialogService DialogService
 
 <PageTitle>@(_esNuevo ? "Nueva receta" : "Editar receta")</PageTitle>
+<AvisoCambios HayCambios="HayCambios"/>
 
 <MudText Typo="Typo.h4" Class="mb-4" Style="color:#3E2723;">
     @(_esNuevo ? "Nueva receta" : "Editar receta")
@@ -219,6 +220,8 @@ else
     private bool _recetaNoEncontrada;
     private bool _guardando;
     private bool _eliminando;
+    private bool _terminado;
+    private string _huellaInicial = string.Empty;
     private string? _error;
 
     protected override async Task OnInitializedAsync()
@@ -257,8 +260,14 @@ else
             }
         }
 
+        _huellaInicial = Huella();
         _cargando = false;
     }
+
+    // Se compara con lo que había al abrir: si se deshace un cambio, ya no hace falta avisar
+    private bool HayCambios() => !_cargando && !_recetaNoEncontrada && !_terminado && Huella() != _huellaInicial;
+
+    private string Huella() => System.Text.Json.JsonSerializer.Serialize(ConstruirReceta());
 
     private void AgregarIngrediente() => _filasIngredientes.Add(new FilaIngrediente());
 
@@ -305,6 +314,26 @@ else
         _guardando = true;
         _error = null;
 
+        var receta = ConstruirReceta();
+        var resultado = _esNuevo
+            ? await RecetaService.CreateAsync(receta)
+            : await RecetaService.UpdateAsync(Id!.Value, receta);
+
+        if (resultado.IsSuccess)
+        {
+            _terminado = true;
+            Snackbar.Add(_esNuevo ? "Receta creada correctamente" : "Receta actualizada correctamente", Severity.Success);
+            Navigation.NavigateTo($"/recetas/{resultado.Value.Id}");
+        }
+        else
+        {
+            _error = resultado.Error.Message;
+            _guardando = false;
+        }
+    }
+
+    private Receta ConstruirReceta()
+    {
         var pasos = new List<Paso>();
         for (var i = 0; i < _filasPreparacion.Count; i++)
         {
@@ -317,7 +346,7 @@ else
             pasos.Add(paso with { Orden = i + 1, Fase = FasePaso.Elaboracion });
         }
 
-        var receta = new Receta
+        return new Receta
         {
             Id = Id ?? 0,
             Titulo = _titulo,
@@ -333,21 +362,6 @@ else
             NotaFinal = _notaFinal,
             Version = _version
         };
-
-        var resultado = _esNuevo
-            ? await RecetaService.CreateAsync(receta)
-            : await RecetaService.UpdateAsync(Id!.Value, receta);
-
-        if (resultado.IsSuccess)
-        {
-            Snackbar.Add(_esNuevo ? "Receta creada correctamente" : "Receta actualizada correctamente", Severity.Success);
-            Navigation.NavigateTo($"/recetas/{resultado.Value.Id}");
-        }
-        else
-        {
-            _error = resultado.Error.Message;
-            _guardando = false;
-        }
     }
 
     private async Task ConfirmarEliminarAsync()
@@ -375,6 +389,7 @@ else
 
         if (resultado.IsSuccess)
         {
+            _terminado = true;
             Snackbar.Add($"Receta '{_titulo}' eliminada correctamente", Severity.Success);
             Navigation.NavigateTo("/recetas");
         }
