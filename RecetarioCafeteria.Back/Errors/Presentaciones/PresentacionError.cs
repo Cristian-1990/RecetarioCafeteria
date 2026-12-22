@@ -16,8 +16,9 @@ public abstract record PresentacionError(string Message) : DomainError(Message)
     public sealed record Conflicto()
         : PresentacionError("Otra persona ha cambiado la presentación mientras la editabas, así que no se ha guardado para no borrar sus cambios. Copia lo que hayas escrito y vuelve a abrir la presentación.");
 
+    // Details es para el log: al usuario no se le enseña el mensaje técnico
     public sealed record DatabaseError(string Details)
-        : PresentacionError($"Error de base de datos: {Details}");
+        : PresentacionError("No se han podido guardar los cambios de la presentación. Espera un momento y vuelve a intentarlo.");
 }
 
 public static class PresentacionErrors
