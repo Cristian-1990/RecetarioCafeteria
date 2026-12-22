@@ -114,6 +114,12 @@ Para recuperar una copia:
 
 Las fotos no van en la copia: están en `wwwroot/images`, dentro del repositorio.
 
+## Fotos ligeras
+
+Las fotos originales pesan entre 1,5 y 3 MB. En `wwwroot/images/ligeras` hay una copia pequeña de cada una, con el mismo nombre y terminada en `.webp`, y la app usa esa. En la receta se sigue escribiendo la ruta de siempre (`/images/carrotcake.png`).
+
+Una foto nueva funciona sin versión ligera, solo que tarda más. Si cambias una foto por otra con el mismo nombre, cambia o borra también su versión ligera, o se seguirá viendo la antigua.
+
 ## Cómo ejecutar los tests
 
 ```bash

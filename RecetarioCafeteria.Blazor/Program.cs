@@ -44,6 +44,7 @@ try
     builder.AddAccesoEdicion();
 
     builder.Services.AddScoped<TemaSettingsService>();
+    builder.Services.AddSingleton<FotosLigeras>();
 
     // Configurar la base de datos
     var connectionString = Environment.ExpandEnvironmentVariables(
