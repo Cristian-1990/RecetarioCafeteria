@@ -17,4 +17,6 @@ public class RecetaEntity
     public List<string> MiseEnPlace { get; set; } = [];
     public string? NotaFinal { get; set; }
     public int UltimoPasoIndice { get; set; }
+    // Sube en 1 con cada edición; sirve para detectar que otra tablet la cambió antes
+    public int Version { get; set; }
 }

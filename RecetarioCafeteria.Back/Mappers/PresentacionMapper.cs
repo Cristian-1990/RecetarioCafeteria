@@ -11,7 +11,8 @@ public static class PresentacionMapper
             Id = presentacion.Id,
             RecetaId = presentacion.RecetaId,
             FotoUrl = presentacion.FotoUrl,
-            Pasos = presentacion.Pasos.Select(p => p.ToEntity()).ToList()
+            Pasos = presentacion.Pasos.Select(p => p.ToEntity()).ToList(),
+            Version = presentacion.Version
         };
     }
 
@@ -22,7 +23,8 @@ public static class PresentacionMapper
             Id = entity.Id,
             RecetaId = entity.RecetaId,
             FotoUrl = entity.FotoUrl,
-            Pasos = entity.Pasos.Select(p => p.ToPasoPresentacion()).ToList()
+            Pasos = entity.Pasos.Select(p => p.ToPasoPresentacion()).ToList(),
+            Version = entity.Version
         };
     }
 

@@ -82,8 +82,11 @@ public class RecetaEfRepository : IRecetaRepository
             .FirstOrDefaultAsync(e => e.Id == id);
         if (entity is null)
             return Result.Failure<Receta, DomainError>(RecetaErrors.NotFound(id));
+        if (entity.Version != receta.Version)
+            return Result.Failure<Receta, DomainError>(RecetaErrors.Conflicto());
         try
         {
+            entity.Version++;
             entity.Titulo = receta.Titulo;
             entity.Categoria = receta.Categoria;
             entity.TiempoMinutos = receta.TiempoMinutos;
@@ -102,6 +105,11 @@ public class RecetaEfRepository : IRecetaRepository
 
             await context.SaveChangesAsync();
             return Result.Success<Receta, DomainError>(entity.ToReceta());
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            // Otra tablet ha guardado o borrado entre la lectura y el guardado
+            return Result.Failure<Receta, DomainError>(RecetaErrors.Conflicto());
         }
         catch (Exception ex)
         {
