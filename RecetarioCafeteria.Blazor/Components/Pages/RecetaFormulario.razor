@@ -8,7 +8,7 @@
 
 <PageTitle>@(_esNuevo ? "Nueva receta" : "Editar receta")</PageTitle>
 
-<MudText Typo="Typo.h4" Class="mb-4" Style="color:#3E2723;">
+<MudText Typo="Typo.h4" Class="mb-4" Style="color:var(--text-espresso, #3E2723);">
     @(_esNuevo ? "Nueva receta" : "Editar receta")
 </MudText>
 
@@ -71,11 +71,11 @@ else
         <MudTextField T="string" @bind-Value="_notaFinal" Label="Nota de cierre (opcional)" Variant="Variant.Outlined" Lines="3"/>
     </MudPaper>
 
-    <MudText Typo="Typo.h5" Class="mb-2" Style="color:#3E2723;">Ingredientes</MudText>
+    <MudText Typo="Typo.h5" Class="mb-2" Style="color:var(--text-espresso, #3E2723);">Ingredientes</MudText>
     <MudPaper Class="pa-4 mb-6" Elevation="1">
         @foreach (var fila in _filasIngredientes)
         {
-            <div @key="fila.Clave" class="d-flex align-center gap-2 mb-2">
+            <div @key="fila.Clave" class="d-flex align-center gap-2 mb-2 fila-form">
                 <MudTextField T="string" @bind-Value="fila.Valor.Nombre" Label="Nombre" Variant="Variant.Outlined" Class="flex-grow-1"/>
                 <MudNumericField T="decimal" @bind-Value="fila.Valor.Cantidad" Label="Cantidad" Variant="Variant.Outlined" Min="0" Style="max-width:120px;"/>
                 <MudSelect T="UnidadMedida" @bind-Value="fila.Valor.Unidad" Label="Unidad" Variant="Variant.Outlined" Style="max-width:140px;">
@@ -91,11 +91,11 @@ else
         </MudButton>
     </MudPaper>
 
-    <MudText Typo="Typo.h5" Class="mb-2" Style="color:#3E2723;">Utensilios</MudText>
+    <MudText Typo="Typo.h5" Class="mb-2" Style="color:var(--text-espresso, #3E2723);">Utensilios</MudText>
     <MudPaper Class="pa-4 mb-6" Elevation="1">
         @foreach (var fila in _filasUtensilios)
         {
-            <div @key="fila.Clave" class="d-flex align-center gap-2 mb-2">
+            <div @key="fila.Clave" class="d-flex align-center gap-2 mb-2 fila-form">
                 <MudTextField T="string" @bind-Value="fila.Valor" Label="Utensilio" Variant="Variant.Outlined" Class="flex-grow-1"/>
                 <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" OnClick="@(() => EliminarUtensilio(fila))"/>
             </div>
@@ -105,13 +105,13 @@ else
         </MudButton>
     </MudPaper>
 
-    <MudText Typo="Typo.h5" Class="mb-2" Style="color:#3E2723;">Mise en Place</MudText>
+    <MudText Typo="Typo.h5" Class="mb-2" Style="color:var(--text-espresso, #3E2723);">Mise en Place</MudText>
     <MudPaper Class="pa-4 mb-6" Elevation="1">
         @for (var i = 0; i < _filasMiseEnPlace.Count; i++)
         {
             var fila = _filasMiseEnPlace[i];
             var index = i;
-            <div @key="fila.Clave" class="d-flex align-center gap-2 mb-2">
+            <div @key="fila.Clave" class="d-flex align-center gap-2 mb-2 fila-form">
                 <MudTextField T="string" @bind-Value="fila.Valor" Label="Agrupación" Variant="Variant.Outlined" Class="flex-grow-1"/>
                 <MudIconButton Icon="@Icons.Material.Filled.ArrowUpward" Disabled="@(index == 0)" OnClick="@(() => SubirMiseEnPlace(index))"/>
                 <MudIconButton Icon="@Icons.Material.Filled.ArrowDownward" Disabled="@(index == _filasMiseEnPlace.Count - 1)" OnClick="@(() => BajarMiseEnPlace(index))"/>
@@ -123,14 +123,14 @@ else
         </MudButton>
     </MudPaper>
 
-    <MudText Typo="Typo.h5" Class="mb-2" Style="color:#3E2723;">Pasos de Preparación</MudText>
+    <MudText Typo="Typo.h5" Class="mb-2" Style="color:var(--text-espresso, #3E2723);">Pasos de Preparación</MudText>
     <MudPaper Class="pa-4 mb-6" Elevation="1">
         @for (var i = 0; i < _filasPreparacion.Count; i++)
         {
             var fila = _filasPreparacion[i];
             var index = i;
             <div @key="fila.Clave" class="mb-2">
-                <div class="d-flex align-center gap-2">
+                <div class="d-flex align-center gap-2 fila-form">
                     <MudTextField T="string" @bind-Value="fila.Valor.Descripcion" Label="Descripción" Variant="Variant.Outlined" Class="flex-grow-1"/>
                     <MudIconButton Icon="@Icons.Material.Filled.ArrowUpward" Disabled="@(index == 0)" OnClick="@(() => SubirPaso(_filasPreparacion, index))"/>
                     <MudIconButton Icon="@Icons.Material.Filled.ArrowDownward" Disabled="@(index == _filasPreparacion.Count - 1)" OnClick="@(() => BajarPaso(_filasPreparacion, index))"/>
@@ -144,14 +144,14 @@ else
         </MudButton>
     </MudPaper>
 
-    <MudText Typo="Typo.h5" Class="mb-2" Style="color:#3E2723;">Pasos de Elaboración</MudText>
+    <MudText Typo="Typo.h5" Class="mb-2" Style="color:var(--text-espresso, #3E2723);">Pasos de Elaboración</MudText>
     <MudPaper Class="pa-4 mb-6" Elevation="1">
         @for (var i = 0; i < _filasElaboracion.Count; i++)
         {
             var fila = _filasElaboracion[i];
             var index = i;
             <div @key="fila.Clave" class="mb-2">
-                <div class="d-flex align-center gap-2">
+                <div class="d-flex align-center gap-2 fila-form">
                     <MudTextField T="string" @bind-Value="fila.Valor.Descripcion" Label="Descripción" Variant="Variant.Outlined" Class="flex-grow-1"/>
                     <MudIconButton Icon="@Icons.Material.Filled.ArrowUpward" Disabled="@(index == 0)" OnClick="@(() => SubirPaso(_filasElaboracion, index))"/>
                     <MudIconButton Icon="@Icons.Material.Filled.ArrowDownward" Disabled="@(index == _filasElaboracion.Count - 1)" OnClick="@(() => BajarPaso(_filasElaboracion, index))"/>
@@ -165,7 +165,7 @@ else
         </MudButton>
     </MudPaper>
 
-    <div class="d-flex gap-2">
+    <div class="d-flex flex-wrap gap-2">
         <MudButton Variant="Variant.Filled"
                    Color="Color.Primary"
                    Size="Size.Large"

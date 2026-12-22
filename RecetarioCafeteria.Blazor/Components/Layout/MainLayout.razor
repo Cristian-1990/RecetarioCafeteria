@@ -1,13 +1,21 @@
 @inherits LayoutComponentBase
+@implements IDisposable
+@inject NavigationManager NavigationManager
+@inject IBrowserViewportService Pantalla
+@inject TemaSettingsService TemaSettings
 
-<MudThemeProvider Theme="_theme"/>
+<MudThemeProvider Theme="@TemaSettings.Tema.Mud" IsDarkMode="@TemaSettings.Tema.Oscuro"/>
 <MudPopoverProvider/>
 <MudDialogProvider/>
 <MudSnackbarProvider/>
 
 <MudLayout>
     <MudAppBar Elevation="1">
-        <MudIcon Icon="@Icons.Material.Filled.Coffee" Style="background-color:white; color:#3E2723; border-radius:50%; padding:8px; height:24px; width:24px; margin-right:12px;"/>
+        <MudIconButton Icon="@(_menuAbierto ? Icons.Material.Filled.MenuOpen : Icons.Material.Filled.Menu)"
+                       Color="Color.Inherit" Class="mr-2"
+                       aria-label="@(_menuAbierto ? "Cerrar menú" : "Abrir menú")"
+                       OnClick="@(() => _menuAbierto = !_menuAbierto)"/>
+        <MudIcon Icon="@Icons.Material.Filled.Coffee" Style="background-color:var(--text-on-dark, white); color:var(--bg-espresso, #3E2723); border-radius:50%; padding:6px; height:36px; width:36px; margin-right:12px;"/>
         <MudText Typo="Typo.h5" Style="color:#FFFFFF;">Recetario</MudText>
         <MudSpacer/>
         <AuthorizeView>
@@ -20,12 +28,41 @@
         </AuthorizeView>
     </MudAppBar>
 
-    <MudDrawer Open="true" Elevation="4" Variant="@DrawerVariant.Persistent">
+    <MudDrawer @bind-Open="_menuAbierto" Elevation="2" Variant="@DrawerVariant.Responsive"
+               Breakpoint="Breakpoint.Md" Width="min(260px, 85vw)">
         <MudNavMenu>
             <MudNavLink Href="" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Home">Inicio</MudNavLink>
             <MudNavLink Href="recetas" Icon="@Icons.Material.Filled.MenuBook">Recetas</MudNavLink>
             <MudNavLink Href="presentaciones" Icon="@Icons.Material.Filled.AutoAwesome">Presentaciones</MudNavLink>
         </MudNavMenu>
+        <div class="menu-pie">
+            @* Tema visual de este dispositivo: uno de TemaRecetario.Todos. Va plegado en una fila con el tema puesto
+               (details/summary nativo: se abre con el dedo, Intro o Espacio). Cada opción enseña una miniatura de la
+               app en sus colores (fondo, cabecera y acento). Radios nativos: Tab y flechas sin código extra. *@
+            <details class="selector-tema">
+                <summary class="selector-tema-resumen">
+                    <MudIcon Icon="@Icons.Material.Filled.Palette" Class="selector-tema-icono"/>
+                    <span class="selector-tema-actual">
+                        <span class="selector-tema-titulo">Tema</span>
+                        <span class="selector-tema-nombre">@TemaSettings.Tema.Nombre</span>
+                    </span>
+                    <span class="selector-tema-mini" aria-hidden="true" style="@EstiloMiniatura(TemaSettings.Tema)"></span>
+                </summary>
+                <fieldset class="selector-tema-grupo">
+                    <legend class="selector-tema-leyenda">Elige el tema</legend>
+                    @foreach (var tema in TemaRecetario.Todos)
+                    {
+                        <label class="selector-tema-opcion">
+                            <input type="radio" name="tema" value="@tema.Id" checked="@(tema.Id == TemaSettings.Actual)"
+                                   @onchange="() => TemaSettings.SetAsync(tema.Id)"/>
+                            <span class="selector-tema-mini" aria-hidden="true" style="@EstiloMiniatura(tema)"></span>
+                            <span class="selector-tema-nombre">@tema.Nombre</span>
+                            <MudIcon Icon="@Icons.Material.Filled.Check" Class="selector-tema-check"/>
+                        </label>
+                    }
+                </fieldset>
+            </details>
+        </div>
     </MudDrawer>
 
     <MudMainContent>
@@ -36,35 +73,56 @@
 </MudLayout>
 
 <div id="blazor-error-ui" data-nosnippet>
-    An unhandled error has occurred.
-    <a href="." class="reload">Reload</a>
+    Ha ocurrido un error inesperado.
+    <a href="." class="reload">Recargar</a>
     <span class="dismiss">🗙</span>
 </div>
 
 @code {
-    // Mismo marrón que usan los círculos numerados de los pasos y el AppBar: se
-    // reutiliza la misma constante en vez de repetir el hex en dos sitios.
-    private const string PrimaryColor = "#6D4C41";
+    /// <summary>Colores de la miniatura del selector: fondo, cabecera y acento del tema (ver TemaVisual.Muestra).</summary>
+    private static string EstiloMiniatura(TemaVisual tema) =>
+        $"--mini-fondo:{tema.Muestra[0]};--mini-banda:{tema.Muestra[1]};--mini-acento:{tema.Muestra[2]}";
 
-    // Mismo tono que el botón "Mise en Place lista" de RecetaDetalle.razor
-    // (Style="background-color:#B8956A;"), reutilizado tal cual para el drawer.
-    private const string DrawerBackgroundColor = "#B8956A";
+    // Desde 960 px el menú empieza abierto; en móvil y tablet vertical, cerrado, porque taparía la
+    // página. Se cierra al elegir una opción y el botón de la cabecera lo reabre, igual que en CafeStock.
+    private bool _menuAbierto = true;
 
-    private readonly MudTheme _theme = new()
+    private string _rutaActual = "";
+
+    protected override void OnInitialized()
     {
-        PaletteLight = new PaletteLight
-        {
-            Primary = PrimaryColor,
-            Secondary = "#8D6E63",
-            AppbarBackground = PrimaryColor,
-            Background = "#EFE6DA",
-            Surface = "#FFFBF5",
-            DrawerBackground = DrawerBackgroundColor,
-            DrawerText = "#3E2723",
-            DrawerIcon = "#3E2723",
-            TextPrimary = "#2C2C2A",
-            Error = "#993C1D",
-            Dark = "#3E2723"
-        }
-    };
+        _rutaActual = RutaSinQuery(NavigationManager.Uri);
+        NavigationManager.LocationChanged += AlCambiarDeRuta;
+        TemaSettings.TemaCambiado += AlCambiarTema;
+    }
+
+    // El ancho de la pantalla y localStorage solo se pueden leer tras el prerender.
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        _menuAbierto = await Pantalla.IsBreakpointWithinWindowSizeAsync(Breakpoint.MdAndUp);
+        await TemaSettings.InitializeAsync();
+        StateHasChanged();
+    }
+
+    private void AlCambiarTema(string id) => InvokeAsync(StateHasChanged);
+
+    // Solo se cierra si cambia la página (no si solo cambia una query o un fragmento dentro de ella).
+    private void AlCambiarDeRuta(object? sender, LocationChangedEventArgs e)
+    {
+        var nueva = RutaSinQuery(e.Location);
+        if (nueva == _rutaActual) return;
+
+        _rutaActual = nueva;
+        _menuAbierto = false;
+        InvokeAsync(StateHasChanged);
+    }
+
+    private static string RutaSinQuery(string uri) => uri.Split('?')[0].Split('#')[0].TrimEnd('/');
+
+    public void Dispose()
+    {
+        NavigationManager.LocationChanged -= AlCambiarDeRuta;
+        TemaSettings.TemaCambiado -= AlCambiarTema;
+    }
 }
