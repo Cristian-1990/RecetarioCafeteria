@@ -2,6 +2,7 @@
 @page "/recetas/{Id:int}/editar"
 @attribute [Authorize]
 @inject IRecetaService RecetaService
+@inject IPresentacionService PresentacionService
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar
 @inject IDialogService DialogService
@@ -352,9 +353,13 @@ else
 
     private async Task ConfirmarEliminarAsync()
     {
+        // La base borra la presentación junto con su receta
+        var tienePresentacion = (await PresentacionService.GetByRecetaIdAsync(Id!.Value)).IsSuccess;
+        var queSeBorra = tienePresentacion ? $"'{_titulo}' y su presentación" : $"'{_titulo}'";
+
         var parameters = new DialogParameters<ConfirmDialog>
         {
-            { x => x.ContentText, $"¿Seguro que quieres eliminar '{_titulo}'? Esta acción no se puede deshacer." },
+            { x => x.ContentText, $"¿Seguro que quieres eliminar {queSeBorra}? Esta acción no se puede deshacer." },
             { x => x.ConfirmText, "Eliminar" },
             { x => x.CancelText, "Cancelar" }
         };
