@@ -92,6 +92,8 @@ try
 catch (Exception ex)
 {
     Log.Fatal(ex, "RecetarioCafeteria ha terminado de forma inesperada durante el arranque");
+    // Sin esto el proceso acaba con 0 ("todo bien") y nadie lo reinicia
+    Environment.ExitCode = 1;
 }
 finally
 {
