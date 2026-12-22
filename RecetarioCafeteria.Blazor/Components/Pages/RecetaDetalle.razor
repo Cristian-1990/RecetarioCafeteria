@@ -89,7 +89,43 @@ else
     <MudGrid>
         <MudItem xs="12" md="4">
             <MudExpansionPanels Elevation="1">
-                <MudExpansionPanel Text="Ingredientes" @bind-Expanded="_ingredientesExpandido">
+                <MudExpansionPanel Text="@_tituloIngredientes" @bind-Expanded="_ingredientesExpandido">
+                    @if (_receta.Raciones >= 1)
+                    {
+                        <div class="raciones">
+                            <MudText Typo="Typo.body1">Raciones</MudText>
+                            <div class="d-flex align-center" style="gap:0.5rem;">
+                                <MudIconButton Icon="@Icons.Material.Filled.Remove"
+                                               Variant="Variant.Outlined"
+                                               Color="Color.Primary"
+                                               Class="raciones-boton"
+                                               aria-label="Una ración menos"
+                                               Disabled="@(_raciones <= 1)"
+                                               OnClick="@(() => _raciones--)"/>
+                                <span class="raciones-numero" aria-live="polite">@_raciones</span>
+                                <MudIconButton Icon="@Icons.Material.Filled.Add"
+                                               Variant="Variant.Outlined"
+                                               Color="Color.Primary"
+                                               Class="raciones-boton"
+                                               aria-label="Una ración más"
+                                               Disabled="@(_raciones >= CalculoRaciones.Maximo)"
+                                               OnClick="@(() => _raciones++)"/>
+                            </div>
+                        </div>
+                        @if (_raciones != _receta.Raciones)
+                        {
+                            <MudAlert Severity="Severity.Info" Dense="true" Class="mb-2">
+                                Cantidades cambiadas. Los pasos y el tiempo siguen siendo los de @TextoRaciones(_receta.Raciones).
+                            </MudAlert>
+                            <MudButton Variant="Variant.Text"
+                                       Color="Color.Primary"
+                                       StartIcon="@Icons.Material.Filled.Undo"
+                                       Class="mb-2"
+                                       OnClick="@(() => _raciones = _receta.Raciones)">
+                                Volver a @TextoRaciones(_receta.Raciones)
+                            </MudButton>
+                        }
+                    }
                     @for (var i = 0; i < _receta.Ingredientes.Count; i++)
                     {
                         var index = i;
@@ -247,6 +283,14 @@ else
     private bool _ingredientesExpandido = true;
     private bool _preparacionExpandido = true;
     private bool _tienePresentacion;
+    private int _raciones;
+
+    // Con el panel plegado también se ve que las cantidades no son las de la receta
+    private string _tituloIngredientes => _receta is null || _raciones == _receta.Raciones
+        ? "Ingredientes"
+        : $"Ingredientes para {TextoRaciones(_raciones)}";
+
+    private static string TextoRaciones(int raciones) => raciones == 1 ? "1 ración" : $"{raciones} raciones";
 
     private bool _mostrarBotonListo =>
         _pasosOrdenados.Count > 0
@@ -268,6 +312,7 @@ else
         if (resultado.IsSuccess)
         {
             _receta = resultado.Value;
+            _raciones = _receta.Raciones;
             _pasosOrdenados =
             [
                 .. _receta.Pasos.Where(p => p.Fase == FasePaso.Preparacion).OrderBy(p => p.Orden),
@@ -395,7 +440,7 @@ else
             .Select(u => u.Trim())
             .Where(u => u.Length > 0));
 
-    private static string FormatearCantidad(Ingrediente ingrediente)
+    private string FormatearCantidad(Ingrediente ingrediente)
     {
         var unidad = ingrediente.Unidad switch
         {
@@ -404,6 +449,7 @@ else
             UnidadMedida.Unidades => "ud.",
             _ => ingrediente.Unidad.ToString()
         };
-        return $"{ingrediente.Cantidad:0.####} {unidad}";
+        var cantidad = CalculoRaciones.Escalar(ingrediente, _receta!.Raciones, _raciones);
+        return $"{cantidad:0.####} {unidad}";
     }
 }
