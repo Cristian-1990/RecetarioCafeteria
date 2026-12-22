@@ -578,6 +578,12 @@ h1:focus {
     --mud-palette-primary-darken: var(--boton-destacado-hover);
 }
 
+/* Avisos (MudAlert): el texto va con el color normal de cada tema. MudBlazor lo pinta del color del
+   aviso, y en naranja o azul sobre fondo claro no llega a 4.5:1. El icono y el fondo siguen marcando el tipo. */
+.mud-alert[class*="mud-alert-text-"] .mud-alert-message {
+    color: var(--text-primary);
+}
+
 /* Títulos con carácter (serif cálida); el cuerpo y los números siguen en sans. */
 .mud-typography-h3, .mud-typography-h4, .mud-typography-h5 {
     font-family: var(--font-display) !important;
