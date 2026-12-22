@@ -1,0 +1,10 @@
+@inject NavigationManager Navigation
+
+@code {
+    // forceLoad: la cookie solo puede leerse y escribirse en una petición HTTP normal,
+    // no dentro del circuito de Blazor que ya está abierto.
+    protected override void OnInitialized() =>
+        Navigation.NavigateTo(
+            $"/acceso?volver={Uri.EscapeDataString("/" + Navigation.ToBaseRelativePath(Navigation.Uri))}",
+            forceLoad: true);
+}

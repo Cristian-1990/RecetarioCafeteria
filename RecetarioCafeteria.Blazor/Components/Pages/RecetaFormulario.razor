@@ -1,5 +1,6 @@
 @page "/recetas/nueva"
 @page "/recetas/{Id:int}/editar"
+@attribute [Authorize]
 @inject IRecetaService RecetaService
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar

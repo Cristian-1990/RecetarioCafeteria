@@ -9,6 +9,15 @@
     <MudAppBar Elevation="1">
         <MudIcon Icon="@Icons.Material.Filled.Coffee" Style="background-color:white; color:#3E2723; border-radius:50%; padding:8px; height:24px; width:24px; margin-right:12px;"/>
         <MudText Typo="Typo.h5" Style="color:#FFFFFF;">Recetario</MudText>
+        <MudSpacer/>
+        <AuthorizeView>
+            <form method="post" action="/acceso/salir">
+                <AntiforgeryToken/>
+                <MudButton ButtonType="ButtonType.Submit" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Lock">
+                    Bloquear edición
+                </MudButton>
+            </form>
+        </AuthorizeView>
     </MudAppBar>
 
     <MudDrawer Open="true" Elevation="4" Variant="@DrawerVariant.Persistent">
