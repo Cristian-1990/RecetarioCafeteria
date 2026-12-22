@@ -136,11 +136,10 @@ public class RecetaEfRepositoryTest
     }
 
     [Test]
-    public async Task DeleteAsync_RenumeraPresentacionDeRecetaPosterior()
+    public async Task DeleteAsync_NoCambiaElIdDeLasDemasRecetas()
     {
-        // Arrange: dos recetas, la segunda con presentación; al borrar la primera,
-        // el Id de la segunda se desplaza en -1 y la presentación debe seguirla.
-        await _repository.CreateAsync(RecetaValida());
+        // Arrange: dos recetas, la segunda con presentación
+        var primera = await _repository.CreateAsync(RecetaValida());
         var segunda = await _repository.CreateAsync(RecetaValida() with { Titulo = "Carrot cake" });
 
         var presentacionRepository = new PresentacionEfRepository(_connectionString);
@@ -152,15 +151,49 @@ public class RecetaEfRepositoryTest
         });
 
         // Act
-        await _repository.DeleteAsync(1);
+        await _repository.DeleteAsync(primera.Value.Id);
 
         // Assert
-        var recetaRenumerada = await _repository.GetByIdAsync(segunda.Value.Id - 1);
-        recetaRenumerada.IsSuccess.Should().BeTrue();
-        recetaRenumerada.Value.Titulo.Should().Be("Carrot cake");
+        var receta = await _repository.GetByIdAsync(segunda.Value.Id);
+        receta.IsSuccess.Should().BeTrue();
+        receta.Value.Titulo.Should().Be("Carrot cake");
 
-        var presentacion = await presentacionRepository.GetByRecetaIdAsync(segunda.Value.Id - 1);
+        var presentacion = await presentacionRepository.GetByRecetaIdAsync(segunda.Value.Id);
         presentacion.IsSuccess.Should().BeTrue();
+    }
+
+    [Test]
+    public async Task UpdateAsync_TrasBorrarOtraReceta_NoMachacaLaEquivocada()
+    {
+        // Arrange: una tablet tiene abierta "Tres" mientras otra borra "Uno"
+        var uno = await _repository.CreateAsync(RecetaValida() with { Titulo = "Uno" });
+        await _repository.CreateAsync(RecetaValida() with { Titulo = "Dos" });
+        var tres = await _repository.CreateAsync(RecetaValida() with { Titulo = "Tres" });
+        await _repository.CreateAsync(RecetaValida() with { Titulo = "Cuatro" });
+        await _repository.DeleteAsync(uno.Value.Id);
+
+        // Act
+        var resultado = await _repository.UpdateAsync(tres.Value.Id, tres.Value with { Titulo = "Tres corregida" });
+
+        // Assert
+        resultado.IsSuccess.Should().BeTrue();
+        var recetas = (await _repository.GetAllAsync()).ToList();
+        recetas.Select(r => r.Titulo).Should().Equal("Dos", "Tres corregida", "Cuatro");
+        recetas.Should().OnlyContain(r => r.Ingredientes.Count == 2 && r.Pasos.Count == 2);
+    }
+
+    [Test]
+    public async Task CreateAsync_TrasBorrarLaUltima_NoReutilizaSuId()
+    {
+        // Si se reutilizara, una tablet con la receta borrada abierta guardaría encima de la nueva
+        var borrada = await _repository.CreateAsync(RecetaValida());
+        await _repository.DeleteAsync(borrada.Value.Id);
+
+        var nueva = await _repository.CreateAsync(RecetaValida() with { Titulo = "Nueva" });
+
+        nueva.Value.Id.Should().NotBe(borrada.Value.Id);
+        var resultado = await _repository.UpdateAsync(borrada.Value.Id, borrada.Value);
+        resultado.Error.Should().BeOfType<RecetaError.NotFound>();
     }
 
     [Test]
