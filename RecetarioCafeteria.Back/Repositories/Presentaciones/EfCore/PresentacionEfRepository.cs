@@ -54,9 +54,9 @@ public class PresentacionEfRepository : IPresentacionRepository
 
     public async Task<Result<Presentacion, DomainError>> CreateAsync(Presentacion presentacion)
     {
-        await InitializeAsync();
         try
         {
+            await InitializeAsync();
             using var context = CreateContext();
             var entity = presentacion.ToEntity();
             context.Presentaciones.Add(entity);
@@ -72,17 +72,17 @@ public class PresentacionEfRepository : IPresentacionRepository
 
     public async Task<Result<Presentacion, DomainError>> UpdateAsync(int id, Presentacion presentacion)
     {
-        await InitializeAsync();
-        using var context = CreateContext();
-        var entity = await context.Presentaciones
-            .Include(e => e.Pasos)
-            .FirstOrDefaultAsync(e => e.Id == id);
-        if (entity is null)
-            return Result.Failure<Presentacion, DomainError>(PresentacionErrors.NotFound(id));
-        if (entity.Version != presentacion.Version)
-            return Result.Failure<Presentacion, DomainError>(PresentacionErrors.Conflicto());
         try
         {
+            await InitializeAsync();
+            using var context = CreateContext();
+            var entity = await context.Presentaciones
+                .Include(e => e.Pasos)
+                .FirstOrDefaultAsync(e => e.Id == id);
+            if (entity is null)
+                return Result.Failure<Presentacion, DomainError>(PresentacionErrors.NotFound(id));
+            if (entity.Version != presentacion.Version)
+                return Result.Failure<Presentacion, DomainError>(PresentacionErrors.Conflicto());
             entity.Version++;
             entity.FotoUrl = presentacion.FotoUrl;
 
