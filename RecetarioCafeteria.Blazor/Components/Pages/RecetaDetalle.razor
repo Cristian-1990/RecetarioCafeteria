@@ -3,6 +3,7 @@
 @inject IPresentacionService PresentacionService
 @inject IDialogService DialogService
 @inject NavigationManager Navigation
+@inject FotosLigeras Fotos
 @inject IJSRuntime JS
 @using RecetarioCafeteria.Blazor.Services
 
@@ -36,7 +37,7 @@ else
         <div class="d-flex align-center" style="gap:1.5rem;">
             @if (RutaFoto.EsValida(_receta.FotoUrl))
             {
-                <MudImage Src="@_receta.FotoUrl"
+                <MudImage Src="@Fotos.Ruta(_receta.FotoUrl)"
                           Alt="@_receta.Titulo"
                           ObjectFit="ObjectFit.Cover"
                           Style="width:clamp(104px, 28vw, 160px); height:clamp(104px, 28vw, 160px); border-radius:var(--radius-card, 12px); flex-shrink:0;"/>
