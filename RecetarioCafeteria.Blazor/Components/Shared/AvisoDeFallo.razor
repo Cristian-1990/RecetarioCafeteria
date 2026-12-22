@@ -1,0 +1,25 @@
+@* Si una página falla (por ejemplo, la base de datos no responde), enseña un aviso con un botón para
+   reintentar en vez de cortar la pantalla entera. El detalle va al log. *@
+<ErrorBoundary @ref="_limite">
+    <ChildContent>@ChildContent</ChildContent>
+    <ErrorContent>
+        <MudAlert Severity="Severity.Error" Class="mb-4">
+            No hemos podido cargar esta pantalla. Tus recetas siguen guardadas. Espera un momento y vuelve a probar.
+        </MudAlert>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Large"
+                   StartIcon="@Icons.Material.Filled.Refresh" OnClick="Reintentar">
+            Reintentar
+        </MudButton>
+    </ErrorContent>
+</ErrorBoundary>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private ErrorBoundary? _limite;
+
+    // Al cambiar de página llega contenido nuevo: se quita el aviso de la anterior
+    protected override void OnParametersSet() => _limite?.Recover();
+
+    private void Reintentar() => _limite?.Recover();
+}
