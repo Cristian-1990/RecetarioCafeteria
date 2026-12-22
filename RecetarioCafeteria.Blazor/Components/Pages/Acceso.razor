@@ -1,0 +1,48 @@
+@page "/acceso"
+@inject PinEdicion PinEdicion
+
+<PageTitle>Acceso a la edición</PageTitle>
+
+<MudPaper Class="pa-6 mx-auto mt-8" Elevation="2" MaxWidth="420px">
+    <MudText Typo="Typo.h5" Class="mb-2">Acceso a la edición</MudText>
+
+    @if (!PinEdicion.Configurado)
+    {
+        <MudAlert Severity="Severity.Warning">
+            La edición está cerrada porque todavía no se ha configurado un PIN de al menos @PinEdicion.LongitudMinima caracteres.
+        </MudAlert>
+    }
+    else
+    {
+        <MudText Class="mb-4">Escribe el PIN para crear, cambiar o borrar recetas.</MudText>
+
+        @if (Error is "pin")
+        {
+            <MudAlert Severity="Severity.Error" Class="mb-4">Ese PIN no es correcto.</MudAlert>
+        }
+        else if (Error is "espera")
+        {
+            <MudAlert Severity="Severity.Error" Class="mb-4">Demasiados intentos. Espera un minuto y vuelve a probar.</MudAlert>
+        }
+
+        <form method="post" action="/acceso/entrar">
+            <AntiforgeryToken/>
+            <input type="hidden" name="volver" value="@PinEdicion.RutaSegura(Volver)"/>
+            <MudTextField T="string" Label="PIN" Variant="Variant.Outlined" InputType="InputType.Password"
+                          InputMode="InputMode.numeric" name="pin" autocomplete="off" Class="mb-4"/>
+            <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary"
+                       Size="Size.Large" FullWidth="true" StartIcon="@Icons.Material.Filled.LockOpen">
+                Entrar
+            </MudButton>
+        </form>
+    }
+
+    <MudButton Href="/recetas" Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Class="mt-2">
+        Volver a las recetas
+    </MudButton>
+</MudPaper>
+
+@code {
+    [SupplyParameterFromQuery] private string? Error { get; set; }
+    [SupplyParameterFromQuery] private string? Volver { get; set; }
+}

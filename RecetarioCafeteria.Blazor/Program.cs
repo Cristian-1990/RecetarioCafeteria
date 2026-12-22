@@ -10,6 +10,7 @@ using RecetarioCafeteria.Back.Validators.Common;
 using RecetarioCafeteria.Back.Validators.Presentaciones;
 using RecetarioCafeteria.Back.Validators.Recetas;
 using RecetarioCafeteria.Blazor.Components;
+using RecetarioCafeteria.Blazor.Seguridad;
 using MudBlazor.Services;
 using Serilog;
 
@@ -38,6 +39,7 @@ try
     builder.Services.AddRazorComponents()
         .AddInteractiveServerComponents();
     builder.Services.AddMudServices();
+    builder.AddAccesoEdicion();
 
     // Configurar la base de datos
     var connectionString = Environment.ExpandEnvironmentVariables(
@@ -75,9 +77,13 @@ try
     app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
     app.UseHttpsRedirection();
 
+    app.UseAuthentication();
+    app.UseAuthorization();
+    app.UseRateLimiter();
     app.UseAntiforgery();
 
     app.MapStaticAssets();
+    app.MapAccesoEdicion();
     app.MapRazorComponents<App>()
         .AddInteractiveServerRenderMode();
 
