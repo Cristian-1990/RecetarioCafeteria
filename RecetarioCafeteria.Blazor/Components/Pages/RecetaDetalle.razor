@@ -411,10 +411,7 @@ else
             UnidadMedida.Unidades => "ud.",
             _ => ingrediente.Unidad.ToString()
         };
-        var cantidad = ingrediente.Cantidad == Math.Truncate(ingrediente.Cantidad)
-            ? ((int)ingrediente.Cantidad).ToString()
-            : ingrediente.Cantidad.ToString();
-        return $"{cantidad} {unidad}";
+        return $"{ingrediente.Cantidad:0.####} {unidad}";
     }
 
     private static string NombreAlergeno(Alergeno alergeno) => alergeno switch

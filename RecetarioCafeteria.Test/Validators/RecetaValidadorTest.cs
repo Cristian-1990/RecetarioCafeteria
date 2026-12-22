@@ -60,6 +60,16 @@ public class RecetaValidadorTest
         resultado.IsFailure.Should().BeTrue();
     }
 
+    [TestCase(100_000, true)]
+    [TestCase(int.MaxValue, false)]
+    public void Validar_CantidadIngrediente_TieneMaximo(decimal cantidad, bool valida)
+    {
+        var receta = RecetaValida();
+        receta.Ingredientes[0].Cantidad = cantidad;
+
+        _validador.Validar(receta).IsSuccess.Should().Be(valida);
+    }
+
     [Test]
     public void Validar_OrdenDuplicadoEnMismaFase_DevuelveFailure()
     {
