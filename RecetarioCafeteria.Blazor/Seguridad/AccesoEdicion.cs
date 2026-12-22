@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Components.Authorization;
@@ -53,7 +54,17 @@ public static class AccesoEdicion
 
     public static void MapAccesoEdicion(this WebApplication app)
     {
-        app.MapPost("/acceso/entrar", async (
+        // La validación antiforgery se hace aquí y no en el middleware para que un formulario
+        // caducado vuelva a la pantalla del PIN en vez de acabar en un error 500.
+        var acceso = app.MapGroup("/acceso").DisableAntiforgery().AddEndpointFilter(async (context, next) =>
+        {
+            var antiforgery = context.HttpContext.RequestServices.GetRequiredService<IAntiforgery>();
+            return await antiforgery.IsRequestValidAsync(context.HttpContext)
+                ? await next(context)
+                : Results.LocalRedirect("/acceso?error=caducado");
+        });
+
+        acceso.MapPost("/entrar", async (
             HttpContext context, PinEdicion pinEdicion, [FromForm] string? pin, [FromForm] string? volver) =>
         {
             var destino = PinEdicion.RutaSegura(volver);
@@ -71,7 +82,7 @@ public static class AccesoEdicion
             return Results.LocalRedirect(destino);
         }).RequireRateLimiting(LimiteIntentos);
 
-        app.MapPost("/acceso/salir", async (HttpContext context, IFormCollection _) =>
+        acceso.MapPost("/salir", async (HttpContext context) =>
         {
             await context.SignOutAsync();
             return Results.LocalRedirect("/recetas");

@@ -24,6 +24,10 @@
         {
             <MudAlert Severity="Severity.Error" Class="mb-4">Demasiados intentos. Espera un minuto y vuelve a probar.</MudAlert>
         }
+        else if (Error is "caducado")
+        {
+            <MudAlert Severity="Severity.Info" Class="mb-4">La página llevaba mucho tiempo abierta. Escribe el PIN otra vez.</MudAlert>
+        }
 
         <form method="post" action="/acceso/entrar">
             <AntiforgeryToken/>
