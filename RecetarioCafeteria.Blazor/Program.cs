@@ -12,6 +12,7 @@ using RecetarioCafeteria.Back.Validators.Recetas;
 using RecetarioCafeteria.Blazor.Components;
 using MudBlazor.Services;
 using Serilog;
+using RecetarioCafeteria.Blazor.Services;
 
 // Logger de arranque: captura también los errores que puedan ocurrir antes de
 // que WebApplication.CreateBuilder termine de construir el host.
@@ -38,6 +39,8 @@ try
     builder.Services.AddRazorComponents()
         .AddInteractiveServerComponents();
     builder.Services.AddMudServices();
+
+    builder.Services.AddScoped<TemaSettingsService>();
 
     // Configurar la base de datos
     var connectionString = Environment.ExpandEnvironmentVariables(
