@@ -12,6 +12,9 @@ public class PresentacionValidador : IValidador<Presentacion>
     {
         var errores = new List<string>();
 
+        LimitesTexto.ComprobarLista(errores, "pasos", presentacion.Pasos);
+        LimitesTexto.Comprobar(errores, "pasos", presentacion.Pasos.SelectMany(p => new[] { p.Descripcion, p.Consejo }));
+
         if (presentacion.Pasos.Count == 0)
             errores.Add("La presentación debe tener al menos un paso");
 

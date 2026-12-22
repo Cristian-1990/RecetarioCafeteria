@@ -12,6 +12,25 @@ public class RecetaValidador : IValidador<Receta>
     {
         var errores = new List<string>();
 
+        if (string.IsNullOrWhiteSpace(receta.Titulo))
+            errores.Add("La receta necesita un título");
+        else if (receta.Titulo.Length > LimitesTexto.Titulo)
+            errores.Add($"El título no puede pasar de {LimitesTexto.Titulo} caracteres");
+        if (receta.TiempoMinutos is < 0 or > 10_080)
+            errores.Add("El tiempo tiene que estar entre 0 minutos y una semana (10080)");
+        if (receta.Raciones is < 1 or > 1_000)
+            errores.Add("Las raciones tienen que estar entre 1 y 1000");
+
+        LimitesTexto.ComprobarLista(errores, "ingredientes", receta.Ingredientes);
+        LimitesTexto.ComprobarLista(errores, "pasos", receta.Pasos);
+        LimitesTexto.ComprobarLista(errores, "utensilios", receta.Utensilios);
+        LimitesTexto.ComprobarLista(errores, "la lista de preparación", receta.MiseEnPlace);
+        LimitesTexto.Comprobar(errores, "ingredientes", receta.Ingredientes.Select(i => i.Nombre));
+        LimitesTexto.Comprobar(errores, "pasos", receta.Pasos.SelectMany(p => new[] { p.Descripcion, p.Consejo }));
+        LimitesTexto.Comprobar(errores, "utensilios", receta.Utensilios);
+        LimitesTexto.Comprobar(errores, "la lista de preparación", receta.MiseEnPlace);
+        LimitesTexto.Comprobar(errores, "la nota de cierre", [receta.NotaFinal]);
+
         foreach (var ingrediente in receta.Ingredientes)
         {
             if (ingrediente.Cantidad <= 0)

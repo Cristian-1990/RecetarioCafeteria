@@ -40,6 +40,15 @@ public class PresentacionValidadorTest
     }
 
     [Test]
+    public void Validar_PasoGigante_DevuelveFailure()
+    {
+        var presentacion = PresentacionValida();
+        presentacion.Pasos[0].Descripcion = new string('a', 2_001);
+
+        _validador.Validar(presentacion).IsFailure.Should().BeTrue();
+    }
+
+    [Test]
     public void Validar_SinPasos_DevuelveFailure()
     {
         // Arrange

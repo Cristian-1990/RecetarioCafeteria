@@ -45,6 +45,26 @@ public class RecetaValidadorTest
         resultado.IsSuccess.Should().BeTrue();
     }
 
+    [TestCase("")]
+    [TestCase("   ")]
+    public void Validar_SinTitulo_DevuelveFailure(string titulo) =>
+        _validador.Validar(RecetaValida() with { Titulo = titulo }).IsFailure.Should().BeTrue();
+
+    [TestCase(-5, 4, false)]
+    [TestCase(20_000, 4, false)]
+    [TestCase(5, 0, false)]
+    [TestCase(0, 1, true)]
+    public void Validar_TiempoYRaciones_TienenLimites(int minutos, int raciones, bool valida) =>
+        _validador.Validar(RecetaValida() with { TiempoMinutos = minutos, Raciones = raciones }).IsSuccess.Should().Be(valida);
+
+    [Test]
+    public void Validar_TextosOListasGigantes_DevuelveFailure()
+    {
+        _validador.Validar(RecetaValida() with { Titulo = new string('a', 121) }).IsFailure.Should().BeTrue();
+        _validador.Validar(RecetaValida() with { NotaFinal = new string('a', 2_001) }).IsFailure.Should().BeTrue();
+        _validador.Validar(RecetaValida() with { Utensilios = Enumerable.Repeat("Bol", 101).ToList() }).IsFailure.Should().BeTrue();
+    }
+
     [TestCase(0)]
     [TestCase(-1)]
     public void Validar_CantidadIngredienteInvalida_DevuelveFailure(decimal cantidad)
