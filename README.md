@@ -99,6 +99,21 @@ dotnet run --project RecetarioCafeteria.Blazor
 
 La app se sirve por defecto en `http://localhost:5063` (perfil `http` de `launchSettings.json`). La base de datos SQLite se crea automáticamente en el primer arranque (`%LOCALAPPDATA%\recetario.db`) y se siembra con recetas de ejemplo si está vacía.
 
+## Copias de seguridad
+
+La app guarda una copia de la base de datos **al arrancar y una vez al día**, y conserva las 14 últimas. Se llaman `recetario-2026-12-22.db` y están en la carpeta `copias-recetario`, junto a la base de datos (en Windows, `%LOCALAPPDATA%\copias-recetario`).
+
+**Para que sirvan si se rompe el equipo, tienen que estar en otro disco**, por ejemplo un USB. La carpeta se cambia con la variable de entorno `Copias__Carpeta`, por ejemplo `Copias__Carpeta=/mnt/usb/recetario`.
+
+Para recuperar una copia:
+
+1. Cierra la app.
+2. Guarda aparte la base actual, por si acaso, junto con `recetario.db-wal` y `recetario.db-shm` si existen. Ninguno de los tres debe quedar en la carpeta.
+3. Copia el archivo del día que quieras y ponle de nombre `recetario.db`.
+4. Arranca la app.
+
+Las fotos no van en la copia: están en `wwwroot/images`, dentro del repositorio.
+
 ## Cómo ejecutar los tests
 
 ```bash
