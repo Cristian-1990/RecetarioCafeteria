@@ -1,0 +1,59 @@
+@* Mientras esté en la página, la tablet no apaga la pantalla. No pinta nada. *@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+@inject ILogger<PantallaEncendida> Logger
+
+@code {
+    private IJSObjectReference? _modulo;
+    private IJSObjectReference? _pantalla;
+    private bool _cerrado;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+
+        try
+        {
+            _modulo = await JS.InvokeAsync<IJSObjectReference>("import", "./js/pantalla-encendida.js");
+            _pantalla = await _modulo.InvokeAsync<IJSObjectReference>("encender");
+
+            // Si se salió de la página mientras cargaba, hay que soltarla ya
+            if (_cerrado)
+                await ApagarAsync();
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or OperationCanceledException)
+        {
+            Logger.LogWarning(ex, "No se pudo mantener la pantalla encendida");
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        _cerrado = true;
+        try
+        {
+            await ApagarAsync();
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or OperationCanceledException)
+        {
+            // La pestaña ya se ha cerrado: el navegador la suelta solo
+        }
+    }
+
+    private async Task ApagarAsync()
+    {
+        if (_pantalla is { } pantalla)
+        {
+            _pantalla = null;
+            await pantalla.InvokeVoidAsync("apagar");
+            await pantalla.DisposeAsync();
+        }
+
+        if (_modulo is { } modulo)
+        {
+            _modulo = null;
+            await modulo.DisposeAsync();
+        }
+    }
+}

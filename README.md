@@ -146,6 +146,8 @@ En la Raspberry Pi se configura con la variable de entorno `Edicion__Pin`. Por H
 
 ### Servir por HTTPS
 
+Además de cifrar el PIN, hace falta para que la pantalla de la tablet no se apague dentro de una receta: los navegadores solo lo permiten con HTTPS.
+
 1. En la Raspberry Pi, crea un certificado. Cambia `192.168.1.50` por la IP fija de la Raspberry:
 
    ```bash
