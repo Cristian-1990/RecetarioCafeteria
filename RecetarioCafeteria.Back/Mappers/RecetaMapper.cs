@@ -20,7 +20,8 @@ public static class RecetaMapper
             Utensilios = receta.Utensilios.ToList(),
             MiseEnPlace = receta.MiseEnPlace.ToList(),
             NotaFinal = receta.NotaFinal,
-            UltimoPasoIndice = receta.UltimoPasoIndice
+            UltimoPasoIndice = receta.UltimoPasoIndice,
+            Version = receta.Version
         };
     }
 
@@ -40,7 +41,8 @@ public static class RecetaMapper
             Utensilios = entity.Utensilios.ToList(),
             MiseEnPlace = entity.MiseEnPlace.ToList(),
             NotaFinal = entity.NotaFinal,
-            UltimoPasoIndice = entity.UltimoPasoIndice
+            UltimoPasoIndice = entity.UltimoPasoIndice,
+            Version = entity.Version
         };
     }
 

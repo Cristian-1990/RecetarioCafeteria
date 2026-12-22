@@ -72,6 +72,10 @@ public class AppDbContext : DbContext
                 a => a.Aggregate(0, (hash, v) => HashCode.Combine(hash, v)),
                 a => a.ToList()));
 
+        // Si la versión cambia entre la lectura y el guardado, EF rechaza el guardado
+        modelBuilder.Entity<RecetaEntity>().Property(r => r.Version).IsConcurrencyToken().HasDefaultValue(0);
+        modelBuilder.Entity<PresentacionEntity>().Property(p => p.Version).IsConcurrencyToken().HasDefaultValue(0);
+
         // Relación 1 a 1: cada receta tiene como máximo una presentación
         modelBuilder.Entity<PresentacionEntity>()
             .HasOne(p => p.Receta)
@@ -104,6 +108,29 @@ public class AppDbContext : DbContext
         // de datos ya existentes se pongan al día sin perder los datos que ya tenían.
         await EnsureTablaPresentacionesAsync();
         await EnsureColumnaConsejoEnPasosPresentacionAsync();
+        await EnsureColumnasVersionAsync();
+    }
+
+    /// <summary>
+    /// Añade la columna Version a las bases de datos creadas antes de que existiera. Las
+    /// recetas que ya había empiezan en la versión 0 y no se toca ningún otro dato.
+    /// </summary>
+    private async Task EnsureColumnasVersionAsync()
+    {
+        await AñadirColumnaSiFaltaAsync("""ALTER TABLE "Recetas" ADD COLUMN "Version" INTEGER NOT NULL DEFAULT 0;""");
+        await AñadirColumnaSiFaltaAsync("""ALTER TABLE "Presentaciones" ADD COLUMN "Version" INTEGER NOT NULL DEFAULT 0;""");
+    }
+
+    private async Task AñadirColumnaSiFaltaAsync(string alterTable)
+    {
+        try
+        {
+            await Database.ExecuteSqlRawAsync(alterTable);
+        }
+        catch (Microsoft.Data.Sqlite.SqliteException ex)
+            when (ex.SqliteErrorCode == 1 && ex.Message.Contains("duplicate column name"))
+        {
+        }
     }
 
     private async Task EnsureTablaPresentacionesAsync()

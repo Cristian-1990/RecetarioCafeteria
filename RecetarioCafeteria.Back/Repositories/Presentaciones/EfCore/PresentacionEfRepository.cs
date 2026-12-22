@@ -79,8 +79,11 @@ public class PresentacionEfRepository : IPresentacionRepository
             .FirstOrDefaultAsync(e => e.Id == id);
         if (entity is null)
             return Result.Failure<Presentacion, DomainError>(PresentacionErrors.NotFound(id));
+        if (entity.Version != presentacion.Version)
+            return Result.Failure<Presentacion, DomainError>(PresentacionErrors.Conflicto());
         try
         {
+            entity.Version++;
             entity.FotoUrl = presentacion.FotoUrl;
 
             entity.Pasos.Clear();
@@ -88,6 +91,11 @@ public class PresentacionEfRepository : IPresentacionRepository
 
             await context.SaveChangesAsync();
             return Result.Success<Presentacion, DomainError>(entity.ToPresentacion());
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            // Otra tablet ha guardado o borrado entre la lectura y el guardado
+            return Result.Failure<Presentacion, DomainError>(PresentacionErrors.Conflicto());
         }
         catch (Exception ex)
         {

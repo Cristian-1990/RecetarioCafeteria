@@ -121,6 +121,70 @@ public class RecetaEfRepositoryTest
     }
 
     [Test]
+    public async Task UpdateAsync_OtraTabletGuardoAntes_NoPisaSusCambios()
+    {
+        // Arrange: dos tablets abren la misma receta
+        var creada = await _repository.CreateAsync(RecetaValida());
+        var tabletA = (await _repository.GetByIdAsync(creada.Value.Id)).Value;
+        var tabletB = (await _repository.GetByIdAsync(creada.Value.Id)).Value;
+        await _repository.UpdateAsync(creada.Value.Id, tabletA with { NotaFinal = "Nota de A" });
+
+        // Act
+        var resultado = await _repository.UpdateAsync(creada.Value.Id, tabletB with { TiempoMinutos = 99 });
+
+        // Assert
+        resultado.Error.Should().BeOfType<RecetaError.Conflicto>();
+        var final = (await _repository.GetByIdAsync(creada.Value.Id)).Value;
+        final.NotaFinal.Should().Be("Nota de A");
+        final.TiempoMinutos.Should().Be(5);
+    }
+
+    [Test]
+    public async Task UpdateAsync_GuardadosALaVez_SoloEntraUno()
+    {
+        var creada = (await _repository.CreateAsync(RecetaValida())).Value;
+
+        var resultados = await Task.WhenAll(Enumerable.Range(1, 8).Select(i =>
+            Task.Run(() => _repository.UpdateAsync(creada.Id, creada with { TiempoMinutos = 100 + i }))));
+
+        resultados.Count(r => r.IsSuccess).Should().Be(1);
+    }
+
+    [Test]
+    public async Task GuardarProgresoAsync_NoBloqueaUnaEdicionAbierta()
+    {
+        // Que alguien avance pasos en la barra no debe contar como un cambio de la receta
+        var abierta = (await _repository.CreateAsync(RecetaValida())).Value;
+        await _repository.GuardarProgresoAsync(abierta.Id, 1);
+
+        var resultado = await _repository.UpdateAsync(abierta.Id, abierta with { TiempoMinutos = 7 });
+
+        resultado.IsSuccess.Should().BeTrue();
+    }
+
+    [Test]
+    public async Task BaseDeDatosAntigua_AñadeVersionSinPerderDatos()
+    {
+        // Arrange: se quita la columna para simular una base creada antes de este cambio
+        var creada = (await _repository.CreateAsync(RecetaValida())).Value;
+        using (var conexion = new Microsoft.Data.Sqlite.SqliteConnection(_connectionString))
+        {
+            conexion.Open();
+            using var comando = conexion.CreateCommand();
+            comando.CommandText = "ALTER TABLE Recetas DROP COLUMN Version; ALTER TABLE Presentaciones DROP COLUMN Version;";
+            comando.ExecuteNonQuery();
+        }
+
+        // Act
+        var receta = await new RecetaEfRepository(_connectionString).GetByIdAsync(creada.Id);
+
+        // Assert
+        receta.Value.Titulo.Should().Be("Café con leche");
+        receta.Value.Ingredientes.Should().HaveCount(2);
+        receta.Value.Version.Should().Be(0);
+    }
+
+    [Test]
     public async Task DeleteAsync_EliminaReceta()
     {
         // Arrange

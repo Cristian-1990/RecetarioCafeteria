@@ -116,6 +116,21 @@ public class PresentacionEfRepositoryTest
     }
 
     [Test]
+    public async Task UpdateAsync_OtraTabletGuardoAntes_NoPisaSusCambios()
+    {
+        // Arrange
+        var abierta = (await _repository.CreateAsync(PresentacionValida())).Value;
+        await _repository.UpdateAsync(abierta.Id, abierta with { FotoUrl = "foto-de-a.jpg" });
+
+        // Act
+        var resultado = await _repository.UpdateAsync(abierta.Id, abierta with { FotoUrl = "foto-de-b.jpg" });
+
+        // Assert
+        resultado.Error.Should().BeOfType<PresentacionError.Conflicto>();
+        (await _repository.GetByRecetaIdAsync(_recetaId)).Value.FotoUrl.Should().Be("foto-de-a.jpg");
+    }
+
+    [Test]
     public async Task UpdateAsync_PresentacionNoExiste_DevuelveNotFound()
     {
         // Act
