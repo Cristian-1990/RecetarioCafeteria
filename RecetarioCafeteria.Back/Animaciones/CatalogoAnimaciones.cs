@@ -153,6 +153,33 @@ public static class CatalogoAnimaciones
                 new("batidora", "blendtec"), new("molde", "molde"), new("papel", "papel"), new("bol", "bol"),
                 new("varillas", "varilla"), new("espatula", "espatula"), new("bascula", "bascula"), new("guante", "guante")
             ]),
+        new("negro-borracho", "Negro borracho",
+            Pasos:
+            [
+                ("engrasar", "Preparar el molde"),
+                ("huevos", "Batir huevos y azúcar"),
+                ("aceite", "Añadir aceite y yogur"),
+                ("harina", "Añadir la harina y el chocolate"),
+                ("hornear", "Llenar el molde y hornear"),
+                ("almibar", "Hacer el almíbar"),
+                ("mojar", "Abrir y mojar el bizcocho"),
+                ("dulce", "Calentar el dulce de leche"),
+                ("montar", "Rellenar y decorar")
+            ],
+            Ingredientes:
+            [
+                new("glas", "azucar glas") { Aparte = true }, new("azucar", "azucar para el almibar") { Aparte = true }, new("brandy", "brandy") { Aparte = true },
+                new("agua", "agua") { Aparte = true }, new("dulce", "dulce") { Aparte = true }, new("chocolate", "chocolate"),
+                new("harina", "harina"), new("levadura", "levadura"), new("sal", "sal"),
+                new("aceite", "aceite"), new("yogur", "yogur"), new("huevos", "huevo"),
+                new("azucar", "azucar"), new("mantequilla", "mantequilla")
+            ],
+            Utensilios:
+            [
+                new("bol", "bol"), new("batidora", "batidora"), new("molde", "molde"), new("pincel", "pincel"),
+                new("colador", "colador"), new("vasito", "vaso"), new("micro", "microondas"), new("cuchillo", "cuchillo"),
+                new("cuchara", "cuchara"), new("espatula", "espatula"), new("bascula", "bascula")
+            ]),
         new("milkshake", "Milkshake",
             Pasos:
             [

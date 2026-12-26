@@ -8,7 +8,7 @@ namespace RecetarioCafeteria.Back.Seed;
 /// </summary>
 public static class RecetasAnimadas
 {
-    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake()];
+    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake(), NegroBorracho()];
 
     private static Receta IceMatcha() => new()
     {
@@ -502,6 +502,49 @@ public static class RecetasAnimadas
             Elaborar(3, "cheesecake/hornear", "Al molde y al horno 40 minutos", "A 180 °C.")
         ],
         NotaFinal = "Salen 12 raciones (por confirmar)."
+    };
+
+    private static Receta NegroBorracho() => new()
+    {
+        Titulo = "Negro borracho",
+        Categoria = CategoriaReceta.Reposteria,
+        FotoUrl = "/images/negro-borracho.webp",
+        // Por confirmar: es la suma aproximada de los pasos
+        TiempoMinutos = 80,
+        Raciones = 12,
+        // Falta mirar las etiquetas del chocolate y del dulce de leche, por si llevan algo más
+        Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Azúcar glas para decorar", Cantidad = 10, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Azúcar para el almíbar", Cantidad = 50, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Brandy (por confirmar)", Cantidad = 50, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Agua", Cantidad = 50, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Dulce de leche", Cantidad = 200, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Chocolate 70 %", Cantidad = 80, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Harina", Cantidad = 130, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Levadura", Cantidad = 15, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Pizca de sal", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Aceite", Cantidad = 180, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Yogur natural", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Huevos", Cantidad = 3, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Azúcar", Cantidad = 220, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Mantequilla para el molde", Cantidad = 10, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios = ["Bol grande", "Batidora de varillas", "Molde redondo", "Pincel", "Colador fino", "Vaso para el almíbar", "Microondas", "Cuchillo de sierra", "Cuchara", "Espátula", "Báscula digital"],
+        Pasos =
+        [
+            Preparar(1, "negro-borracho/engrasar", "Enciende el horno y prepara el molde", "Horno a 180 °C. Unta el molde con mantequilla y espolvorea harina."),
+            Elaborar(1, "negro-borracho/huevos", "Bate los huevos y el azúcar", "3 huevos y 220 g de azúcar, hasta que doblen su volumen."),
+            Elaborar(2, "negro-borracho/aceite", "Añade el aceite y el yogur", "180 ml de aceite y un yogur natural. Sigue batiendo."),
+            Elaborar(3, "negro-borracho/harina", "Añade la harina y lo demás", "Primero remueve con la batidora apagada, para no levantar polvo. Cuando se integre, enciéndela. Cómo va el chocolate, por confirmar."),
+            Elaborar(4, "negro-borracho/hornear", "Al molde y al horno 38 minutos", "A 180 °C."),
+            Elaborar(5, "negro-borracho/almibar", "Haz el almíbar en el microondas", "50 ml de brandy (por confirmar), 50 ml de agua y 50 g de azúcar. Caliéntalo para que se evapore."),
+            Elaborar(6, "negro-borracho/mojar", "Ábrelo por la mitad y mójalo", "Unta el almíbar por las dos caras de dentro."),
+            Elaborar(7, "negro-borracho/dulce", "Calienta el dulce de leche", "30 segundos, remueve y otros 30, hasta que se pueda extender. Siempre tapado: quema mucho."),
+            Elaborar(8, "negro-borracho/montar", "Rellena, tapa y decora", "200 g de dulce de leche dentro y azúcar glas por encima.")
+        ],
+        NotaFinal = "Lleva alcohol (brandy): avisa al cliente. Salen 12 raciones (por confirmar)."
     };
 
     private static Paso Preparar(int orden, string animacion, string titulo, string apoyo) =>
