@@ -1,8 +1,8 @@
-import { lin, tramo, mez, color, K, pieza, txt, sello, verter, HIELOS, BRIK_LECHE, CHOCO, CACAO, MEDIDOR, marcasVasito, BOTE_CHOCOLATE, BOTE_CACAO, vasitoMedidor, CUCHARA, PAJITA } from './comun.js';
+import { lin, tramo, mez, color, K, pieza, txt, sello, HIELOS, BRIK_LECHE, CHOCO, CACAO, BOTE_CHOCOLATE, BOTE_CACAO, vasitoMedidor, CUCHARA, PAJITA } from './comun.js';
 import { reloj } from './reposteria.js';
 import { CAFE, CAPU, masa, hielos, montonAzucar, granosAzucar, cucharada, verterGranizado, TAZA_CAFE, boteAzucar } from './granizado.js';
 import { ancho, copa, LLENA, acabarCopa, ICONO_COPA } from './copa.js';
-import { licuadora, ola, ICONO_JARRA, iconoBlendtec } from './blendtec.js';
+import { licuadora, ola, ICONO_JARRA, iconoBlendtec, vasito } from './blendtec.js';
 
 const SIROPE=[90,46,24];
 
@@ -32,13 +32,11 @@ function batir(t,s){
   // Hielos: caen uno a uno y se van picando al batir
   const dib=hielos(x,HIELO,nh,m,on,s);
   const oc=tramo(t,.17,.195)*(1-tramo(t,.31,.335));
-  // Vasito medidor: primero el sirope y después el café
-  const vasito=(k,ap,fin,medio,col,id)=>{const o=tramo(t,ap,ap+.02)*(1-tramo(t,fin,fin+.025));if(o<=0)return '';const giro=k<1?tramo(t,ap+.01,ap+.04)*(medio>20?30:38)+k*60:99,[,j,X]=verter(MEDIDOR,[-32,-40],1.1,x,66,giro,`rgb(${col})`,`rgb(${col})`,206,medio,id,11);return `<g opacity="${o}">${j}<g transform="translate(${X} 66) scale(.733) translate(${-X} -66)">${marcasVasito(X,66,giro)}</g></g>`};
   // El brik de leche se inclina con el pico siempre encima de la jarra
   const gb=-114*tramo(t,.54,.57),rb=gb*Math.PI/180,ob=tramo(t,.525,.545)*(1-tramo(t,.68,.705));
   const antes=1-tramo(t,.7,.735),luego=tramo(t,.735,.78),k=lin(t,.8,.945),fila=(i,d,c,de)=>{const o=mez(.3,1,tramo(t,de,de+.03))*antes;return ic(d,440,62+i*82,.58,0,o)+txt(490,75+i*82,c,36,'start',K,o)};
   return `${licuadora(x,baja*330,niv,color(base,CAPU,m),(m>0?masa(x,64,niv+6,316,on?0:12,color(base,CAPU,m),tramo(m,.25,.8)):'')+dib(h=>h[1]>150)+montonAzucar(x,218,az*(1-le)*(1-m))+(m<.9?ola(x,niv,s,on):''),'c1',vib,t>.7,4)}${dib(h=>h[1]<=150)}${granosAzucar(x,206,az,3,s)}
-  ${cucharada(x,az,3,oc)}${vasito(si,.32,.41,13,SIROPE,'m1')}${vasito(ca,.42,.52,31,CAFE,'m2')}
+  ${cucharada(x,az,3,oc)}${vasito(x,t,si,.32,.41,13,SIROPE,'m1')}${vasito(x,t,ca,.42,.52,31,CAFE,'m2')}
   ${le>0&&le<1?`<path d="M${x} 84 V${Math.max(200,niv+6)}" stroke="#FFFDF7" stroke-width="15" stroke-linecap="round"/>`:''}${ob>0?`<g opacity="${ob}" transform="translate(${x-58*Math.sin(rb)} ${76+58*Math.cos(rb)}) rotate(${gb})">${BRIK_LECHE}</g>`:''}
   ${antes>0?fila(0,'hielo','7 hielos',0)+fila(1,'azucar','3 cucharadas',.17)+fila(2,'chocolate','20 ml',.32)+fila(3,'cafe','30 ml',.42)+fila(4,'leche','250 ml',.525):''}
   ${luego>0?reloj(600,196,k,Math.round(45*k),'seg',luego)+txt(600,384,'Potencia 4',48,'middle',K,luego):''}${sello(716,104,lin(t,.95,.985))}`;

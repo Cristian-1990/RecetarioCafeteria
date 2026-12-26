@@ -1,6 +1,6 @@
 import { lin, tramo, mez, color, K, st, pieza, txt, sello, rec, verter, HIELOS, BRIK_LECHE, MEDIDOR, marcasVasito, vasitoMedidor, CUCHARA, VASO_XL, VASO_FRIO, vasoFrio, PAJITA } from './comun.js';
 import { CAFE, masa, hielos, montonAzucar, granosAzucar, cucharada, verterGranizado, TAZA_CAFE, boteAzucar } from './granizado.js';
-import { licuadora, ola, ICONO_JARRA, iconoBlendtec } from './blendtec.js';
+import { licuadora, ola, ICONO_JARRA, iconoBlendtec, cartel } from './blendtec.js';
 
 const LATTE=[196,148,104], FRAPPE=[222,188,146], MORENO='#B9783F', BORDE_MORENO='#7A4A22';
 // Vaso donde se juntan el café y la leche
@@ -42,7 +42,7 @@ function batir(t,s){
   ${le>0&&le<1?`<path d="M${xv} 200 V${nivVaso+4}" stroke="#FFFDF7" stroke-width="15" stroke-linecap="round"/>`:''}${ov>0?`<g opacity="${ov}">${vaso}</g>`:''}
   ${oc>0?`<g opacity="${oc}">${cafe}<g transform="translate(${X} 186) scale(.733) translate(${-X} -186)">${marcasVasito(X,186,gc)}</g></g>`:''}${ob>0?`<g opacity="${ob}" transform="translate(${xv-58*Math.sin(r)} ${192+58*Math.cos(r)}) rotate(${gb})">${BRIK_LECHE}</g>`:''}
   ${f1>0?fila('cafe',270,'30 ml',590,41,.85,f1)+fila('leche',384,'80 ml',590,41,.85,luz(.145,f1)):''}${f2>0?fila('hielo',86,'5 hielos',432,37,.85,f2)+fila('azucar',200,'3 cucharadas',432,37,.85,luz(.435,f2)):''}
-  ${luego>0?`<g opacity="${luego}"><rect x="482" y="92" width="196" height="170" rx="20" fill="#1F4FA3" stroke="${K}" stroke-width="9"/>${txt(580,226,'4',140,'middle','#fff')}${txt(580,332,'Potencia 4',50,'middle')}</g>`:''}${sello(580,396,lin(t,.955,.99))}`;
+  ${cartel('4',luego)}${sello(580,396,lin(t,.955,.99))}`;
 }
 const NIVEL=172;
 // Vaso grande y frío, el frappe y la pajita. Nada más

@@ -1,7 +1,8 @@
 import { lin, tramo, mez, color, rep, K, st, pieza, txt, sello, rec, VASO_XL, VASO_FRIO, PAJITA, vasoFrio, verter, CHOCO, CACAO, ACERO, MEDIDOR, marcasVasito, BOTE_CHOCOLATE, BOTE_CACAO, botella, vasitoMedidor, CUCHARA } from './comun.js';
+import { HELADO, HELADO_NATA, trozo } from './helado.js';
 import { reloj } from './reposteria.js';
 
-const HELADO=[255,246,224], SIROPE=[222,152,48], BATIDO=[250,222,156];
+const SIROPE=[222,152,48], BATIDO=[250,222,156];
 const COPA='M-58 -80 H58 L43 80 H-43Z';
 const RESTO=218;                                                // hasta aquí llega el batido: encima va la nata
 
@@ -22,9 +23,8 @@ function batidor(x,s,on,baja,nivel,col,dentro,id){
 }
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
-const trozo=(x,y,r=0,e=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})"><path d="M-23 -50 L-9 -64 H37 L23 -50Z" fill="#fff" ${st}/><path d="M23 -50 L37 -64 V46 L23 60Z" fill="#E9D9B4" ${st}/><path d="M-23 -50 H23 V60 H-23Z" fill="rgb(${HELADO})" ${st}/></g>`;
 const IC={
- helado:`<path d="M-54 -14 L-32 -34 H56 L34 -14Z" fill="#fff" ${st}/><path d="M34 -14 L56 -34 V14 L34 36Z" fill="#E9D9B4" ${st}/><path d="M-54 -14 H34 V36 H-54Z" fill="rgb(${HELADO})" ${st}/><path d="M12 -14 V36 M12 -14 L34 -34" ${st} stroke-dasharray="7 7"/>`,
+ helado:HELADO_NATA,
  sirope:botella('vainilla',SIROPE),
  chocolate:BOTE_CHOCOLATE,
  nata:`<path d="M-5 -60 H5 L9 -40 H-9Z" fill="#fff" ${st}/><path d="M-15 -40 H15 V-28 H-15Z" fill="#B9B1A8" ${st}/><path d="M-24 -14 Q-24 -28 0 -28 Q24 -28 24 -14 V50 Q24 56 18 56 H-18 Q-24 56 -24 50Z" fill="#7FB2DC" ${st}/><path d="M-24 2 H24 V34 H-24Z" fill="#fff" ${st}/><text y="25" font-size="19" text-anchor="middle" fill="${K}">nata</text>`,

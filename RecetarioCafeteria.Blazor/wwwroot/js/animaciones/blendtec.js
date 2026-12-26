@@ -1,5 +1,5 @@
 // La licuadora Blendtec con su jarra y su cúpula, para las bebidas que se baten en ella.
-import { rep, mez, K, st, txt, rec, ACERO } from './comun.js';
+import { tramo, rep, mez, K, st, txt, rec, ACERO, verter, MEDIDOR, marcasVasito } from './comun.js';
 
 export const JARRA='M-62 -88 H62 L52 88 H-52Z';                        // jarra cuadrada de la licuadora
 // Marcas de medida de la jarra: la larga es la de 350 ml
@@ -16,3 +16,10 @@ export const vetas=(x,niv,s,on,m,claro,oscuro)=>m<=0?'':rep(4,i=>{const y=niv+28
 export const ola=(x,niv,s,on)=>on?`<path d="M${x-62} ${niv-2} Q${x-22} ${niv+26} ${x} ${niv+30+Math.sin(s*12)*5} Q${x+22} ${niv+26} ${x+62} ${niv-2} V${niv-8} H${x-62}Z" fill="#fff" opacity=".65"/>`:'';
 export const ICONO_JARRA=`<path d="M-36 -44 H36 L29 44 H-29Z" fill="#E8F4F9" ${st}/><path d="M-42 -50 H42 V-42 H-42Z" fill="${K}" ${st}/><path d="M-20 44 H20 V56 H-20Z" fill="#4A4A4A" ${st}/><path d="M-14 38 L0 30 L14 38" fill="none" ${st}/><path d="M-34 -24 h12 M-33 -8 h12 M-32 8 h20 M-31 24 h11" stroke="${K}" stroke-width="4"/>`;
 export const iconoBlendtec=potencia=>`<g transform="translate(0 -72) scale(.285)">${licuadora(0,0,null,'','','il',0,true,potencia)}</g>`;
+// Lo que se echa en la jarra, siempre con el pico encima de x. ap y fin: cuándo aparece y se va; k: cuánto ha caído
+// Un brik o una botella que se inclina
+export const echar=(x,t,d,ap,fin,k,hasta,chorro,gr)=>{const o=tramo(t,ap,ap+.02)*(1-tramo(t,fin,fin+.025)),g=-114*tramo(t,ap+.01,ap+.04),r=g*Math.PI/180;return o<=0?'':`${k>0&&k<1?`<path d="M${x} 84 V${hasta}" stroke="${chorro}" stroke-width="${gr}" stroke-linecap="round"/>`:''}<g opacity="${o}" transform="translate(${x-58*Math.sin(r)} ${76+58*Math.cos(r)}) rotate(${g})">${d}</g>`};
+// El vasito medidor (medio: 13 para 20 ml, 31 para 30 ml)
+export const vasito=(x,t,k,ap,fin,medio,col,id,hasta=206)=>{const o=tramo(t,ap,ap+.02)*(1-tramo(t,fin,fin+.025));if(o<=0)return '';const giro=k<1?tramo(t,ap+.01,ap+.04)*(medio>20?30:38)+k*60:99,[,j,X]=verter(MEDIDOR,[-32,-40],1.1,x,66,giro,`rgb(${col})`,`rgb(${col})`,hasta,medio,id,11);return `<g opacity="${o}">${j}<g transform="translate(${X} 66) scale(.733) translate(${-X} -66)">${marcasVasito(X,66,giro)}</g></g>`};
+// Cartel grande con la potencia
+export const cartel=(n,o)=>o>0?`<g opacity="${o}"><rect x="482" y="92" width="196" height="170" rx="20" fill="#1F4FA3" stroke="${K}" stroke-width="9"/>${txt(580,226,n,140,'middle','#fff')}${txt(580,332,'Potencia '+n,50,'middle')}</g>`:'';
