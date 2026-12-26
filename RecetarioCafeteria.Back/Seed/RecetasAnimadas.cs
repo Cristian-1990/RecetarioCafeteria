@@ -262,14 +262,13 @@ public static class RecetasAnimadas
         [
             new() { Nombre = "Doble espresso", Cantidad = 30, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Leche", Cantidad = 80, Unidad = UnidadMedida.Mililitros },
-            // Por confirmar: 4 o 5
-            new() { Nombre = "Hielos", Cantidad = 4, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Hielos", Cantidad = 5, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Cucharadas de azúcar moreno", Cantidad = 3, Unidad = UnidadMedida.Unidades }
         ],
         Utensilios = ["Blendtec", "Jarra de la Blendtec", "Vaso para mezclar", "Vasito medidor de ml", "Cuchara", "Vaso grande frío", "Pajita"],
         Pasos =
         [
-            Preparar(1, "frappe-latte/batir", "Junta todo y bate a potencia 4", "En un vaso, el doble espresso y 80 ml de leche. En la jarra, 4 hielos y 3 cucharadas de azúcar moreno."),
+            Preparar(1, "frappe-latte/batir", "Junta todo y bate a potencia 4", "En un vaso, el doble espresso y 80 ml de leche. En la jarra, 5 hielos y 3 cucharadas de azúcar moreno."),
             Elaborar(1, "frappe-latte/servir", "Sirve en vaso grande frío", "Con pajita y nada más.")
         ]
     };
