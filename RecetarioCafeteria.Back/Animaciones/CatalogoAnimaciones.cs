@@ -106,6 +106,32 @@ public static class CatalogoAnimaciones
                 new("ralladorE", "rallador electrico"), new("rallador", "rallador"), new("colador", "colador"),
                 new("molde", "molde"), new("pincel", "pincel"), new("guante", "guante"),
                 new("palillos", "palillo"), new("cuchillo", "cuchillo")
+            ]),
+        new("lemon-pie", "Lemon pie",
+            Pasos:
+            [
+                ("hornear-bases", "Hornear las tartaletas"),
+                ("limones", "Rallar y exprimir los limones"),
+                ("separar", "Separar claras y yemas"),
+                ("batir-yemas", "Batir yemas y leche condensada"),
+                ("echar-limon", "Añadir el limón"),
+                ("repartir", "Repartir la crema"),
+                ("montar-claras", "Montar las claras"),
+                ("echar-azucar", "Echar el azúcar en lluvia"),
+                ("voltear", "Dar la vuelta al bol"),
+                ("decorar", "Decorar con la manga"),
+                ("dorar", "Dorar el merengue")
+            ],
+            Ingredientes:
+            [
+                new("tartaletas", "tartaleta"), new("leche", "leche"), new("huevos", "huevo"),
+                new("azucar", "azucar"), new("limones", "limon")
+            ],
+            Utensilios:
+            [
+                new("bandeja", "bandeja"), new("guante", "guante"), new("rallador", "rallador"),
+                new("exprimidor", "exprimidor"), new("bascula", "bascula"), new("bol", "bol"),
+                new("batidora", "batidora"), new("jarra", "jarra"), new("manga", "manga")
             ])
     ];
 
