@@ -14,7 +14,7 @@ export const pieza=IC=>(n,x,y,e=1,r=0,o=1)=>o<=0?'':`<g transform="translate(${x
 export const txt=(x,y,c,f=44,a='start',col=K,o=1)=>`<text x="${x}" y="${y}" font-size="${f}" text-anchor="${a}" fill="${col}" opacity="${o}">${c}</text>`;
 export const vapor=(x,y,o,s)=>o<=0?'':[-40,0,40].map((d,i)=>`<path d="M${x+d} ${y} q${-16+Math.sin(s*2+i*2)*9} -24 0 -46 t0 -46" fill="none" stroke="#A3956A" stroke-width="9" stroke-linecap="round" opacity="${o*.9}"/>`).join('');
 // Tic verde, o cruz roja con no=1
-export const sello=(x,y,k,no)=>k<=0?'':`<g transform="translate(${x} ${y}) scale(${k<.7?k/.7*1.15:mez(1.15,1,(k-.7)/.3)})"><circle r="46" fill="${no?'#A32D2D':'#2F6B1F'}"/><path d="${no?'M-17 -17 L17 17 M17 -17 L-17 17':'M-21 1 L-6 17 L22 -15'}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+export const sello=(x,y,k,no)=>k<=0?'':`<g transform="translate(${x} ${y}) scale(${k<.7?k/.7*1.15:mez(1.15,1,(k-.7)/.3)})"><circle r="46" fill="${no?'#A32D2D':'#12923C'}" stroke="#fff" stroke-width="6"/><path d="${no?'M-17 -17 L17 17 M17 -17 L-17 17':'M-21 1 L-6 17 L22 -15'}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 // Recipiente transparente: el líquido queda siempre horizontal aunque se incline
 export function rec(d,cx,cy,ang,e,nivel,col,dentro,id){
   const T=`translate(${cx} ${cy}) rotate(${-ang}) scale(${e})`;
