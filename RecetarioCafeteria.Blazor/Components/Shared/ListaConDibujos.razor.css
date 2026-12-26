@@ -83,7 +83,7 @@
 
 .rejilla [aria-pressed=true] {
     background-color: var(--bg-surface);
-    border-color: var(--color-good);
+    border-color: #12923C;
 }
 
 .rejilla [aria-pressed=true]::after {
@@ -91,9 +91,10 @@
     position: absolute;
     top: 8px;
     right: 8px;
-    width: 34px;
-    height: 34px;
-    background: #2F6B1F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M9 18l6 6 11-13' fill='none' stroke='white' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    width: 42px;
+    height: 42px;
+    background: #12923C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M9 18l6 6 11-13' fill='none' stroke='white' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100%;
+    border: 3px solid #FFFFFF;
     border-radius: 50%;
 }
 

@@ -15,7 +15,7 @@
     @if (Vista == VistaReceta.Ingredientes)
     {
         <div class="lista">
-            @if (Receta.Raciones >= 1)
+            @if (Receta.RacionesModificables && Receta.Raciones >= 1)
             {
                 <SelectorRaciones Raciones="Raciones" RacionesChanged="RacionesChanged" RacionesReceta="Receta.Raciones" ConAnimaciones="true"/>
             }
@@ -143,7 +143,10 @@
     private List<ListaConDibujos.Elemento> Ingredientes() => Receta.Ingredientes
         .Select(i => new ListaConDibujos.Elemento(
             CatalogoAnimaciones.DibujoIngrediente(_dibujos, i.Nombre),
-            CalculoRaciones.TextoCorto(CalculoRaciones.Escalar(i, Receta.Raciones, Raciones), i.Unidad),
+            // Los gramos y mililitros ya salen en los pasos. Aquí solo hacen falta si cambian con las raciones
+            Receta.RacionesModificables || i.Unidad == UnidadMedida.Unidades
+                ? CalculoRaciones.TextoCorto(CalculoRaciones.Escalar(i, Receta.Raciones, Raciones), i.Unidad)
+                : null,
             i.Nombre,
             CatalogoAnimaciones.VaAparte(_dibujos, i.Nombre)))
         .ToList();

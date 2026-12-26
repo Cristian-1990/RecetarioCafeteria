@@ -106,7 +106,7 @@ else
         <MudItem xs="12" md="4">
             <MudExpansionPanels Elevation="1">
                 <MudExpansionPanel Text="@_tituloIngredientes" @bind-Expanded="_ingredientesExpandido">
-                    @if (_receta.Raciones >= 1)
+                    @if (_receta.RacionesModificables && _receta.Raciones >= 1)
                     {
                         <SelectorRaciones @bind-Raciones="_raciones" RacionesReceta="_receta.Raciones"/>
                     }

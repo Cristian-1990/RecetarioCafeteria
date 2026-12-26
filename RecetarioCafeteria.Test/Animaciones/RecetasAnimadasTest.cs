@@ -76,6 +76,28 @@ public class RecetasAnimadasTest
         receta.Pasos.Should().HaveCount(2).And.OnlyContain(p => p.Animacion == null);
     }
 
+    [Test]
+    public async Task RacionesModificables_SeGuardaYEnUnaBaseAntiguaEmpiezaApagado()
+    {
+        var creada = (await _repository.CreateAsync(Receta() with { RacionesModificables = true })).Value;
+        (await _repository.GetByIdAsync(creada.Id)).Value.RacionesModificables.Should().BeTrue();
+
+        await _repository.UpdateAsync(creada.Id, creada with { RacionesModificables = false });
+        (await _repository.GetByIdAsync(creada.Id)).Value.RacionesModificables.Should().BeFalse();
+
+        await using (var conexion = new SqliteConnection(_connectionString))
+        {
+            await conexion.OpenAsync();
+            var comando = conexion.CreateCommand();
+            comando.CommandText = """ALTER TABLE "Recetas" DROP COLUMN "RacionesModificables";""";
+            await comando.ExecuteNonQueryAsync();
+        }
+
+        var antigua = (await new RecetaEfRepository(_connectionString).GetByIdAsync(creada.Id)).Value;
+        antigua.Titulo.Should().Be(creada.Titulo);
+        antigua.RacionesModificables.Should().BeFalse();
+    }
+
     [TestCase(null, true)]
     [TestCase("", true)]
     [TestCase("ice-matcha/batir", true)]

@@ -73,6 +73,7 @@ public class AppDbContext : DbContext
                 a => a.ToList()));
 
         // Si la versión cambia entre la lectura y el guardado, EF rechaza el guardado
+        modelBuilder.Entity<RecetaEntity>().Property(r => r.RacionesModificables).HasDefaultValue(false);
         modelBuilder.Entity<RecetaEntity>().Property(r => r.Version).IsConcurrencyToken().HasDefaultValue(0);
         modelBuilder.Entity<PresentacionEntity>().Property(p => p.Version).IsConcurrencyToken().HasDefaultValue(0);
 
@@ -111,6 +112,7 @@ public class AppDbContext : DbContext
         await EnsureColumnasVersionAsync();
         // Los pasos que ya había se quedan sin animación, es decir, como estaban
         await AñadirColumnaSiFaltaAsync("""ALTER TABLE "Pasos" ADD COLUMN "Animacion" TEXT NULL;""");
+        await AñadirColumnaSiFaltaAsync("""ALTER TABLE "Recetas" ADD COLUMN "RacionesModificables" INTEGER NOT NULL DEFAULT 0;""");
     }
 
     /// <summary>

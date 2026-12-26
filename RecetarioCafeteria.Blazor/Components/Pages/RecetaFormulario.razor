@@ -49,6 +49,8 @@ else
             <MudNumericField T="int" @bind-Value="_tiempoMinutos" Label="Tiempo (minutos)" Variant="Variant.Outlined" Min="0" Class="flex-grow-1"/>
             <MudNumericField T="int" @bind-Value="_raciones" Label="Raciones" Variant="Variant.Outlined" Min="0" Class="flex-grow-1"/>
         </div>
+        <MudSwitch T="bool" @bind-Value="_racionesModificables" Color="Color.Primary" Class="mb-4" Style="min-height: 44px"
+                   Label="Dejar cambiar las raciones al consultar la receta"/>
 
         <MudTextField T="string" @bind-Value="_fotoUrl" Label="Ruta de la foto (opcional)" Variant="Variant.Outlined" Class="mb-4"/>
 
@@ -208,6 +210,7 @@ else
     private CategoriaReceta _categoria = CategoriaReceta.Bebidas;
     private int _tiempoMinutos;
     private int _raciones = 4;
+    private bool _racionesModificables;
     private string _fotoUrl = string.Empty;
     private IReadOnlyCollection<Alergeno> _alergenosSeleccionados = [];
     private string? _notaFinal;
@@ -239,6 +242,7 @@ else
                 _categoria = receta.Categoria;
                 _tiempoMinutos = receta.TiempoMinutos;
                 _raciones = receta.Raciones;
+                _racionesModificables = receta.RacionesModificables;
                 _fotoUrl = receta.FotoUrl;
                 _alergenosSeleccionados = receta.Alergenos;
                 _notaFinal = receta.NotaFinal;
@@ -356,6 +360,7 @@ else
             Categoria = _categoria,
             TiempoMinutos = _tiempoMinutos,
             Raciones = _raciones,
+            RacionesModificables = _racionesModificables,
             FotoUrl = _fotoUrl,
             Ingredientes = _filasIngredientes.Select(f => f.Valor).ToList(),
             Pasos = pasos,
