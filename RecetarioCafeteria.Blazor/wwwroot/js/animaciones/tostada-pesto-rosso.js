@@ -15,6 +15,7 @@ const IC={
  sesamo:TOSTADA.sesamo,
  sal:TOSTADA.sal,
  lima:TOSTADA.lima,
+ tabla:TOSTADA.tabla,
  tostadora:TOSTADA.tostadora,
  cuchara:TOSTADA.cuchara,
  biberon:`<g transform="rotate(24) translate(0 56) scale(.6)">${biberon}</g>`,

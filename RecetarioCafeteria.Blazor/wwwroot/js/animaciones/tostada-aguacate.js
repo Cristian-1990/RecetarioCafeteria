@@ -13,7 +13,7 @@ const IC={
  lima:TOSTADA.lima,
  cuenco:`<circle r="52" fill="#fff" ${st}/><circle r="38" fill="#F4F1EA" stroke="#C9C0A8" stroke-width="3"/><path d="M-42 -10 A43 43 0 0 1 -12 -41" fill="none" stroke="#C9C0A8" stroke-width="4" stroke-linecap="round"/>`,
  cuchillo:`<g transform="rotate(-35)"><path d="M-58 -10 H16 V12 H-30 Q-50 8 -58 -10Z" fill="#E5DFD7" ${st}/><path d="M16 -11 H54 Q60 0 54 13 H16Z" fill="#111" ${st}/></g>`,
- tabla:`<path d="M-54 -20 Q-54 -28 -46 -28 H34 Q42 -28 42 -20 V-8 H54 Q60 -8 60 0 V4 Q60 12 54 12 H42 V24 Q42 32 34 32 H-46 Q-54 32 -54 24Z" fill="#E9C98F" ${st}/><path d="M52 2h.1" ${st} stroke-width="7"/><path d="M-40 -10 H20 M-34 6 H28 M-40 20 H10" stroke="#C99A62" stroke-width="3" stroke-linecap="round"/>`,
+ tabla:TOSTADA.tabla,
  tostadora:TOSTADA.tostadora,
  cuchara:TOSTADA.cuchara,
  plato:TOSTADA.plato,

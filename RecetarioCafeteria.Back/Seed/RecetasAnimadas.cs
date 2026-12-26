@@ -97,7 +97,7 @@ public static class RecetasAnimadas
         ],
         Utensilios =
         [
-            "Tostadora", "Cuchara para untar", "Biberón para el pesto", "Plato negro", "Tarro pequeño para la sal",
+            "Tabla", "Tostadora", "Cuchara para untar", "Biberón para el pesto", "Plato negro", "Tarro pequeño para la sal",
             "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Tenedor"
         ],
         Pasos =

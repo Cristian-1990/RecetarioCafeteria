@@ -92,7 +92,7 @@ public static class CatalogoAnimaciones
             ],
             Utensilios:
             [
-                new("tostadora", "tostadora"), new("cuchara", "cuchara"), new("biberon", "biberon"),
+                new("tabla", "tabla"), new("tostadora", "tostadora"), new("cuchara", "cuchara"), new("biberon", "biberon"),
                 new("plato", "plato"), new("tarro", "tarro"),
                 new("bandeja", "bandeja"), new("mantel", "mantel"),
                 new("servilleta", "servilleta"), new("tenedor", "tenedor")
