@@ -1,0 +1,24 @@
+// Piezas que usan todas las recetas animadas. Cada dibujo es un texto SVG que calcula el navegador.
+// t va de 0 a 1 dentro del bucle; s son los segundos que lleva en marcha.
+export const lin=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a)));
+export const tramo=(t,a,b)=>{const x=lin(t,a,b);return x*x*(3-2*x)};
+export const mez=(a,b,x)=>a+(b-a)*x;
+export const color=(a,b,x)=>'rgb('+a.map((v,i)=>Math.round(mez(v,b[i],x)))+')';
+export const rep=(n,f)=>[...Array(n)].map((_,i)=>f(i)).join('');
+export const K='#111111';
+// Borde negro de los dibujos sueltos
+export const st=`stroke="${K}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
+
+// Dibuja una pieza suelta de la receta (n es su nombre en dibujos)
+export const pieza=IC=>(n,x,y,e=1,r=0,o=1)=>o<=0?'':`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})" opacity="${o}">${IC[n]}</g>`;
+export const txt=(x,y,c,f=44,a='start',col=K,o=1)=>`<text x="${x}" y="${y}" font-size="${f}" text-anchor="${a}" fill="${col}" opacity="${o}">${c}</text>`;
+export const vapor=(x,y,o,s)=>o<=0?'':[-40,0,40].map((d,i)=>`<path d="M${x+d} ${y} q${-16+Math.sin(s*2+i*2)*9} -24 0 -46 t0 -46" fill="none" stroke="#A3956A" stroke-width="9" stroke-linecap="round" opacity="${o*.9}"/>`).join('');
+// Tic verde, o cruz roja con no=1
+export const sello=(x,y,k,no)=>k<=0?'':`<g transform="translate(${x} ${y}) scale(${k<.7?k/.7*1.15:mez(1.15,1,(k-.7)/.3)})"><circle r="46" fill="${no?'#A32D2D':'#2F6B1F'}"/><path d="${no?'M-17 -17 L17 17 M17 -17 L-17 17':'M-21 1 L-6 17 L22 -15'}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+// Recipiente transparente: el líquido queda siempre horizontal aunque se incline
+export function rec(d,cx,cy,ang,e,nivel,col,dentro,id){
+  const T=`translate(${cx} ${cy}) rotate(${-ang}) scale(${e})`;
+  return `<clipPath id="${id}"><path transform="${T}" d="${d}"/></clipPath><path transform="${T}" d="${d}" fill="#fff" fill-opacity=".55"/>
+  <g clip-path="url(#${id})">${nivel==null?'':`<rect x="${cx-260}" y="${nivel}" width="520" height="500" fill="${col}" opacity=".93"/><rect x="${cx-260}" y="${nivel}" width="520" height="7" fill="#fff" opacity=".5"/>`}${dentro||''}</g>
+  <path transform="${T}" d="${d}" fill="none" stroke="${K}" stroke-width="${8/e}" stroke-linejoin="round"/>`;
+}
