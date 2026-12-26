@@ -8,7 +8,7 @@ namespace RecetarioCafeteria.Back.Seed;
 /// </summary>
 public static class RecetasAnimadas
 {
-    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake()];
+    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie()];
 
     private static Receta IceMatcha() => new()
     {
@@ -194,6 +194,30 @@ public static class RecetasAnimadas
             Elaborar(2, "milkshake/llenar", "Pinta el vaso y llénalo", "Chocolate en un vaso frío de 400 ml. Después, el batido hasta la línea."),
             Elaborar(3, "milkshake/nata", "Añade la nata y el cacao", "Primero la nata en spray y después el cacao espolvoreado."),
             Elaborar(4, "milkshake/servir", "Pajita, cuchara larga y listo", "¡A servir!")
+        ]
+    };
+
+    private static Receta Smoothie() => new()
+    {
+        Titulo = "Smoothie de fresa y plátano",
+        Categoria = CategoriaReceta.Bebidas,
+        // Por confirmar
+        TiempoMinutos = 3,
+        Raciones = 1,
+        // Sin alérgenos a propósito: hay que mirar las etiquetas del zumo y de la bolsa de fruta.
+        // Mientras tanto, la app avisa de que no están especificados.
+        Ingredientes =
+        [
+            new() { Nombre = "Zumo de frutas tropicales", Cantidad = 350, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Bolsa de fruta de fresa y plátano", Cantidad = 1, Unidad = UnidadMedida.Unidades }
+        ],
+        Utensilios = ["Blendtec con cúpula", "Jarra de la Blendtec", "Jarra medidora", "Vaso muy frío", "Pajita"],
+        Pasos =
+        [
+            Preparar(1, "smoothie/echar", "Echa el zumo y la fruta", "350 ml de zumo tropical y una bolsa de fresa y plátano."),
+            Elaborar(1, "smoothie/batir", "Bate a potencia 5", "Cierra la cúpula. Tarda 45 segundos."),
+            Elaborar(2, "smoothie/servir", "Vierte en un vaso muy frío", "Tiene que quedar espeso."),
+            Elaborar(3, "smoothie/pajita", "Pajita y listo", "¡A servir!")
         ]
     };
 

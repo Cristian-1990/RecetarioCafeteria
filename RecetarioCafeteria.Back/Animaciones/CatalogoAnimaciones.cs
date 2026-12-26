@@ -153,6 +153,20 @@ public static class CatalogoAnimaciones
             [
                 new("medidor", "medidor", "chupito"), new("copa", "vaso del batidor", "vaso de acero"), new("batidor", "batidor"), new("vaso", "vaso"),
                 new("pajita", "pajita"), new("cuchara", "cuchara")
+            ]),
+        new("smoothie", "Smoothie",
+            Pasos:
+            [
+                ("echar", "Echar el zumo y la fruta"),
+                ("batir", "Batir con la cúpula cerrada"),
+                ("servir", "Verter en el vaso frío"),
+                ("pajita", "Poner la pajita")
+            ],
+            Ingredientes: [new("zumo", "zumo") { ConCantidad = true }, new("fruta", "fruta")],
+            Utensilios:
+            [
+                new("medidora", "medidora"), new("jarra", "jarra"), new("licuadora", "blendtec", "licuadora"),
+                new("vaso", "vaso"), new("pajita", "pajita")
             ])
     ];
 
