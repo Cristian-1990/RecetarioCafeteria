@@ -10,8 +10,8 @@ const fresa=(x,y,r=0,e=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scal
 const platano=(x,y,r=0,e=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})"><ellipse rx="17" ry="14" fill="#FFF0B3" stroke="${K}" stroke-width="3.5"/><ellipse rx="11" ry="8.5" fill="none" stroke="#E9C95C" stroke-width="2.5"/><path d="M-4 0h.1M4 -2h.1M1 4h.1" stroke="#8A6A2A" stroke-width="3" stroke-linecap="round"/></g>`;
 const TROZOS=[[-26,64],[8,68],[34,60],[-34,34],[-4,38],[26,32],[-16,8],[14,6]];
 const trozo=(i,x,y,r=0,e=1)=>(i%2?platano:fresa)(x,y,r,e);
-// Bolsa de fruta ya preparada; abierta=1 le quita el cierre de arriba
-const bolsa=abierta=>`<path d="M-38 -46 Q0 -40 38 -46 L42 50 Q0 58 -42 50Z" fill="#EAF4DF" ${st}/>${abierta?`<path d="M-38 -46 L-28 -40 L-18 -47 L-8 -40 L2 -47 L12 -40 L22 -47 L38 -46" fill="none" ${st}/>`:`<path d="M-40 -58 H40 V-44 H-40Z" fill="#7DAA58" ${st}/>`}${fresa(-14,2,-12,1.05)}${platano(16,8,10,1.05)}${fresa(14,34,14,.7)}${platano(-14,34,0,.75)}`;
+// Bolsa transparente de fruta ya preparada; abierta=1 le quita el cierre de arriba
+const bolsa=abierta=>`<path d="M-38 -46 Q0 -40 38 -46 L42 50 Q0 58 -42 50Z" fill="#fff" fill-opacity=".3" ${st}/>${abierta?`<path d="M-38 -46 L-28 -40 L-18 -47 L-8 -40 L2 -47 L12 -40 L22 -47 L38 -46" fill="none" ${st}/>`:`<path d="M-40 -58 H40 V-44 H-40Z" fill="#fff" fill-opacity=".3" ${st}/><path d="M-33 -51 H33" stroke="#9DB4C0" stroke-width="3" stroke-linecap="round"/>`}${fresa(-14,2,-12,1.05)}${platano(16,8,10,1.05)}${fresa(14,34,14,.7)}${platano(-14,34,0,.75)}<path d="M-30 -34 L-31 -20 M22 -34 L31 -14" fill="none" stroke="#9DB4C0" stroke-width="4" stroke-linecap="round"/>`;
 
 /* ================= Licuadora con cúpula ================= */
 // (x,446) es el centro de la base. sube: cuánto le falta a la cúpula para cerrarse

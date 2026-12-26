@@ -208,13 +208,13 @@ public static class RecetasAnimadas
         // Mientras tanto, la app avisa de que no están especificados.
         Ingredientes =
         [
-            new() { Nombre = "Zumo de frutas tropicales", Cantidad = 350, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Zumo de fruta", Cantidad = 350, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Bolsa de fruta de fresa y plátano", Cantidad = 1, Unidad = UnidadMedida.Unidades }
         ],
         Utensilios = ["Blendtec con cúpula", "Jarra de la Blendtec", "Jarra medidora", "Vaso muy frío", "Pajita"],
         Pasos =
         [
-            Preparar(1, "smoothie/echar", "Echa el zumo y la fruta", "350 ml de zumo tropical y una bolsa de fresa y plátano."),
+            Preparar(1, "smoothie/echar", "Echa el zumo y la fruta", "350 ml de zumo de fruta y una bolsa de fresa y plátano."),
             Elaborar(1, "smoothie/batir", "Bate a potencia 5", "Cierra la cúpula. Tarda 45 segundos."),
             Elaborar(2, "smoothie/servir", "Vierte en un vaso muy frío", "Tiene que quedar espeso."),
             Elaborar(3, "smoothie/pajita", "Pajita y listo", "¡A servir!")
