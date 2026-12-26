@@ -137,6 +137,18 @@ public class RecetasAnimadasTest
     public void DibujoIngrediente_SeBuscaPorPalabrasEnteras(string nombre, string? dibujo) =>
         CatalogoAnimaciones.DibujoIngrediente("ice-matcha", nombre).Should().Be(dibujo);
 
+    [TestCase("Azúcar", "carrot-cake/azucar", false)]
+    [TestCase("Azúcar para la crema", "carrot-cake/glas", true)]
+    [TestCase("Piel de naranja, masa", "carrot-cake/naranja", false)]
+    [TestCase("Piel de naranja, crema", "carrot-cake/naranja", true)]
+    [TestCase("Nueces para la masa", "carrot-cake/nueces", false)]
+    [TestCase("Nueces para decorar", "carrot-cake/nueces", true)]
+    public void CarrotCake_DistingueLaMasaDeLaCrema(string nombre, string dibujo, bool aparte)
+    {
+        CatalogoAnimaciones.DibujoIngrediente("carrot-cake", nombre).Should().Be(dibujo);
+        CatalogoAnimaciones.VaAparte("carrot-cake", nombre).Should().Be(aparte);
+    }
+
     [Test]
     public void Catalogo_TodoEstaDibujadoEnJavaScript()
     {

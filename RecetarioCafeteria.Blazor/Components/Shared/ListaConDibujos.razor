@@ -13,7 +13,7 @@
     {
         var indice = i;
         var elemento = Elementos[i];
-        <button type="button" aria-pressed="@(Marcados.Contains(indice) ? "true" : "false")" @onclick="() => Marcar(indice)">
+        <button type="button" class="@(elemento.Aparte ? "aparte" : null)" aria-pressed="@(Marcados.Contains(indice) ? "true" : "false")" @onclick="() => Marcar(indice)">
             @if (elemento.Dibujo is not null)
             {
                 <svg data-dibujo="@elemento.Dibujo" viewBox="-64 -64 128 128" aria-hidden="true"></svg>
@@ -26,9 +26,13 @@
         </button>
     }
 </div>
+@if (Elementos.Any(e => e.Aparte))
+{
+    <p class="nota">Las tarjetas de otro color son para la crema y la decoración.</p>
+}
 
 @code {
-    public sealed record Elemento(string? Dibujo, string? Cantidad, string Nombre);
+    public sealed record Elemento(string? Dibujo, string? Cantidad, string Nombre, bool Aparte = false);
 
     [Parameter, EditorRequired] public string Titulo { get; set; } = string.Empty;
     [Parameter, EditorRequired] public IReadOnlyList<Elemento> Elementos { get; set; } = [];

@@ -13,7 +13,11 @@ public sealed record AnimacionDePaso(string Clave, string Nombre);
 /// </summary>
 public static class CatalogoAnimaciones
 {
-    private sealed record Dibujo(string Clave, params string[] Palabras);
+    private sealed record Dibujo(string Clave, params string[] Palabras)
+    {
+        // Ingrediente que no va en la masa, sino en la crema o la decoración
+        public bool Aparte { get; init; }
+    }
 
     private sealed record Receta(
         string Clave,
@@ -64,6 +68,44 @@ public static class CatalogoAnimaciones
             [
                 new("tabla", "tabla"), new("cuchillo", "cuchillo"), new("tostadora", "tostadora"),
                 new("cuchara", "cuchara"), new("plato", "plato"), new("cuenco", "recipiente", "cuenco")
+            ]),
+        new("carrot-cake", "Carrot cake",
+            Pasos:
+            [
+                ("encender", "Encender el horno"),
+                ("engrasar", "Preparar el molde"),
+                ("rallar", "Rallar la zanahoria"),
+                ("llenar-vaso", "Preparar el vaso de aceite"),
+                ("batir-masa", "Batir huevos y azúcar"),
+                ("echar-vaso", "Echar el vaso de aceite"),
+                ("tamizar", "Colar la harina y mezclar a mano"),
+                ("zanahoria", "Añadir la zanahoria"),
+                ("frutos", "Añadir pasas y nueces"),
+                ("llenar", "Llenar el molde"),
+                ("hornear", "Hornear"),
+                ("pinchar", "Pinchar con el palillo"),
+                ("enfriar", "Desmoldar y enfriar"),
+                ("batir-crema", "Batir la crema"),
+                ("cortar", "Cortar en dos capas"),
+                ("montar", "Rellenar, cubrir y decorar")
+            ],
+            Ingredientes:
+            [
+                new("queso", "queso") { Aparte = true },
+                new("glas", "azucar para la crema", "azucar glas") { Aparte = true },
+                new("naranja", "naranja crema", "naranja para la crema") { Aparte = true },
+                new("nueces", "nueces para decorar") { Aparte = true },
+                new("zanahoria", "zanahoria"), new("harina", "harina"), new("azucar", "azucar"),
+                new("huevos", "huevo"), new("aceite", "aceite"), new("vainilla", "vainilla"),
+                new("naranja", "naranja"), new("levadura", "levadura"), new("canela", "canela"),
+                new("sal", "sal"), new("pasas", "pasa"), new("nueces", "nuez", "nueces")
+            ],
+            Utensilios:
+            [
+                new("bascula", "bascula"), new("bol", "bol"), new("batidora", "batidora"), new("espatula", "espatula"),
+                new("ralladorE", "rallador electrico"), new("rallador", "rallador"), new("colador", "colador"),
+                new("molde", "molde"), new("pincel", "pincel"), new("guante", "guante"),
+                new("palillos", "palillo"), new("cuchillo", "cuchillo")
             ])
     ];
 
@@ -79,23 +121,28 @@ public static class CatalogoAnimaciones
     /// <summary>De "ice-matcha/batir" saca "ice-matcha". Null si la animación no existe.</summary>
     public static string? RecetaDe(string? clave) => Existe(clave) ? clave!.Split('/')[0] : null;
 
-    public static string? DibujoIngrediente(string? receta, string nombre) => Buscar(receta, nombre, r => r.Ingredientes);
+    public static string? DibujoIngrediente(string? receta, string nombre) =>
+        Buscar(receta, nombre, r => r.Ingredientes) is { } dibujo ? $"{receta}/{dibujo.Clave}" : null;
 
-    public static string? DibujoUtensilio(string? receta, string nombre) => Buscar(receta, nombre, r => r.Utensilios);
+    public static string? DibujoUtensilio(string? receta, string nombre) =>
+        Buscar(receta, nombre, r => r.Utensilios) is { } dibujo ? $"{receta}/{dibujo.Clave}" : null;
+
+    /// <summary>Si el ingrediente es de la crema o la decoración, para ponerle la tarjeta de otro color.</summary>
+    public static bool VaAparte(string? receta, string nombre) =>
+        Buscar(receta, nombre, r => r.Ingredientes)?.Aparte == true;
 
     /// <summary>Todos los dibujos sueltos, como "ice-matcha/hielo".</summary>
     public static IEnumerable<string> Dibujos =>
         Recetas.SelectMany(r => r.Ingredientes.Concat(r.Utensilios).Select(d => $"{r.Clave}/{d.Clave}")).Distinct();
 
-    private static string? Buscar(string? receta, string nombre, Func<Receta, Dibujo[]> lista)
+    private static Dibujo? Buscar(string? receta, string nombre, Func<Receta, Dibujo[]> lista)
     {
         if (Recetas.FirstOrDefault(r => r.Clave == receta) is not { } encontrada)
             return null;
 
         var texto = $" {Normalizar(nombre)} ";
-        var dibujo = lista(encontrada).FirstOrDefault(d => d.Palabras.Any(p =>
+        return lista(encontrada).FirstOrDefault(d => d.Palabras.Any(p =>
             texto.Contains($" {p} ") || texto.Contains($" {p}s ") || texto.Contains($" {p}es ")));
-        return dibujo is null ? null : $"{encontrada.Clave}/{dibujo.Clave}";
     }
 
     // "Báscula  Digital" -> "bascula digital"

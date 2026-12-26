@@ -72,6 +72,15 @@
     overflow-wrap: anywhere;
 }
 
+.rejilla .aparte {
+    background-color: var(--accent-terracota-soft);
+}
+
+.nota {
+    margin: 12px 0 0;
+    color: var(--text-primary);
+}
+
 .rejilla [aria-pressed=true] {
     background-color: var(--bg-surface);
     border-color: var(--color-good);
