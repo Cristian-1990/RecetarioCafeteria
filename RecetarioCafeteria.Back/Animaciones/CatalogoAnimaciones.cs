@@ -229,7 +229,26 @@ public static class CatalogoAnimaciones
             [
                 new("hielo", "hielo"), new("leche", "leche"), new("cafe", "espresso", "cafe") { ConCantidad = true }
             ],
-            Utensilios: [new("vaso", "vaso"), new("medidor", "medidor"), new("pajita", "pajita")])
+            Utensilios: [new("vaso", "vaso"), new("medidor", "medidor"), new("pajita", "pajita")]),
+        new("ice-choco", "Ice choco",
+            Pasos:
+            [
+                ("preparar", "Hielos en el vaso y chocolate en el bol"),
+                ("fundir", "Agua caliente y remover"),
+                ("leche", "Echar la leche"),
+                ("verter", "Verter el chocolate"),
+                ("pajita", "Poner la pajita")
+            ],
+            Ingredientes:
+            [
+                new("hielo", "hielo"), new("chocolate", "chocolate") { ConCantidad = true },
+                new("agua", "agua") { ConCantidad = true }, new("leche", "leche")
+            ],
+            Utensilios:
+            [
+                new("vaso", "vaso"), new("bol", "bol"), new("batidor", "batidor"),
+                new("bascula", "bascula"), new("pajita", "pajita")
+            ])
     ];
 
     public static IReadOnlyList<AnimacionDePaso> Todas { get; } =

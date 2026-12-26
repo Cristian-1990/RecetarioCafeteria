@@ -8,7 +8,7 @@ namespace RecetarioCafeteria.Back.Seed;
 /// </summary>
 public static class RecetasAnimadas
 {
-    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte()];
+    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco()];
 
     private static Receta IceMatcha() => new()
     {
@@ -327,6 +327,38 @@ public static class RecetasAnimadas
             Elaborar(1, "ice-latte/leche", "Echa la leche en el vaso", "Hasta cuatro quintos. Deja el resto libre para el café."),
             Elaborar(2, "ice-latte/espresso", "Vierte el doble espresso", "Despacio, para que se vea la capa de café sobre la leche."),
             Elaborar(3, "ice-latte/pajita", "Pajita y listo", "¡A servir!")
+        ]
+    };
+
+    // Igual que el ice matcha, con chocolate rallado y fundido en lugar del matcha
+    private static Receta IceChoco() => new()
+    {
+        Titulo = "Ice choco",
+        Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/ice-choco.webp",
+        // Por confirmar, igual que los ml de agua: los dos salen del ice matcha
+        TiempoMinutos = 5,
+        Raciones = 1,
+        // Falta mirar la etiqueta del chocolate: suele llevar soja y trazas de frutos secos
+        Alergenos = [Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Hielos", Cantidad = 4, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Chocolate rallado", Cantidad = 30, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Agua caliente", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Leche, hasta 4/5 del vaso", Cantidad = 240, Unidad = UnidadMedida.Mililitros }
+        ],
+        Utensilios =
+        [
+            "Vaso XL alargado de 400 ml", "Bol para batir", "Batidor de bambú", "Báscula digital", "Pajita"
+        ],
+        Pasos =
+        [
+            Preparar(1, "ice-choco/preparar", "Hielos al vaso, chocolate al bol", "4 hielos hasta el ras y 30 g de chocolate rallado."),
+            Preparar(2, "ice-choco/fundir", "Agua caliente y remueve", "Con el batidor de bambú, hasta que quede fundido y liso."),
+            Elaborar(1, "ice-choco/leche", "Echa la leche en el vaso", "Hasta cuatro quintos. Deja el resto libre para el chocolate."),
+            Elaborar(2, "ice-choco/verter", "Vierte el chocolate encima", "Despacio, para que se vea la capa oscura sobre la blanca."),
+            Elaborar(3, "ice-choco/pajita", "Pajita y listo", "¡A servir!")
         ]
     };
 

@@ -236,6 +236,15 @@ public class RecetasAnimadasTest
         CatalogoAnimaciones.EnseñaCantidad("ice-latte", nombre).Should().Be(enseñaCantidad);
     }
 
+    [TestCase("Chocolate rallado", "ice-choco/chocolate", true)]
+    [TestCase("Agua caliente", "ice-choco/agua", true)]
+    [TestCase("Leche, hasta 4/5 del vaso", "ice-choco/leche", false)]
+    public void IceChoco_EnseñaLosGramosYElAgua(string nombre, string dibujo, bool enseñaCantidad)
+    {
+        CatalogoAnimaciones.DibujoIngrediente("ice-choco", nombre).Should().Be(dibujo);
+        CatalogoAnimaciones.EnseñaCantidad("ice-choco", nombre).Should().Be(enseñaCantidad);
+    }
+
     [Test]
     public void Catalogo_TodoEstaDibujadoEnJavaScript()
     {
