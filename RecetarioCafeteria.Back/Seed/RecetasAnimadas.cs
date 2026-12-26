@@ -8,7 +8,7 @@ namespace RecetarioCafeteria.Back.Seed;
 /// </summary>
 public static class RecetasAnimadas
 {
-    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake()];
+    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte()];
 
     private static Receta IceMatcha() => new()
     {
@@ -393,6 +393,31 @@ public static class RecetasAnimadas
         [
             Preparar(1, "matchashake/batir", "Echa todo y bate a potencia 4", "Un trozo de helado de nata, 20 ml de sirope de matcha y 250 ml de leche."),
             Elaborar(1, "matchashake/servir", "Sirve en vaso frío", "Con pajita y nada más.")
+        ]
+    };
+
+    private static Receta IceCaramelLatte() => new()
+    {
+        Titulo = "Ice caramel latte",
+        Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/ice-caramel-latte.webp",
+        // Por confirmar
+        TiempoMinutos = 3,
+        Raciones = 1,
+        // Falta mirar la etiqueta del sirope, por si lleva algo más
+        Alergenos = [Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Hielos", Cantidad = 4, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Leche, hasta 4/5 del vaso", Cantidad = 240, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Sirope salted caramel", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Doble espresso", Cantidad = 30, Unidad = UnidadMedida.Mililitros }
+        ],
+        Utensilios = ["Vaso para mezclar", "Vasito medidor de ml", "Cuchara", "Vaso XL alargado de 400 ml", "Pajita"],
+        Pasos =
+        [
+            Preparar(1, "ice-caramel-latte/mezclar", "Mezcla la leche y el caramelo", "La leche con 20 ml de sirope salted caramel. Remueve bien."),
+            Elaborar(1, "ice-caramel-latte/servir", "Monta el vaso y listo", "4 hielos hasta el ras, la mezcla hasta cuatro quintos, el doble espresso encima y la pajita.")
         ]
     };
 

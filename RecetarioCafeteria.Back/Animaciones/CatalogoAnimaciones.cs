@@ -252,6 +252,21 @@ public static class CatalogoAnimaciones
                 new("jarra", "jarra"), new("batidora", "blendtec", "licuadora"),
                 new("medidor", "medidor"), new("vaso", "vaso"), new("pajita", "pajita")
             ]),
+        new("ice-caramel-latte", "Ice caramel latte",
+            Pasos:
+            [
+                ("mezclar", "Mezclar la leche con el sirope"),
+                ("servir", "Llenar el vaso y poner la pajita")
+            ],
+            Ingredientes:
+            [
+                new("hielo", "hielo"), new("leche", "leche"),
+                new("sirope", "sirope") { ConCantidad = true }, new("cafe", "espresso", "cafe") { ConCantidad = true }
+            ],
+            Utensilios:
+            [
+                new("mezcla", "mezclar"), new("medidor", "medidor"), new("cuchara", "cuchara"), new("vaso", "vaso"), new("pajita", "pajita")
+            ]),
         new("ice-choco", "Ice choco",
             Pasos:
             [

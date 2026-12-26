@@ -263,6 +263,15 @@ public class RecetasAnimadasTest
         CatalogoAnimaciones.EnseñaCantidad("matchashake", nombre).Should().Be(enseñaCantidad);
     }
 
+    [TestCase("Leche, hasta 4/5 del vaso", "ice-caramel-latte/leche", false)]
+    [TestCase("Sirope salted caramel", "ice-caramel-latte/sirope", true)]
+    [TestCase("Doble espresso", "ice-caramel-latte/cafe", true)]
+    public void IceCaramelLatte_EnseñaLosMl(string nombre, string dibujo, bool enseñaCantidad)
+    {
+        CatalogoAnimaciones.DibujoIngrediente("ice-caramel-latte", nombre).Should().Be(dibujo);
+        CatalogoAnimaciones.EnseñaCantidad("ice-caramel-latte", nombre).Should().Be(enseñaCantidad);
+    }
+
     [Test]
     public void Catalogo_TodoEstaDibujadoEnJavaScript()
     {
