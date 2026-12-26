@@ -8,7 +8,7 @@ namespace RecetarioCafeteria.Back.Seed;
 /// </summary>
 public static class RecetasAnimadas
 {
-    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake()];
+    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie()];
 
     private static Receta IceMatcha() => new()
     {
@@ -126,6 +126,47 @@ public static class RecetasAnimadas
             Elaborar(12, "carrot-cake/montar", "Rellena, cubre y decora", "Crema, la otra capa, más crema y las 12 nueces en círculo, por el borde.")
         ],
         NotaFinal = "Salen 12 raciones (por confirmar)."
+    };
+
+    private static Receta LemonPie() => new()
+    {
+        Titulo = "Lemon pie",
+        Categoria = CategoriaReceta.Reposteria,
+        // Por confirmar: es la suma aproximada de los pasos
+        TiempoMinutos = 90,
+        Raciones = 18,
+        // Los textos de los pasos no llevan cantidades: no cambiarían con las raciones
+        RacionesModificables = true,
+        FotoUrl = "/images/lemon.png",
+        // Falta mirar la etiqueta de las tartaletas, por si llevan algo más
+        Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Tartaletas", Cantidad = 18, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Leche condensada", Cantidad = 1000, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Huevos", Cantidad = 10, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Azúcar blanco", Cantidad = 450, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Limones, piel y zumo", Cantidad = 4, Unidad = UnidadMedida.Unidades }
+        ],
+        Utensilios =
+        [
+            "Báscula digital", "Bandeja de horno", "Guantes de horno", "Rallador", "Exprimidor",
+            "Dos boles", "Batidora de varillas", "Jarra para repartir", "Mangas pasteleras"
+        ],
+        Pasos =
+        [
+            Preparar(1, "lemon-pie/hornear-bases", "Hornea las tartaletas vacías", "A 180 °C durante 17 minutos."),
+            Preparar(2, "lemon-pie/limones", "Ralla y exprime los limones", "Primero la piel y después el zumo. Resérvalos."),
+            Preparar(3, "lemon-pie/separar", "Separa las claras y las yemas", "Un bol para cada una. Deja las claras a temperatura ambiente, donde no se contaminen con otros alimentos."),
+            Elaborar(1, "lemon-pie/batir-yemas", "Bate las yemas con la leche condensada", "Hasta que quede todo mezclado."),
+            Elaborar(2, "lemon-pie/echar-limon", "Añade el zumo y la ralladura", "Cuando la crema ya esté mezclada. Vuelve a batir."),
+            Elaborar(3, "lemon-pie/repartir", "Reparte la crema en las tartaletas", "La misma cantidad en cada una."),
+            Elaborar(4, "lemon-pie/montar-claras", "Bate las claras 1 minuto", "Hasta que parezcan espuma de afeitar."),
+            Elaborar(5, "lemon-pie/echar-azucar", "Echa el azúcar en forma de lluvia", "Poco a poco y sin parar de batir. Tarda entre 20 y 30 minutos: está listo cuando queda espeso."),
+            Elaborar(6, "lemon-pie/voltear", "Dale la vuelta al bol", "Si el merengue se queda pegado, está listo. Si se mueve, sigue batiendo."),
+            Elaborar(7, "lemon-pie/decorar", "Decora con la manga pastelera", "Llena las mangas de merengue y cubre cada tartaleta."),
+            Elaborar(8, "lemon-pie/dorar", "Hornea todo a 160 °C", "Cuando la punta esté marrón, el merengue está listo.")
+        ]
     };
 
     private static Paso Preparar(int orden, string animacion, string titulo, string apoyo) =>

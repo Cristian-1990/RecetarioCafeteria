@@ -1,18 +1,18 @@
 import { lin, tramo, mez, color, rep, K, st, pieza, txt, vapor, sello, rec } from './comun.js';
+import { PIEZAS, batidora, BOL, VASO, enBol, estado, bolGrande, reloj, horno } from './reposteria.js';
 
 const CREMA='#FFF3D6';
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
-const huevo=(x,y,r=0,e=1)=>`<path transform="translate(${x} ${y}) rotate(${r}) scale(${e})" d="M0 -26 C14 -26 22 -4 22 7 A22 20 0 0 1 -22 7 C-22 -4 -14 -26 0 -26Z" fill="#E9B98A" ${st}/>`;
 const nuez=(x,y,r=0,e=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})"><path d="M0 -21 C14 -26 28 -16 26 -2 C32 10 18 24 0 20 C-18 24 -32 10 -26 -2 C-28 -16 -14 -26 0 -21Z" fill="#C08A4E" ${st}/><path d="M0 -19 V18 M-15 -13 Q-6 -6 -14 1 Q-6 7 -13 13 M15 -13 Q6 -6 14 1 Q6 7 13 13" fill="none" stroke="#6b4420" stroke-width="3" stroke-linecap="round"/></g>`;
 const pasa=(x,y,r=0,e=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})"><path d="M-22 2 Q-24 -14 -8 -15 Q4 -20 14 -13 Q26 -8 22 4 Q20 16 4 15 Q-10 19 -22 2Z" fill="#6B3A4A" ${st}/><path d="M-12 -5 Q-4 0 2 -6 M-8 7 Q2 2 12 5" fill="none" stroke="#3d1c28" stroke-width="3" stroke-linecap="round"/></g>`;
 const cuenco=d=>`${d}<path d="M-50 0 H50 C48 34 26 46 0 46 C-26 46 -48 34 -50 0Z" fill="#E0BC4F" ${st}/>`;
 const IC={
  zanahoria:`<g transform="rotate(38)"><path d="M-3 -24 Q-26 -40 -22 -58 Q-8 -50 0 -28 Q0 -52 6 -62 Q16 -48 4 -26 Q18 -46 28 -44 Q24 -28 6 -22Z" fill="#5E9438" ${st}/><path d="M0 58 Q-20 14 -18 -14 Q0 -34 18 -14 Q20 14 0 58Z" fill="#EE7F22" ${st}/><path d="M-16 -2 H-4 M16 10 H5 M-11 22 H-2" ${st} stroke="#A84F0C"/></g>`,
  harina:`<path d="M-34 -36 L-28 -50 H28 L34 -36 L36 52 H-36Z" fill="#FFF8EC" ${st}/><path d="M-34 -36 H34" ${st}/><path d="M0 38 V-18" ${st} stroke="#E0BC4F"/>${[-14,2,18].map(y=>`<path d="M0 ${y+8} Q-18 ${y+4} -16 ${y-10} Q-2 ${y-6} 0 ${y+8} Q2 ${y-6} 16 ${y-10} Q18 ${y+4} 0 ${y+8}Z" fill="#E9A93A"/>`).join('')}`,
- azucar:[[-24,14],[24,14],[0,-22]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M-22 -10 L0 -20 L22 -10 V14 L0 26 L-22 14Z" fill="#fff" ${st}/><path d="M-22 -10 L0 2 L22 -10 M0 2 V26" fill="none" ${st}/></g>`).join(''),
+ azucar:PIEZAS.azucar,
  aceite:`<path d="M-9 -54 H9 V-30 Q26 -20 26 0 V46 Q26 54 18 54 H-18 Q-26 54 -26 46 V0 Q-26 -20 -9 -30Z" fill="#fff" ${st}/><path d="M-24 -4 H24 V46 Q24 52 18 52 H-18 Q-24 52 -24 46Z" fill="#F0B92B"/><path d="M-9 -54 H9 V-30 Q26 -20 26 0 V46 Q26 54 18 54 H-18 Q-26 54 -26 46 V0 Q-26 -20 -9 -30Z" fill="none" ${st}/><rect x="-12" y="-60" width="24" height="13" rx="4" fill="${K}"/><path d="M0 8 Q13 24 0 34 Q-13 24 0 8Z" fill="#fff"/>`,
- huevos:huevo(-24,-22)+huevo(24,-22)+huevo(-24,28)+huevo(24,28),
+ huevos:PIEZAS.huevos,
  levadura:`<path d="M-34 -48 H34 V48 H-34Z" fill="#E0BC4F" ${st}/><path d="M-34 -34 H34" ${st} stroke-dasharray="1 9"/><circle cy="10" r="24" fill="#fff"/><path d="M0 22 V-4 M-10 6 L0 -5 L10 6" fill="none" ${st} stroke-width="6"/>`,
  canela:`<g transform="rotate(-28)">${[-20,2,24].map(y=>`<path d="M-50 ${y-10} H46 V${y+10} H-50Z" fill="#A65A2A" ${st}/><path d="M46 ${y-10} q10 10 0 20 q-10 -10 0 -20" fill="#7a3d18" ${st}/><path d="M-38 ${y} H30" stroke="#7a3d18" stroke-width="3"/>`).join('')}<path d="M-6 -34 V38" stroke="#E9C98F" stroke-width="10"/></g>`,
  sal:`<path d="M-22 -26 H22 L30 50 H-30Z" fill="#fff" ${st}/><path d="M-22 -26 Q-22 -52 0 -52 Q22 -52 22 -26Z" fill="#9C8F84" ${st}/><path d="M-9 -40h.1M0 -44h.1M9 -40h.1M0 -35h.1" ${st} stroke-width="5"/><text y="28" font-size="34" text-anchor="middle" fill="${K}">S</text>`,
@@ -22,23 +22,22 @@ const IC={
  glas:cuenco(`<path d="M-44 2 Q-30 -26 -12 -30 Q0 -48 14 -30 Q32 -24 44 2Z" fill="#fff" ${st}/>`)+[[-30,-44],[-6,-56],[22,-50],[38,-34]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#fff" stroke="${K}" stroke-width="2"/>`).join(''),
  pasas:pasa(-26,-22,-12)+pasa(24,-26,20)+pasa(-2,4,5)+pasa(-28,30,25)+pasa(27,30,-15),
  vainilla:`<path d="M-12 -46 H12 V-28 Q28 -22 28 -4 V46 Q28 54 20 54 H-20 Q-28 54 -28 46 V-4 Q-28 -22 -12 -28Z" fill="#6b4420" ${st}/><rect x="-15" y="-60" width="30" height="16" rx="4" fill="${K}"/><rect x="-27" y="2" width="54" height="34" fill="#F6E7B4" stroke="${K}" stroke-width="3"/>${[0,72,144,216,288].map(a=>`<ellipse cy="-8" rx="4.5" ry="7" transform="translate(0 19) rotate(${a})" fill="#fff" stroke="${K}" stroke-width="2"/>`).join('')}<circle cy="19" r="3.5" fill="#E0BC4F"/>`,
- bol:`<path d="M-54 -24 H54 C52 20 28 42 14 42 H-14 C-28 42 -52 20 -54 -24Z" fill="#fff" ${st}/><path d="M-58 -24 H58" ${st} stroke-width="8"/>`,
+ bol:PIEZAS.bol,
  batidora:'',
  naranja:`<circle cy="8" r="42" fill="#F59331" ${st}/><path d="M-22 -4h.1M-10 14h.1M8 -2h.1M22 16h.1M2 30h.1M-20 26h.1" ${st} stroke="#111" stroke-width="4"/><path d="M0 -34 Q4 -58 34 -56 Q30 -34 0 -34Z" fill="#5E9438" ${st}/>`,
- rallador:`<path d="M-16 -44 Q-16 -58 0 -58 Q16 -58 16 -44" fill="none" ${st} stroke-width="7"/><path d="M-24 -44 H24 L36 54 H-36Z" fill="#D8D2CA" ${st}/>${rep(5,r=>rep(4,c=>`<path d="M${-19.5+c*13+(r%2?3:-3)} ${-28+r*16} q5 6 0 9" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`))}`,
+ rallador:PIEZAS.rallador,
  colador:`<path d="M-50 -10 Q-46 38 -8 38 Q30 38 34 -10Z" fill="#fff" ${st}/><path d="M-30 -8 Q-26 24 -16 36 M-8 -8 V36 M14 -8 Q10 24 0 36 M-46 10 H30 M-36 26 H20" stroke="#8a8078" stroke-width="3" fill="none"/><path d="M-54 -10 H38" ${st} stroke-width="8"/><path d="M40 -10 H58" stroke="#E0BC4F" stroke-width="11" stroke-linecap="round"/>`,
  espatula:`<path d="M0 -58 V6" ${st} stroke-width="14"/><path d="M0 -56 V4" stroke="#E0BC4F" stroke-width="7" stroke-linecap="round"/><path d="M-20 2 H20 V40 Q20 56 0 56 Q-20 56 -20 40Z" fill="#4A4A4A" ${st}/>`,
  molde:`<path d="M-54 -18 L-48 30 Q0 50 48 30 L54 -18Z" fill="#B9B1A8" ${st}/><ellipse cy="-18" rx="54" ry="17" fill="#E5DFD7" ${st}/><ellipse cy="-14" rx="42" ry="10" fill="#B9B1A8"/>`,
- bascula:`<path d="M-40 -22 H40 L57 18 H-57Z" fill="#fff" ${st}/><path d="M-57 18 H57 V26 Q57 32 50 32 H-50 Q-57 32 -57 26Z" fill="#4A4A4A" ${st}/><ellipse cy="-13" rx="27" ry="5" fill="none" stroke="#b9b1a8" stroke-width="2.5"/><path d="M-25 -4 H25 L29 13 H-29Z" fill="#111"/><text y="10" font-size="15" text-anchor="middle" fill="#F2D98B">0 g</text><path d="M-41 6h.1M41 6h.1" ${st} stroke-width="6"/>`,
+ bascula:PIEZAS.bascula,
  paleta:`<g transform="rotate(-40)"><path d="M-58 -8 H10 V8 H-54 Q-62 0 -58 -8Z" fill="#E5DFD7" ${st}/><path d="M10 -9 H52 Q60 0 52 9 H10Z" fill="#E0BC4F" ${st}/></g>`,
  tabla:`<path d="M-54 -20 Q-54 -28 -46 -28 H34 Q42 -28 42 -20 V-8 H54 Q60 -8 60 0 V4 Q60 12 54 12 H42 V24 Q42 32 34 32 H-46 Q-54 32 -54 24Z" fill="#E9C98F" ${st}/><path d="M52 2h.1" ${st} stroke-width="7"/><path d="M-40 -10 H20 M-34 6 H28 M-40 20 H10" stroke="#C99A62" stroke-width="3" stroke-linecap="round"/>`,
  pincel:`<g transform="rotate(35)"><path d="M0 -58 V2" ${st} stroke-width="15"/><path d="M0 -56 V0" stroke="#E0BC4F" stroke-width="8" stroke-linecap="round"/><rect x="-16" y="0" width="32" height="16" fill="#B9B1A8" ${st}/><path d="M-16 16 H16 L18 50 Q9 58 0 50 Q-9 58 -18 50Z" fill="#FFF3D6" ${st}/><path d="M-6 22 V46 M6 22 V46" stroke="${K}" stroke-width="2.5"/></g>`,
  palillos:[-26,0,26].map((x,i)=>`<path transform="rotate(${(i-1)*14} 0 40)" d="M${x*.4} -52 L${x*.4+5} -44 V36 L${x*.4} 52 L${x*.4-5} 36 V-44Z" fill="#E9C98F" ${st} stroke-width="3"/>`).join(''),
  rejilla:`<path d="M-40 -16 H40 L56 20 H-56Z" fill="#fff" ${st}/><path d="M-26 -16 L-36 20 M-9 -16 L-13 20 M9 -16 L13 20 M26 -16 L36 20 M-48 2 H48" stroke="${K}" stroke-width="3"/><path d="M-50 22 V36 M50 22 V36" ${st} stroke-width="7"/>`,
  cuchillo:`<g transform="rotate(-35)"><path d="M-58 -9 H18 V11 L10 6 L2 11 L-6 6 L-14 11 L-22 6 L-30 11 L-38 6 Q-52 6 -58 -9Z" fill="#E5DFD7" ${st}/><path d="M18 -11 H54 Q60 0 54 13 H18Z" fill="#E0BC4F" ${st}/></g>`,
- guante:`<path d="M-22 50 V4 Q-46 -2 -44 -18 Q-40 -30 -22 -18 V-34 Q-22 -56 6 -56 Q32 -56 32 -30 V50Z" fill="#4A4A4A" ${st}/><path d="M-26 32 H36 V54 H-26Z" fill="#fff" ${st}/><path d="M6 -20 C0 -30 -12 -20 6 -4 C24 -20 12 -30 6 -20Z" fill="#fff"/>`
+ guante:PIEZAS.guante
 };
-const batidora=g=>[-24,8].map((x,i)=>{const a=Math.abs(Math.cos(g+i*1.57))*8+3;return `<path d="M${x} -16 V6" stroke="${K}" stroke-width="6"/><path d="M${x} 4 C${x-17} 14 ${x-15} 54 ${x} 54 C${x+15} 54 ${x+17} 14 ${x} 4 M${x} 4 C${x-a} 16 ${x-a} 54 ${x} 54 C${x+a} 54 ${x+a} 16 ${x} 4" fill="none" stroke="${K}" stroke-width="3.5"/>`}).join('')+`<path d="M-30 -40 Q-26 -60 -4 -60 H26 Q44 -60 44 -36" fill="none" stroke="${K}" stroke-width="10"/><path d="M-50 -32 Q-50 -42 -40 -42 H40 Q52 -42 52 -30 Q52 -14 36 -14 H-40 Q-50 -14 -50 -24Z" fill="#fff" ${st}/><path d="M-50 -28 H-34 V-14 H-40 Q-50 -14 -50 -24Z" fill="#E0BC4F" ${st}/><circle cx="26" cy="-28" r="5" fill="#E0BC4F" stroke="${K}" stroke-width="3"/>`;
 IC.batidora=batidora(.6);
 const ralladorE=(g,centro='',emp=-42)=>`<path d="M4 -46 H36 V-10 H4Z" fill="#fff" fill-opacity=".7"/>${centro}<path d="M12 ${emp} H28 V${emp-16} H34 V${emp-24} H6 V${emp-16} H12Z" fill="#4A4A4A" ${st}/><path d="M0 -48 H40 L36 -40 V-10 H4 V-40Z" fill="none" ${st}/>
  <path d="M-8 -12 H46 Q54 -12 54 -4 V12 Q54 20 46 20 H-8Z" fill="#D8D2CA" ${st}/>${rep(4,i=>{const y=((i*7.5+g*9)%30);return y>2&&y<28?rep(5,c=>`<path d="M${3+c*10+(i%2)*4} ${-11+y} h4" stroke="${K}" stroke-width="3.5" stroke-linecap="round"/>`):''})}
@@ -48,30 +47,8 @@ const ic=pieza(IC);
 
 
 const hebra=(x,y,r)=>`<path transform="translate(${x} ${y}) rotate(${r})" d="M-11 0 Q0 -6 11 0" fill="none" stroke="#E8701A" stroke-width="6" stroke-linecap="round"/>`;
-const piel=(x,y,r)=>`<path transform="translate(${x} ${y}) rotate(${r})" d="M-6 0 H6" stroke="#FFC23D" stroke-width="6" stroke-linecap="round"/>`;
 const AZ=[...Array(40)].map((_,i)=>({x:(i*.57+.2)%1-.5,y:(i*.755+.1)%1,r:(i*67)%180}));
-const BOL='M-150 -75 H150 C146 25 90 75 58 75 H-58 C-90 75 -146 25 -150 -75Z';
-const VASO='M-53 -58 H53 L44 58 H-44Z';
 const MOLDE='M-165 -66 H165 L154 66 H-154Z';
-const enBol=(cx,s,g,on)=>g<=0?'':`<g transform="translate(${cx+Math.sin(s*(on?2.6:3.4))*(on?30:44)*g} ${mez(-200,286,g)}) scale(2.7)"><path d="M50 -30 C90 -30 70 -80 90 -140" fill="none" stroke="${K}" stroke-width="4"/>${batidora(on?s*17:.6)}</g>`;
-const estado=(cx,on,g,o=tramo(g,.8,1))=>o<=0?'':`<g transform="translate(${cx-10} 52)" opacity="${o}"><rect x="-134" y="-31" width="268" height="62" rx="31" fill="${on?'#2F6B1F':'#A32D2D'}"/><path d="M-109 -9 A17 17 0 1 0 -87 -9 M-98 -19 V-2" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>${txt(-66,12,on?'Encendida':'Apagada',33,'start','#fff')}</g>`;
-const BY=352, BE=1.25;               // bol grande sobre la mesa: borde en 258, fondo en 446
-const bolGrande=(cx,nivel,col,dentro,id)=>rec(BOL,cx,BY,0,BE,nivel,col,dentro,id);
-function reloj(cx,cy,frac,num,un,op=1){
-  const a=Math.min(frac,.9999)*360, rad=(a-90)*Math.PI/180, R=92;
-  return `<g transform="translate(${cx} ${cy})" opacity="${op}"><rect x="-16" y="-138" width="32" height="26" rx="6" fill="${K}"/><circle r="114" fill="#fff" stroke="${K}" stroke-width="10"/><path d="M0 0 V${-R} A${R} ${R} 0 ${a>180?1:0} 1 ${R*Math.cos(rad)} ${R*Math.sin(rad)}Z" fill="${frac>=1?'#A9CB92':'#F0B95E'}"/>${txt(0,10,num,70,'middle')}${txt(0,48,un,34,'middle')}</g>`;
-}
-function horno(x,calor,dentro,temp,giro){
-  const y=62,w=400,h=388;
-  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="#fff" stroke="${K}" stroke-width="8"/><path d="M${x} ${y+92} H${x+w}" stroke="${K}" stroke-width="8"/>
-  <rect x="${x+118}" y="${y+18}" width="164" height="58" rx="10" fill="${K}"/>${txt(x+200,y+63,temp+'°',46,'middle','#F2D98B')}
-  ${[62,338].map((d,i)=>`<g transform="translate(${x+d} ${y+47}) rotate(${i?0:giro})"><circle r="29" fill="#fff" stroke="${K}" stroke-width="7"/><path d="M0 -6 V-22" stroke="#111" stroke-width="9" stroke-linecap="round"/></g>`).join('')}
-  <rect x="${x+62}" y="${y+112}" width="${w-124}" height="15" rx="7" fill="${K}"/>
-  <clipPath id="hv"><rect x="${x+36}" y="${y+146}" width="${w-72}" height="212" rx="12"/></clipPath>
-  <g clip-path="url(#hv)"><rect x="${x+36}" y="${y+146}" width="${w-72}" height="212" fill="${color([70,70,70],[255,196,120],calor)}"/>
-  ${[y+164,y+342].map(v=>`<path d="M${x+62} ${v} H${x+w-62}" stroke="${color([30,30,30],[240,80,20],calor)}" stroke-width="11" stroke-linecap="round"/>`).join('')}${dentro}</g>
-  <rect x="${x+36}" y="${y+146}" width="${w-72}" height="212" rx="12" fill="none" stroke="${K}" stroke-width="8"/>`;
-}
 const moldeFrente=(cx,by,e,alto,col)=>`<g transform="translate(${cx} ${by}) scale(${e})"><path d="M-136 -60 V${-66-alto*.35} Q-120 ${-74-alto} 0 ${-78-alto} Q120 ${-74-alto} 136 ${-66-alto*.35} V-60Z" fill="${col}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><path d="M-146 -72 H146 L136 0 H-136Z" fill="#B9B1A8" stroke="${K}" stroke-width="8" stroke-linejoin="round"/><path d="M-120 -54 L-114 -18" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".7"/></g>`;
 // Capa de bizcocho vista de lado, con zanahoria y nuez
 const capa=(cx,y,w,h,o=1)=>`<g opacity="${o}"><rect x="${cx-w/2}" y="${y}" width="${w}" height="${h}" rx="12" fill="#A9652F" stroke="${K}" stroke-width="8"/>${AZ.slice(0,Math.round(w*h/1500)).map((a,i)=>{const X=cx+a.x*(w-44),Y=y+16+a.y*(h-32);return i%5===1||i%5===3?`<circle cx="${X}" cy="${Y}" r="6" fill="${i%5===1?'#E3B678':'#4d2433'}"/>`:`<path transform="translate(${X} ${Y}) rotate(${a.r})" d="M-7 0 H7" stroke="#F28B2E" stroke-width="5.5" stroke-linecap="round"/>`}).join('')}</g>`;
