@@ -139,6 +139,7 @@ else
                     <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" OnClick="@(() => EliminarPaso(_filasPreparacion, fila))"/>
                 </div>
                 <MudTextField T="string" @bind-Value="fila.Valor.Consejo" Label="Consejo (opcional)" Variant="Variant.Outlined" Class="mt-1"/>
+                <SelectorAnimacion @bind-Clave="fila.Valor.Animacion"/>
             </div>
         }
         <MudButton Variant="Variant.Text" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="@(() => AgregarPaso(_filasPreparacion))">
@@ -160,6 +161,7 @@ else
                     <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" OnClick="@(() => EliminarPaso(_filasElaboracion, fila))"/>
                 </div>
                 <MudTextField T="string" @bind-Value="fila.Valor.Consejo" Label="Consejo (opcional)" Variant="Variant.Outlined" Class="mt-1"/>
+                <SelectorAnimacion @bind-Clave="fila.Valor.Animacion"/>
             </div>
         }
         <MudButton Variant="Variant.Text" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="@(() => AgregarPaso(_filasElaboracion))">
