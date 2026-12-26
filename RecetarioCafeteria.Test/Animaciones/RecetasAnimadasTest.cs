@@ -171,6 +171,13 @@ public class RecetasAnimadasTest
         CatalogoAnimaciones.VaAparte("carrot-cake", nombre).Should().Be(aparte);
     }
 
+    [TestCase("Bloque de helado de nata", "milkshake/helado")]
+    [TestCase("Nata en spray", "milkshake/nata")]
+    [TestCase("Sirope de chocolate", "milkshake/chocolate")]
+    [TestCase("Sirope Monin del sabor elegido", "milkshake/monin")]
+    public void Milkshake_DistingueLosSiropesYLaNata(string nombre, string dibujo) =>
+        CatalogoAnimaciones.DibujoIngrediente("milkshake", nombre).Should().Be(dibujo);
+
     [Test]
     public void Catalogo_TodoEstaDibujadoEnJavaScript()
     {

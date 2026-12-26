@@ -131,6 +131,28 @@ public static class CatalogoAnimaciones
             [
                 new("rallador", "rallador"), new("exprimidor", "exprimidor"), new("bascula", "bascula"),
                 new("bol", "bol"), new("batidora", "batidora"), new("jarra", "jarra"), new("manga", "manga")
+            ]),
+        new("milkshake", "Milkshake",
+            Pasos:
+            [
+                ("helado", "Echar el helado"),
+                ("sirope", "Añadir el sirope"),
+                ("batir", "Batir en el batidor de hélices"),
+                ("pintar", "Pintar el vaso con chocolate"),
+                ("verter", "Verter el batido"),
+                ("nata", "Poner la nata en spray"),
+                ("cacao", "Espolvorear el cacao"),
+                ("servir", "Poner pajita y cuchara")
+            ],
+            Ingredientes:
+            [
+                new("helado", "helado"), new("chocolate", "sirope de chocolate"), new("monin", "sirope", "monin"),
+                new("nata", "nata"), new("cacao", "cacao")
+            ],
+            Utensilios:
+            [
+                new("copa", "vaso del batidor", "vaso de acero"), new("batidor", "batidor"), new("vaso", "vaso"),
+                new("pajita", "pajita"), new("cuchara", "cuchara")
             ])
     ];
 

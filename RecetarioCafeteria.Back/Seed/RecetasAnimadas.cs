@@ -8,7 +8,7 @@ namespace RecetarioCafeteria.Back.Seed;
 /// </summary>
 public static class RecetasAnimadas
 {
-    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie()];
+    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake()];
 
     private static Receta IceMatcha() => new()
     {
@@ -165,6 +165,38 @@ public static class RecetasAnimadas
             Elaborar(6, "lemon-pie/voltear", "Dale la vuelta al bol", "Si el merengue se queda pegado, está listo. Si se mueve, sigue batiendo."),
             Elaborar(7, "lemon-pie/decorar", "Decora con la manga pastelera", "Llena las mangas de merengue y cubre cada tartaleta."),
             Elaborar(8, "lemon-pie/dorar", "Hornea todo a 160 °C", "Cuando la punta esté marrón, el merengue está listo.")
+        ]
+    };
+
+    private static Receta Milkshake() => new()
+    {
+        Titulo = "Milkshake",
+        Categoria = CategoriaReceta.Bebidas,
+        // Por confirmar
+        TiempoMinutos = 5,
+        Raciones = 1,
+        // Falta mirar las etiquetas del helado y del sirope de chocolate, por si llevan algo más
+        Alergenos = [Alergeno.Lacteos],
+        // Las cantidades de sirope de chocolate, nata y cacao son aproximadas: van a ojo y no se enseñan
+        Ingredientes =
+        [
+            new() { Nombre = "Bloque de helado de nata", Cantidad = 0.125m, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Sirope Monin del sabor elegido", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Sirope de chocolate", Cantidad = 15, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Nata en spray", Cantidad = 20, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Cacao en polvo", Cantidad = 1, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios = ["Batidor de hélices", "Vaso del batidor", "Vaso XL frío de 400 ml", "Pajita", "Cuchara larga"],
+        Pasos =
+        [
+            Preparar(1, "milkshake/helado", "Echa 1/8 del bloque de helado", "Helado de nata, en el vaso del batidor."),
+            Preparar(2, "milkshake/sirope", "Añade 20 ml de sirope Monin", "Es el que le da el sabor al batido."),
+            Elaborar(1, "milkshake/batir", "Ponlo a batir", "Encaja el vaso en el batidor. Mientras se bate, prepara el vaso de servir."),
+            Elaborar(2, "milkshake/pintar", "Pinta el vaso con chocolate", "Un vaso frío, del mismo tamaño que el del ice matcha: 400 ml."),
+            Elaborar(3, "milkshake/verter", "Vierte el batido", "Deja dos dedos libres arriba para la nata."),
+            Elaborar(4, "milkshake/nata", "Añade la nata en spray", "En los dos dedos que has dejado libres."),
+            Elaborar(5, "milkshake/cacao", "Espolvorea el cacao", "Por encima de la nata."),
+            Elaborar(6, "milkshake/servir", "Pajita, cuchara larga y listo", "¡A servir!")
         ]
     };
 
