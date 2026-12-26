@@ -71,7 +71,7 @@ public static class RecetasAnimadas
             Elaborar(4, "tostada-aguacate/emplatar", "Pásalas al plato negro", "Una junto a la otra y un poco giradas."),
             Elaborar(5, "tostada-aguacate/sesamo", "Espolvorea el sésamo negro", "Ya en el plato y desde un poco de altura, para que se reparta mejor."),
             Elaborar(6, "tostada-aguacate/aparte", "Sal y lima, aparte", "Son opcionales. En su recipiente: una pizca de sal del Himalaya y un tercio de lima. El cliente decide."),
-            Elaborar(7, "tostada-aguacate/servir", "Sírvelas en la bandeja", "En la bandeja de madera, con el mantel de papel, la servilleta y el tenedor.")
+            Elaborar(7, "tostada-aguacate/servir", "Sírvelas en la bandeja", "Bandeja, servilleta y tenedor.")
         ]
     };
 
@@ -170,7 +170,7 @@ public static class RecetasAnimadas
             Elaborar(6, "lemon-pie/voltear", "Dale la vuelta al bol", "Si el merengue se queda pegado, está listo. Si se mueve, sigue batiendo."),
             Elaborar(7, "lemon-pie/decorar", "Decora con la manga pastelera", "Llena las mangas de merengue y cubre cada tartaleta."),
             Elaborar(8, "lemon-pie/dorar", "Hornea todo a 160 °C", "Cuando la punta esté un poco dorada, el merengue está listo."),
-            Elaborar(9, "lemon-pie/servir", "Sirve la tartaleta", "En la bandeja de madera, con el mantel de papel, la servilleta, el tenedor y el cuchillo.")
+            Elaborar(9, "lemon-pie/servir", "Sirve la tartaleta", "Bandeja, servilleta, tenedor y cuchillo.")
         ]
     };
 
@@ -516,7 +516,7 @@ public static class RecetasAnimadas
             Elaborar(3, "cheesecake/enfriar", "Deja enfriar la tarta", "Dentro del molde y antes de echar el dulce de leche. Tiempo por confirmar."),
             Elaborar(4, "cheesecake/dulce", "Calienta el dulce de leche", "30 segundos, remueve y otros 30, hasta que se pueda extender. Siempre tapado: quema mucho."),
             Elaborar(5, "cheesecake/cubrir", "Extiéndelo por encima", "Los 300 g de dulce de leche sobre toda la tarta, sin sacarla del molde."),
-            Elaborar(6, "cheesecake/servir", "Sirve la porción", "En la bandeja de madera, con el mantel de papel, la servilleta y el tenedor.")
+            Elaborar(6, "cheesecake/servir", "Sirve la porción", "Bandeja, servilleta y tenedor.")
         ],
         NotaFinal = "Salen 12 raciones (por confirmar)."
     };
@@ -566,7 +566,7 @@ public static class RecetasAnimadas
             Elaborar(6, "negro-borracho/mojar", "Ábrelo por la mitad y mójalo", "Unta el almíbar por las dos caras de dentro."),
             Elaborar(7, "negro-borracho/dulce", "Calienta el dulce de leche", "30 segundos, remueve y otros 30, hasta que se pueda extender. Siempre tapado: quema mucho."),
             Elaborar(8, "negro-borracho/montar", "Rellena, tapa y decora", "Dulce de leche dentro y azúcar glas por encima."),
-            Elaborar(9, "negro-borracho/servir", "Sirve la porción", "En la bandeja de madera, con el mantel de papel, la servilleta, el tenedor y el cuchillo.")
+            Elaborar(9, "negro-borracho/servir", "Sirve la porción", "Bandeja, servilleta, tenedor y cuchillo.")
         ],
         NotaFinal = "Lleva alcohol: avisa al cliente."
     };
@@ -607,7 +607,7 @@ public static class RecetasAnimadas
             Elaborar(3, "cookie-bizcocho/harina", "Añade la harina, la levadura y la sal", "230 g de harina, 15 g de levadura (un sobre) y sal. Mezcla con la batidora apagada y después enciéndela."),
             Elaborar(4, "cookie-bizcocho/chocolate", "Mezcla el chocolate", "Los cuadraditos, repartidos por toda la masa."),
             Elaborar(5, "cookie-bizcocho/hornear", "Al molde y al horno 48 minutos", "A 180 °C."),
-            Elaborar(6, "cookie-bizcocho/servir", "Sirve la rebanada", "En la bandeja de madera, con el mantel de papel, la servilleta, el tenedor y el cuchillo.")
+            Elaborar(6, "cookie-bizcocho/servir", "Sirve la rebanada", "Bandeja, servilleta, tenedor y cuchillo.")
         ],
         NotaFinal = "Salen 12 raciones (por confirmar)."
     };
