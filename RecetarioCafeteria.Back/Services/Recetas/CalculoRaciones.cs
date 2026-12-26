@@ -38,6 +38,7 @@ public static class CalculoRaciones
         var enteras = Math.Truncate(cantidad);
         var fraccion = (cantidad - enteras) switch
         {
+            0.125m => "⅛",
             0.25m => "¼",
             0.33m or 0.3m => "⅓",
             0.5m => "½",
