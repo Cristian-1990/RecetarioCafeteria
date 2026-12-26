@@ -2,12 +2,12 @@
 import { lin, tramo, mez, K, st, txt, sello, rec, VASO_XL, verter, cubo, BRIK_LECHE } from './comun.js';
 
 export const LINEA=203;                                                // cuatro quintos del vaso
-// Vaso con cuatro hielos: suben flotando cuando hay leche. mat = capa de arriba (0 a 1), con los colores de tono
+// Cuatro hielos grandes, uno encima de otro: entre los cuatro llegan al ras del borde
+const PILA=[[-14,404,-5],[14,331,6],[-19,257,-6],[17,184,5]], GRANDE=1.34;
+// Vaso con cuatro hielos: se mecen un poco cuando hay leche. mat = capa de arriba (0 a 1), con los colores de tono
 export function vaso(cx,s,{hielos=4,nivel=null,mat=0,extra='',tono}={}){
-  const R=[[-26,415,-4],[27,412,5],[-24,360,7],[28,357,-6]],F=[14,10,68,64];
-  const h=R.map(([dx,y,r],i)=>{const u=Math.min(1,Math.max(0,hielos-i));if(u<=0)return '';
-    const fy=nivel==null?y:Math.min(y,nivel+F[i]+Math.sin(s*1.6+i*2)*3), sube=lin(y-fy,0,60);
-    return cubo(cx+dx*mez(1,1.16,sube),u<1?mez(-40,y,u*u):fy,u<1?r+(1-u)*90:r,1,nivel!=null&&fy>nivel+20?.5:.95)}).join('');
+  const h=PILA.map(([dx,y,r],i)=>{const u=Math.min(1,Math.max(0,hielos-i));if(u<=0)return '';
+    return cubo(cx+dx,u<1?mez(-40,y,u*u):y,u<1?r+(1-u)*90:r+(nivel!=null&&y>nivel?Math.sin(s*1.6+i*2)*2:0),GRANDE,nivel!=null&&y>nivel+20?.5:.95)}).join('');
   const d=mez(0,150,mat);
   const capa=mat>0?`<defs><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(${tono.arriba})"/><stop offset=".45" stop-color="rgb(${tono.medio})"/><stop offset="1" stop-color="rgb(${tono.medio})" stop-opacity="0"/></linearGradient></defs><rect x="${cx-90}" y="${nivel}" width="180" height="${d}" fill="url(#gm)"/><rect x="${cx-90}" y="${nivel}" width="180" height="${mat*11}" fill="rgb(${tono.espuma})"/>
    ${[-44,-14,20,48].map((x,i)=>`<path d="M${cx+x} ${nivel+d*.35} q${Math.sin(s+i)*16} ${d*.3} ${Math.sin(s*.8+i*2)*12} ${d*(.45+i%2*.25)}" fill="none" stroke="rgb(${tono.medio})" stroke-width="${13-i%2*4}" stroke-linecap="round" opacity=".55"/>`).join('')}`:'';
@@ -18,7 +18,7 @@ export const VASO_ALTO=`<path d="M-30 -56 H30 L23 56 H-23Z" fill="#fff" ${st}/><
 // Escenas
 export function hielo(t,s){
   const cx=330,n=lin(t,.12,.72)*4,hechos=Math.floor(n+.001),h=hechos>=4?4:hechos+Math.min(1,(n-hechos)/.8);
-  return `${n>0&&hechos<4&&n-hechos<.8?cubo(cx+[-26,27,-24,28][hechos],mez(-40,[415,412,360,357][hechos],((n-hechos)/.8)**2),(1-(n-hechos)/.8)*90):''}${vaso(cx,s,{hielos:hechos+(n-hechos>=.8?1:0)})}
+  return `${n>0&&hechos<4&&n-hechos<.8?cubo(cx+PILA[hechos][0],mez(-60,PILA[hechos][1],((n-hechos)/.8)**2),PILA[hechos][2]+(1-(n-hechos)/.8)*90,GRANDE):''}${vaso(cx,s,{hielos:hechos+(n-hechos>=.8?1:0)})}
   <path d="M${cx-108} 146 V444 M${cx-122} 146 H${cx-94} M${cx-122} 444 H${cx-94}" stroke="${K}" stroke-width="6" stroke-linecap="round"/>${txt(cx-134,310,'400 ml',46,'end')}
   ${cubo(570,250,-6,1.7)}${txt(632,272,'x '+Math.min(4,hechos+(n-hechos>=.8?1:0)),62)}${sello(620,382,lin(t,.8,.88))}`;
 }
