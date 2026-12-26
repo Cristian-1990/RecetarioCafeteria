@@ -40,6 +40,7 @@ public class CalculoRacionesTest
     [TestCase(0.5, UnidadMedida.Unidades, "½")]
     [TestCase(1.5, UnidadMedida.Unidades, "1½")]
     [TestCase(0.33, UnidadMedida.Unidades, "⅓")]
+    [TestCase(0.125, UnidadMedida.Unidades, "⅛")]
     [TestCase(20, UnidadMedida.Mililitros, "20 ml")]
     [TestCase(300, UnidadMedida.Gramos, "300 g")]
     public void TextoCorto_SeLeeDeUnVistazo(decimal cantidad, UnidadMedida unidad, string texto) =>
