@@ -1,7 +1,7 @@
-import { lin, tramo, mez, color, rep, K, st, pieza, txt, sello, rec, VASO_XL, VASO_FRIO, PAJITA, vasoFrio, verter } from './comun.js';
+import { lin, tramo, mez, color, rep, K, st, pieza, txt, sello, rec, VASO_XL, VASO_FRIO, PAJITA, vasoFrio, verter, CHOCO, CACAO, ACERO, MEDIDOR, marcasVasito, BOTE_CHOCOLATE, BOTE_CACAO, botella, vasitoMedidor, CUCHARA } from './comun.js';
 import { reloj } from './reposteria.js';
 
-const HELADO=[255,246,224], SIROPE=[222,152,48], BATIDO=[250,222,156], CHOCO='#5A2E18', CACAO='#6E3B1E', ACERO='#D5D8DB';
+const HELADO=[255,246,224], SIROPE=[222,152,48], BATIDO=[250,222,156];
 const COPA='M-58 -80 H58 L43 80 H-43Z';
 const RESTO=218;                                                // hasta aquí llega el batido: encima va la nata
 
@@ -25,16 +25,16 @@ function batidor(x,s,on,baja,nivel,col,dentro,id){
 const trozo=(x,y,r=0,e=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})"><path d="M-23 -50 L-9 -64 H37 L23 -50Z" fill="#fff" ${st}/><path d="M23 -50 L37 -64 V46 L23 60Z" fill="#E9D9B4" ${st}/><path d="M-23 -50 H23 V60 H-23Z" fill="rgb(${HELADO})" ${st}/></g>`;
 const IC={
  helado:`<path d="M-54 -14 L-32 -34 H56 L34 -14Z" fill="#fff" ${st}/><path d="M34 -14 L56 -34 V14 L34 36Z" fill="#E9D9B4" ${st}/><path d="M-54 -14 H34 V36 H-54Z" fill="rgb(${HELADO})" ${st}/><path d="M12 -14 V36 M12 -14 L34 -34" ${st} stroke-dasharray="7 7"/>`,
- sirope:`<path d="M-7 -56 H7 V-26 Q22 -18 22 0 V48 Q22 56 14 56 H-14 Q-22 56 -22 48 V0 Q-22 -18 -7 -26Z" fill="rgb(${SIROPE})" ${st}/><rect x="-10" y="-63" width="20" height="14" rx="3" fill="${K}"/><rect x="-22" y="4" width="44" height="32" fill="#fff" stroke="${K}" stroke-width="3"/><text y="25" font-size="10.5" text-anchor="middle" fill="${K}">vainilla</text><path d="M-13 -8 Q-12 -16 -5 -20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
- chocolate:`<path d="M-5 -60 H5 L10 -34 H-10Z" fill="#fff" ${st}/><path d="M-16 -34 H16 V-24 H-16Z" fill="${K}" ${st}/><path d="M-22 -24 H22 Q28 -18 28 -8 V46 Q28 56 18 56 H-18 Q-28 56 -28 46 V-8 Q-28 -18 -22 -24Z" fill="${CHOCO}" ${st}/><path d="M0 -2 Q16 18 0 30 Q-16 18 0 -2Z" fill="#fff"/>`,
+ sirope:botella('vainilla',SIROPE),
+ chocolate:BOTE_CHOCOLATE,
  nata:`<path d="M-5 -60 H5 L9 -40 H-9Z" fill="#fff" ${st}/><path d="M-15 -40 H15 V-28 H-15Z" fill="#B9B1A8" ${st}/><path d="M-24 -14 Q-24 -28 0 -28 Q24 -28 24 -14 V50 Q24 56 18 56 H-18 Q-24 56 -24 50Z" fill="#7FB2DC" ${st}/><path d="M-24 2 H24 V34 H-24Z" fill="#fff" ${st}/><text y="25" font-size="19" text-anchor="middle" fill="${K}">nata</text>`,
- cacao:`<path d="M-26 -26 H26 L30 52 H-30Z" fill="${CACAO}" ${st}/><path d="M-26 -26 Q-26 -50 0 -50 Q26 -50 26 -26Z" fill="${ACERO}" ${st}/><path d="M-12 -36h.1M0 -41h.1M12 -36h.1M0 -31h.1" ${st} stroke-width="5"/><path d="M-28 4 H28 L29 32 H-29Z" fill="#fff"/><text y="25" font-size="17" text-anchor="middle" fill="${K}">cacao</text>`,
+ cacao:BOTE_CACAO,
  batidor:`<g transform="translate(2 -66) scale(.27)">${batidor(0,0,0,0,null,'','','ib')}</g>`,
- medidor:`<path d="M-34 -26 H34 L26 44 H-26Z" fill="#fff" ${st}/><path d="M-31 -2 H31 L26 41 H-26Z" fill="rgb(${SIROPE})"/><path d="M-32 -2 h18 M-30 20 h12" stroke="${K}" stroke-width="4"/><text x="8" y="25" font-size="22" text-anchor="middle" fill="${K}">ml</text><path d="M-34 -26 H34 L26 44 H-26Z" fill="none" ${st}/>`,
+ medidor:vasitoMedidor(SIROPE),
  copa:`<path d="M-36 -48 H36 L27 52 H-27Z" fill="${ACERO}" ${st}/><path d="M-22 -38 L-16 42" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M-42 -48 H42" ${st} stroke-width="9"/>`,
  vaso:VASO_FRIO,
  pajita:PAJITA,
- cuchara:`<g transform="rotate(18)"><path d="M0 -58 V26" stroke="${K}" stroke-width="13" stroke-linecap="round"/><path d="M0 -58 V26" stroke="${ACERO}" stroke-width="5" stroke-linecap="round"/><ellipse cy="40" rx="13" ry="20" fill="${ACERO}" ${st}/></g>`
+ cuchara:CUCHARA
 };
 const ic=pieza(IC);
 
@@ -50,9 +50,6 @@ const MOTAS=[...Array(34)].map((_,i)=>{const [w,y,h]=VUELTAS[i%7===6?3:i%3],q=((
 const cacao=(cx,k)=>MOTAS.slice(0,Math.round(k*34)).map((m,i)=>`<circle cx="${cx+m.x}" cy="${m.y}" r="${3.4+i%3}" fill="${CACAO}"/>`).join('');
 
 /* ================= Los 5 pasos ================= */
-// Vasito medidor con las marcas de los mililitros, de pie o inclinado
-const MEDIDOR='M-32 -40 H32 L25 40 H-25Z';
-const marcas=(x,y,ang)=>`<g transform="translate(${x} ${y}) rotate(${-ang}) scale(1.5)">${[[-28,30],[-12,20],[6,10]].map(([m,n])=>`<path d="M${-31-(m+40)*-.0875} ${m} h${n===20?18:11}" stroke="${K}" stroke-width="3.5"/><text x="9" y="${m+5}" font-size="14" text-anchor="middle" fill="${K}">${n}</text>`).join('')}</g>`;
 function helado(t,s){
   const cx=505,cae=lin(t,.26,.32),x=mez(395,cx-6,tramo(t,.12,.25)),y=mez(386,180,tramo(t,.04,.14))+cae*cae*196;
   const corte=i=>`<path d="M${50+i*46} 336 L${64+i*46} 322 H${110+i*46} L${96+i*46} 336Z" fill="#fff" ${st}/><path d="M${50+i*46} 336 H${96+i*46} V446 H${50+i*46}Z" fill="rgb(${HELADO})" ${st}/>`;
@@ -61,7 +58,7 @@ function helado(t,s){
   const kb=lin(k,.1,1),bano=kb>0?`<path d="M${cx-29} 330 H${cx+17} V${mez(334,400,Math.min(1,kb*1.6))} q-8 14 -14 0 q-8 -16 -16 2 q-8 10 -16 -6Z" fill="rgb(${SIROPE})"/><rect x="${cx-90}" y="${mez(446,420,kb)}" width="180" height="60" fill="rgb(${SIROPE})" opacity=".6"/>`:'';
   return `${rep(7,corte)}<path d="M372 336 L386 322 V432 L372 446Z" fill="#E9D9B4" ${st}/>${cae>0?'':trozo(x,y)}${cae>0&&cae<1?trozo(x,y):''}${copa(cx,362,1.05,null,'',cae>0?trozo(x,y)+bano:'','h1')}
   ${txt(234,280,'1 bloque',46,'middle')}${txt(x+6,y-84,'1/8',56,'middle',K,1-lin(t,.24,.28))}
-  ${o>0?`<g opacity="${o}">${j}${marcas(X,Y,giro)}</g>`:''}${txt(606,296,'20 ml',52,'start',K,tramo(t,.36,.44))}${sello(672,372,lin(t,.9,.96))}`;
+  ${o>0?`<g opacity="${o}">${j}${marcasVasito(X,Y,giro)}</g>`:''}${txt(606,296,'20 ml',52,'start',K,tramo(t,.36,.44))}${sello(672,372,lin(t,.9,.96))}`;
 }
 function batir(t,s){
   const x=230,enc=tramo(t,.02,.12),on=t>.14&&t<.9,m=tramo(t,.16,.7),k=lin(t,.14,.86),X=x+42,niv=mez(372,318,m);

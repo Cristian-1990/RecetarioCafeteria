@@ -1,12 +1,11 @@
-import { lin, tramo, mez, color, rep, K, st, pieza, txt, vapor, sello, rec, VASO_XL, PAJITA, verter } from './comun.js';
+import { lin, tramo, mez, color, rep, K, st, pieza, txt, vapor, sello, rec, VASO_XL, PAJITA, verter, cubo, HIELOS } from './comun.js';
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
-const cubo=(x,y,r=0,e=1,o=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})" opacity="${o}"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#D3ECF5" fill-opacity=".9" ${st}/><path d="M-14 -4 V-14 H-3 M15 6 V14 H8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 const IC={
  matcha:`<path d="M-38 -26 H38 V44 Q0 58 -38 44Z" fill="#111" ${st}/><ellipse cy="-26" rx="38" ry="13" fill="#F6E7B4" ${st}/><path d="M-26 -27 Q-12 -50 2 -46 Q18 -48 26 -27 Q0 -18 -26 -27Z" fill="#7FA63C" ${st}/><rect x="-26" y="-2" width="52" height="34" rx="5" fill="#F6E7B4"/><path d="M-14 24 Q-14 4 14 4 Q14 24 -14 24Z M-14 24 L4 12" fill="#7FA63C" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`,
  agua:`<path d="M0 -34 C24 -4 34 10 34 24 A34 32 0 0 1 -34 24 C-34 10 -24 -4 0 -34Z" fill="#8FCDE2" ${st}/><path d="M-18 24 Q-18 38 -5 42" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>${[-26,26].map(x=>`<path d="M${x} -26 q-8 -10 0 -18 t0 -16" fill="none" stroke="#A3956A" stroke-width="5" stroke-linecap="round"/>`).join('')}`,
  leche:`<path d="M-30 -20 L-20 -46 H20 L30 -20 V54 H-30Z" fill="#fff" ${st}/><path d="M-30 -20 H30 M-20 -46 V-58 H20 V-46" fill="none" ${st}/><path d="M-30 2 H30 V34 H-30Z" fill="#111"/><text y="25" font-size="19" text-anchor="middle" fill="#fff">leche</text>`,
- hielo:cubo(-25,-24,-8)+cubo(27,-26,7)+cubo(-27,28,5)+cubo(26,27,-9),
+ hielo:HIELOS,
  vaso:`<path d="M-30 -56 H30 L23 56 H-23Z" fill="#fff" ${st}/><path d="M-22 -40 L-17 40" stroke="#D9D3C6" stroke-width="5" stroke-linecap="round"/><text x="3" y="10" font-size="27" text-anchor="middle" fill="${K}">XL</text>`,
  bol:`<path d="M-54 -22 H54 C54 16 34 34 20 34 H-20 C-34 34 -54 16 -54 -22Z" fill="#4A4A4A" ${st}/><path d="M-19 34 H19 V42 H-19Z" fill="#4A4A4A" ${st}/><path d="M-42 -8 Q-38 10 -26 20" fill="none" stroke="#8a8a8a" stroke-width="5" stroke-linecap="round"/><path d="M-57 -22 H57" ${st} stroke-width="8"/>`,
  colador:`<path d="M-50 -10 Q-46 38 -8 38 Q30 38 34 -10Z" fill="#fff" ${st}/><path d="M-30 -8 Q-26 24 -16 36 M-8 -8 V36 M14 -8 Q10 24 0 36 M-46 10 H30 M-36 26 H20" stroke="#8a8078" stroke-width="3" fill="none"/><path d="M-54 -10 H38" ${st} stroke-width="8"/><path d="M40 -10 H58" stroke="#E0BC4F" stroke-width="11" stroke-linecap="round"/>`,
