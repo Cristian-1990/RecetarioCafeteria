@@ -41,6 +41,29 @@ public static class CatalogoAnimaciones
             [
                 new("vaso", "vaso"), new("bol", "bol"), new("colador", "colador"),
                 new("batidor", "batidor"), new("bascula", "bascula"), new("pajita", "pajita")
+            ]),
+        new("tostada-aguacate", "Tostada de aguacate",
+            Pasos:
+            [
+                ("abrir", "Abrir las tarrinas de aguacate"),
+                ("cortar", "Cortar el tomate cherry"),
+                ("tostar", "Tostar el pan"),
+                ("untar", "Untar el aguacate"),
+                ("tomates", "Poner el tomate"),
+                ("feta", "Desmigar el queso feta"),
+                ("emplatar", "Pasar al plato"),
+                ("sesamo", "Espolvorear el sésamo"),
+                ("aparte", "Sal y lima aparte")
+            ],
+            Ingredientes:
+            [
+                new("pan", "pan", "masa madre"), new("aguacate", "aguacate"), new("cherry", "cherry", "tomate"),
+                new("feta", "feta", "queso"), new("sesamo", "sesamo"), new("sal", "sal"), new("lima", "lima")
+            ],
+            Utensilios:
+            [
+                new("tabla", "tabla"), new("cuchillo", "cuchillo"), new("tostadora", "tostadora"),
+                new("cuchara", "cuchara"), new("plato", "plato"), new("cuenco", "recipiente", "cuenco")
             ])
     ];
 
