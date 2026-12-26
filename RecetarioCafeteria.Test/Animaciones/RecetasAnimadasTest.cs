@@ -108,22 +108,19 @@ public class RecetasAnimadasTest
         new RecetaValidador().Validar(Receta(animacion)).IsSuccess.Should().Be(valida);
 
     [Test]
-    public async Task Siembra_BaseVacia_IncluyeLasRecetasAnimadas()
+    public async Task Siembra_BaseVacia_SoloTieneLasRecetasAnimadas()
     {
         await using var contexto = new AppDbContext(_connectionString);
         await RecetaSeeder.SeedAsync(contexto);
 
         var titulos = (await _repository.GetAllAsync()).Select(r => r.Titulo);
-        titulos.Should().Contain("Café con leche").And.Contain(RecetasAnimadas.Todas().Select(r => r.Titulo));
+        titulos.Should().BeEquivalentTo(RecetasAnimadas.Todas().Select(r => r.Titulo));
     }
 
     [Test]
-    public async Task Siembra_CadaBebidaTienePortadaYElArchivoExiste()
+    public void RecetasAnimadas_TienenPortadaYElArchivoExiste()
     {
-        await using var contexto = new AppDbContext(_connectionString);
-        await RecetaSeeder.SeedAsync(contexto);
-
-        foreach (var receta in (await _repository.GetAllAsync()).Where(r => r.Categoria is CategoriaReceta.Bebidas or CategoriaReceta.Cafe))
+        foreach (var receta in RecetasAnimadas.Todas())
         {
             RutaFoto.EsValida(receta.FotoUrl).Should().BeTrue($"{receta.Titulo} necesita portada");
             File.Exists(Path.Combine(CarpetaJs(), "..", "..", receta.FotoUrl.TrimStart('/'))).Should().BeTrue($"falta {receta.FotoUrl}");
