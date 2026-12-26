@@ -199,7 +199,7 @@ public static class RecetasAnimadas
 
     private static Receta Smoothie() => new()
     {
-        Titulo = "Smoothie de fresa y plátano",
+        Titulo = "Smoothie",
         Categoria = CategoriaReceta.Bebidas,
         // Por confirmar
         TiempoMinutos = 3,
