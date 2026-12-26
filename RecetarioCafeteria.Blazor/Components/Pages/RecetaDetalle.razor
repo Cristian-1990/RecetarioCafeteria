@@ -5,6 +5,7 @@
 @inject NavigationManager Navigation
 @inject FotosLigeras Fotos
 @inject IJSRuntime JS
+@using RecetarioCafeteria.Back.Animaciones
 @using RecetarioCafeteria.Blazor.Services
 
 <PageTitle>@(_receta?.Titulo ?? "Receta")</PageTitle>
@@ -65,7 +66,7 @@ else
                     </div>
                     <div class="d-flex align-center">
                         <MudIcon Icon="@Icons.Material.Filled.People" Class="mr-1"/>
-                        <MudText Typo="Typo.subtitle1">@_receta.Raciones raciones</MudText>
+                        <MudText Typo="Typo.subtitle1">@SelectorRaciones.Texto(_receta.Raciones)</MudText>
                     </div>
                 </div>
             </div>
@@ -89,45 +90,25 @@ else
 
     <AlergenosReceta Alergenos="_receta.Alergenos"/>
 
+    @if (_visual)
+    {
+        <RecetaVisual Receta="_receta"
+                      Pasos="_pasosOrdenados"
+                      Indice="_activeIndex" IndiceChanged="IrAPasoAsync"
+                      @bind-Vista="_vista"
+                      @bind-Raciones="_raciones"
+                      OnTerminar="MarcarComoTerminadaAsync"/>
+        @ListaPreparacion(_receta)
+    }
+    else
+    {
     <MudGrid>
         <MudItem xs="12" md="4">
             <MudExpansionPanels Elevation="1">
                 <MudExpansionPanel Text="@_tituloIngredientes" @bind-Expanded="_ingredientesExpandido">
                     @if (_receta.Raciones >= 1)
                     {
-                        <div class="raciones">
-                            <MudText Typo="Typo.body1">Raciones</MudText>
-                            <div class="d-flex align-center" style="gap:0.5rem;">
-                                <MudIconButton Icon="@Icons.Material.Filled.Remove"
-                                               Variant="Variant.Outlined"
-                                               Color="Color.Primary"
-                                               Class="raciones-boton"
-                                               aria-label="Una ración menos"
-                                               Disabled="@(_raciones <= 1)"
-                                               OnClick="@(() => _raciones--)"/>
-                                <span class="raciones-numero" aria-live="polite">@_raciones</span>
-                                <MudIconButton Icon="@Icons.Material.Filled.Add"
-                                               Variant="Variant.Outlined"
-                                               Color="Color.Primary"
-                                               Class="raciones-boton"
-                                               aria-label="Una ración más"
-                                               Disabled="@(_raciones >= CalculoRaciones.Maximo)"
-                                               OnClick="@(() => _raciones++)"/>
-                            </div>
-                        </div>
-                        @if (_raciones != _receta.Raciones)
-                        {
-                            <MudAlert Severity="Severity.Info" Dense="true" Class="mb-2">
-                                Cantidades cambiadas. Los pasos y el tiempo siguen siendo los de @TextoRaciones(_receta.Raciones).
-                            </MudAlert>
-                            <MudButton Variant="Variant.Text"
-                                       Color="Color.Primary"
-                                       StartIcon="@Icons.Material.Filled.Undo"
-                                       Class="mb-2"
-                                       OnClick="@(() => _raciones = _receta.Raciones)">
-                                Volver a @TextoRaciones(_receta.Raciones)
-                            </MudButton>
-                        }
+                        <SelectorRaciones @bind-Raciones="_raciones" RacionesReceta="_receta.Raciones"/>
                     }
                     @for (var i = 0; i < _receta.Ingredientes.Count; i++)
                     {
@@ -187,14 +168,7 @@ else
                             var paso = _pasosOrdenados[i];
                             var index = i;
                             <MudStep Title="@paso.Fase.ToString()">
-                                <MudText Typo="Typo.h4" Align="Align.Center" Class="mb-2" Style="color:var(--text-espresso, #3E2723); line-height:1.6;">@paso.Descripcion</MudText>
-                                @if (!string.IsNullOrWhiteSpace(paso.Consejo))
-                                {
-                                    <MudPaper Class="pa-3 mt-1 mb-2 d-inline-flex align-center" Elevation="3" Style="gap:0.5rem; max-width:fit-content;">
-                                        <MudIcon Icon="@Icons.Material.Filled.Lightbulb" Size="Size.Small" Style="color:var(--accent-gold, #B8956A);"/>
-                                        <MudText Typo="Typo.body2" Style="font-style:italic; color:var(--text-muted, #6D4C41);">@paso.Consejo</MudText>
-                                    </MudPaper>
-                                }
+                                <PasoEnTexto Paso="paso"/>
                                 @if (paso.Fase == FasePaso.Elaboracion && index == _pasosOrdenados.Count - 1)
                                 {
                                     <MudPaper Class="pa-6 mt-4 d-flex flex-column align-center" Elevation="6" Style="background-color:rgba(var(--rgb-borde, 109, 76, 65), 0.10); border:2px solid var(--accent-gold, #B8956A); text-align:center;">
@@ -241,36 +215,10 @@ else
                 </MudStepper>
             </MudPaper>
 
-            @if (_receta.MiseEnPlace.Count > 0)
-            {
-                <MudExpansionPanels Class="mt-6" Elevation="1">
-                    <MudExpansionPanel Text="Lista de preparación" @bind-Expanded="_preparacionExpandido">
-                        @for (var i = 0; i < _receta.MiseEnPlace.Count; i++)
-                        {
-                            var index = i;
-                            var numeroOrden = i + 1;
-                            var agrupacion = _receta.MiseEnPlace[index];
-                            <div class="d-flex align-center mb-2" style="gap:0.5rem;">
-                                <div class="d-flex align-center justify-center flex-shrink-0"
-                                     style="width:28px; height:28px; border-radius:50%; background-color:var(--color-primary, #6D4C41); color:var(--texto-sobre-boton, #FFFFFF); font-size:0.9rem; font-weight:700;">
-                                    @numeroOrden
-                                </div>
-                                <MudCheckBox T="bool"
-                                             Value="_miseEnPlaceMarcados[index]"
-                                             ValueChanged="@((bool v) => _miseEnPlaceMarcados[index] = v)"
-                                             Color="Color.Primary"
-                                             Size="Size.Large"/>
-                                <MudText Typo="Typo.body1"
-                                          Style="@(_miseEnPlaceMarcados[index] ? "text-decoration:line-through; opacity:0.75;" : "")">
-                                    @agrupacion
-                                </MudText>
-                            </div>
-                        }
-                    </MudExpansionPanel>
-                </MudExpansionPanels>
-            }
+            @ListaPreparacion(_receta)
         </MudItem>
     </MudGrid>
+    }
 }
 
 @code {
@@ -288,12 +236,14 @@ else
     private bool _tienePresentacion;
     private int _raciones;
 
+    // Con al menos un paso animado, la receta se enseña con dibujos; si no, como siempre
+    private bool _visual;
+    private RecetaVisual.VistaReceta _vista;
+
     // Con el panel plegado también se ve que las cantidades no son las de la receta
     private string _tituloIngredientes => _receta is null || _raciones == _receta.Raciones
         ? "Ingredientes"
-        : $"Ingredientes para {TextoRaciones(_raciones)}";
-
-    private static string TextoRaciones(int raciones) => raciones == 1 ? "1 ración" : $"{raciones} raciones";
+        : $"Ingredientes para {SelectorRaciones.Texto(_raciones)}";
 
     private bool _mostrarBotonListo =>
         _pasosOrdenados.Count > 0
@@ -321,6 +271,7 @@ else
                 .. _receta.Pasos.Where(p => p.Fase == FasePaso.Preparacion).OrderBy(p => p.Orden),
                 .. _receta.Pasos.Where(p => p.Fase == FasePaso.Elaboracion).OrderBy(p => p.Orden)
             ];
+            _visual = _pasosOrdenados.Any(p => CatalogoAnimaciones.Existe(p.Animacion));
             _ingredientesMarcados = _receta.Ingredientes.Select(_ => false).ToList();
             _miseEnPlaceMarcados = _receta.MiseEnPlace.Select(_ => false).ToList();
 
@@ -348,6 +299,8 @@ else
         {
             var continuar = await PreguntarSiContinuarAsync(pasoGuardado);
             _activeIndex = continuar ? pasoGuardado : 0;
+            if (continuar)
+                _vista = RecetaVisual.VistaReceta.Pasos;
 
             // Si elige "Empezar de nuevo", hay que borrar también lo guardado en la
             // tablet (no solo en memoria) o el diálogo volverá a aparecer la próxima vez.
@@ -389,6 +342,15 @@ else
             EntrarEnElaboracion();
             await GuardarProgresoAsync();
         }
+    }
+
+    private async Task IrAPasoAsync(int indice)
+    {
+        var faseAnterior = _pasosOrdenados[_activeIndex].Fase;
+        _activeIndex = indice;
+        if (faseAnterior == FasePaso.Preparacion && _pasosOrdenados[indice].Fase == FasePaso.Elaboracion)
+            EntrarEnElaboracion();
+        await GuardarProgresoAsync();
     }
 
     private async Task PasoAnterior()
@@ -436,6 +398,38 @@ else
         await JS.GuardarProgresoAsync(Id, 0);
         Navigation.NavigateTo("/");
     }
+
+    private RenderFragment ListaPreparacion(Receta receta) =>
+        @<text>
+        @if (receta.MiseEnPlace.Count > 0)
+        {
+            <MudExpansionPanels Class="mt-6" Elevation="1">
+                <MudExpansionPanel Text="Lista de preparación" @bind-Expanded="_preparacionExpandido">
+                    @for (var i = 0; i < receta.MiseEnPlace.Count; i++)
+                    {
+                        var index = i;
+                        var numeroOrden = i + 1;
+                        var agrupacion = receta.MiseEnPlace[index];
+                        <div class="d-flex align-center mb-2" style="gap:0.5rem;">
+                            <div class="d-flex align-center justify-center flex-shrink-0"
+                                 style="width:28px; height:28px; border-radius:50%; background-color:var(--color-primary, #6D4C41); color:var(--texto-sobre-boton, #FFFFFF); font-size:0.9rem; font-weight:700;">
+                                @numeroOrden
+                            </div>
+                            <MudCheckBox T="bool"
+                                         Value="_miseEnPlaceMarcados[index]"
+                                         ValueChanged="@((bool v) => _miseEnPlaceMarcados[index] = v)"
+                                         Color="Color.Primary"
+                                         Size="Size.Large"/>
+                            <MudText Typo="Typo.body1"
+                                      Style="@(_miseEnPlaceMarcados[index] ? "text-decoration:line-through; opacity:0.75;" : "")">
+                                @agrupacion
+                            </MudText>
+                        </div>
+                    }
+                </MudExpansionPanel>
+            </MudExpansionPanels>
+        }
+        </text>;
 
     private string FormatearUtensilios() =>
         string.Join(" · ", (_receta?.Utensilios ?? [])

@@ -1,0 +1,81 @@
+@* Ingredientes o utensilios en tarjetas grandes que se tocan para marcarlos. El dibujo es opcional y lo pone
+   JavaScript dentro del <svg>, que Blazor deja vacío. *@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+@inject ILogger<ListaConDibujos> Logger
+
+<div class="cabecera">
+    <h2>@Titulo</h2>
+    <p aria-live="polite">@Resumen</p>
+</div>
+<div @ref="_rejilla" class="rejilla">
+    @for (var i = 0; i < Elementos.Count; i++)
+    {
+        var indice = i;
+        var elemento = Elementos[i];
+        <button type="button" aria-pressed="@(Marcados.Contains(indice) ? "true" : "false")" @onclick="() => Marcar(indice)">
+            @if (elemento.Dibujo is not null)
+            {
+                <svg data-dibujo="@elemento.Dibujo" viewBox="-64 -64 128 128" aria-hidden="true"></svg>
+            }
+            @if (elemento.Cantidad is not null)
+            {
+                <b>@elemento.Cantidad</b>
+            }
+            <span>@elemento.Nombre</span>
+        </button>
+    }
+</div>
+
+@code {
+    public sealed record Elemento(string? Dibujo, string? Cantidad, string Nombre);
+
+    [Parameter, EditorRequired] public string Titulo { get; set; } = string.Empty;
+    [Parameter, EditorRequired] public IReadOnlyList<Elemento> Elementos { get; set; } = [];
+
+    /// <summary>Posiciones marcadas. Las guarda quien usa la lista, para no perderlas al cambiar de parte.</summary>
+    [Parameter, EditorRequired] public HashSet<int> Marcados { get; set; } = [];
+
+    private ElementReference _rejilla;
+    private IJSObjectReference? _modulo;
+
+    private string Resumen => Marcados.Count == 0 ? "Toca lo que ya tengas"
+        : Marcados.Count == Elementos.Count ? "¡Lo tienes todo!"
+        : $"{Marcados.Count} de {Elementos.Count} listos";
+
+    private void Marcar(int indice)
+    {
+        if (!Marcados.Remove(indice))
+            Marcados.Add(indice);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+
+        try
+        {
+            _modulo = await JS.InvokeAsync<IJSObjectReference>("import", "./js/animaciones/reproductor.js");
+            await _modulo.InvokeVoidAsync("dibujar", _rejilla);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or OperationCanceledException)
+        {
+            // Sin dibujos quedan el nombre y la cantidad
+            Logger.LogWarning(ex, "No se pudieron poner los dibujos de {Titulo}", Titulo);
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (_modulo is not null)
+                await _modulo.DisposeAsync();
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or OperationCanceledException)
+        {
+            // La pestaña ya se ha cerrado
+        }
+    }
+}

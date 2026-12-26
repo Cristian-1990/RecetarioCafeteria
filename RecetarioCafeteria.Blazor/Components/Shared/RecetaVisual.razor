@@ -1,0 +1,201 @@
+@* Receta con animaciones: ingredientes, utensilios y pasos en una sola tarjeta que cabe en la pantalla.
+   Solo pinta: el paso, las raciones y el progreso los lleva RecetaDetalle. *@
+@using RecetarioCafeteria.Back.Animaciones
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<section @ref="_tarjeta" class="visual @(Vista == VistaReceta.Pasos ? "en-pasos" : null)" aria-label="Receta paso a paso">
+    <nav class="partes" aria-label="Partes de la receta">
+        @foreach (var parte in _partes)
+        {
+            <button type="button" aria-current="@(parte.Actual ? "step" : null)" @onclick="parte.Ir">@parte.Nombre</button>
+        }
+    </nav>
+
+    @if (Vista == VistaReceta.Ingredientes)
+    {
+        <div class="lista">
+            @if (Receta.Raciones >= 1)
+            {
+                <SelectorRaciones Raciones="Raciones" RacionesChanged="RacionesChanged" RacionesReceta="Receta.Raciones" ConAnimaciones="true"/>
+            }
+            <ListaConDibujos @key="Vista" Titulo="Ingredientes" Elementos="Ingredientes()" Marcados="_ingredientesMarcados"/>
+        </div>
+    }
+    else if (Vista == VistaReceta.Utensilios)
+    {
+        <div class="lista">
+            <ListaConDibujos @key="Vista" Titulo="Utensilios" Elementos="_utensilios" Marcados="_utensiliosMarcados"/>
+        </div>
+    }
+    else
+    {
+        var paso = Pasos[Indice];
+        var animado = CatalogoAnimaciones.Existe(paso.Animacion);
+        <div class="@(animado ? "escena" : "escena-texto")">
+            @if (animado)
+            {
+                <AnimacionPaso Clave="@(paso.Animacion!)"/>
+            }
+            @if (paso.Fase == FasePaso.Preparacion && _primeroElaboracion >= 0)
+            {
+                <button type="button" class="preparacion-lista" @onclick="() => IrAPasoAsync(_primeroElaboracion)">Preparación lista</button>
+            }
+            @if (!animado)
+            {
+                <PasoEnTexto Paso="paso"/>
+            }
+        </div>
+        <div class="texto" aria-live="polite">
+            @if (animado)
+            {
+                <h2>@paso.Descripcion</h2>
+                @if (!string.IsNullOrWhiteSpace(paso.Consejo))
+                {
+                    <p>@paso.Consejo</p>
+                }
+            }
+            @if (_esUltimo && !string.IsNullOrWhiteSpace(Receta.NotaFinal))
+            {
+                <p>@Receta.NotaFinal</p>
+            }
+            @if (Raciones != Receta.Raciones)
+            {
+                <p class="aviso-raciones">Este paso es para @SelectorRaciones.Texto(Receta.Raciones). Has puesto @Raciones: mira las cantidades en Ingredientes.</p>
+            }
+        </div>
+    }
+
+    <div class="navegacion">
+        <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Large"
+                   Disabled="@(Vista == VistaReceta.Ingredientes)" OnClick="AnteriorAsync">
+            Anterior
+        </MudButton>
+        <span class="cuenta">@(Vista == VistaReceta.Pasos ? $"Paso {Indice + 1} de {Pasos.Count}" : "Antes de empezar")</span>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Large" OnClick="SiguienteAsync">
+            @(_esUltimo ? "Hecho" : _empieza ? "Empezar" : "Siguiente")
+        </MudButton>
+    </div>
+</section>
+
+@code {
+    public enum VistaReceta { Ingredientes, Utensilios, Pasos }
+
+    private sealed record Parte(string Nombre, bool Actual, Func<Task> Ir);
+
+    [Parameter, EditorRequired] public Receta Receta { get; set; } = null!;
+
+    /// <summary>Pasos en el orden en que se hacen: primero Preparación y luego Elaboración.</summary>
+    [Parameter, EditorRequired] public IReadOnlyList<Paso> Pasos { get; set; } = [];
+
+    [Parameter, EditorRequired] public int Indice { get; set; }
+    [Parameter] public EventCallback<int> IndiceChanged { get; set; }
+    [Parameter, EditorRequired] public VistaReceta Vista { get; set; }
+    [Parameter] public EventCallback<VistaReceta> VistaChanged { get; set; }
+    [Parameter, EditorRequired] public int Raciones { get; set; }
+    [Parameter] public EventCallback<int> RacionesChanged { get; set; }
+    [Parameter] public EventCallback OnTerminar { get; set; }
+
+    private readonly HashSet<int> _ingredientesMarcados = [];
+    private readonly HashSet<int> _utensiliosMarcados = [];
+    private List<ListaConDibujos.Elemento> _utensilios = [];
+    private List<Parte> _partes = [];
+    private string? _dibujos;
+    private int _primeroElaboracion;
+
+    private ElementReference _tarjeta;
+    private IJSObjectReference? _modulo;
+    private (VistaReceta Vista, int Indice)? _alineado;
+
+    private bool _esUltimo => Vista == VistaReceta.Pasos && Indice == Pasos.Count - 1;
+
+    private bool _empieza => Vista == VistaReceta.Utensilios
+                             || (Vista == VistaReceta.Ingredientes && _utensilios.Count == 0);
+
+    protected override void OnParametersSet()
+    {
+        _dibujos = Pasos.Select(p => CatalogoAnimaciones.RecetaDe(p.Animacion)).FirstOrDefault(r => r is not null);
+        _primeroElaboracion = Pasos.ToList().FindIndex(p => p.Fase == FasePaso.Elaboracion);
+        _utensilios = Receta.Utensilios
+            .SelectMany(u => u.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
+            .Select(u => new ListaConDibujos.Elemento(CatalogoAnimaciones.DibujoUtensilio(_dibujos, u), null, u))
+            .ToList();
+        _partes = ConstruirPartes();
+    }
+
+    private List<Parte> ConstruirPartes()
+    {
+        var enPasos = Vista == VistaReceta.Pasos;
+        var partes = new List<Parte>
+        {
+            new("Ingredientes", Vista == VistaReceta.Ingredientes, () => VistaChanged.InvokeAsync(VistaReceta.Ingredientes))
+        };
+        if (_utensilios.Count > 0)
+            partes.Add(new("Utensilios", Vista == VistaReceta.Utensilios, () => VistaChanged.InvokeAsync(VistaReceta.Utensilios)));
+        if (_primeroElaboracion != 0)
+            partes.Add(new("Preparación", enPasos && Pasos[Indice].Fase == FasePaso.Preparacion, () => IrAPasoAsync(0)));
+        if (_primeroElaboracion >= 0)
+            partes.Add(new("Elaboración", enPasos && Pasos[Indice].Fase == FasePaso.Elaboracion, () => IrAPasoAsync(_primeroElaboracion)));
+        return partes;
+    }
+
+    // La cantidad sale siempre de la receta guardada, para que cambie con las raciones
+    private List<ListaConDibujos.Elemento> Ingredientes() => Receta.Ingredientes
+        .Select(i => new ListaConDibujos.Elemento(
+            CatalogoAnimaciones.DibujoIngrediente(_dibujos, i.Nombre),
+            CalculoRaciones.TextoCorto(CalculoRaciones.Escalar(i, Receta.Raciones, Raciones), i.Unidad),
+            i.Nombre))
+        .ToList();
+
+    private async Task IrAPasoAsync(int indice)
+    {
+        await IndiceChanged.InvokeAsync(indice);
+        await VistaChanged.InvokeAsync(VistaReceta.Pasos);
+    }
+
+    private Task AnteriorAsync() => Vista switch
+    {
+        VistaReceta.Pasos when Indice > 0 => IrAPasoAsync(Indice - 1),
+        VistaReceta.Pasos when _utensilios.Count > 0 => VistaChanged.InvokeAsync(VistaReceta.Utensilios),
+        _ => VistaChanged.InvokeAsync(VistaReceta.Ingredientes)
+    };
+
+    private Task SiguienteAsync() =>
+        _esUltimo ? OnTerminar.InvokeAsync()
+        : Vista == VistaReceta.Pasos ? IrAPasoAsync(Indice + 1)
+        : _empieza ? IrAPasoAsync(0)
+        : VistaChanged.InvokeAsync(VistaReceta.Utensilios);
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        // Al abrir la receta no se mueve la página: arriba están la foto y los alérgenos
+        var actual = (Vista, Indice);
+        var antes = _alineado;
+        _alineado = actual;
+        if (antes is null || antes == actual)
+            return;
+
+        try
+        {
+            _modulo ??= await JS.InvokeAsync<IJSObjectReference>("import", "./js/animaciones/reproductor.js");
+            await _modulo.InvokeVoidAsync("alinear", _tarjeta);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or OperationCanceledException)
+        {
+            // Solo es comodidad: se puede bajar con el dedo
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (_modulo is not null)
+                await _modulo.DisposeAsync();
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or OperationCanceledException)
+        {
+            // La pestaña ya se ha cerrado
+        }
+    }
+}

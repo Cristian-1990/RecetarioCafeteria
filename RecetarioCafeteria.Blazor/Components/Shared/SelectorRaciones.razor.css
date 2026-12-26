@@ -1,0 +1,22 @@
+.raciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.raciones ::deep .raciones-boton {
+    width: 48px;
+    height: 48px;
+}
+
+.raciones-numero {
+    min-width: 3ch;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-espresso, #3E2723);
+}

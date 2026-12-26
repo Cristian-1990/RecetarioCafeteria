@@ -1,0 +1,52 @@
+/* Lo de dentro lo crea JavaScript, así que se alcanza con ::deep. */
+.animacion {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background-color: var(--animacion-fondo);
+    container-type: size;
+}
+
+/* Arriba se deja sitio para los botones, que si no tapan el dibujo en una tablet apaisada. */
+.animacion ::deep svg {
+    position: absolute;
+    inset: 64px 0 0;
+    width: 100%;
+    height: calc(100% - 64px);
+    overflow: visible;
+}
+
+/* En una pantalla ancha los botones caen a los lados y el dibujo usa todo el alto. */
+@container (min-aspect-ratio: 9 / 4) {
+    .animacion ::deep svg {
+        top: 0;
+        height: 100%;
+    }
+}
+
+.animacion ::deep svg text {
+    font-family: 'Inter Dibujos', Helvetica, Arial, sans-serif;
+    font-weight: 800;
+}
+
+.animacion ::deep button {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    min-height: var(--touch-min);
+    padding: 0 18px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-espresso);
+    background-color: var(--bg-surface);
+    border: 0;
+    border-radius: var(--radius-pill);
+}
+
+/* En móvil comparte la fila con "Preparación lista" (RecetaVisual) */
+@media (max-width: 599.98px) {
+    .animacion ::deep button {
+        padding: 0 12px;
+        font-size: 0.9rem;
+    }
+}

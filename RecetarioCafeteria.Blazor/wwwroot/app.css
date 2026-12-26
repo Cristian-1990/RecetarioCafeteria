@@ -48,6 +48,14 @@
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* La Inter de los dibujos animados, con la negrita más gruesa que usan sus textos. */
+@font-face {
+    font-family: 'Inter Dibujos';
+    font-weight: 800;
+    font-display: swap;
+    src: url("fonts/inter-latin.woff2") format("woff2");
+}
+
 html, body {
     font-family: var(--font-body, 'Helvetica Neue', Helvetica, Arial, sans-serif);
 }
@@ -173,6 +181,11 @@ h1:focus {
     --rgb-borde: 109, 76, 65;
     --rgb-sombra: 62, 39, 35;
     --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+    /* Recetas animadas. El fondo es claro en todos los temas: los dibujos tienen el borde y los textos negros. */
+    --animacion-fondo: #F6E7B4;
+    --animacion-suelo: var(--bg-espresso);
+    --animacion-sombra: #D8C68A;
 }
 
 /* =====================================================================
@@ -329,6 +342,8 @@ h1:focus {
     --rgb-sombra: 20, 50, 34;
 
     /* Tokens con valor por defecto en su sitio (ver la regla que los usa). */
+    --animacion-fondo: #E4EEDC;
+    --animacion-sombra: #BFD0B2;
     --banda-brillo: rgba(176, 22, 56, 0.28);
     --nav-activo: #8A0F2A;
     --texto-gris: #526658;
@@ -489,6 +504,9 @@ h1:focus {
     --modal-texto: #F3EADB;
     /* Caja clara detrás de fotos y logos: muchos logos son oscuros con fondo transparente. */
     --fondo-foto: #F3EADB;
+    --dibujo-fondo: #F3EADB;
+    --animacion-fondo: #F3EADB;
+    --animacion-sombra: #D5C9B4;
 
     --font-body: 'Figtree', 'Helvetica Neue', Arial, sans-serif;
     --font-display: 'Josefin Sans', 'Helvetica Neue', Arial, sans-serif;

@@ -1,0 +1,77 @@
+@* Animación de un paso. Se dibuja y se mueve en el navegador (wwwroot/js/animaciones): Blazor no pinta nada
+   dentro de la caja, solo le dice qué paso toca y la para al salir. *@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+@inject ILogger<AnimacionPaso> Logger
+
+<div @ref="_caja" class="animacion"></div>
+
+@code {
+    /// <summary>Clave del catálogo, por ejemplo "ice-matcha/batir".</summary>
+    [Parameter, EditorRequired] public string Clave { get; set; } = string.Empty;
+
+    private ElementReference _caja;
+    private IJSObjectReference? _modulo;
+    private IJSObjectReference? _animacion;
+    private string? _puesta;
+    private bool _cerrado;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        try
+        {
+            if (firstRender)
+            {
+                _modulo = await JS.InvokeAsync<IJSObjectReference>("import", "./js/animaciones/reproductor.js");
+                _animacion = await _modulo.InvokeAsync<IJSObjectReference>("montar", _caja);
+
+                // Si se salió de la página mientras cargaba, hay que soltarla ya
+                if (_cerrado)
+                {
+                    await PararAsync();
+                    return;
+                }
+            }
+
+            if (_animacion is null || _puesta == Clave)
+                return;
+
+            _puesta = Clave;
+            await _animacion.InvokeVoidAsync("poner", Clave);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or OperationCanceledException)
+        {
+            // Sin dibujo, el título y el texto del paso se siguen leyendo
+            Logger.LogWarning(ex, "No se pudo mostrar la animación {Clave}", Clave);
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        _cerrado = true;
+        try
+        {
+            await PararAsync();
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or OperationCanceledException)
+        {
+            // La pestaña ya se ha cerrado: el navegador la para solo
+        }
+    }
+
+    private async Task PararAsync()
+    {
+        if (_animacion is { } animacion)
+        {
+            _animacion = null;
+            await animacion.InvokeVoidAsync("parar");
+            await animacion.DisposeAsync();
+        }
+
+        if (_modulo is { } modulo)
+        {
+            _modulo = null;
+            await modulo.DisposeAsync();
+        }
+    }
+}

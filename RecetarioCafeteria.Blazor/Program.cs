@@ -70,6 +70,10 @@ try
     {
         using var seedContext = new AppDbContext(connectionString);
         await RecetaSeeder.SeedAsync(seedContext);
+
+        // Opcional: mete las recetas animadas en una base que ya tiene recetas (ver README)
+        if (app.Configuration.GetValue<bool>("Siembra:RecetasAnimadas"))
+            await RecetaSeeder.AñadirAnimadasAsync(seedContext);
     }
     catch (Exception ex)
     {

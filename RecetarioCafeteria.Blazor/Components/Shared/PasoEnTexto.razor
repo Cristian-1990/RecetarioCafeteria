@@ -1,0 +1,14 @@
+@* Un paso sin animación: la descripción en grande y, si lo hay, el consejo. *@
+
+<MudText Typo="Typo.h4" Align="Align.Center" Class="mb-2" Style="color:var(--text-espresso, #3E2723); line-height:1.6;">@Paso.Descripcion</MudText>
+@if (!string.IsNullOrWhiteSpace(Paso.Consejo))
+{
+    <MudPaper Class="pa-3 mt-1 mb-2 d-inline-flex align-center" Elevation="3" Style="gap:0.5rem; max-width:fit-content;">
+        <MudIcon Icon="@Icons.Material.Filled.Lightbulb" Size="Size.Small" Style="color:var(--accent-gold, #B8956A);"/>
+        <MudText Typo="Typo.body2" Style="font-style:italic; color:var(--text-muted, #6D4C41);">@Paso.Consejo</MudText>
+    </MudPaper>
+}
+
+@code {
+    [Parameter, EditorRequired] public Paso Paso { get; set; } = null!;
+}
