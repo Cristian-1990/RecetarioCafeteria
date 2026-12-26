@@ -66,6 +66,16 @@
         </div>
     }
 
+    @if (_esUltimo)
+    {
+        <div class="repetir">
+            <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Large"
+                       StartIcon="@Icons.Material.Filled.Replay" OnClick="RepetirAsync">
+                Hacer de nuevo
+            </MudButton>
+        </div>
+    }
+
     <div class="navegacion">
         <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Large"
                    Disabled="@(Vista == VistaReceta.Ingredientes)" OnClick="AnteriorAsync">
@@ -95,6 +105,7 @@
     [Parameter, EditorRequired] public int Raciones { get; set; }
     [Parameter] public EventCallback<int> RacionesChanged { get; set; }
     [Parameter] public EventCallback OnTerminar { get; set; }
+    [Parameter] public EventCallback OnRepetir { get; set; }
 
     private readonly HashSet<int> _ingredientesMarcados = [];
     private readonly HashSet<int> _utensiliosMarcados = [];
@@ -155,6 +166,13 @@
     {
         await IndiceChanged.InvokeAsync(indice);
         await VistaChanged.InvokeAsync(VistaReceta.Pasos);
+    }
+
+    private Task RepetirAsync()
+    {
+        _ingredientesMarcados.Clear();
+        _utensiliosMarcados.Clear();
+        return OnRepetir.InvokeAsync();
     }
 
     private Task AnteriorAsync() => Vista switch

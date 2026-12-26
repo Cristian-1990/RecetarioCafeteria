@@ -97,7 +97,8 @@ else
                       Indice="_activeIndex" IndiceChanged="IrAPasoAsync"
                       @bind-Vista="_vista"
                       @bind-Raciones="_raciones"
-                      OnTerminar="MarcarComoTerminadaAsync"/>
+                      OnTerminar="MarcarComoTerminadaAsync"
+                      OnRepetir="RepetirAsync"/>
         @ListaPreparacion(_receta)
     }
     else
@@ -181,6 +182,14 @@ else
                                                    StartIcon="@Icons.Material.Filled.Check"
                                                    OnClick="MarcarComoTerminadaAsync">
                                             Hecho
+                                        </MudButton>
+                                        <MudButton Variant="Variant.Outlined"
+                                                   Color="Color.Primary"
+                                                   Class="mt-3"
+                                                   Style="min-height:44px;"
+                                                   StartIcon="@Icons.Material.Filled.Replay"
+                                                   OnClick="RepetirAsync">
+                                            Hacer de nuevo
                                         </MudButton>
                                     </MudPaper>
                                 }
@@ -397,6 +406,18 @@ else
     {
         await JS.GuardarProgresoAsync(Id, 0);
         Navigation.NavigateTo("/");
+    }
+
+    /// <summary>Vuelve al principio con todo sin marcar. Las raciones elegidas se quedan.</summary>
+    private async Task RepetirAsync()
+    {
+        _activeIndex = 0;
+        _vista = RecetaVisual.VistaReceta.Ingredientes;
+        _ingredientesMarcados = _ingredientesMarcados.Select(_ => false).ToList();
+        _miseEnPlaceMarcados = _miseEnPlaceMarcados.Select(_ => false).ToList();
+        _ingredientesExpandido = true;
+        _preparacionExpandido = true;
+        await GuardarProgresoAsync();
     }
 
     private RenderFragment ListaPreparacion(Receta receta) =>
