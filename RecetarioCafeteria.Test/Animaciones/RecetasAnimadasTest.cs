@@ -49,14 +49,14 @@ public class RecetasAnimadasTest
     [Test]
     public async Task CrearYEditar_GuardanLaAnimacion()
     {
-        var creada = (await _repository.CreateAsync(Receta("ice-matcha/hielo"))).Value;
+        var creada = (await _repository.CreateAsync(Receta("ice-matcha/batir"))).Value;
         var leida = (await _repository.GetByIdAsync(creada.Id)).Value;
-        leida.Pasos.Select(p => p.Animacion).Should().Equal("ice-matcha/hielo", null);
+        leida.Pasos.Select(p => p.Animacion).Should().Equal("ice-matcha/batir", null);
 
-        var cambiada = leida with { Pasos = [leida.Pasos[0] with { Animacion = null }, leida.Pasos[1] with { Animacion = "ice-matcha/pajita" }] };
+        var cambiada = leida with { Pasos = [leida.Pasos[0] with { Animacion = null }, leida.Pasos[1] with { Animacion = "ice-matcha/servir" }] };
         (await _repository.UpdateAsync(creada.Id, cambiada)).IsSuccess.Should().BeTrue();
 
-        (await _repository.GetByIdAsync(creada.Id)).Value.Pasos.Select(p => p.Animacion).Should().Equal(null, "ice-matcha/pajita");
+        (await _repository.GetByIdAsync(creada.Id)).Value.Pasos.Select(p => p.Animacion).Should().Equal(null, "ice-matcha/servir");
     }
 
     [Test]

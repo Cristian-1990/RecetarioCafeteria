@@ -32,13 +32,8 @@ public static class RecetasAnimadas
         ],
         Pasos =
         [
-            Preparar(1, "ice-matcha/hielo", "Pon 4 hielos en el vaso", "El vaso XL alargado, de 400 ml."),
-            Preparar(2, "ice-matcha/colar", "Cuela el matcha en el bol", "1,2 g de matcha ceremonial. El colador deshace los grumos."),
-            Preparar(3, "ice-matcha/agua", "Añade 20 ml de agua caliente", "Justo encima del polvo. Temperatura por confirmar."),
-            Preparar(4, "ice-matcha/batir", "Bate hasta tener una crema fina", "Rápido, de lado a lado. Si ves burbujas grandes, sigue batiendo."),
-            Elaborar(1, "ice-matcha/leche", "Echa la leche en el vaso", "Hasta cuatro quintos. Deja el resto libre para el matcha."),
-            Elaborar(2, "ice-matcha/verter", "Vierte el matcha encima", "Despacio, para que se vea la capa verde sobre la blanca."),
-            Elaborar(3, "ice-matcha/pajita", "Pajita y listo", "¡A servir!")
+            Preparar(1, "ice-matcha/batir", "Bate el matcha en el bol", "1,2 g colado y 20 ml de agua caliente. Bate rápido con el bambú hasta tener una crema fina."),
+            Elaborar(1, "ice-matcha/servir", "Monta el vaso y listo", "4 hielos hasta el ras, leche hasta cuatro quintos, el matcha encima y la pajita.")
         ]
     };
 
@@ -323,10 +318,8 @@ public static class RecetasAnimadas
         Utensilios = ["Vaso XL alargado de 400 ml", "Vasito medidor", "Pajita"],
         Pasos =
         [
-            Preparar(1, "ice-latte/hielo", "Pon 4 hielos en el vaso", "El vaso XL alargado, de 400 ml."),
-            Elaborar(1, "ice-latte/leche", "Echa la leche en el vaso", "Hasta cuatro quintos. Deja el resto libre para el café."),
-            Elaborar(2, "ice-latte/espresso", "Vierte el doble espresso", "Despacio, para que se vea la capa de café sobre la leche."),
-            Elaborar(3, "ice-latte/pajita", "Pajita y listo", "¡A servir!")
+            Preparar(1, "ice-latte/hielos", "Hielos y leche al vaso", "4 hielos hasta el ras y leche hasta cuatro quintos."),
+            Elaborar(1, "ice-latte/servir", "Doble espresso, pajita y listo", "Viértelo despacio, para que se vea la capa de café sobre la leche.")
         ]
     };
 

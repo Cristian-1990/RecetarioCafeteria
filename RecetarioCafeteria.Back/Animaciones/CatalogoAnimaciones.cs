@@ -35,13 +35,8 @@ public static class CatalogoAnimaciones
         new("ice-matcha", "Ice matcha",
             Pasos:
             [
-                ("hielo", "Poner los hielos"),
-                ("colar", "Colar el matcha"),
-                ("agua", "Añadir el agua caliente"),
-                ("batir", "Batir el matcha"),
-                ("leche", "Echar la leche"),
-                ("verter", "Verter el matcha"),
-                ("pajita", "Poner la pajita")
+                ("batir", "Batir el matcha en el bol"),
+                ("servir", "Llenar el vaso y poner la pajita")
             ],
             Ingredientes: [new("hielo", "hielo"), new("matcha", "matcha"), new("agua", "agua"), new("leche", "leche")],
             Utensilios:
@@ -220,10 +215,8 @@ public static class CatalogoAnimaciones
         new("ice-latte", "Ice latte",
             Pasos:
             [
-                ("hielo", "Poner los hielos"),
-                ("leche", "Echar la leche"),
-                ("espresso", "Verter el doble espresso"),
-                ("pajita", "Poner la pajita")
+                ("hielos", "Poner los hielos y la leche"),
+                ("servir", "Verter el doble espresso y poner la pajita")
             ],
             Ingredientes:
             [

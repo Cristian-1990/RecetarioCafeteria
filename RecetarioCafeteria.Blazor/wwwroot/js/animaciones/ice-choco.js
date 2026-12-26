@@ -1,5 +1,5 @@
-import { lin, tramo, mez, color, rep, K, st, pieza, txt, vapor, sello, HIELOS, BRIK_LECHE, CHOCO, PAJITA } from './comun.js';
-import { VASO_ALTO, caen, leche, pajita } from './vaso-hielo.js';
+import { lin, tramo, mez, color, rep, st, pieza, txt, vapor, HIELOS, BRIK_LECHE, CHOCO, PAJITA } from './comun.js';
+import { VASO_ALTO, montar } from './vaso-hielo.js';
 import { GOTA_CALIENTE, BOL, BATIDOR, bascula, cuenco, hervidor, lupa, verterBol } from './bol.js';
 
 // Igual que el ice matcha, con chocolate rallado y fundido en lugar del matcha
@@ -41,13 +41,7 @@ function fundir(v,s){
   ${lupa(124,lin(t,.58,.63),`rgb(${TONO.medio})`,[[-34,-30,20],[22,-38,80],[40,8,140],[-8,18,40],[-46,30,100],[14,50,10],[-4,-10,60]].map(([X,Y,r])=>viruta(530+X,124+Y,r,1.9)).join(''),'Trozos','sueltos',1)}
   ${lupa(344,lin(t,.83,.89),`rgb(${FUNDIDO})`,`<path d="M484 330 Q510 296 548 300" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".7"/><path d="M500 384 Q536 402 570 372" fill="none" stroke="${CLARO}" stroke-width="9" stroke-linecap="round"/>`,'Fundido','y liso',0)}`;
 }
-// Todo en el vaso, sin cortes: hielos, leche, chocolate y pajita
-function servir(v,s){
-  const t=Math.min(1,v*1.13);                                   // el final se queda un momento a la vista
-  const cx=310,fila=(i,d,c,de)=>{const o=mez(.3,1,tramo(t,de,de+.03));return ic(d,532,64+i*82,.6,0,o)+txt(580,77+i*82,c,33,'start',K,o)};
-  const vasoLleno=t<.24?caen(cx,s,lin(t,.02,.21)*4):t<.5?leche((t-.24)/.26*.875,s,false):t<.77?verterBol((t-.5)/.27*.835,s,TONO):pajita((t-.77)/.23,s,TONO,cx,false);
-  return `${vasoLleno}${fila(0,'hielo','4 hielos',0)}${fila(1,'leche','Leche',.24)}${fila(2,'chocolate','Chocolate',.5)}${fila(3,'pajita','Pajita',.77)}${sello(600,396,lin(t,.91,.95))}`;
-}
+const servir=(v,s)=>montar(v,s,ic,'chocolate','Chocolate',verterBol,TONO);
 
 /* ================= Lo que usa la app ================= */
 export const dibujos=IC;

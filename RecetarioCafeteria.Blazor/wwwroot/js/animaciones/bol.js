@@ -15,9 +15,9 @@ export const hervidor=(cx,e)=>e<=0?'':`<g opacity="${e}" transform="translate(${
 // Círculo de aumento con un consejo: no = todavía le falta
 export const lupa=(y,o,col,dentro,l1,l2,no)=>o<=0?'':`<g opacity="${Math.min(1,o*2)}"><circle cx="530" cy="${y}" r="88" fill="${col}" stroke="${K}" stroke-width="8"/>${dentro}${txt(634,y-2,l1,33,'start',no?'#A32D2D':'#2F6B1F')}${txt(634,y+36,l2,33,'start',no?'#A32D2D':'#2F6B1F')}</g>${sello(452,y-60,o,no)}`;
 
-// Escena: lo del bol se vierte sobre la leche
+// Trozo de escena: lo del bol se vierte sobre la leche
 export function verterBol(t,s,tono){
   const cx=310,ang=tramo(t,.06,.2)*24+lin(t,.2,.66)*66,k=lin(t,.2,.7),o=tramo(t,0,.06)*(1-tramo(t,.74,.82));
   const niv=LINEA-k*17,[,j]=verter(CUENCO,[-150,-62],.52,cx,84,t<.7?ang:99,`rgb(${tono.arriba})`,`rgb(${tono.arriba})`,niv+12,-2,'j2',15);
-  return `${vaso(cx,s,{nivel:niv,mat:k,tono})}${o>0?`<g opacity="${o}">${j}</g>`:''}${sello(560,300,lin(t,.84,.92))}`;
+  return `${vaso(cx,s,{nivel:niv,mat:k,tono})}${o>0?`<g opacity="${o}">${j}</g>`:''}`;
 }
