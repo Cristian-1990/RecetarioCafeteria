@@ -35,4 +35,13 @@ public class CalculoRacionesTest
     [Test]
     public void CantidadMinima_NuncaQuedaEnCero() =>
         Escalar(0.5, UnidadMedida.Gramos, 1000, 1).Should().Be(0.01m);
+
+    [TestCase(4, UnidadMedida.Unidades, "4")]
+    [TestCase(0.5, UnidadMedida.Unidades, "½")]
+    [TestCase(1.5, UnidadMedida.Unidades, "1½")]
+    [TestCase(0.33, UnidadMedida.Unidades, "⅓")]
+    [TestCase(20, UnidadMedida.Mililitros, "20 ml")]
+    [TestCase(300, UnidadMedida.Gramos, "300 g")]
+    public void TextoCorto_SeLeeDeUnVistazo(decimal cantidad, UnidadMedida unidad, string texto) =>
+        CalculoRaciones.TextoCorto(cantidad, unidad).Should().Be(texto);
 }

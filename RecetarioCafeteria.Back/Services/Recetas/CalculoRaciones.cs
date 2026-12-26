@@ -28,4 +28,23 @@ public static class CalculoRaciones
         // Un ingrediente nunca desaparece por el redondeo
         return Math.Max(Math.Round(cantidad, decimales, MidpointRounding.AwayFromZero), Math.Min(ingrediente.Cantidad, 0.01m));
     }
+
+    /// <summary>La cantidad como se dice en la barra: "20 ml", "4" o "½".</summary>
+    public static string TextoCorto(decimal cantidad, UnidadMedida unidad)
+    {
+        if (unidad != UnidadMedida.Unidades)
+            return $"{cantidad:0.####} {(unidad == UnidadMedida.Gramos ? "g" : "ml")}";
+
+        var enteras = Math.Truncate(cantidad);
+        var fraccion = (cantidad - enteras) switch
+        {
+            0.25m => "¼",
+            0.33m or 0.3m => "⅓",
+            0.5m => "½",
+            0.67m or 0.7m => "⅔",
+            0.75m => "¾",
+            _ => null
+        };
+        return fraccion is null ? $"{cantidad:0.####}" : enteras == 0 ? fraccion : $"{enteras}{fraccion}";
+    }
 }
