@@ -198,6 +198,15 @@ public class RecetasAnimadasTest
         CatalogoAnimaciones.EnseñaCantidad("ice-capuchino", nombre).Should().Be(enseñaCantidad);
     }
 
+    [TestCase("Doble espresso", "frappe-latte/cafe", true)]
+    [TestCase("Leche", "frappe-latte/leche", true)]
+    [TestCase("Cucharadas de azúcar moreno", "frappe-latte/azucar", false)]
+    public void FrappeLatte_EnseñaLosMlDelCafeYDeLaLeche(string nombre, string dibujo, bool enseñaCantidad)
+    {
+        CatalogoAnimaciones.DibujoIngrediente("frappe-latte", nombre).Should().Be(dibujo);
+        CatalogoAnimaciones.EnseñaCantidad("frappe-latte", nombre).Should().Be(enseñaCantidad);
+    }
+
     [Test]
     public void Catalogo_TodoEstaDibujadoEnJavaScript()
     {

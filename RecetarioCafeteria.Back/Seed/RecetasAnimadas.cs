@@ -8,7 +8,7 @@ namespace RecetarioCafeteria.Back.Seed;
 /// </summary>
 public static class RecetasAnimadas
 {
-    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino()];
+    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte()];
 
     private static Receta IceMatcha() => new()
     {
@@ -242,6 +242,30 @@ public static class RecetasAnimadas
         [
             Preparar(1, "ice-capuchino/batir", "Echa todo y bate 45 segundos", "7 hielos, 3 cucharadas de azúcar, 20 ml de sirope de chocolate, 30 ml de café y 250 ml de leche. Potencia 4."),
             Elaborar(1, "ice-capuchino/servir", "Pinta la copa, llena y decora", "Copa de balón con sirope de chocolate, granizado espeso, cacao y pajita.")
+        ]
+    };
+
+    private static Receta FrappeLatte() => new()
+    {
+        Titulo = "Frappe latte",
+        Categoria = CategoriaReceta.Bebidas,
+        // Por confirmar
+        TiempoMinutos = 3,
+        Raciones = 1,
+        Alergenos = [Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Doble espresso", Cantidad = 30, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Leche", Cantidad = 80, Unidad = UnidadMedida.Mililitros },
+            // Por confirmar: 4 o 5
+            new() { Nombre = "Hielos", Cantidad = 4, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Cucharadas de azúcar moreno", Cantidad = 3, Unidad = UnidadMedida.Unidades }
+        ],
+        Utensilios = ["Blendtec", "Jarra de la Blendtec", "Vaso para mezclar", "Vasito medidor de ml", "Cuchara", "Vaso grande frío", "Pajita"],
+        Pasos =
+        [
+            Preparar(1, "frappe-latte/batir", "Junta todo y bate a potencia 4", "En un vaso, el doble espresso y 80 ml de leche. En la jarra, 4 hielos y 3 cucharadas de azúcar moreno."),
+            Elaborar(1, "frappe-latte/servir", "Sirve en vaso grande frío", "Con pajita y nada más.")
         ]
     };
 
