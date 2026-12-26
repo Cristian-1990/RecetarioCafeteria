@@ -8,7 +8,7 @@ namespace RecetarioCafeteria.Back.Seed;
 /// </summary>
 public static class RecetasAnimadas
 {
-    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco()];
+    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio()];
 
     private static Receta IceMatcha() => new()
     {
@@ -345,6 +345,30 @@ public static class RecetasAnimadas
         [
             Preparar(1, "ice-choco/fundir", "Funde el chocolate en el bol", "30 g rallado y 20 ml de agua caliente. Remueve con el bambú hasta que quede liso."),
             Elaborar(1, "ice-choco/servir", "Monta el vaso y listo", "4 hielos hasta el ras, leche hasta cuatro quintos, el chocolate encima y la pajita.")
+        ]
+    };
+
+    private static Receta ColacaoFrio() => new()
+    {
+        Titulo = "Colacao frío",
+        Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/colacao-frio.webp",
+        // Por confirmar
+        TiempoMinutos = 3,
+        Raciones = 1,
+        // El Colacao original lleva harina de trigo y malta de cebada. Falta mirar la etiqueta del que se use
+        Alergenos = [Alergeno.Gluten, Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Leche", Cantidad = 300, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Cucharadas de Colacao", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Punta de azúcar blanco", Cantidad = 1, Unidad = UnidadMedida.Unidades }
+        ],
+        Utensilios = ["Blendtec", "Jarra de la Blendtec", "Cuchara", "Vaso frío", "Pajita"],
+        Pasos =
+        [
+            Preparar(1, "colacao-frio/batir", "Echa todo y bate a potencia 2", "300 ml de leche, 2 cucharadas de Colacao y una punta de azúcar blanco."),
+            Elaborar(1, "colacao-frio/servir", "Sirve en vaso frío", "Con pajita y nada más.")
         ]
     };
 

@@ -245,6 +245,15 @@ public class RecetasAnimadasTest
         CatalogoAnimaciones.EnseñaCantidad("ice-choco", nombre).Should().Be(enseñaCantidad);
     }
 
+    [TestCase("Leche", "colacao-frio/leche", true)]
+    [TestCase("Cucharadas de Colacao", "colacao-frio/colacao", false)]
+    [TestCase("Punta de azúcar blanco", "colacao-frio/azucar", false)]
+    public void ColacaoFrio_EnseñaLosMl(string nombre, string dibujo, bool enseñaCantidad)
+    {
+        CatalogoAnimaciones.DibujoIngrediente("colacao-frio", nombre).Should().Be(dibujo);
+        CatalogoAnimaciones.EnseñaCantidad("colacao-frio", nombre).Should().Be(enseñaCantidad);
+    }
+
     [Test]
     public void Catalogo_TodoEstaDibujadoEnJavaScript()
     {
