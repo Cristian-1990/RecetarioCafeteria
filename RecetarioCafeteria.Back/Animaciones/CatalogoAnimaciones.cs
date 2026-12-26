@@ -170,8 +170,7 @@ public static class CatalogoAnimaciones
             Pasos:
             [
                 ("batir", "Echar todo en la jarra y batir"),
-                ("copa", "Pintar la copa y llenarla"),
-                ("acabar", "Poner el cacao y la pajita")
+                ("servir", "Pintar la copa, llenarla y decorar")
             ],
             Ingredientes:
             [

@@ -240,8 +240,7 @@ public static class RecetasAnimadas
         Pasos =
         [
             Preparar(1, "ice-capuchino/batir", "Echa todo y bate a potencia 4", "7 hielos, 3 cucharadas de azúcar, 20 ml de sirope y 30 ml de café."),
-            Elaborar(1, "ice-capuchino/copa", "Pinta la copa y llénala", "Sirope de chocolate en una copa de balón. El granizado tiene que quedar espeso."),
-            Elaborar(2, "ice-capuchino/acabar", "Cacao, pajita y listo", "¡A servir!")
+            Elaborar(1, "ice-capuchino/servir", "Pinta la copa, llena y decora", "Copa de balón con sirope de chocolate, granizado espeso, cacao y pajita.")
         ]
     };
 

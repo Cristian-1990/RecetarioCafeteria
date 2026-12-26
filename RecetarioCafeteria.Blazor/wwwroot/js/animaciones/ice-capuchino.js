@@ -43,7 +43,7 @@ const IC={
 };
 const ic=pieza(IC);
 
-/* ================= Los 3 pasos ================= */
+/* ================= Los 2 pasos ================= */
 const HIELO=[[-33,293],[0,295],[33,292],[-34,259],[1,261],[34,258],[-14,227]];
 // Todo dentro de la jarra, sin moverla de la base, y a batir
 function batir(t,s){
@@ -64,30 +64,32 @@ function batir(t,s){
   ${antes>0?fila(0,'hielo','7 hielos',0)+fila(1,'azucar','3 cucharadas',.2)+fila(2,'sirope','20 ml',.39)+fila(3,'cafe','30 ml',.5):''}
   ${luego>0?`<g opacity="${luego}"><rect x="482" y="92" width="196" height="170" rx="20" fill="#1F4FA3" stroke="${K}" stroke-width="9"/>${txt(580,226,'4',140,'middle','#fff')}${txt(580,332,'Potencia 4',50,'middle')}</g>`:''}${sello(580,396,lin(t,.94,.98))}`;
 }
-// Se pinta la copa de balón y se llena
+// Primera mitad de servir: se pinta la copa de balón y se llena
 function copaLlena(t,s){
-  const cx=330,p=lin(t,.05,.4),an=p>0&&p<1,yb=162+p*160,px=cx+Math.sin(p*24)*48,o=tramo(t,.01,.05)*(1-tramo(t,.41,.45));
-  const k=lin(t,.55,.87),niv=k>0?mez(346,LLENA,Math.sqrt(k)*.35+k*.65):null,Y=76-34*tramo(k,.5,1),oj=tramo(t,.45,.49)*(1-tramo(t,.88,.92)),giro=t<.875?22+tramo(t,.48,.55)*12+k*61:99;
+  const cx=310,p=lin(t,.05,.4),an=p>0&&p<1,yb=162+p*160,px=cx+Math.sin(p*24)*48,o=tramo(t,.01,.05)*(1-tramo(t,.41,.45));
+  const k=lin(t,.55,.87),niv=k>0?mez(346,LLENA,Math.sqrt(k)*.35+k*.65):null,Y=76-34*tramo(k,.5,1),oj=tramo(t,.45,.49)*(1-tramo(t,.86,.9)),giro=t<.875?22+tramo(t,.48,.55)*12+k*61:99;
+  const letra=tramo(t,.5,.56)*(1-tramo(t,.93,1));
   // Jarra inclinada con la boca siempre encima de la copa
   const r=giro*Math.PI/180,lx=-62*.82,ly=-88*.82,X=cx-lx*Math.cos(r)-ly*Math.sin(r)+4,boca=Y-lx*Math.sin(r)+ly*Math.cos(r),dentro=k<1?masa(X,130,Math.max(Y-34,boca-8),Y+140,0):'';
   const jarra=rec(JARRA,X,Y,giro,.82,null,'',dentro,'j4');
-  return `${an?`<path d="M${px} 116 Q${px} ${mez(130,yb,.5)} ${cx+Math.sin(p*24)*(ancho(yb)-8)} ${yb}" fill="none" stroke="${CHOCO}" stroke-width="8" stroke-linecap="round"/>`:''}${copa(cx,{ch:p,nivel:niv})}${k>.02&&k<1?pegotes(cx,boca+4,Math.max(boca+20,Math.min(330,niv-6)),s):''}${cima(cx,tramo(t,.84,.91))}
-  ${o>0?`<g opacity="${o}" transform="translate(${px+47} 83) rotate(-125) scale(.95)">${BOTE_CHOCOLATE}</g>`:''}${oj>0?`<g opacity="${oj}">${jarra}${marcas(X,Y,.82,giro)}</g>`:''}${txt(604,216,'Granizado',50,'middle',K,tramo(t,.5,.56))}${txt(604,274,'espeso',50,'middle',K,tramo(t,.5,.56))}${sello(604,350,lin(t,.92,.97))}`;
+  return `${an?`<path d="M${px} 116 Q${px} ${mez(130,yb,.5)} ${cx+Math.sin(p*24)*(ancho(yb)-8)} ${yb}" fill="none" stroke="${CHOCO}" stroke-width="8" stroke-linecap="round"/>`:''}${copa(cx,{ch:p,nivel:niv})}${k>.02&&k<1?pegotes(cx,boca+4,Math.max(boca+20,Math.min(330,niv-6)),s):''}${cima(cx,tramo(t,.84,.9))}
+  ${o>0?`<g opacity="${o}" transform="translate(${px+47} 83) rotate(-125) scale(.95)">${BOTE_CHOCOLATE}</g>`:''}${oj>0?`<g opacity="${oj}">${jarra}${marcas(X,Y,.82,giro)}</g>`:''}${txt(604,216,'Granizado',50,'middle',K,letra)}${txt(604,274,'espeso',50,'middle',K,letra)}`;
 }
-// Cacao por encima y pajita
+// Segunda mitad de servir: cacao por encima y pajita
 function acabar(t,s){
-  const cx=310,c=lin(t,.1,.42),cae=c>0&&c<1,o=tramo(t,.02,.08)*(1-tramo(t,.44,.5)),mu=cae?Math.sin(s*16)*9:0,b=tramo(t,.52,.76),dy=mez(-420,0,b),P=`M${cx+52} ${10+dy} L${cx-10} ${322+dy}`;
+  const cx=310,c=lin(t,.1,.42),cae=c>0&&c<1,o=tramo(t,.02,.08)*(1-tramo(t,.44,.5)),mu=cae?Math.sin(s*16)*9:0,b=tramo(t,.52,.76),dy=mez(-420,0,b),pa=tramo(t,0,.08)*mez(.3,1,tramo(t,.5,.56)),P=`M${cx+52} ${10+dy} L${cx-10} ${322+dy}`;
   const linea=(w,col,op=1)=>`<path d="${P}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${op}"/>`;
   return `${copa(cx,{nivel:LLENA,extra:b>0?linea(18,K,.2):''})}${cima(cx,1)}${cacao(cx,c)}${b>0?`<clipPath id="fc"><rect y="-500" width="800" height="612"/></clipPath><g clip-path="url(#fc)">${linea(18,K)}${linea(4,'#777')}</g>`:''}
   ${cae?rep(26,p=>{const q=(s*1.4+p*.137)%1;return `<circle cx="${cx+mu*.6+((p*37)%110)-55}" cy="${mez(72,112,q)}" r="${2.4+p%3}" fill="${CACAO}"/>`}):''}${o>0?`<g opacity="${o}" transform="translate(${cx+46+mu} 46) rotate(-110) scale(.85)">${BOTE_CACAO}</g>`:''}
-  ${ic('cacao',540,150,1,0,mez(.3,1,tramo(t,.02,.08)))}${txt(596,164,'Cacao',42,'start',K,mez(.3,1,tramo(t,.02,.08)))}${ic('pajita',540,284,1,0,mez(.3,1,tramo(t,.5,.56)))}${txt(596,298,'Pajita',42,'start',K,mez(.3,1,tramo(t,.5,.56)))}${sello(610,388,lin(t,.8,.88))}`;
+  ${ic('cacao',540,150,1,0,tramo(t,0,.08))}${txt(596,164,'Cacao',42,'start',K,tramo(t,0,.08))}${ic('pajita',540,284,1,0,pa)}${txt(596,298,'Pajita',42,'start',K,pa)}${sello(610,388,lin(t,.8,.88))}`;
 }
+
+const servir=(t,s)=>t<.6?copaLlena(t/.6,s):acabar((t-.6)/.4,s);
 
 /* ================= Lo que usa la app ================= */
 export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
 export const pasos={
  batir:{f:batir,seg:12,quieto:.605,a:'En la jarra de la Blendtec caen 7 hielos, 3 cucharadas de azúcar, 20 mililitros de sirope y 30 mililitros de café. Baja la cúpula y bate a potencia 4 hasta que queda un granizado.'},
- copa:{f:copaLlena,seg:8,quieto:.74,a:'Se pinta una copa de balón con sirope y se llena con un granizado espeso, que hace un montoncito por encima.'},
- acabar:{f:acabar,seg:6,quieto:.96,a:'Cae cacao por encima y entra una pajita.'}
+ servir:{f:servir,seg:11,quieto:.97,a:'Se pinta una copa de balón con sirope y se llena con un granizado espeso, que hace un montoncito por encima. Después cae el cacao y entra una pajita.'}
 };
