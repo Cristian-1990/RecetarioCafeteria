@@ -45,6 +45,7 @@ public static class RecetasAnimadas
     private static Receta TostadaDeAguacate() => new()
     {
         Titulo = "Tostada de aguacate",
+        FotoUrl = "/images/tostada-aguacate.webp",
         Categoria = CategoriaReceta.Salados,
         TiempoMinutos = 10,
         Raciones = 1,
@@ -80,7 +81,7 @@ public static class RecetasAnimadas
         Categoria = CategoriaReceta.Reposteria,
         TiempoMinutos = 210,
         Raciones = 12,
-        FotoUrl = "/images/carrotcake.png",
+        FotoUrl = "/images/carrot-cake.webp",
         // Sulfitos por precaución: falta mirar la etiqueta de las pasas
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos, Alergeno.FrutosDeCascara, Alergeno.Sulfitos],
         Ingredientes =
@@ -138,7 +139,7 @@ public static class RecetasAnimadas
         Raciones = 18,
         // Los textos de los pasos no llevan cantidades: no cambiarían con las raciones
         RacionesModificables = true,
-        FotoUrl = "/images/lemon.png",
+        FotoUrl = "/images/lemon-pie.webp",
         // Falta mirar la etiqueta de las tartaletas, por si llevan algo más
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
         Ingredientes =
