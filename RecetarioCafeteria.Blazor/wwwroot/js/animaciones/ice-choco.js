@@ -1,10 +1,10 @@
-import { lin, tramo, mez, color, rep, st, pieza, txt, vapor, HIELOS, BRIK_LECHE, CHOCO, PAJITA } from './comun.js';
+import { lin, tramo, mez, color, rep, st, pieza, txt, vapor, HIELOS, BRIK_LECHE, PAJITA } from './comun.js';
 import { VASO_ALTO, montar } from './vaso-hielo.js';
 import { GOTA_CALIENTE, BOL, BATIDOR, bascula, cuenco, hervidor, lupa, verterBol } from './bol.js';
 
 // Igual que el ice matcha, con chocolate rallado y fundido en lugar del matcha
-const FUNDIDO=[90,46,24], AGUA=[143,205,226], TONO={arriba:FUNDIDO,medio:[128,80,52],espuma:[156,104,70]};
-const CLARO='#8A5233';
+// Más oscuro que el café, para distinguir el ice choco del ice latte a simple vista
+const CHOCO='#351A10', CLARO='#6B3E2A', FUNDIDO=[44,20,12], AGUA=[143,205,226], TONO={arriba:FUNDIDO,medio:[88,52,36],espuma:[112,70,50]};
 // Una viruta de chocolate rallado
 const viruta=(x,y,r,e=1,col=CHOCO)=>`<path transform="translate(${x} ${y}) rotate(${r}) scale(${e})" d="M-11 4 Q-6 -8 4 -5 Q11 -2 9 5" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round"/>`;
 // Montón de virutas: ancho w, alto h, apoyado en y

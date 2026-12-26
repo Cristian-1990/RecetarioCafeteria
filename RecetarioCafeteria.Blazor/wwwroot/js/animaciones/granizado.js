@@ -2,7 +2,7 @@
 import { lin, tramo, mez, rep, K, st, rec, cubo, ACERO } from './comun.js';
 import { JARRA, marcas } from './blendtec.js';
 
-export const CAFE=[84,48,26], CAPU=[214,176,134], BORDE='#A87C50';
+export const CAFE=[152,98,54], CAPU=[222,187,147], BORDE='#A87C50';
 
 // Trocitos de hielo picado repartidos por una zona; el recipiente recorta lo que sobra
 export const hieloPicado=(x0,x1,y0,y1,n,o=1)=>y1<=y0||o<=0?'':`<g opacity="${o}">${rep(n,i=>{const x=x0+((i*.618)%1)*(x1-x0),y=y1-((i*.367)%1)*220,e=5+i%4*1.6;return y<y0?'':`<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${i*47%90})" d="M${-e} ${-e*.7} L${e*.6} ${-e} L${e} ${e*.6} L${-e*.5} ${e}Z" fill="${i%3?'#FFF8EC':'#C99B68'}" stroke="${BORDE}" stroke-width="1.4" stroke-linejoin="round"/>`})}</g>`;

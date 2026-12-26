@@ -3,7 +3,7 @@ import { CAFE, TAZA_CAFE } from './granizado.js';
 import { LINEA, vaso, VASO_ALTO, caen, leche, pajita, lista } from './vaso-hielo.js';
 
 // Igual que el ice matcha, con un doble espresso en lugar del matcha
-const TONO={arriba:CAFE,medio:[142,92,56],espuma:[201,154,104]};
+const TONO={arriba:CAFE,medio:[188,142,98],espuma:[228,194,150]};
 const IC={
  hielo:HIELOS,
  leche:BRIK_LECHE,
