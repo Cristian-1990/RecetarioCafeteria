@@ -104,8 +104,8 @@ public static class RecetasAnimadas
             Preparar(1, "tostada-pesto-rosso/abrir", "Abre 3 tarrinas de aguacate", "Ya viene hecho. Son 30 g cada una, 90 g en total."),
             Preparar(2, "tostada-pesto-rosso/tostar", "Tuesta las dos rebanadas", "Pan de masa madre, hasta que esté dorado y crujiente."),
             Elaborar(1, "tostada-pesto-rosso/untar", "Unta la crema de aguacate", "Tarrina y media en cada tostada, casi hasta el borde."),
-            Elaborar(2, "tostada-pesto-rosso/pesto", "Pon el pesto en zigzag", "Con el biberón, de lado a lado. Alérgenos por confirmar en la etiqueta."),
-            Elaborar(3, "tostada-pesto-rosso/espolvorear", "Tajín y sésamo negro", "Espolvorea primero el tajín y después el sésamo."),
+            Elaborar(2, "tostada-pesto-rosso/pesto", "Pon el pesto en zigzag", "30 g entre las dos, con el biberón. Alérgenos por confirmar en la etiqueta."),
+            Elaborar(3, "tostada-pesto-rosso/espolvorear", "Tajín y sésamo negro", "Primero 2 g de tajín entre las dos y después el sésamo."),
             Elaborar(4, "tostada-pesto-rosso/emplatar", "Pásalas al plato negro", "Al lado, un tarro pequeño de sal del Himalaya y un trozo de lima."),
             Elaborar(5, "tostada-pesto-rosso/servir", "Sírvelas en la bandeja", "Bandeja, servilleta y tenedor.")
         ]
