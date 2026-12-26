@@ -62,7 +62,7 @@ function rallar(t,s){
 
 function tamizar(t,s){
   const cx=270,k=lin(t,.05,.5),va=tramo(t,.52,.59),g=tramo(t,.57,.66),m=tramo(t,.66,.92),mueve=k>0&&k<1?Math.sin(s*15)*13:0,NIV=304;
-  const cosas=[['harina','300 g',0],['levadura','10 g',.45],['canela','13 g',.62],['sal','3 g',.78]];
+  const cosas=[['harina','300 g',0],['levadura','15 g',.45],['canela','13 g',.62],['sal','3 g',.78]];
   const tono=color([255,250,240],[222,178,136],tramo(k,.55,.8)), alto=mez(62,0,k);
   const sub=(1-m)*(20*k),pun=(1-m)*(14+k*40);
   return `${enBol(cx,s,g,0)}${apagada(cx,g)}${bolGrande(cx,NIV,color([249,222,130],[240,205,150],m),k>0&&m<1?`<path d="M${cx-200} ${NIV+6} Q${cx-90} ${NIV-sub} ${cx} ${NIV-pun} Q${cx+90} ${NIV-sub} ${cx+200} ${NIV+6}Z" fill="${color([255,250,240],[238,212,184],tramo(k,.55,1))}" stroke="#cbb89f" stroke-width="3"/>`+(m>0?AZ.slice(0,30).map((a,i)=>`<ellipse cx="${cx+a.x*230+Math.sin(s*2+i)*10}" cy="${NIV+12+a.y*100*Math.min(1,m*2)}" rx="15" ry="6" fill="#F6E3CC" opacity="${1-m}"/>`).join(''):''):'','b2')}
