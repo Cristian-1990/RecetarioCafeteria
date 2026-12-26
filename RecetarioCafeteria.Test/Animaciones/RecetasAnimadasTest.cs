@@ -290,6 +290,18 @@ public class RecetasAnimadasTest
         CatalogoAnimaciones.EnseñaCantidad("shakerato", nombre).Should().Be(enseñaCantidad);
     }
 
+    [TestCase("cheesecake", "Galletas digestive", "galletas", false)]
+    [TestCase("cheesecake", "Mantequilla (por confirmar)", "mantequilla", false)]
+    [TestCase("cheesecake", "Queso crema", "queso", false)]
+    [TestCase("cheesecake", "Vainilla líquida", "vainilla", false)]
+    [TestCase("cheesecake", "Leche condensada", "condensada", false)]
+    [TestCase("cheesecake", "Huevos", "huevos", false)]
+    public void Tartas_CadaIngredienteTieneSuDibujo(string receta, string nombre, string dibujo, bool aparte)
+    {
+        CatalogoAnimaciones.DibujoIngrediente(receta, nombre).Should().Be($"{receta}/{dibujo}");
+        CatalogoAnimaciones.VaAparte(receta, nombre).Should().Be(aparte);
+    }
+
     [Test]
     public void Catalogo_TodoEstaDibujadoEnJavaScript()
     {

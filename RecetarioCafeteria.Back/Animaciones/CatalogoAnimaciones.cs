@@ -132,6 +132,27 @@ public static class CatalogoAnimaciones
                 new("rallador", "rallador"), new("exprimidor", "exprimidor"), new("bascula", "bascula"),
                 new("bol", "bol"), new("batidora", "batidora"), new("jarra", "jarra"), new("manga", "manga")
             ]),
+        new("cheesecake", "Cheesecake",
+            Pasos:
+            [
+                ("encender", "Encender el horno"),
+                ("triturar", "Triturar las galletas"),
+                ("base", "Hacer la base en el molde"),
+                ("congelar", "Congelar la base"),
+                ("crema", "Mezclar la crema"),
+                ("huevos", "Añadir los huevos"),
+                ("hornear", "Llenar el molde y hornear")
+            ],
+            Ingredientes:
+            [
+                new("galletas", "galleta"), new("mantequilla", "mantequilla"), new("queso", "queso"),
+                new("vainilla", "vainilla"), new("condensada", "leche"), new("huevos", "huevo")
+            ],
+            Utensilios:
+            [
+                new("batidora", "blendtec"), new("molde", "molde"), new("papel", "papel"), new("bol", "bol"),
+                new("varillas", "varilla"), new("espatula", "espatula"), new("bascula", "bascula"), new("guante", "guante")
+            ]),
         new("milkshake", "Milkshake",
             Pasos:
             [

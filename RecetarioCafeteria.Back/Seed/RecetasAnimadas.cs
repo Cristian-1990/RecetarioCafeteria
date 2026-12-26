@@ -8,7 +8,7 @@ namespace RecetarioCafeteria.Back.Seed;
 /// </summary>
 public static class RecetasAnimadas
 {
-    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato()];
+    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake()];
 
     private static Receta IceMatcha() => new()
     {
@@ -469,6 +469,39 @@ public static class RecetasAnimadas
             Preparar(1, "shakerato/batir", "Echa todo y bate", "4 hielos, una cucharada y media de azúcar blanco y el doble espresso. Hasta que quede granizado."),
             Elaborar(1, "shakerato/servir", "Llena el vaso y decora", "Granizado de café oscuro en vaso de whisky muy frío, con cacao y pajita.")
         ]
+    };
+
+    private static Receta Cheesecake() => new()
+    {
+        Titulo = "Cheesecake",
+        Categoria = CategoriaReceta.Reposteria,
+        FotoUrl = "/images/cheesecake.webp",
+        // Por confirmar: es la suma aproximada de los pasos
+        TiempoMinutos = 80,
+        Raciones = 12,
+        // Falta mirar la etiqueta de las galletas, por si llevan algo más
+        Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Galletas digestive", Cantidad = 200, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Mantequilla (por confirmar)", Cantidad = 100, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Queso crema", Cantidad = 600, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Vainilla líquida", Cantidad = 30, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Leche condensada", Cantidad = 100, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Huevos", Cantidad = 3, Unidad = UnidadMedida.Unidades }
+        ],
+        Utensilios = ["Blendtec", "Molde redondo", "Papel de horno", "Bol grande", "Varillas de mano", "Espátula", "Báscula digital", "Guantes de horno"],
+        Pasos =
+        [
+            Preparar(1, "cheesecake/encender", "Enciende el horno a 180 °C", "Saca el queso y los huevos de la nevera: todo tiene que estar a temperatura ambiente."),
+            Preparar(2, "cheesecake/triturar", "Tritura las galletas", "Los 200 g, hasta que parezcan polvo."),
+            Preparar(3, "cheesecake/base", "Haz la base en el molde", "Papel de horno en el fondo. Mezcla la galleta y la mantequilla hasta que sea una pasta y dale forma: la pared no llega a la mitad y la esquina va en ángulo de 90°, sin montañas. Mantequilla por confirmar."),
+            Preparar(4, "cheesecake/congelar", "Mete el molde en el congelador", "Mientras haces la crema."),
+            Elaborar(1, "cheesecake/crema", "Mezcla la crema a mano", "Queso crema, vainilla y leche condensada, con las varillas. Debe quedar un poco espesa."),
+            Elaborar(2, "cheesecake/huevos", "Añade los 3 huevos y bate", "Hasta que estén bien integrados."),
+            Elaborar(3, "cheesecake/hornear", "Al molde y al horno 40 minutos", "A 180 °C.")
+        ],
+        NotaFinal = "Salen 12 raciones (por confirmar)."
     };
 
     private static Paso Preparar(int orden, string animacion, string titulo, string apoyo) =>
