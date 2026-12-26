@@ -22,3 +22,12 @@ export function rec(d,cx,cy,ang,e,nivel,col,dentro,id){
   <g clip-path="url(#${id})">${nivel==null?'':`<rect x="${cx-260}" y="${nivel}" width="520" height="500" fill="${col}" opacity=".93"/><rect x="${cx-260}" y="${nivel}" width="520" height="7" fill="#fff" opacity=".5"/>`}${dentro||''}</g>
   <path transform="${T}" d="${d}" fill="none" stroke="${K}" stroke-width="${8/e}" stroke-linejoin="round"/>`;
 }
+// Vaso XL de 400 ml: con el centro en y=294, borde en 142 y fondo en 446
+export const VASO_XL='M-74 -152 H74 L58 152 H-58Z';
+// Verter de un recipiente a otro: el pico cae siempre sobre la x del chorro. Devuelve si sale
+// líquido, el dibujo y dónde está el centro del recipiente
+export function verter(d,pico,e,xc,Y,ang,col,colChorro,hasta,medio,id,grosor){
+  const r=ang*Math.PI/180,lx=pico[0]*e,ly=pico[1]*e,dx=lx*Math.cos(r)+ly*Math.sin(r),dy=-lx*Math.sin(r)+ly*Math.cos(r);
+  const X=xc-dx+4,py=Y+dy,ini=Y-medio,sale=py>ini&&ang<98,niv=ang>=98?null:Math.max(ini,py);
+  return [sale,(sale?`<path d="M${xc+4} ${py} Q${xc-3} ${py+8} ${xc-3} ${py+28} V${hasta}" fill="none" stroke="${colChorro}" stroke-width="${grosor}" stroke-linecap="round"/>`:'')+rec(d,X,Y,ang,e,niv,col,'',id),X];
+}

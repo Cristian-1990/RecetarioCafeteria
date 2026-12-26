@@ -1,4 +1,4 @@
-import { lin, tramo, mez, color, rep, K, st, pieza, txt, vapor, sello, rec } from './comun.js';
+import { lin, tramo, mez, color, rep, K, st, pieza, txt, vapor, sello, rec, VASO_XL, verter } from './comun.js';
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
 const cubo=(x,y,r=0,e=1,o=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})" opacity="${o}"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#D3ECF5" fill-opacity=".9" ${st}/><path d="M-14 -4 V-14 H-3 M15 6 V14 H8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
@@ -18,7 +18,6 @@ const ic=pieza(IC);
 
 /* ================= Piezas del ice matcha ================= */
 const VERDE=[124,160,54], ESPUMA=[176,203,98];
-const VASO='M-74 -152 H74 L58 152 H-58Z';                       // vaso XL: borde en 142, fondo en 446
 const CUENCO='M-150 -62 H150 C150 24 100 62 58 62 H-58 C-100 62 -150 24 -150 -62Z';
 const LINEA=203;                                                // cuatro quintos del vaso
 // Vaso con cuatro hielos: suben flotando cuando hay leche. mat = capa de matcha (0 a 1)
@@ -30,16 +29,10 @@ function vaso(cx,s,{hielos=4,nivel=null,mat=0,extra=''}={}){
   const d=mez(0,150,mat);
   const capa=mat>0?`<defs><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color(VERDE,VERDE,0)}"/><stop offset=".45" stop-color="rgb(140,172,74)"/><stop offset="1" stop-color="rgb(140,172,74)" stop-opacity="0"/></linearGradient></defs><rect x="${cx-90}" y="${nivel}" width="180" height="${d}" fill="url(#gm)"/><rect x="${cx-90}" y="${nivel}" width="180" height="${mat*11}" fill="${color(ESPUMA,ESPUMA,0)}"/>
    ${[-44,-14,20,48].map((x,i)=>`<path d="M${cx+x} ${nivel+d*.35} q${Math.sin(s+i)*16} ${d*.3} ${Math.sin(s*.8+i*2)*12} ${d*(.45+i%2*.25)}" fill="none" stroke="rgb(140,172,74)" stroke-width="${13-i%2*4}" stroke-linecap="round" opacity=".55"/>`).join('')}`:'';
-  return rec(VASO,cx,294,0,1,nivel,'#FFFDF7',capa+h+extra,'v1')+`<path d="M${cx-58} 172 L${cx-48} 400" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".55"/>`;
+  return rec(VASO_XL,cx,294,0,1,nivel,'#FFFDF7',capa+h+extra,'v1')+`<path d="M${cx-58} 172 L${cx-48} 400" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".55"/>`;
 }
 const cuenco=(cx,nivel,col,dentro)=>`<path d="M${cx-52} 440 H${cx+52} V450 H${cx-52}Z" fill="${K}"/>`+rec(CUENCO,cx,378,0,1,nivel,col,dentro,'c1');
 const colador=(x,y,alto,o)=>o<=0?'':`<g opacity="${o}" transform="translate(${x} ${y})"><path d="M-92 0 Q-84 66 0 66 Q84 66 92 0Z" fill="#fff" fill-opacity=".75"/>${alto>1?`<path d="M${-50-alto*.5} ${58-alto*.6} Q0 ${20-alto} ${50+alto*.5} ${58-alto*.6} Q36 65 0 65 Q-36 65 ${-50-alto*.5} ${58-alto*.6}Z" fill="#7FA63C" stroke="#55752A" stroke-width="3"/>`:''}<path d="M-92 0 Q-84 66 0 66 Q84 66 92 0 M-54 0 Q-48 44 -28 62 M0 0 V66 M54 0 Q48 44 28 62 M-86 22 H86 M-70 43 H70" fill="none" stroke="#8a8078" stroke-width="3.5"/><path d="M-104 0 H104" stroke="${K}" stroke-width="12" stroke-linecap="round"/><path d="M104 0 H184" stroke="#E0BC4F" stroke-width="18" stroke-linecap="round"/></g>`;
-// Verter de un recipiente a otro: el pico cae siempre sobre la x del chorro
-function verter(d,pico,e,xc,Y,ang,col,colChorro,hasta,medio,id,grosor){
-  const r=ang*Math.PI/180,lx=pico[0]*e,ly=pico[1]*e,dx=lx*Math.cos(r)+ly*Math.sin(r),dy=-lx*Math.sin(r)+ly*Math.cos(r);
-  const X=xc-dx+4,py=Y+dy,ini=Y-medio,sale=py>ini&&ang<98,niv=ang>=98?null:Math.max(ini,py);
-  return [sale,(sale?`<path d="M${xc+4} ${py} Q${xc-3} ${py+8} ${xc-3} ${py+28} V${hasta}" fill="none" stroke="${colChorro}" stroke-width="${grosor}" stroke-linecap="round"/>`:'')+rec(d,X,Y,ang,e,niv,col,'',id)];
-}
 
 /* ================= Los 7 pasos ================= */
 function hielo(t,s){
