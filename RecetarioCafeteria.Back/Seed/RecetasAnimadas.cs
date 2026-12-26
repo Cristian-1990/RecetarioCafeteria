@@ -495,9 +495,9 @@ public static class RecetasAnimadas
         [
             Preparar(1, "cheesecake/encender", "Enciende el horno a 180 °C", "Saca el queso y los huevos de la nevera: todo tiene que estar a temperatura ambiente."),
             Preparar(2, "cheesecake/triturar", "Tritura las galletas", "Los 200 g, hasta que parezcan polvo."),
-            Preparar(3, "cheesecake/base", "Haz la base en el molde", "Papel de horno en el fondo. Mezcla la galleta y la mantequilla hasta que sea una pasta y dale forma: la pared no llega a la mitad y la esquina va en ángulo de 90°, sin montañas. Mantequilla por confirmar."),
+            Preparar(3, "cheesecake/base", "Haz la base en el molde", "Papel en el fondo. Galleta y mantequilla hasta que sea una pasta. La pared no llega a la mitad y la esquina va a 90°, sin montañas."),
             Preparar(4, "cheesecake/congelar", "Mete el molde en el congelador", "Mientras haces la crema."),
-            Elaborar(1, "cheesecake/crema", "Mezcla la crema a mano", "Queso crema, vainilla y leche condensada, con las varillas. Debe quedar un poco espesa."),
+            Elaborar(1, "cheesecake/crema", "Mezcla la crema a mano", "600 g de queso crema, 30 ml de vainilla y 100 g de leche condensada. Debe quedar un poco espesa."),
             Elaborar(2, "cheesecake/huevos", "Añade los 3 huevos y bate", "Hasta que estén bien integrados."),
             Elaborar(3, "cheesecake/hornear", "Al molde y al horno 40 minutos", "A 180 °C.")
         ],
@@ -537,14 +537,14 @@ public static class RecetasAnimadas
             Preparar(1, "negro-borracho/engrasar", "Enciende el horno y prepara el molde", "Horno a 180 °C. Unta el molde con mantequilla y espolvorea harina."),
             Elaborar(1, "negro-borracho/huevos", "Bate los huevos y el azúcar", "3 huevos y 220 g de azúcar, hasta que doblen su volumen."),
             Elaborar(2, "negro-borracho/aceite", "Añade el aceite y el yogur", "180 ml de aceite y un yogur natural. Sigue batiendo."),
-            Elaborar(3, "negro-borracho/harina", "Añade la harina y lo demás", "Primero remueve con la batidora apagada, para no levantar polvo. Cuando se integre, enciéndela. Cómo va el chocolate, por confirmar."),
+            Elaborar(3, "negro-borracho/harina", "Añade la harina y lo demás", "130 g de harina, 15 g de levadura, 80 g de chocolate y sal. Remueve con la batidora apagada; cuando se integre, enciéndela."),
             Elaborar(4, "negro-borracho/hornear", "Al molde y al horno 38 minutos", "A 180 °C."),
             Elaborar(5, "negro-borracho/almibar", "Haz el almíbar en el microondas", "50 ml de brandy (por confirmar), 50 ml de agua y 50 g de azúcar. Caliéntalo para que se evapore."),
             Elaborar(6, "negro-borracho/mojar", "Ábrelo por la mitad y mójalo", "Unta el almíbar por las dos caras de dentro."),
             Elaborar(7, "negro-borracho/dulce", "Calienta el dulce de leche", "30 segundos, remueve y otros 30, hasta que se pueda extender. Siempre tapado: quema mucho."),
-            Elaborar(8, "negro-borracho/montar", "Rellena, tapa y decora", "200 g de dulce de leche dentro y azúcar glas por encima.")
+            Elaborar(8, "negro-borracho/montar", "Rellena, tapa y decora", "Dulce de leche dentro y azúcar glas por encima.")
         ],
-        NotaFinal = "Lleva alcohol (brandy): avisa al cliente. Salen 12 raciones (por confirmar)."
+        NotaFinal = "Lleva alcohol: avisa al cliente."
     };
 
     private static Receta CookieBizcocho() => new()
@@ -576,8 +576,8 @@ public static class RecetasAnimadas
             Preparar(1, "cookie-bizcocho/engrasar", "Enciende el horno y prepara el molde", "Horno a 180 °C. Unta el molde rectangular con mantequilla y espolvorea harina."),
             Preparar(2, "cookie-bizcocho/cortar", "Corta el chocolate", "La tableta de 300 g, en cuadraditos."),
             Elaborar(1, "cookie-bizcocho/huevos", "Bate los huevos y el azúcar", "4 huevos y 220 g de azúcar, hasta que doblen su volumen."),
-            Elaborar(2, "cookie-bizcocho/aceite", "Añade el aceite, la vainilla y el yogur", "El aceite va mezclado con la vainilla. Bate y añade el yogur. Cantidad de aceite por confirmar."),
-            Elaborar(3, "cookie-bizcocho/harina", "Añade la harina, la levadura y la sal", "Mezcla primero a mano, con la batidora apagada, y después enciéndela. Levadura por confirmar."),
+            Elaborar(2, "cookie-bizcocho/aceite", "Añade el aceite, la vainilla y el yogur", "El aceite, con 15 ml de vainilla. Bate y añade el yogur. Cantidad de aceite por confirmar."),
+            Elaborar(3, "cookie-bizcocho/harina", "Añade la harina, la levadura y la sal", "230 g de harina y 25 g de levadura (por confirmar). Mezcla con la batidora apagada y después enciéndela."),
             Elaborar(4, "cookie-bizcocho/chocolate", "Mezcla el chocolate", "Los cuadraditos, repartidos por toda la masa."),
             Elaborar(5, "cookie-bizcocho/hornear", "Al molde y al horno 48 minutos", "A 180 °C.")
         ],
