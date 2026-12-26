@@ -188,8 +188,7 @@ public class RecetasAnimadasTest
     public void Smoothie_DistingueLaBlendtecDeSuJarra(string nombre, string dibujo) =>
         CatalogoAnimaciones.DibujoUtensilio("smoothie", nombre).Should().Be(dibujo);
 
-    [TestCase("Sirope", "ice-capuchino/sirope", true)]
-    [TestCase("Sirope de chocolate", "ice-capuchino/chocolate", false)]
+    [TestCase("Sirope de chocolate", "ice-capuchino/chocolate", true)]
     [TestCase("Café", "ice-capuchino/cafe", true)]
     [TestCase("Leche", "ice-capuchino/leche", true)]
     [TestCase("Cacao en polvo", "ice-capuchino/cacao", false)]

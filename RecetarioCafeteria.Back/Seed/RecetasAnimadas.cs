@@ -225,23 +225,22 @@ public static class RecetasAnimadas
         // Por confirmar
         TiempoMinutos = 3,
         Raciones = 1,
-        // Falta mirar las etiquetas de los siropes y del cacao, por si llevan algo más
+        // Falta mirar las etiquetas del sirope y del cacao, por si llevan algo más
         Alergenos = [Alergeno.Lacteos],
-        // Las cantidades de sirope de chocolate y cacao son aproximadas: van a ojo y no se enseñan
+        // Los 20 ml de sirope son los de la jarra: el de pintar la copa y el cacao van a ojo
         Ingredientes =
         [
             new() { Nombre = "Hielos", Cantidad = 7, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Cucharadas de azúcar blanco", Cantidad = 3, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Sirope", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Sirope de chocolate", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Café", Cantidad = 30, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Leche", Cantidad = 250, Unidad = UnidadMedida.Mililitros },
-            new() { Nombre = "Sirope de chocolate", Cantidad = 15, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Cacao en polvo", Cantidad = 1, Unidad = UnidadMedida.Gramos }
         ],
         Utensilios = ["Blendtec", "Jarra de la Blendtec", "Vasito medidor de ml", "Cuchara", "Copa de balón", "Pajita"],
         Pasos =
         [
-            Preparar(1, "ice-capuchino/batir", "Echa todo y bate a potencia 4", "7 hielos, 3 cucharadas de azúcar, 20 ml de sirope, 30 ml de café y 250 ml de leche."),
+            Preparar(1, "ice-capuchino/batir", "Echa todo y bate 45 segundos", "7 hielos, 3 cucharadas de azúcar, 20 ml de sirope de chocolate, 30 ml de café y 250 ml de leche. Potencia 4."),
             Elaborar(1, "ice-capuchino/servir", "Pinta la copa, llena y decora", "Copa de balón con sirope de chocolate, granizado espeso, cacao y pajita.")
         ]
     };
