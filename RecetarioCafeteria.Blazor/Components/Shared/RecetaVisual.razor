@@ -66,22 +66,21 @@
         </div>
     }
 
-    @if (_esUltimo)
-    {
-        <div class="repetir">
-            <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Large"
-                       StartIcon="@Icons.Material.Filled.Replay" OnClick="RepetirAsync">
-                Hacer de nuevo
-            </MudButton>
-        </div>
-    }
-
     <div class="navegacion">
         <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Large"
                    Disabled="@(Vista == VistaReceta.Ingredientes)" OnClick="AnteriorAsync">
             Anterior
         </MudButton>
-        <span class="cuenta">@(Vista == VistaReceta.Pasos ? $"Paso {Indice + 1} de {Pasos.Count}" : "Antes de empezar")</span>
+        @if (_esUltimo)
+        {
+            <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Large" OnClick="RepetirAsync">
+                Hacer de nuevo
+            </MudButton>
+        }
+        else
+        {
+            <span class="cuenta">@(Vista == VistaReceta.Pasos ? $"Paso {Indice + 1} de {Pasos.Count}" : "Antes de empezar")</span>
+        }
         <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Large" OnClick="SiguienteAsync">
             @(_esUltimo ? "Hecho" : _empieza ? "Empezar" : "Siguiente")
         </MudButton>
