@@ -8,7 +8,7 @@ namespace RecetarioCafeteria.Back.Seed;
 /// </summary>
 public static class RecetasAnimadas
 {
-    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic()];
+    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato()];
 
     private static Receta IceMatcha() => new()
     {
@@ -443,6 +443,31 @@ public static class RecetasAnimadas
         [
             Preparar(1, "espresso-tonic/llenar", "Hielos, tónica y naranja", "4 hielos hasta el ras, una tónica hasta cuatro quintos y una rodaja de naranja."),
             Elaborar(1, "espresso-tonic/servir", "Doble espresso, pajita y listo", "Viértelo despacio, para que se vaya fundiendo con la tónica.")
+        ]
+    };
+
+    private static Receta Shakerato() => new()
+    {
+        Titulo = "Shakerato",
+        Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/shakerato.webp",
+        // Por confirmar
+        TiempoMinutos = 3,
+        Raciones = 1,
+        // Sin alérgenos a la vista. Falta mirar la etiqueta del cacao: sale como "Sin especificar"
+        Alergenos = [],
+        Ingredientes =
+        [
+            new() { Nombre = "Hielos", Cantidad = 4, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Cucharadas de azúcar blanco", Cantidad = 1.5m, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Doble espresso", Cantidad = 30, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Cacao en polvo", Cantidad = 1, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios = ["Blendtec", "Jarra de la Blendtec", "Vasito medidor de ml", "Cuchara", "Vaso de whisky muy frío", "Pajita"],
+        Pasos =
+        [
+            Preparar(1, "shakerato/batir", "Echa todo y bate", "4 hielos, una cucharada y media de azúcar blanco y el doble espresso. Hasta que quede granizado."),
+            Elaborar(1, "shakerato/servir", "Llena el vaso y decora", "Granizado de café oscuro en vaso de whisky muy frío, con cacao y pajita.")
         ]
     };
 

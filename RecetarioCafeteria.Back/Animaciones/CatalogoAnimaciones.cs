@@ -282,6 +282,22 @@ public static class CatalogoAnimaciones
             [
                 new("vaso", "vaso"), new("medidor", "medidor"), new("pajita", "pajita")
             ]),
+        new("shakerato", "Shakerato",
+            Pasos:
+            [
+                ("batir", "Echar todo en la jarra y batir"),
+                ("servir", "Llenar el vaso y decorar")
+            ],
+            Ingredientes:
+            [
+                new("hielo", "hielo"), new("azucar", "azucar"),
+                new("cafe", "espresso", "cafe") { ConCantidad = true }, new("cacao", "cacao")
+            ],
+            Utensilios:
+            [
+                new("jarra", "jarra"), new("batidora", "blendtec", "licuadora"), new("medidor", "medidor"),
+                new("cuchara", "cuchara"), new("vaso", "vaso"), new("pajita", "pajita")
+            ]),
         new("ice-choco", "Ice choco",
             Pasos:
             [
