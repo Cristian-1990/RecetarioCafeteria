@@ -106,7 +106,8 @@ public static class RecetasAnimadas
         Utensilios =
         [
             "Báscula digital", "Bol grande", "Batidora de varillas", "Espátula", "Rallador eléctrico", "Rallador de mano",
-            "Colador fino", "Molde redondo de 22 cm (por confirmar)", "Pincel", "Guantes de horno", "Palillo largo", "Cuchillo de sierra"
+            "Colador fino", "Molde redondo de 22 cm (por confirmar)", "Pincel", "Guantes de horno", "Palillo largo", "Cuchillo de sierra",
+            "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Tenedor"
         ],
         Pasos =
         [
@@ -125,7 +126,8 @@ public static class RecetasAnimadas
             Elaborar(9, "carrot-cake/enfriar", "Desmolda y deja enfriar 1 hora", "Espera 10 minutos antes de quitar el molde. Si está caliente, la crema se derrite. Tiempo por confirmar."),
             Elaborar(10, "carrot-cake/batir-crema", "Bate la crema", "Con el bol ya limpio: queso, azúcar y la ralladura de la otra media naranja. Para cuando esté lisa: si te pasas, se queda líquida. Cantidades por confirmar."),
             Elaborar(11, "carrot-cake/cortar", "Corta la tarta en dos capas", "Cuchillo de sierra, en horizontal y despacio, como si serraras."),
-            Elaborar(12, "carrot-cake/montar", "Rellena, cubre y decora", "Crema, la otra capa, más crema y las 12 nueces en círculo, por el borde.")
+            Elaborar(12, "carrot-cake/montar", "Rellena, cubre y decora", "Crema, la otra capa, más crema y las 12 nueces en círculo, por el borde."),
+            Elaborar(13, "carrot-cake/servir", "Sirve la porción", "En la bandeja de madera, con el mantel de papel, la servilleta y el tenedor.")
         ],
         NotaFinal = "Salen 12 raciones (por confirmar)."
     };

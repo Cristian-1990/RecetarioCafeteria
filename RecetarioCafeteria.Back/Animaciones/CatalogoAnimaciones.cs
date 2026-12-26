@@ -90,7 +90,8 @@ public static class CatalogoAnimaciones
                 ("enfriar", "Desmoldar y enfriar"),
                 ("batir-crema", "Batir la crema"),
                 ("cortar", "Cortar en dos capas"),
-                ("montar", "Rellenar, cubrir y decorar")
+                ("montar", "Rellenar, cubrir y decorar"),
+                ("servir", "Servir una porción")
             ],
             Ingredientes:
             [
@@ -108,7 +109,8 @@ public static class CatalogoAnimaciones
                 new("bascula", "bascula"), new("bol", "bol"), new("batidora", "batidora"), new("espatula", "espatula"),
                 new("ralladorE", "rallador electrico"), new("rallador", "rallador"), new("colador", "colador"),
                 new("molde", "molde"), new("pincel", "pincel"), new("guante", "guante"),
-                new("palillos", "palillo"), new("cuchillo", "cuchillo")
+                new("palillos", "palillo"), new("cuchillo", "cuchillo"), new("bandeja", "bandeja"),
+                new("mantel", "mantel"), new("servilleta", "servilleta"), new("tenedor", "tenedor")
             ]),
         new("lemon-pie", "Lemon pie",
             Pasos:
