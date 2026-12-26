@@ -166,7 +166,7 @@ public static class RecetasAnimadas
             Elaborar(5, "lemon-pie/echar-azucar", "Echa el azúcar en forma de lluvia", "Poco a poco y sin parar de batir. Tarda entre 20 y 30 minutos: está listo cuando queda espeso."),
             Elaborar(6, "lemon-pie/voltear", "Dale la vuelta al bol", "Si el merengue se queda pegado, está listo. Si se mueve, sigue batiendo."),
             Elaborar(7, "lemon-pie/decorar", "Decora con la manga pastelera", "Llena las mangas de merengue y cubre cada tartaleta."),
-            Elaborar(8, "lemon-pie/dorar", "Hornea todo a 160 °C", "Cuando la punta esté marrón, el merengue está listo.")
+            Elaborar(8, "lemon-pie/dorar", "Hornea todo a 160 °C", "Cuando la punta esté un poco dorada, el merengue está listo.")
         ]
     };
 

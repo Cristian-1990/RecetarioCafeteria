@@ -8,8 +8,8 @@ const PUNTOS=[...Array(40)].map((_,i)=>({x:(i*.57+.2)%1-.5,y:(i*.755+.1)%1,r:(i*
 // Merengue de manga: tres vueltas y la punta. k: cuánto hay; dor: cuánto se ha dorado. Apoya en y=0
 const merengue=(k,dor=0)=>{
   if(k<=0)return '';
-  const tono=x=>color(BLANCO,[228,172,106],dor*x);
-  return `<g transform="scale(${mez(.55,1,k)} ${k})"><path d="M-17 -62 Q-12 -84 5 -102 Q10 -82 17 -62Z" fill="${color(BLANCO,[190,116,52],dor)}" ${st}/>${[[27,-46,.4],[39,-24,.18],[51,0,.05]].map(([w,y,x])=>`<path d="M${-w+8} ${y} Q${-w-7} ${y-12} ${-w+7} ${y-23} Q0 ${y-32} ${w-7} ${y-23} Q${w+7} ${y-12} ${w-8} ${y}Z" fill="${tono(x)}" ${st}/>`).join('')}</g>`;
+  const tono=x=>color(BLANCO,[245,222,178],dor*x);
+  return `<g transform="scale(${mez(.55,1,k)} ${k})"><path d="M-17 -62 Q-12 -84 5 -102 Q10 -82 17 -62Z" fill="${color(BLANCO,[243,212,156],dor)}" ${st}/>${[[27,-46,.4],[39,-24,.18],[51,0,.05]].map(([w,y,x])=>`<path d="M${-w+8} ${y} Q${-w-7} ${y-12} ${-w+7} ${y-23} Q0 ${y-32} ${w-7} ${y-23} Q${w+7} ${y-12} ${w-8} ${y}Z" fill="${tono(x)}" ${st}/>`).join('')}</g>`;
 };
 // Tartaleta vista de frente y un poco desde arriba: la crema llena el hueco sin pasar del borde. (x,y) es el centro de la base
 const tartaleta=(x,y,e,{crema=0,mer=0,dor=0,masa=[226,170,96]}={})=>`<g transform="translate(${x} ${y}) scale(${e})"><path d="M-62 -42 A62 13 0 0 0 62 -42 L49 0 H-49Z" fill="rgb(${masa})" ${st}/><path d="M-42 -29 L-34 -3 M-21 -26 L-17 -3 M0 -25 V-3 M21 -26 L17 -3 M42 -29 L34 -3" stroke="#8a5320" stroke-width="3" stroke-linecap="round"/><ellipse cy="-42" rx="62" ry="13" fill="rgb(${masa})" ${st}/><ellipse cy="-41.5" rx="54" ry="9" fill="#A8692F"/>${crema>0?`<ellipse cy="${mez(-38,-41.5,crema)}" rx="${mez(30,54,crema)}" ry="${mez(4,9,crema)}" fill="rgb(${CREMA})"/>`:''}<g transform="translate(0 -38) scale(.88 1)">${merengue(mer,dor)}</g></g>`;
@@ -138,5 +138,5 @@ export const pasos={
  'echar-azucar':{f:echarAzucar,seg:11,quieto:.5,a:'El azúcar cae de una jarra en forma de lluvia sobre las claras sin parar la batidora, entre 20 y 30 minutos.'},
  voltear:{f:voltear,seg:8,quieto:.85,a:'Se le da la vuelta al bol y el merengue no se cae: está listo.'},
  decorar:{f:decorar,seg:11,quieto:.6,a:'Una manga pastelera pone merengue en punta encima de cada tartaleta.'},
- dorar:{f:dorar,seg:9,quieto:.82,a:'Las tartaletas se hornean a 160 grados hasta que la punta del merengue queda marrón.'}
+ dorar:{f:dorar,seg:9,quieto:.82,a:'Las tartaletas se hornean a 160 grados hasta que la punta del merengue queda un poco dorada.'}
 };
