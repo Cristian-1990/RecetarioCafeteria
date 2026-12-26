@@ -1,6 +1,7 @@
 import { lin, tramo, mez, color, rep, K, st, pieza, txt, vapor, sello, rec } from './comun.js';
 import { batidora, BOL, enBol, apagada, bolGrande, reloj, horno } from './reposteria.js';
 import { TARTA, hebra, AZ, MOLDE, moldeFrente, tabla, encender, engrasar, batir } from './bizcocho.js';
+import { SERVICIO, cara, servirEn } from './bandeja.js';
 
 const CREMA='#FFF3D6';
 
@@ -133,36 +134,18 @@ function montar(t,s){
 }
 
 /* ================= La porción servida ================= */
-const MADERA='#EBCB96', PAPEL='#FBF6E9';
-// Bandeja ovalada de madera clara, vista un poco desde arriba. (0,0) es el centro
-const bandeja=(rx,ry,g=8)=>`<path d="M${-rx} 0 V16 A${rx} ${ry} 0 0 0 ${rx} 16 V0Z" fill="#CFA468" stroke="${K}" stroke-width="${g}" stroke-linejoin="round"/><ellipse rx="${rx}" ry="${ry}" fill="${MADERA}" stroke="${K}" stroke-width="${g}"/><ellipse cy="2" rx="${rx*.92}" ry="${ry*.87}" fill="#F5DFB6" stroke="#CFA468" stroke-width="${g*.5}"/><path d="M${-rx*.84} -8 Q${-rx*.76} 4 ${-rx*.84} 18 M${-rx*.76} -22 Q${-rx*.66} 4 ${-rx*.74} 32 M${rx*.86} -6 Q${rx*.78} 6 ${rx*.84} 20 M${rx*.77} -24 Q${rx*.68} 2 ${rx*.76} 30" fill="none" stroke="#D9B47A" stroke-width="${g*.5}" stroke-linecap="round"/>`;
-// Mantel de papel de periódico en plano: titular, foto y columnas de texto. Mide 300 x 210
-const renglones=(x,y,w,n)=>rep(n,i=>`<path d="M${x} ${y+i*11} h${i===n-1?w*.6:w-(i*7)%9}" stroke="#77716A" stroke-width="4"/>`);
-const periodico=`<path d="M-150 -105 H150 V105 H-150Z" fill="${PAPEL}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><text y="-68" font-size="36" text-anchor="middle" fill="#3A3632">NOTICIAS</text><path d="M-138 -58 H138 M-138 -52 H138" stroke="#3A3632" stroke-width="3"/>${renglones(-138,-38,62,13)}${renglones(-66,-38,62,13)}<rect x="8" y="-42" width="130" height="58" fill="#C9C2B6" stroke="#77716A" stroke-width="3"/><path d="M14 12 L48 -20 L74 4 L96 -14 L132 12Z" fill="#8F877C"/>${renglones(8,30,60,7)}${renglones(78,30,60,7)}`;
-const servilleta=`<path d="M-46 -100 H46 V100 H-46Z" fill="#fff" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><path d="M-34 -88 H34 V88 H-34Z" fill="none" stroke="#D9574A" stroke-width="5"/><path d="M0 -100 V100" stroke="#D8D2CA" stroke-width="4"/>`;
-const tenedor=`<path d="M0 -4 V88" stroke="${K}" stroke-width="22" stroke-linecap="round"/><path d="M-31 -94 V-44 Q-31 -12 0 -10 Q31 -12 31 -44 V-94 H20 V-54 H6 V-94 H-6 V-54 H-20 V-94Z" fill="#D5D8DB" stroke="${K}" stroke-width="5.5" stroke-linejoin="round"/><path d="M0 -14 V88" stroke="#D5D8DB" stroke-width="11" stroke-linecap="round"/>`;
 // Porción en triángulo: se ven el corte con sus capas, el borde de fuera y la crema de arriba
 const PT=[-128,-86], PF=[74,-66], PB=[128,-116], ALTO=92;
-const cara=(a,b,y0,y1,c)=>`<path d="M${a[0]} ${a[1]+y0*ALTO} L${b[0]} ${b[1]+y0*ALTO} V${b[1]+y1*ALTO} L${a[0]} ${a[1]+y1*ALTO}Z" fill="${c}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>`;
 const migas=(y0,n,sem)=>rep(n,i=>{const u=(i+.5)/n,x=mez(PT[0]+18,PF[0]-10,u),y=mez(PT[1],PF[1],u)+(y0+.1+((i*.618+sem)%1)*.18)*ALTO;return i%3===2?`<circle cx="${x}" cy="${y}" r="4.5" fill="${i%2?'#4d2433':'#E3B678'}"/>`:`<path transform="translate(${x} ${y}) rotate(${i*67%180})" d="M-6 0 H6" stroke="#F28B2E" stroke-width="5" stroke-linecap="round"/>`});
 const porcion=`${cara(PF,PB,0,1,'#8E5226')}${cara(PF,PB,.5,.62,'#F1DFB8')}${cara(PT,PF,0,1,'#A9652F')}${cara(PT,PF,.5,.62,CREMA)}${migas(.14,9,.1)}${migas(.64,9,.5)}
   <path d="M${PT[0]} ${PT[1]} L${PB[0]} ${PB[1]} V${PB[1]+15} q-9 13 -18 9 q-8 -3 -17 11 q-10 9 -19 3 L${PF[0]} ${PF[1]+16} q-15 16 -29 1 q-13 -11 -27 2 q-18 17 -35 -3 q-14 -12 -30 1 q-17 14 -31 -5 q-13 -10 -26 0 q-14 9 -24 -14Z" fill="${CREMA}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="M${PT[0]} ${PT[1]} L${PF[0]} ${PF[1]} L${PB[0]} ${PB[1]}Z" fill="#FFFAEC" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>`;
 Object.assign(IC,{
- bandeja:`<g transform="translate(0 -3) scale(.185)">${bandeja(300,150,22)}</g>`,
- mantel:`<g transform="rotate(-6) scale(.36)">${periodico}</g>`,
- servilleta:`<g transform="rotate(8) scale(.54)">${servilleta}</g>`,
- tenedor:`<g transform="rotate(18) scale(.58)">${tenedor}</g>`
+ bandeja:SERVICIO.bandeja,
+ mantel:SERVICIO.mantel,
+ servilleta:SERVICIO.servilleta,
+ tenedor:SERVICIO.tenedor
 });
-// Bandeja, papel, porción, servilleta y tenedor, uno detrás de otro
-function servir(t,s){
-  const cx=340,cy=352,a=tramo(t,.02,.14),cae=(i,f)=>{const v=lin(t,i,f);return [v*v,Math.min(1,v*5)]};
-  const [p,op]=cae(.17,.28),[c,oc]=cae(.33,.46),[n,on]=cae(.54,.64),[f,of]=cae(.68,.78);
-  // Lo que va tumbado en la bandeja se aplasta y se inclina un poco
-  const tumbado=(x,y,v,o,d,e=1,g=0)=>o<=0?'':`<g opacity="${o}" transform="translate(${x} ${mez(y-300,y,v)}) matrix(1 0 -.3 .56 0 0) rotate(${g}) scale(${e})">${d}</g>`;
-  return `<g transform="translate(${mez(-420,cx,a)} ${cy})">${bandeja(310,82)}</g>${tumbado(cx-50,cy-2,p,op,periodico,1.12)}
-  ${oc>0?`<g opacity="${oc}"><ellipse cx="${cx-62}" cy="${cy+10}" rx="${mez(60,122,c)}" ry="17" fill="#3A3632" opacity="${.22*c}"/><g transform="translate(${cx-62} ${mez(-40,cy+4,c)}) scale(1.12)">${porcion}${nuez(56,-102,8,.92)}</g></g>`:''}
-  ${tumbado(cx+200,cy+2,n,on,servilleta,1.08)}${tumbado(cx+200,cy+2,f,of,tenedor,1.12,4)}${sello(706,150,lin(t,.84,.91))}`;
-}
+const servir=servirEn(`<g transform="scale(1.12)">${porcion}${nuez(56,-102,8,.92)}</g>`);
 
 const ESP=[250,226,142];
 const batirMasa=batir([{k:'huevo',q:'4',n:'huevos',alto:32,c:[252,226,140]},{k:'polvo',q:'465 g',n:'azúcar',alto:36,c:[253,232,165]}],{c:ESP,sube:68,doble:1});
