@@ -306,7 +306,6 @@ public static class RecetasAnimadas
         TiempoMinutos = 3,
         Raciones = 1,
         Alergenos = [Alergeno.Lacteos],
-        // Los 30 ml del doble espresso salen del frappe latte
         Ingredientes =
         [
             new() { Nombre = "Hielos", Cantidad = 4, Unidad = UnidadMedida.Unidades },
@@ -331,7 +330,6 @@ public static class RecetasAnimadas
         Raciones = 1,
         // Falta mirar la etiqueta del chocolate: suele llevar soja y trazas de frutos secos
         Alergenos = [Alergeno.Lacteos],
-        // Los 20 ml de agua salen del ice matcha: por confirmar
         Ingredientes =
         [
             new() { Nombre = "Hielos", Cantidad = 4, Unidad = UnidadMedida.Unidades },
