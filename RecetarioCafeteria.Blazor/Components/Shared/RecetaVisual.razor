@@ -15,7 +15,7 @@
     @if (Vista == VistaReceta.Ingredientes)
     {
         <div class="lista">
-            @if (Receta.Raciones >= 1)
+            @if (Receta.RacionesModificables && Receta.Raciones >= 1)
             {
                 <SelectorRaciones Raciones="Raciones" RacionesChanged="RacionesChanged" RacionesReceta="Receta.Raciones" ConAnimaciones="true"/>
             }
