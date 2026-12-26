@@ -201,8 +201,7 @@ public static class RecetasAnimadas
     {
         Titulo = "Smoothie",
         Categoria = CategoriaReceta.Bebidas,
-        // Por confirmar
-        TiempoMinutos = 3,
+        TiempoMinutos = 2,
         Raciones = 1,
         // Sin alérgenos a propósito: hay que mirar las etiquetas del zumo y de la bolsa de fruta.
         // Mientras tanto, la app avisa de que no están especificados.
