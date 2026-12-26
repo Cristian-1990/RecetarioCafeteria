@@ -76,7 +76,8 @@ public static class RecetaMapper
             Orden = paso.Orden,
             Descripcion = paso.Descripcion,
             Fase = paso.Fase,
-            Consejo = paso.Consejo
+            Consejo = paso.Consejo,
+            Animacion = paso.Animacion
         };
     }
 
@@ -88,7 +89,8 @@ public static class RecetaMapper
             Orden = entity.Orden,
             Descripcion = entity.Descripcion,
             Fase = entity.Fase,
-            Consejo = entity.Consejo
+            Consejo = entity.Consejo,
+            Animacion = entity.Animacion
         };
     }
 }

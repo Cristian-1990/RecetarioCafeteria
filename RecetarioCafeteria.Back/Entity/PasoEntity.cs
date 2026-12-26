@@ -9,6 +9,7 @@ public class PasoEntity
     public string Descripcion { get; set; } = string.Empty;
     public FasePaso Fase { get; set; }
     public string? Consejo { get; set; }
+    public string? Animacion { get; set; }
 
     public int RecetaId { get; set; }
     public RecetaEntity Receta { get; set; } = null!;

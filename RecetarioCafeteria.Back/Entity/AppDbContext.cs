@@ -109,6 +109,8 @@ public class AppDbContext : DbContext
         await EnsureTablaPresentacionesAsync();
         await EnsureColumnaConsejoEnPasosPresentacionAsync();
         await EnsureColumnasVersionAsync();
+        // Los pasos que ya había se quedan sin animación, es decir, como estaban
+        await AñadirColumnaSiFaltaAsync("""ALTER TABLE "Pasos" ADD COLUMN "Animacion" TEXT NULL;""");
     }
 
     /// <summary>
