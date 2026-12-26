@@ -1,5 +1,5 @@
 import { lin, tramo, mez, color, rep, K, st, pieza, txt, vapor, sello, rec } from './comun.js';
-import { PIEZAS, batidora, piel, BOL, VASO, enBol, estado, bolGrande, reloj, horno } from './reposteria.js';
+import { PIEZAS, batidora, piel, BOL, VASO, enBol, bolGrande, reloj, horno } from './reposteria.js';
 
 // Las raciones de esta receta cambian, así que ningún dibujo lleva cantidades
 const YEMA=[247,168,27], CREMA=[253,226,120], CLARA=[238,224,160], BLANCO=[255,255,255];
@@ -76,14 +76,14 @@ function separar(t,s){
 function batirYemas(t,s){
   const cx=290,u=lin(t,.04,.48),cae=lin(u,.22,.88),o=tramo(u,0,.12)*(1-tramo(u,.9,1)),g=tramo(t,.5,.58),m=tramo(t,.56,.88),nivel=mez(432,330,cae);
   return `${enBol(cx,s,g,1)}${bolGrande(cx,cae>0?nivel:null,color([255,246,220],CREMA,m),yemas(cx,mez(424,350,cae),5,1-tramo(m,.1,.5))+(m>0&&m<1?rep(4,i=>`<path d="M${cx-140+i*70+Math.sin(s*4+i)*16} ${nivel+34+(i%2)*30} q28 -16 56 0" fill="none" stroke="rgb(${YEMA})" stroke-width="9" stroke-linecap="round" opacity="${1-m}"/>`):''),'y1')}
-  ${estado(cx,1,g)}${o>0?`<g opacity="${o}">${cae>0&&cae<1?`<path d="M${cx} 128 Q${cx+Math.sin(s*4)*7} 220 ${cx} ${nivel+8}" fill="none" stroke="#FFF6DC" stroke-width="26" stroke-linecap="round"/><path d="M${cx-13} 140 V${nivel} M${cx+13} 140 V${nivel}" stroke="#cbb89f" stroke-width="3"/>`:''}<g transform="translate(${cx+88} 104) rotate(${tramo(u,.06,.22)*-112}) scale(1.5)">${IC.leche}</g></g>`:''}
+  ${o>0?`<g opacity="${o}">${cae>0&&cae<1?`<path d="M${cx} 128 Q${cx+Math.sin(s*4)*7} 220 ${cx} ${nivel+8}" fill="none" stroke="#FFF6DC" stroke-width="26" stroke-linecap="round"/><path d="M${cx-13} 140 V${nivel} M${cx+13} 140 V${nivel}" stroke="#cbb89f" stroke-width="3"/>`:''}<g transform="translate(${cx+88} 104) rotate(${tramo(u,.06,.22)*-112}) scale(1.5)">${IC.leche}</g></g>`:''}
   ${txt(630,196,'Yemas',42,'middle')}${txt(630,250,'+',50,'middle')}${txt(630,304,'leche',42,'middle')}${txt(630,348,'condensada',42,'middle')}${sello(630,412,lin(t,.91,.97))}`;
 }
 function echarLimon(t,s){
   const cx=290,u=lin(t,.04,.36),cae=lin(u,.3,.9),z=lin(t,.36,.54),g=tramo(t,.56,.64),m=tramo(t,.62,.9),o=tramo(u,0,.12)*(1-tramo(u,.92,1)),nivel=mez(330,312,cae);
   const v=vierte(cx+76,120,tramo(u,.1,.3)*46+cae*48,1,96,'#FFE873','e1'),oz=tramo(t,.36,.4)*(1-tramo(t,.53,.57));
   return `${enBol(cx,s,g,1)}${bolGrande(cx,nivel,color(CREMA,[255,232,110],m),motas(cx,nivel,mez(170,250,m),Math.round(z*30),m)+(cae>0&&m<1?`<ellipse cx="${cx}" cy="${nivel+8}" rx="${cae*110}" ry="9" fill="#FFF3A6" opacity="${1-m}"/>`:''),'e2')}
-  ${estado(cx,1,g)}${o>0?`<g opacity="${o}">${cae>0&&cae<.97?`<path d="M${v.px+3} ${v.py} Q${v.px-6} ${v.py+8} ${v.px-6} ${v.py+30} V${nivel+8}" fill="none" stroke="#FFE25A" stroke-width="15" stroke-linecap="round"/>`:''}${v.svg}</g>`:''}
+  ${o>0?`<g opacity="${o}">${cae>0&&cae<.97?`<path d="M${v.px+3} ${v.py} Q${v.px-6} ${v.py+8} ${v.px-6} ${v.py+30} V${nivel+8}" fill="none" stroke="#FFE25A" stroke-width="15" stroke-linecap="round"/>`:''}${v.svg}</g>`:''}
   ${oz>0?`<g opacity="${oz}">${rep(16,i=>{const q=(s*1.3+i*.137)%1;return piel(cx+((i*37)%130)-65,mez(150,nivel,q),q*220+i*40)})}<g transform="translate(${cx+Math.sin(s*9)*8} 104) scale(.62)"><path d="M-150 -40 H150 C146 40 90 75 58 75 H-58 C-90 75 -146 40 -150 -40Z" fill="#fff" stroke="${K}" stroke-width="12"/><path d="M-120 -40 Q-60 -96 0 -88 Q70 -96 120 -40Z" fill="#FFC23D" stroke="${K}" stroke-width="10"/></g></g>`:''}
   ${ic('limones',630,150,1.35)}${txt(630,268,'Zumo',44,'middle',K,mez(.35,1,tramo(t,.04,.1)))}${txt(630,320,'y ralladura',44,'middle',K,mez(.35,1,tramo(t,.36,.42)))}${sello(630,396,lin(t,.92,.98))}`;
 }
@@ -97,12 +97,12 @@ function repartir(t,s){
 function montarClaras(t,s){
   const cx=280,k=lin(t,.12,.84),g=tramo(t,.02,.12),nivel=mez(412,318,k);
   return `${enBol(cx,s,g,1)}${bolGrande(cx,null,'',picos(cx,nivel,mez(0,17,k),k<1?s:0,color(CLARA,BLANCO,k))+rep(12,i=>`<circle cx="${cx-150+i*27+Math.sin(s*3+i)*7}" cy="${nivel+24+(i*31)%70}" r="${mez(9,4,k)+i%3*2}" fill="#fff" stroke="#d9cba8" stroke-width="2" opacity="${1-k*.7}"/>`),'c1')}
-  ${estado(cx,1,g)}${reloj(640,220,k,Math.round(60*k),'seg')}${sello(728,352,lin(t,.88,.95))}`;
+  ${reloj(640,220,k,Math.round(60*k),'seg')}${sello(728,352,lin(t,.88,.95))}`;
 }
 function echarAzucar(t,s){
   const cx=280,k=lin(t,.08,.86),o=1-tramo(t,.84,.9),nivel=mez(318,292,k),cae=k>0&&k<1;
   return `${enBol(cx,s,1,1)}${bolGrande(cx,null,'',picos(cx,nivel,mez(17,26,k),k<1?s:0,'#fff')+(cae?rep(12,i=>`<circle cx="${cx-120+(i*47)%260}" cy="${nivel+16+(i*29)%60}" r="3" fill="#cbb89f"/>`):''),'a1')}
-  ${estado(cx,1,1)}${cae?rep(34,i=>{const v=(s*1.5+i*.137)%1;return `<circle cx="${402+((i*29)%56)-28}" cy="${mez(150,nivel+6,v)}" r="${3+i%3}" fill="#fff" stroke="#b9a58c" stroke-width="1.6"/>`}):''}
+  ${cae?rep(34,i=>{const v=(s*1.5+i*.137)%1;return `<circle cx="${402+((i*29)%56)-28}" cy="${mez(150,nivel+6,v)}" r="${3+i%3}" fill="#fff" stroke="#b9a58c" stroke-width="1.6"/>`}):''}
   <g opacity="${o}" transform="translate(${478+Math.sin(s*8)*4} 122) rotate(${-74*tramo(t,.02,.08)}) scale(1.25)"><path d="M-44 2 Q-30 -26 0 -32 Q32 -24 44 2Z" fill="#fff" ${st}/><path d="M-50 0 H50 C48 34 26 46 0 46 C-26 46 -48 34 -50 0Z" fill="#E0BC4F" ${st}/></g>
   ${reloj(660,240,k,'<tspan font-size="54">20-30</tspan>','min')}${sello(738,378,lin(t,.9,.96))}`;
 }
