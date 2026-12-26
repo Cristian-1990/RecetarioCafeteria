@@ -216,7 +216,20 @@ public static class CatalogoAnimaciones
             [
                 new("jarra", "jarra"), new("batidora", "blendtec", "licuadora"), new("cuchara", "cuchara"),
                 new("copa", "copa"), new("pajita", "pajita")
-            ])
+            ]),
+        new("ice-latte", "Ice latte",
+            Pasos:
+            [
+                ("hielo", "Poner los hielos"),
+                ("leche", "Echar la leche"),
+                ("espresso", "Verter el doble espresso"),
+                ("pajita", "Poner la pajita")
+            ],
+            Ingredientes:
+            [
+                new("hielo", "hielo"), new("leche", "leche"), new("cafe", "espresso", "cafe") { ConCantidad = true }
+            ],
+            Utensilios: [new("vaso", "vaso"), new("medidor", "medidor"), new("pajita", "pajita")])
     ];
 
     public static IReadOnlyList<AnimacionDePaso> Todas { get; } =

@@ -227,6 +227,15 @@ public class RecetasAnimadasTest
         CatalogoAnimaciones.EnseñaCantidad("chai-latte-frio", nombre).Should().Be(enseñaCantidad);
     }
 
+    [TestCase("Hielos", "ice-latte/hielo", false)]
+    [TestCase("Leche, hasta 4/5 del vaso", "ice-latte/leche", false)]
+    [TestCase("Doble espresso", "ice-latte/cafe", true)]
+    public void IceLatte_EnseñaLosMlDelEspresso(string nombre, string dibujo, bool enseñaCantidad)
+    {
+        CatalogoAnimaciones.DibujoIngrediente("ice-latte", nombre).Should().Be(dibujo);
+        CatalogoAnimaciones.EnseñaCantidad("ice-latte", nombre).Should().Be(enseñaCantidad);
+    }
+
     [Test]
     public void Catalogo_TodoEstaDibujadoEnJavaScript()
     {

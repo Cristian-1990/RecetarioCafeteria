@@ -8,7 +8,7 @@ namespace RecetarioCafeteria.Back.Seed;
 /// </summary>
 public static class RecetasAnimadas
 {
-    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio()];
+    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte()];
 
     private static Receta IceMatcha() => new()
     {
@@ -300,6 +300,33 @@ public static class RecetasAnimadas
         [
             Preparar(1, "chai-latte-frio/batir", "Echa todo y bate a potencia 4", "9 hielos, 2 cucharadas de azúcar, sirope de chai y 250 ml de leche."),
             Elaborar(1, "chai-latte-frio/servir", "Llena la copa y decora", "Granizado espeso en copa de balón, con canela y pajita.")
+        ]
+    };
+
+    // Igual que el ice matcha, con un doble espresso en lugar del matcha
+    private static Receta IceLatte() => new()
+    {
+        Titulo = "Ice latte",
+        Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/ice-latte.webp",
+        // Por confirmar
+        TiempoMinutos = 3,
+        Raciones = 1,
+        Alergenos = [Alergeno.Lacteos],
+        // Los 30 ml del doble espresso salen del frappe latte
+        Ingredientes =
+        [
+            new() { Nombre = "Hielos", Cantidad = 4, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Leche, hasta 4/5 del vaso", Cantidad = 240, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Doble espresso", Cantidad = 30, Unidad = UnidadMedida.Mililitros }
+        ],
+        Utensilios = ["Vaso XL alargado de 400 ml", "Vasito medidor", "Pajita"],
+        Pasos =
+        [
+            Preparar(1, "ice-latte/hielo", "Pon 4 hielos en el vaso", "El vaso XL alargado, de 400 ml."),
+            Elaborar(1, "ice-latte/leche", "Echa la leche en el vaso", "Hasta cuatro quintos. Deja el resto libre para el café."),
+            Elaborar(2, "ice-latte/espresso", "Vierte el doble espresso", "Despacio, para que se vea la capa de café sobre la leche."),
+            Elaborar(3, "ice-latte/pajita", "Pajita y listo", "¡A servir!")
         ]
     };
 
