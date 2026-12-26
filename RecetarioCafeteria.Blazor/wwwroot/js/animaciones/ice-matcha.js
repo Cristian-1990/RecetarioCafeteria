@@ -1,4 +1,4 @@
-import { lin, tramo, mez, color, rep, K, st, pieza, txt, vapor, sello, rec, VASO_XL, verter } from './comun.js';
+import { lin, tramo, mez, color, rep, K, st, pieza, txt, vapor, sello, rec, VASO_XL, PAJITA, verter } from './comun.js';
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
 const cubo=(x,y,r=0,e=1,o=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})" opacity="${o}"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="#D3ECF5" fill-opacity=".9" ${st}/><path d="M-14 -4 V-14 H-3 M15 6 V14 H8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
@@ -12,7 +12,7 @@ const IC={
  colador:`<path d="M-50 -10 Q-46 38 -8 38 Q30 38 34 -10Z" fill="#fff" ${st}/><path d="M-30 -8 Q-26 24 -16 36 M-8 -8 V36 M14 -8 Q10 24 0 36 M-46 10 H30 M-36 26 H20" stroke="#8a8078" stroke-width="3" fill="none"/><path d="M-54 -10 H38" ${st} stroke-width="8"/><path d="M40 -10 H58" stroke="#E0BC4F" stroke-width="11" stroke-linecap="round"/>`,
  batidor:`<path d="M-13 -58 H13 V-6 H-13Z" fill="#E9C98F" ${st}/><path d="M-13 -40 H13" stroke="#C99A62" stroke-width="3"/><path d="M-13 -6 H13 L30 54 Q0 64 -30 54Z" fill="#F3DDB0" ${st}/><path d="M-8 0 L-20 54 M-3 0 L-8 57 M3 0 L8 57 M8 0 L20 54" stroke="#A97F45" stroke-width="3"/><path d="M-15 -2 H15" stroke="#111" stroke-width="7" stroke-linecap="round"/>`,
  bascula:`<path d="M-40 -22 H40 L57 18 H-57Z" fill="#fff" ${st}/><path d="M-57 18 H57 V26 Q57 32 50 32 H-50 Q-57 32 -57 26Z" fill="#4A4A4A" ${st}/><ellipse cy="-13" rx="27" ry="5" fill="none" stroke="#b9b1a8" stroke-width="2.5"/><path d="M-25 -4 H25 L29 13 H-29Z" fill="#111"/><text y="10" font-size="15" text-anchor="middle" fill="#F2D98B">1,2 g</text>`,
- pajita:`<g transform="rotate(18)"><path d="M0 -58 V58" stroke="${K}" stroke-width="17" stroke-linecap="round"/><path d="M-3 -52 V46" stroke="#777" stroke-width="3.5" stroke-linecap="round"/></g>`
+ pajita:PAJITA
 };
 const ic=pieza(IC);
 

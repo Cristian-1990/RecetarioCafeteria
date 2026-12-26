@@ -31,3 +31,7 @@ export function verter(d,pico,e,xc,Y,ang,col,colChorro,hasta,medio,id,grosor){
   const X=xc-dx+4,py=Y+dy,ini=Y-medio,sale=py>ini&&ang<98,niv=ang>=98?null:Math.max(ini,py);
   return [sale,(sale?`<path d="M${xc+4} ${py} Q${xc-3} ${py+8} ${xc-3} ${py+28} V${hasta}" fill="none" stroke="${colChorro}" stroke-width="${grosor}" stroke-linecap="round"/>`:'')+rec(d,X,Y,ang,e,niv,col,'',id),X];
 }
+// Dibujos sueltos y letrero que se repiten en las bebidas
+export const VASO_FRIO=`<path d="M-30 -56 H30 L23 56 H-23Z" fill="#E8F4F9" ${st}/><path d="M0 -24 V24 M-21 -12 L21 12 M-21 12 L21 -12" stroke="#3E8FB5" stroke-width="6" stroke-linecap="round"/>`;
+export const PAJITA=`<g transform="rotate(18)"><path d="M0 -58 V58" stroke="${K}" stroke-width="17" stroke-linecap="round"/><path d="M-3 -52 V46" stroke="#777" stroke-width="3.5" stroke-linecap="round"/></g>`;
+export const vasoFrio=(x,y)=>`<g transform="translate(${x} ${y})" stroke="#3E8FB5" stroke-width="11" stroke-linecap="round" fill="none">${[0,60,120].map(a=>`<path transform="rotate(${a})" d="M0 -62 V62 M-16 -50 L0 -34 L16 -50 M-16 50 L0 34 L16 50"/>`).join('')}</g>${txt(x,y+116,'Vaso frío',44,'middle')}`;

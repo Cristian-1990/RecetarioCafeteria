@@ -1,4 +1,4 @@
-import { lin, tramo, mez, color, rep, K, st, pieza, txt, sello, rec, VASO_XL, verter } from './comun.js';
+import { lin, tramo, mez, color, rep, K, st, pieza, txt, sello, rec, VASO_XL, VASO_FRIO, PAJITA, vasoFrio, verter } from './comun.js';
 import { reloj } from './reposteria.js';
 
 const HELADO=[255,246,224], SIROPE=[222,152,48], BATIDO=[250,222,156], CHOCO='#5A2E18', CACAO='#6E3B1E', ACERO='#D5D8DB';
@@ -32,8 +32,8 @@ const IC={
  batidor:`<g transform="translate(2 -66) scale(.27)">${batidor(0,0,0,0,null,'','','ib')}</g>`,
  medidor:`<path d="M-34 -26 H34 L26 44 H-26Z" fill="#fff" ${st}/><path d="M-31 -2 H31 L26 41 H-26Z" fill="rgb(${SIROPE})"/><path d="M-32 -2 h18 M-30 20 h12" stroke="${K}" stroke-width="4"/><text x="8" y="25" font-size="22" text-anchor="middle" fill="${K}">ml</text><path d="M-34 -26 H34 L26 44 H-26Z" fill="none" ${st}/>`,
  copa:`<path d="M-36 -48 H36 L27 52 H-27Z" fill="${ACERO}" ${st}/><path d="M-22 -38 L-16 42" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M-42 -48 H42" ${st} stroke-width="9"/>`,
- vaso:`<path d="M-30 -56 H30 L23 56 H-23Z" fill="#E8F4F9" ${st}/><path d="M0 -24 V24 M-21 -12 L21 12 M-21 12 L21 -12" stroke="#3E8FB5" stroke-width="6" stroke-linecap="round"/>`,
- pajita:`<g transform="rotate(18)"><path d="M0 -58 V58" stroke="${K}" stroke-width="17" stroke-linecap="round"/><path d="M-3 -52 V46" stroke="#777" stroke-width="3.5" stroke-linecap="round"/></g>`,
+ vaso:VASO_FRIO,
+ pajita:PAJITA,
  cuchara:`<g transform="rotate(18)"><path d="M0 -58 V26" stroke="${K}" stroke-width="13" stroke-linecap="round"/><path d="M0 -58 V26" stroke="${ACERO}" stroke-width="5" stroke-linecap="round"/><ellipse cy="40" rx="13" ry="20" fill="${ACERO}" ${st}/></g>`
 };
 const ic=pieza(IC);
@@ -77,7 +77,7 @@ function llenar(t,s){
   return `${an?`<path d="M${px} 116 Q${px} ${mez(130,y,.5)} ${cx+Math.sin(p*24)*mez(64,50,p)} ${y}" fill="none" stroke="${CHOCO}" stroke-width="8" stroke-linecap="round"/>`:''}${vaso(cx,{ch:p,nivel:niv})}
   ${o>0?`<g opacity="${o}" transform="translate(${px+47} 83) rotate(-125) scale(.95)">${IC.chocolate}</g>`:''}
   <path d="M${cx-104} ${RESTO} H${cx+104}" stroke="${K}" stroke-width="6" stroke-dasharray="13 10" opacity="${tramo(t,.42,.48)}"/>${ov>0?`<g opacity="${ov}">${j}${acero(X,82,.95,giro)}</g>`:''}
-  <g transform="translate(630 190)" stroke="#3E8FB5" stroke-width="11" stroke-linecap="round" fill="none">${[0,60,120].map(a=>`<path transform="rotate(${a})" d="M0 -62 V62 M-16 -50 L0 -34 L16 -50 M-16 50 L0 34 L16 50"/>`).join('')}</g>${txt(630,306,'Vaso frío',44,'middle')}${sello(630,378,lin(t,.92,.97))}`;
+  ${vasoFrio(630,190)}${sello(630,378,lin(t,.92,.97))}`;
 }
 function ponerNata(t,s){
   const cx=340,k=lin(t,.05,.46),an=k>0&&k<1,i=Math.min(3,Math.floor(k*4)),v=k*4-i,[w]=VUELTAS[i],o=tramo(t,.01,.05)*(1-tramo(t,.47,.51));
