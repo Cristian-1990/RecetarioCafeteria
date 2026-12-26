@@ -29,16 +29,17 @@ export function hielo(t,s){
   <path d="M${cx-108} 146 V444 M${cx-122} 146 H${cx-94} M${cx-122} 444 H${cx-94}" stroke="${K}" stroke-width="6" stroke-linecap="round"/>${txt(cx-134,310,'400 ml',46,'end')}
   ${cubo(570,250,-6,1.7)}${txt(632,272,'x '+puestos(n),62)}${sello(620,382,lin(t,.8,.88))}`;
 }
-export function leche(t,s){
+// suelta = false: sin el dibujo del brik ni el tic, para usarla dentro de otra escena. Igual en pajita
+export function leche(t,s,suelta=true){
   const cx=310,ang=tramo(t,.06,.2)*40+lin(t,.2,.72)*50-tramo(t,.78,.88)*90,k=lin(t,.2,.74),niv=k>0?mez(444,LINEA,k):null,o=tramo(t,0,.06)*(1-tramo(t,.8,.88));
   const [,j]=verter('M-58 -52 H46 L54 56 H-54Z',[-58,-52],1,cx,82,t<.76?ang:99,'#FFFDF7','#FFFDF7',(niv??440)+8,22,'j1',20);
   return `${vaso(cx,s,{nivel:niv})}<path d="M${cx-104} ${LINEA} H${cx+92}" stroke="${K}" stroke-width="6" stroke-dasharray="13 10"/><path d="M${cx-110} ${LINEA} l-26 -14 v28Z" fill="${K}"/>${txt(cx-146,LINEA+17,'4/5',52,'end')}
-  ${o>0&&t<.88?`<g opacity="${o}">${j}</g>`:''}<g transform="translate(620 226) rotate(0) scale(1.7)" opacity="1">${BRIK_LECHE}</g>${sello(620,384,lin(t,.88,.95))}`;
+  ${o>0&&t<.88?`<g opacity="${o}">${j}</g>`:''}${suelta?`<g transform="translate(620 226) rotate(0) scale(1.7)" opacity="1">${BRIK_LECHE}</g>${sello(620,384,lin(t,.88,.95))}`:''}`;
 }
-export function pajita(t,s,tono){
-  const cx=350,b=tramo(t,.12,.4),niv=LINEA-17,dy=mez(-330,0,b),P=`M${cx+38} ${64+dy} L${cx-26} ${432+dy}`;
+export function pajita(t,s,tono,cx=350,suelta=true){
+  const b=tramo(t,.12,.4),niv=LINEA-17,dy=mez(-330,0,b),P=`M${cx+38} ${64+dy} L${cx-26} ${432+dy}`;
   const linea=(w,c,o=1)=>`<path d="${P}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" opacity="${o}"/>`;
   return `<clipPath id="fuera"><rect x="0" y="-400" width="800" height="${niv+400}"/></clipPath>${linea(20,K).replace('<path','<path clip-path="url(#fuera)"')}${linea(4,'#777').replace('<path','<path clip-path="url(#fuera)"')}
   ${vaso(cx,s,{nivel:niv,mat:1,tono,extra:b>.4?linea(20,K,.28):''})}
-  ${[[-52,262],[-46,330],[54,300],[47,372],[-40,392]].map(([x,y],i)=>{const v=lin(t,.45+i*.05,.6+i*.05);return v>0?`<path transform="translate(${cx+x} ${y+Math.max(0,t-.6)*30}) scale(${v})" d="M0 -9 C6 -1 8 3 8 7 A8 8 0 0 1 -8 7 C-8 3 -6 -1 0 -9Z" fill="#fff" stroke="#8fb7c6" stroke-width="2"/>`:''}).join('')}${sello(580,290,lin(t,.62,.72))}`;
+  ${[[-52,262],[-46,330],[54,300],[47,372],[-40,392]].map(([x,y],i)=>{const v=lin(t,.45+i*.05,.6+i*.05);return v>0?`<path transform="translate(${cx+x} ${y+Math.max(0,t-.6)*30}) scale(${v})" d="M0 -9 C6 -1 8 3 8 7 A8 8 0 0 1 -8 7 C-8 3 -6 -1 0 -9Z" fill="#fff" stroke="#8fb7c6" stroke-width="2"/>`:''}).join('')}${suelta?sello(580,290,lin(t,.62,.72)):''}`;
 }

@@ -233,11 +233,8 @@ public static class CatalogoAnimaciones
         new("ice-choco", "Ice choco",
             Pasos:
             [
-                ("preparar", "Hielos en el vaso y chocolate en el bol"),
-                ("fundir", "Agua caliente y remover"),
-                ("leche", "Echar la leche"),
-                ("verter", "Verter el chocolate"),
-                ("pajita", "Poner la pajita")
+                ("fundir", "Fundir el chocolate en el bol"),
+                ("servir", "Llenar el vaso y poner la pajita")
             ],
             Ingredientes:
             [

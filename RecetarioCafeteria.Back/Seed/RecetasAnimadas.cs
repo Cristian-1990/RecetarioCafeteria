@@ -354,11 +354,8 @@ public static class RecetasAnimadas
         ],
         Pasos =
         [
-            Preparar(1, "ice-choco/preparar", "Hielos al vaso, chocolate al bol", "4 hielos hasta el ras y 30 g de chocolate rallado."),
-            Preparar(2, "ice-choco/fundir", "Agua caliente y remueve", "Con el batidor de bambú, hasta que quede fundido y liso."),
-            Elaborar(1, "ice-choco/leche", "Echa la leche en el vaso", "Hasta cuatro quintos. Deja el resto libre para el chocolate."),
-            Elaborar(2, "ice-choco/verter", "Vierte el chocolate encima", "Despacio, para que se vea la capa oscura sobre la blanca."),
-            Elaborar(3, "ice-choco/pajita", "Pajita y listo", "¡A servir!")
+            Preparar(1, "ice-choco/fundir", "Funde el chocolate en el bol", "30 g rallado y 20 ml de agua caliente. Remueve con el bambú hasta que quede liso."),
+            Elaborar(1, "ice-choco/servir", "Monta el vaso y listo", "4 hielos hasta el ras, leche hasta cuatro quintos, el chocolate encima y la pajita.")
         ]
     };
 
