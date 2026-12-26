@@ -20,7 +20,7 @@
                   Elevation="@(EsCategoriaActiva(CategoriaReceta.Bebidas) ? 6 : 2)"
                   Style="@EstiloTarjetaCategoria(CategoriaReceta.Bebidas)"
                   @onclick="@(() => FiltrarAsync(CategoriaReceta.Bebidas))">
-            <MudIcon Icon="@Icons.Material.Filled.LocalDrink" Style="font-size:2.5rem; color:var(--text-muted, #6D4C41);" Class="mb-2"/>
+            <IconoCategoria Categoria="CategoriaReceta.Bebidas"/>
             <MudText Typo="Typo.subtitle1" Style="color:var(--text-espresso, #3E2723); font-weight:600;">Bebidas</MudText>
         </MudPaper>
     </MudItem>
@@ -29,7 +29,7 @@
                   Elevation="@(EsCategoriaActiva(CategoriaReceta.Reposteria) ? 6 : 2)"
                   Style="@EstiloTarjetaCategoria(CategoriaReceta.Reposteria)"
                   @onclick="@(() => FiltrarAsync(CategoriaReceta.Reposteria))">
-            <MudIcon Icon="@Icons.Material.Filled.Cake" Style="font-size:2.5rem; color:var(--text-muted, #6D4C41);" Class="mb-2"/>
+            <IconoCategoria Categoria="CategoriaReceta.Reposteria"/>
             <MudText Typo="Typo.subtitle1" Style="color:var(--text-espresso, #3E2723); font-weight:600;">Repostería</MudText>
         </MudPaper>
     </MudItem>
@@ -38,7 +38,7 @@
                   Elevation="@(EsCategoriaActiva(CategoriaReceta.Salados) ? 6 : 2)"
                   Style="@EstiloTarjetaCategoria(CategoriaReceta.Salados)"
                   @onclick="@(() => FiltrarAsync(CategoriaReceta.Salados))">
-            <MudIcon Icon="@Icons.Material.Filled.LunchDining" Style="font-size:2.5rem; color:var(--text-muted, #6D4C41);" Class="mb-2"/>
+            <IconoCategoria Categoria="CategoriaReceta.Salados"/>
             <MudText Typo="Typo.subtitle1" Style="color:var(--text-espresso, #3E2723); font-weight:600;">Salados</MudText>
         </MudPaper>
     </MudItem>
@@ -47,7 +47,7 @@
                   Elevation="@(EsCategoriaActiva(CategoriaReceta.Cafe) ? 6 : 2)"
                   Style="@EstiloTarjetaCategoria(CategoriaReceta.Cafe)"
                   @onclick="@(() => FiltrarAsync(CategoriaReceta.Cafe))">
-            <MudIcon Icon="@Icons.Material.Filled.LocalCafe" Style="font-size:2.5rem; color:var(--text-muted, #6D4C41);" Class="mb-2"/>
+            <IconoCategoria Categoria="CategoriaReceta.Cafe"/>
             <MudText Typo="Typo.subtitle1" Style="color:var(--text-espresso, #3E2723); font-weight:600;">Café</MudText>
         </MudPaper>
     </MudItem>
