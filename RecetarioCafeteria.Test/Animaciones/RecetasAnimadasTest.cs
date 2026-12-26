@@ -1,0 +1,155 @@
+using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
+using FluentAssertions;
+using Microsoft.Data.Sqlite;
+using RecetarioCafeteria.Back.Animaciones;
+using RecetarioCafeteria.Back.Entity;
+using RecetarioCafeteria.Back.Models;
+using RecetarioCafeteria.Back.Repositories.Recetas.EfCore;
+using RecetarioCafeteria.Back.Seed;
+using RecetarioCafeteria.Back.Validators.Recetas;
+
+namespace RecetarioCafeteria.Test.Animaciones;
+
+[TestFixture]
+public class RecetasAnimadasTest
+{
+    private string _dbPath;
+    private string _connectionString;
+    private RecetaEfRepository _repository;
+
+    [SetUp]
+    public void Setup()
+    {
+        _dbPath = Path.Combine(Path.GetTempPath(), $"recetario_test_{Guid.NewGuid()}.db");
+        _connectionString = $"Data Source={_dbPath}";
+        _repository = new RecetaEfRepository(_connectionString);
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        SqliteConnection.ClearAllPools();
+        if (File.Exists(_dbPath))
+            File.Delete(_dbPath);
+    }
+
+    private static Receta Receta(string? animacion = null) => new()
+    {
+        Titulo = "Ice matcha de prueba",
+        Ingredientes = [new Ingrediente { Nombre = "Leche", Cantidad = 100, Unidad = UnidadMedida.Mililitros }],
+        Pasos =
+        [
+            new Paso { Orden = 1, Descripcion = "Poner hielos", Fase = FasePaso.Preparacion, Animacion = animacion },
+            new Paso { Orden = 1, Descripcion = "Servir", Fase = FasePaso.Elaboracion }
+        ]
+    };
+
+    [Test]
+    public async Task CrearYEditar_GuardanLaAnimacion()
+    {
+        var creada = (await _repository.CreateAsync(Receta("ice-matcha/hielo"))).Value;
+        var leida = (await _repository.GetByIdAsync(creada.Id)).Value;
+        leida.Pasos.Select(p => p.Animacion).Should().Equal("ice-matcha/hielo", null);
+
+        var cambiada = leida with { Pasos = [leida.Pasos[0] with { Animacion = null }, leida.Pasos[1] with { Animacion = "ice-matcha/pajita" }] };
+        (await _repository.UpdateAsync(creada.Id, cambiada)).IsSuccess.Should().BeTrue();
+
+        (await _repository.GetByIdAsync(creada.Id)).Value.Pasos.Select(p => p.Animacion).Should().Equal(null, "ice-matcha/pajita");
+    }
+
+    [Test]
+    public async Task BaseDeDatosAntigua_AñadeAnimacionSinPerderDatos()
+    {
+        var creada = (await _repository.CreateAsync(Receta())).Value;
+        await using (var conexion = new SqliteConnection(_connectionString))
+        {
+            await conexion.OpenAsync();
+            var comando = conexion.CreateCommand();
+            comando.CommandText = """ALTER TABLE "Pasos" DROP COLUMN "Animacion";""";
+            await comando.ExecuteNonQueryAsync();
+        }
+
+        var receta = (await new RecetaEfRepository(_connectionString).GetByIdAsync(creada.Id)).Value;
+
+        receta.Should().BeEquivalentTo(creada);
+        receta.Pasos.Should().HaveCount(2).And.OnlyContain(p => p.Animacion == null);
+    }
+
+    [TestCase(null, true)]
+    [TestCase("", true)]
+    [TestCase("ice-matcha/batir", true)]
+    [TestCase("ice-matcha/no-existe", false)]
+    [TestCase("../../otro/batir", false)]
+    public void Validar_SoloAdmiteAnimacionesDelCatalogo(string? animacion, bool valida) =>
+        new RecetaValidador().Validar(Receta(animacion)).IsSuccess.Should().Be(valida);
+
+    [Test]
+    public async Task Siembra_BaseVacia_IncluyeLasRecetasAnimadas()
+    {
+        await using var contexto = new AppDbContext(_connectionString);
+        await RecetaSeeder.SeedAsync(contexto);
+
+        var titulos = (await _repository.GetAllAsync()).Select(r => r.Titulo);
+        titulos.Should().Contain("Café con leche").And.Contain(RecetasAnimadas.Todas().Select(r => r.Titulo));
+    }
+
+    [Test]
+    public async Task AñadirAnimadas_NoTocaLoQueHayNiSeRepite()
+    {
+        // Una receta propia con el mismo nombre no se confunde con la animada
+        var titulo = RecetasAnimadas.Todas()[0].Titulo;
+        var propia = (await _repository.CreateAsync(Receta() with { Titulo = titulo })).Value;
+
+        for (var i = 0; i < 2; i++)
+        {
+            await using var contexto = new AppDbContext(_connectionString);
+            await RecetaSeeder.AñadirAnimadasAsync(contexto);
+        }
+
+        (await _repository.GetAllAsync()).Should().HaveCount(1 + RecetasAnimadas.Todas().Count);
+        (await _repository.GetByIdAsync(propia.Id)).Value.Should().BeEquivalentTo(propia);
+    }
+
+    [Test]
+    public void RecetasAnimadas_SonValidasYTodoTieneDibujo()
+    {
+        foreach (var receta in RecetasAnimadas.Todas())
+        {
+            new RecetaValidador().Validar(receta).IsSuccess.Should().BeTrue(receta.Titulo);
+            receta.Alergenos.Should().NotBeEmpty();
+            receta.Pasos.Should().OnlyContain(p => CatalogoAnimaciones.Existe(p.Animacion));
+
+            var clave = CatalogoAnimaciones.RecetaDe(receta.Pasos[0].Animacion);
+            receta.Ingredientes.Should().OnlyContain(i => CatalogoAnimaciones.DibujoIngrediente(clave, i.Nombre) != null);
+            receta.Utensilios.Should().OnlyContain(u => CatalogoAnimaciones.DibujoUtensilio(clave, u) != null);
+
+            // Se usan todas las animaciones de la receta, una vez cada una
+            var delCatalogo = CatalogoAnimaciones.Todas.Select(a => a.Clave).Where(c => CatalogoAnimaciones.RecetaDe(c) == clave);
+            receta.Pasos.Select(p => p.Animacion).Should().BeEquivalentTo(delCatalogo);
+        }
+    }
+
+    [TestCase("Leche de avena", "ice-matcha/leche")]
+    [TestCase("HIELOS", "ice-matcha/hielo")]
+    [TestCase("Aguacate", null)]
+    [TestCase("Canela", null)]
+    public void DibujoIngrediente_SeBuscaPorPalabrasEnteras(string nombre, string? dibujo) =>
+        CatalogoAnimaciones.DibujoIngrediente("ice-matcha", nombre).Should().Be(dibujo);
+
+    [Test]
+    public void Catalogo_TodoEstaDibujadoEnJavaScript()
+    {
+        foreach (var grupo in CatalogoAnimaciones.Todas.Select(a => (a.Clave, Forma: @"'?:\{f:"))
+                     .Concat(CatalogoAnimaciones.Dibujos.Select(d => (Clave: d, Forma: @"'?\s*[:=]")))
+                     .GroupBy(x => x.Clave.Split('/')[0]))
+        {
+            var js = File.ReadAllText(Path.Combine(CarpetaJs(), $"{grupo.Key}.js"));
+            foreach (var (clave, forma) in grupo)
+                Regex.IsMatch(js, $@"[\s,.']{Regex.Escape(clave.Split('/')[1])}{forma}").Should().BeTrue($"{clave} tiene que estar en {grupo.Key}.js");
+        }
+    }
+
+    private static string CarpetaJs([CallerFilePath] string esteArchivo = "") =>
+        Path.Combine(Path.GetDirectoryName(esteArchivo)!, "..", "..", "RecetarioCafeteria.Blazor", "wwwroot", "js", "animaciones");
+}
