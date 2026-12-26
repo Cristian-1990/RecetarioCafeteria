@@ -80,7 +80,6 @@ public static class RecetasAnimadas
         Titulo = "Tostada de pesto rosso",
         FotoUrl = "/images/tostada-pesto-rosso.webp",
         Categoria = CategoriaReceta.Salados,
-        // Por confirmar: el mismo tiempo que la tostada de aguacate
         TiempoMinutos = 10,
         Raciones = 1,
         // Por confirmar con la etiqueta del pesto: suele llevar queso y frutos de cáscara
@@ -89,8 +88,8 @@ public static class RecetasAnimadas
         [
             new() { Nombre = "Rebanadas de pan de masa madre", Cantidad = 2, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Tarrinas de aguacate", Cantidad = 3, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Pesto rosso (por confirmar)", Cantidad = 30, Unidad = UnidadMedida.Gramos },
-            new() { Nombre = "Tajín (por confirmar)", Cantidad = 2, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Pesto rosso", Cantidad = 30, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Tajín", Cantidad = 2, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Sésamo negro", Cantidad = 2, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Tarro pequeño de sal del Himalaya", Cantidad = 1, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Trozo de lima", Cantidad = 1, Unidad = UnidadMedida.Unidades }
