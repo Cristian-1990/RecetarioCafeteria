@@ -31,7 +31,7 @@ const IC={
 };
 const ic=pieza(IC);
 
-/* ================= Los 8 pasos ================= */
+/* ================= Los 9 pasos ================= */
 // Trituradora: recipiente redondo y bajo con cuchillas y, encima, el motor con su botón. (0,0) es el centro de la base
 const VASO_TR='M-116 -132 H116 L102 -12 Q100 0 88 0 H-88 Q-100 0 -102 -12Z';
 const cuchillas=g=>[[-24,1],[-66,-1]].map(([y,l])=>{const c=Math.cos(g+(l>0?0:.9)),w=(c<0?-1:1)*(34+42*Math.abs(c));return `<path d="M${-w} ${y-13*l} Q${-w*.45} ${y-11*l} 0 ${y-8} L${w*.5} ${y-3*l} Q${w*.85} ${y+3*l} ${w} ${y+13*l} Q${w*.45} ${y+11*l} 0 ${y+8} L${-w*.5} ${y+3*l} Q${-w*.85} ${y-3*l} ${-w} ${y-13*l}Z" fill="#D5D8DB" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>`}).join('')+`<path d="M0 -130 V-10" stroke="${K}" stroke-width="15" stroke-linecap="round"/><path d="M0 -128 V-12" stroke="#B9B1A8" stroke-width="6" stroke-linecap="round"/>`;
@@ -81,7 +81,15 @@ function crema(t,s){
   return (t<CORTE?mezcla(u,s):huevos(w,s))+COSAS.map(([n,q],i)=>{const m=i<4?i*.14*CORTE:CORTE,o=mez(.28,1,tramo(t,m,m+.03));return ic(n,530,60+i*82,.66,0,o)+txt(580,75+i*82,q,42,'start',K,o)}).join('')+sello(724,388,lin(w,.92,.98));
 }
 const enMolde=`<path d="M100 450 V402 H163 L165 428 H435 L437 402 H500 V450Z" fill="rgb(${PASTA})" stroke="#7E4F20" stroke-width="4" stroke-linejoin="round"/>`;
-// Ya horneada: el dulce de leche se echa y se extiende por encima
+// Recién horneada: el vapor se va apagando y el termómetro baja hasta que está fría
+function enfriar(t,s){
+  const k=tramo(t,.12,.78),Y=FON-ALTOM+34,v=1-k,h=mez(150,26,k),c=color([226,75,40],[58,139,185],k);
+  const vapor=v>.02?[-80,0,80].map((x,i)=>{const o=Math.sin(s*2.4+i*1.7)*10,y=Y-34-((s*16+i*13)%22);return `<path d="M${CX+x} ${y} q${-22+o} -28 0 -56 q${22-o} -28 0 -56" fill="none" stroke="#8C7F72" stroke-width="9" stroke-linecap="round" opacity="${v*.8}"/>`}).join(''):'';
+  return `<path d="M${CX-150} ${FON} V${Y} H${CX+150} V${FON}Z" fill="#FFF0C8"/><path d="M${CX-150} ${Y} H${CX+150} V${Y+13} H${CX-150}Z" fill="#E9B467"/>${perfil(final,`rgb(${PASTA})`)}${paredes}${vapor}
+  <path d="M598 96 Q598 74 620 74 Q642 74 642 96 V262 A38 38 0 1 1 598 262Z" fill="#fff" stroke="${K}" stroke-width="8" stroke-linejoin="round"/><path d="M620 ${268-h} V290" stroke="${c}" stroke-width="18" stroke-linecap="round"/><circle cx="620" cy="292" r="24" fill="${c}"/><path d="M656 118 h18 M656 158 h18 M656 198 h18 M656 238 h18" stroke="${K}" stroke-width="6" stroke-linecap="round"/>
+  ${txt(606,384,'Fría',46,'middle',K,tramo(t,.76,.82))}${sello(728,368,lin(t,.88,.94))}`;
+}
+// Ya fría: el dulce de leche se echa y se extiende por encima
 function cubrir(t,s){
   const e=lin(t,.05,.32),k=lin(t,.4,.8),Y=FON-ALTOM+34,ob=1-tramo(t,.34,.4),cae=e>.12&&e<1,x0=CX-149,w=mez(120,298,k),al=mez(0,20,e),L=CX-90;
   const capa=e>0?`<path d="M${k>0?x0:mez(L-20,x0,e)} ${Y+3} ${k>0?`V${Y-20} H${x0+w-16} Q${x0+w} ${Y-18} ${x0+w} ${Y+3}`:`Q${L} ${Y-al*2.200} ${mez(L+20,x0+120,e)} ${Y+3}`}Z" fill="rgb(${DDL})" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>${k>0?`<path d="M${x0+14} ${Y-11} H${x0+w-24}" stroke="#D08A48" stroke-width="5" stroke-linecap="round"/>`:''}`:'';
@@ -101,6 +109,7 @@ export const pasos={
  congelar:{f:conPausa(congelar),seg:6,quieto:.98,a:'El molde con la base de galleta se mete en el congelador.'},
  crema:{f:conPausa(crema,1.05),seg:13,quieto:.98,a:'Caen al bol 600 gramos de queso, 30 mililitros de vainilla, 100 gramos de leche condensada y 400 mililitros de nata, y se mezclan con varillas de mano. En el mismo bol se añaden después 3 huevos y se bate otra vez.'},
  hornear:{f:alHorno({min:40,masa:[255,240,198],hecho:[226,160,84],alto:6,lleno:362,base:enMolde,forma:'M-165 -36 H165 L157 66 H-157Z',altoMolde:46}),seg:9,quieto:.72,a:'La crema llena un molde bajo con la base de galleta y se hornea a 180 grados durante 40 minutos.'},
+ enfriar:{f:conPausa(enfriar),seg:6,quieto:.98,a:'La tarta reposa en el molde: el vapor desaparece y el termómetro baja hasta que está fría.'},
  dulce:{f:conPausa(dulce),seg:10,quieto:.5,a:'El dulce de leche se calienta tapado en el microondas 30 segundos, se remueve y se calienta otros 30. Quema mucho.'},
  cubrir:{f:conPausa(cubrir),seg:7,quieto:.98,a:'Los 300 gramos de dulce de leche caliente se echan sobre la tarta, dentro del molde, y se extienden con una espátula por encima.'}
 };

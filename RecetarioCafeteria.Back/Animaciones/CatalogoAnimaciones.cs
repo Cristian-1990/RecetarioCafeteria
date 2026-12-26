@@ -141,6 +141,7 @@ public static class CatalogoAnimaciones
                 ("congelar", "Congelar la base"),
                 ("crema", "Mezclar la crema y los huevos"),
                 ("hornear", "Llenar el molde y hornear"),
+                ("enfriar", "Dejar enfriar la tarta"),
                 ("dulce", "Calentar el dulce de leche"),
                 ("cubrir", "Cubrir con el dulce de leche")
             ],

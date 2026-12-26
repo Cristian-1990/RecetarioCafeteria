@@ -501,8 +501,9 @@ public static class RecetasAnimadas
             Preparar(4, "cheesecake/congelar", "Mete el molde en el congelador", "Mientras haces la crema."),
             Elaborar(1, "cheesecake/crema", "Mezcla la crema y después los huevos", "Con las varillas de mano: queso, vainilla, leche condensada y nata. Cuando esté mezclado, añade los 3 huevos y bate."),
             Elaborar(2, "cheesecake/hornear", "Al molde y al horno 40 minutos", "A 180 °C."),
-            Elaborar(3, "cheesecake/dulce", "Calienta el dulce de leche", "30 segundos, remueve y otros 30, hasta que se pueda extender. Siempre tapado: quema mucho."),
-            Elaborar(4, "cheesecake/cubrir", "Extiéndelo por encima", "Los 300 g de dulce de leche sobre toda la tarta, sin sacarla del molde.")
+            Elaborar(3, "cheesecake/enfriar", "Deja enfriar la tarta", "Dentro del molde y antes de echar el dulce de leche. Tiempo por confirmar."),
+            Elaborar(4, "cheesecake/dulce", "Calienta el dulce de leche", "30 segundos, remueve y otros 30, hasta que se pueda extender. Siempre tapado: quema mucho."),
+            Elaborar(5, "cheesecake/cubrir", "Extiéndelo por encima", "Los 300 g de dulce de leche sobre toda la tarta, sin sacarla del molde.")
         ],
         NotaFinal = "Salen 12 raciones (por confirmar)."
     };
