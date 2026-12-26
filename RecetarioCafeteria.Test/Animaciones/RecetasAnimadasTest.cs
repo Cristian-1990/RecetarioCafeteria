@@ -7,6 +7,7 @@ using RecetarioCafeteria.Back.Entity;
 using RecetarioCafeteria.Back.Models;
 using RecetarioCafeteria.Back.Repositories.Recetas.EfCore;
 using RecetarioCafeteria.Back.Seed;
+using RecetarioCafeteria.Back.Validators.Common;
 using RecetarioCafeteria.Back.Validators.Recetas;
 
 namespace RecetarioCafeteria.Test.Animaciones;
@@ -114,6 +115,19 @@ public class RecetasAnimadasTest
 
         var titulos = (await _repository.GetAllAsync()).Select(r => r.Titulo);
         titulos.Should().Contain("Café con leche").And.Contain(RecetasAnimadas.Todas().Select(r => r.Titulo));
+    }
+
+    [Test]
+    public async Task Siembra_CadaBebidaTienePortadaYElArchivoExiste()
+    {
+        await using var contexto = new AppDbContext(_connectionString);
+        await RecetaSeeder.SeedAsync(contexto);
+
+        foreach (var receta in (await _repository.GetAllAsync()).Where(r => r.Categoria is CategoriaReceta.Bebidas or CategoriaReceta.Cafe))
+        {
+            RutaFoto.EsValida(receta.FotoUrl).Should().BeTrue($"{receta.Titulo} necesita portada");
+            File.Exists(Path.Combine(CarpetaJs(), "..", "..", receta.FotoUrl.TrimStart('/'))).Should().BeTrue($"falta {receta.FotoUrl}");
+        }
     }
 
     [Test]

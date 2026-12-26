@@ -26,7 +26,7 @@ public static class RecetaSeeder
                 Titulo = "Café con leche",
                 Categoria = CategoriaReceta.Cafe,
                 TiempoMinutos = 5,
-                FotoUrl = string.Empty,
+                FotoUrl = "/images/cafe-con-leche.webp",
                 Ingredientes =
                 [
                     new Ingrediente { Nombre = "Café molido", Cantidad = 18, Unidad = UnidadMedida.Gramos },
@@ -47,7 +47,7 @@ public static class RecetaSeeder
                 Titulo = "Té verde",
                 Categoria = CategoriaReceta.Bebidas,
                 TiempoMinutos = 4,
-                FotoUrl = string.Empty,
+                FotoUrl = "/images/te-verde.webp",
                 Ingredientes =
                 [
                     new Ingrediente { Nombre = "Hojas de té verde", Cantidad = 3, Unidad = UnidadMedida.Gramos },

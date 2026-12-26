@@ -14,6 +14,7 @@ public static class RecetasAnimadas
     {
         Titulo = "Ice matcha",
         Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/ice-matcha.webp",
         TiempoMinutos = 5,
         Raciones = 1,
         Alergenos = [Alergeno.Lacteos],
@@ -172,6 +173,7 @@ public static class RecetasAnimadas
     {
         Titulo = "Milkshake",
         Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/milkshake.webp",
         // Por confirmar
         TiempoMinutos = 5,
         Raciones = 1,
@@ -201,6 +203,7 @@ public static class RecetasAnimadas
     {
         Titulo = "Smoothie",
         Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/smoothie.webp",
         TiempoMinutos = 2,
         Raciones = 1,
         // Sin alérgenos a propósito: hay que mirar las etiquetas del zumo y de la bolsa de fruta.
@@ -222,6 +225,7 @@ public static class RecetasAnimadas
     {
         Titulo = "Ice capuchino",
         Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/ice-capuchino.webp",
         // Por confirmar
         TiempoMinutos = 3,
         Raciones = 1,
@@ -249,6 +253,7 @@ public static class RecetasAnimadas
     {
         Titulo = "Frappe latte",
         Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/frappe-latte.webp",
         // Por confirmar
         TiempoMinutos = 3,
         Raciones = 1,
