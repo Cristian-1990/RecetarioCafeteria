@@ -8,7 +8,7 @@ namespace RecetarioCafeteria.Back.Seed;
 /// </summary>
 public static class RecetasAnimadas
 {
-    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake(), NegroBorracho()];
+    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake(), NegroBorracho(), CookieBizcocho()];
 
     private static Receta IceMatcha() => new()
     {
@@ -545,6 +545,43 @@ public static class RecetasAnimadas
             Elaborar(8, "negro-borracho/montar", "Rellena, tapa y decora", "200 g de dulce de leche dentro y azúcar glas por encima.")
         ],
         NotaFinal = "Lleva alcohol (brandy): avisa al cliente. Salen 12 raciones (por confirmar)."
+    };
+
+    private static Receta CookieBizcocho() => new()
+    {
+        Titulo = "Cookie bizcocho",
+        Categoria = CategoriaReceta.Reposteria,
+        FotoUrl = "/images/cookie-bizcocho.webp",
+        // Por confirmar: es la suma aproximada de los pasos
+        TiempoMinutos = 80,
+        Raciones = 12,
+        // Falta mirar la etiqueta del chocolate, por si lleva algo más
+        Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Harina", Cantidad = 230, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Levadura (por confirmar)", Cantidad = 25, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Pizca de sal", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Aceite (por confirmar)", Cantidad = 180, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Vainilla líquida", Cantidad = 15, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Yogur", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Azúcar", Cantidad = 220, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Huevos", Cantidad = 4, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Tableta de chocolate", Cantidad = 300, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Mantequilla para el molde", Cantidad = 10, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios = ["Bol grande", "Batidora de varillas", "Molde rectangular", "Pincel", "Tabla de cortar", "Cuchillo", "Báscula digital"],
+        Pasos =
+        [
+            Preparar(1, "cookie-bizcocho/engrasar", "Enciende el horno y prepara el molde", "Horno a 180 °C. Unta el molde rectangular con mantequilla y espolvorea harina."),
+            Preparar(2, "cookie-bizcocho/cortar", "Corta el chocolate", "La tableta de 300 g, en cuadraditos."),
+            Elaborar(1, "cookie-bizcocho/huevos", "Bate los huevos y el azúcar", "4 huevos y 220 g de azúcar, hasta que doblen su volumen."),
+            Elaborar(2, "cookie-bizcocho/aceite", "Añade el aceite, la vainilla y el yogur", "El aceite va mezclado con la vainilla. Bate y añade el yogur. Cantidad de aceite por confirmar."),
+            Elaborar(3, "cookie-bizcocho/harina", "Añade la harina, la levadura y la sal", "Mezcla primero a mano, con la batidora apagada, y después enciéndela. Levadura por confirmar."),
+            Elaborar(4, "cookie-bizcocho/chocolate", "Mezcla el chocolate", "Los cuadraditos, repartidos por toda la masa."),
+            Elaborar(5, "cookie-bizcocho/hornear", "Al molde y al horno 48 minutos", "A 180 °C.")
+        ],
+        NotaFinal = "Salen 12 raciones (por confirmar)."
     };
 
     private static Paso Preparar(int orden, string animacion, string titulo, string apoyo) =>

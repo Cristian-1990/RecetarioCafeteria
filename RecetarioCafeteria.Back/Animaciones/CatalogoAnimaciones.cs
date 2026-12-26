@@ -180,6 +180,29 @@ public static class CatalogoAnimaciones
                 new("colador", "colador"), new("vasito", "vaso"), new("micro", "microondas"), new("cuchillo", "cuchillo"),
                 new("cuchara", "cuchara"), new("espatula", "espatula"), new("bascula", "bascula")
             ]),
+        new("cookie-bizcocho", "Cookie bizcocho",
+            Pasos:
+            [
+                ("engrasar", "Preparar el molde rectangular"),
+                ("cortar", "Cortar el chocolate"),
+                ("huevos", "Batir huevos y azúcar"),
+                ("aceite", "Añadir aceite, vainilla y yogur"),
+                ("harina", "Añadir la harina"),
+                ("chocolate", "Mezclar el chocolate"),
+                ("hornear", "Llenar el molde y hornear")
+            ],
+            Ingredientes:
+            [
+                new("harina", "harina"), new("levadura", "levadura"), new("sal", "sal"),
+                new("aceite", "aceite"), new("vainilla", "vainilla"), new("yogur", "yogur"),
+                new("azucar", "azucar"), new("huevos", "huevo"), new("chocolate", "chocolate"),
+                new("mantequilla", "mantequilla")
+            ],
+            Utensilios:
+            [
+                new("bol", "bol"), new("batidora", "batidora"), new("molde", "molde"), new("pincel", "pincel"),
+                new("tabla", "tabla"), new("cuchillo", "cuchillo"), new("bascula", "bascula")
+            ]),
         new("milkshake", "Milkshake",
             Pasos:
             [

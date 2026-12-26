@@ -310,6 +310,16 @@ public class RecetasAnimadasTest
     [TestCase("negro-borracho", "Huevos", "huevos", false)]
     [TestCase("negro-borracho", "Azúcar", "azucar", false)]
     [TestCase("negro-borracho", "Mantequilla para el molde", "mantequilla", false)]
+    [TestCase("cookie-bizcocho", "Harina", "harina", false)]
+    [TestCase("cookie-bizcocho", "Levadura (por confirmar)", "levadura", false)]
+    [TestCase("cookie-bizcocho", "Pizca de sal", "sal", false)]
+    [TestCase("cookie-bizcocho", "Aceite (por confirmar)", "aceite", false)]
+    [TestCase("cookie-bizcocho", "Vainilla líquida", "vainilla", false)]
+    [TestCase("cookie-bizcocho", "Yogur", "yogur", false)]
+    [TestCase("cookie-bizcocho", "Azúcar", "azucar", false)]
+    [TestCase("cookie-bizcocho", "Huevos", "huevos", false)]
+    [TestCase("cookie-bizcocho", "Tableta de chocolate", "chocolate", false)]
+    [TestCase("cookie-bizcocho", "Mantequilla para el molde", "mantequilla", false)]
     public void Tartas_CadaIngredienteTieneSuDibujo(string receta, string nombre, string dibujo, bool aparte)
     {
         CatalogoAnimaciones.DibujoIngrediente(receta, nombre).Should().Be($"{receta}/{dibujo}");
