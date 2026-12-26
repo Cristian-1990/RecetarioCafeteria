@@ -8,7 +8,7 @@ namespace RecetarioCafeteria.Back.Seed;
 /// </summary>
 public static class RecetasAnimadas
 {
-    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte()];
+    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio()];
 
     private static Receta IceMatcha() => new()
     {
@@ -273,6 +273,33 @@ public static class RecetasAnimadas
         [
             Preparar(1, "frappe-latte/batir", "Junta todo y bate a potencia 4", "En un vaso, el doble espresso y 80 ml de leche. En la jarra, 5 hielos y 3 cucharadas de azúcar moreno."),
             Elaborar(1, "frappe-latte/servir", "Sirve en vaso grande frío", "Con pajita y nada más.")
+        ]
+    };
+
+    private static Receta ChaiLatteFrio() => new()
+    {
+        Titulo = "Chai latte frío",
+        Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/chai-latte-frio.webp",
+        // Por confirmar
+        TiempoMinutos = 3,
+        Raciones = 1,
+        // Falta mirar la etiqueta del sirope de chai, por si lleva algo más
+        Alergenos = [Alergeno.Lacteos],
+        // Las cantidades de sirope y canela son aproximadas y no se enseñan. Los ml de sirope están por confirmar
+        Ingredientes =
+        [
+            new() { Nombre = "Hielos", Cantidad = 9, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Cucharadas de azúcar blanco", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Sirope de chai", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Leche", Cantidad = 250, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Canela en polvo", Cantidad = 1, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios = ["Blendtec", "Jarra de la Blendtec", "Cuchara", "Copa de balón", "Pajita"],
+        Pasos =
+        [
+            Preparar(1, "chai-latte-frio/batir", "Echa todo y bate a potencia 4", "9 hielos, 2 cucharadas de azúcar, sirope de chai y 250 ml de leche."),
+            Elaborar(1, "chai-latte-frio/servir", "Llena la copa y decora", "Granizado espeso en copa de balón, con canela y pajita.")
         ]
     };
 

@@ -218,6 +218,15 @@ public class RecetasAnimadasTest
         CatalogoAnimaciones.EnseñaCantidad("frappe-latte", nombre).Should().Be(enseñaCantidad);
     }
 
+    [TestCase("Sirope de chai", "chai-latte-frio/sirope", false)]
+    [TestCase("Leche", "chai-latte-frio/leche", true)]
+    [TestCase("Canela en polvo", "chai-latte-frio/canela", false)]
+    public void ChaiLatteFrio_SoloEnseñaLosMlDeLaLeche(string nombre, string dibujo, bool enseñaCantidad)
+    {
+        CatalogoAnimaciones.DibujoIngrediente("chai-latte-frio", nombre).Should().Be(dibujo);
+        CatalogoAnimaciones.EnseñaCantidad("chai-latte-frio", nombre).Should().Be(enseñaCantidad);
+    }
+
     [Test]
     public void Catalogo_TodoEstaDibujadoEnJavaScript()
     {

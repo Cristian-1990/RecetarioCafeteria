@@ -200,6 +200,22 @@ public static class CatalogoAnimaciones
             [
                 new("jarra", "jarra"), new("batidora", "blendtec", "licuadora"), new("mezcla", "mezclar"),
                 new("medidor", "medidor", "chupito"), new("cuchara", "cuchara"), new("vaso", "vaso"), new("pajita", "pajita")
+            ]),
+        new("chai-latte-frio", "Chai latte frío",
+            Pasos:
+            [
+                ("batir", "Echar todo en la jarra y batir"),
+                ("servir", "Llenar la copa y decorar")
+            ],
+            Ingredientes:
+            [
+                new("hielo", "hielo"), new("azucar", "azucar"), new("sirope", "sirope"),
+                new("leche", "leche") { ConCantidad = true }, new("canela", "canela")
+            ],
+            Utensilios:
+            [
+                new("jarra", "jarra"), new("batidora", "blendtec", "licuadora"), new("cuchara", "cuchara"),
+                new("copa", "copa"), new("pajita", "pajita")
             ])
     ];
 
