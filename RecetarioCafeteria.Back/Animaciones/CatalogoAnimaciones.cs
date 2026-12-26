@@ -165,7 +165,7 @@ public static class CatalogoAnimaciones
             Ingredientes: [new("zumo", "zumo") { ConCantidad = true }, new("fruta", "fruta")],
             Utensilios:
             [
-                new("medidora", "medidora"), new("jarra", "jarra"), new("licuadora", "blendtec", "licuadora"),
+                new("jarra", "jarra"), new("licuadora", "blendtec", "licuadora"),
                 new("vaso", "vaso"), new("pajita", "pajita")
             ])
     ];

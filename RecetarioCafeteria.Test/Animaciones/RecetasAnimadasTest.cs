@@ -183,10 +183,9 @@ public class RecetasAnimadasTest
         CatalogoAnimaciones.EnseñaCantidad("milkshake", nombre).Should().Be(enseñaCantidad);
     }
 
-    [TestCase("Blendtec con cúpula", "smoothie/licuadora")]
+    [TestCase("Blendtec", "smoothie/licuadora")]
     [TestCase("Jarra de la Blendtec", "smoothie/jarra")]
-    [TestCase("Jarra medidora", "smoothie/medidora")]
-    public void Smoothie_DistingueLasDosJarras(string nombre, string dibujo) =>
+    public void Smoothie_DistingueLaBlendtecDeSuJarra(string nombre, string dibujo) =>
         CatalogoAnimaciones.DibujoUtensilio("smoothie", nombre).Should().Be(dibujo);
 
     [Test]
