@@ -74,6 +74,29 @@ public static class CatalogoAnimaciones
                 new("bandeja", "bandeja"), new("mantel", "mantel"),
                 new("servilleta", "servilleta"), new("tenedor", "tenedor")
             ]),
+        new("tostada-pesto-rosso", "Tostada de pesto rosso",
+            Pasos:
+            [
+                ("abrir", "Abrir las tarrinas de aguacate"),
+                ("tostar", "Tostar el pan"),
+                ("untar", "Untar el aguacate"),
+                ("pesto", "Poner el pesto en zigzag"),
+                ("espolvorear", "Espolvorear tajín y sésamo"),
+                ("emplatar", "Pasar al plato con la sal y la lima"),
+                ("servir", "Servir en la bandeja")
+            ],
+            Ingredientes:
+            [
+                new("pan", "pan", "masa madre"), new("aguacate", "aguacate"), new("pesto", "pesto"), new("tajin", "tajin"),
+                new("sesamo", "sesamo"), new("sal", "sal"), new("lima", "lima")
+            ],
+            Utensilios:
+            [
+                new("tostadora", "tostadora"), new("cuchara", "cuchara"), new("biberon", "biberon"),
+                new("plato", "plato"), new("tarro", "tarro"),
+                new("bandeja", "bandeja"), new("mantel", "mantel"),
+                new("servilleta", "servilleta"), new("tenedor", "tenedor")
+            ]),
         new("carrot-cake", "Carrot cake",
             Pasos:
             [

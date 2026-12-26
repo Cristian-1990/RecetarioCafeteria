@@ -8,7 +8,7 @@ namespace RecetarioCafeteria.Back.Seed;
 /// </summary>
 public static class RecetasAnimadas
 {
-    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake(), NegroBorracho(), CookieBizcocho()];
+    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), TostadaDePestoRosso(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake(), NegroBorracho(), CookieBizcocho()];
 
     private static Receta IceMatcha() => new()
     {
@@ -72,6 +72,43 @@ public static class RecetasAnimadas
             Elaborar(5, "tostada-aguacate/sesamo", "Espolvorea el sésamo negro", "Ya en el plato y desde un poco de altura, para que se reparta mejor."),
             Elaborar(6, "tostada-aguacate/aparte", "Sal y lima, aparte", "Son opcionales. En su recipiente: una pizca de sal del Himalaya y un tercio de lima. El cliente decide."),
             Elaborar(7, "tostada-aguacate/servir", "Sírvelas en la bandeja", "Bandeja, servilleta y tenedor.")
+        ]
+    };
+
+    private static Receta TostadaDePestoRosso() => new()
+    {
+        Titulo = "Tostada de pesto rosso",
+        FotoUrl = "/images/tostada-pesto-rosso.webp",
+        Categoria = CategoriaReceta.Salados,
+        // Por confirmar: el mismo tiempo que la tostada de aguacate
+        TiempoMinutos = 10,
+        Raciones = 1,
+        // Por confirmar con la etiqueta del pesto: suele llevar queso y frutos de cáscara
+        Alergenos = [Alergeno.Gluten, Alergeno.Lacteos, Alergeno.FrutosDeCascara, Alergeno.Sesamo],
+        Ingredientes =
+        [
+            new() { Nombre = "Rebanadas de pan de masa madre", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Tarrinas de aguacate", Cantidad = 3, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Pesto rosso (por confirmar)", Cantidad = 30, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Tajín (por confirmar)", Cantidad = 2, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Sésamo negro", Cantidad = 2, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Tarro pequeño de sal del Himalaya", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Trozo de lima", Cantidad = 1, Unidad = UnidadMedida.Unidades }
+        ],
+        Utensilios =
+        [
+            "Tostadora", "Cuchara para untar", "Biberón para el pesto", "Plato negro", "Tarro pequeño para la sal",
+            "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Tenedor"
+        ],
+        Pasos =
+        [
+            Preparar(1, "tostada-pesto-rosso/abrir", "Abre 3 tarrinas de aguacate", "Ya viene hecho. Son 30 g cada una, 90 g en total."),
+            Preparar(2, "tostada-pesto-rosso/tostar", "Tuesta las dos rebanadas", "Pan de masa madre, hasta que esté dorado y crujiente."),
+            Elaborar(1, "tostada-pesto-rosso/untar", "Unta la crema de aguacate", "Tarrina y media en cada tostada, casi hasta el borde."),
+            Elaborar(2, "tostada-pesto-rosso/pesto", "Pon el pesto en zigzag", "Con el biberón, de lado a lado. Alérgenos por confirmar en la etiqueta."),
+            Elaborar(3, "tostada-pesto-rosso/espolvorear", "Tajín y sésamo negro", "Espolvorea primero el tajín y después el sésamo."),
+            Elaborar(4, "tostada-pesto-rosso/emplatar", "Pásalas al plato negro", "Al lado, un tarro pequeño de sal del Himalaya y un trozo de lima."),
+            Elaborar(5, "tostada-pesto-rosso/servir", "Sírvelas en la bandeja", "Bandeja, servilleta y tenedor.")
         ]
     };
 

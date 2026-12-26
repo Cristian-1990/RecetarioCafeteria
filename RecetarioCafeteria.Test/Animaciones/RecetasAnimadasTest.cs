@@ -185,6 +185,7 @@ public class RecetasAnimadasTest
     }
 
     [TestCase("tostada-aguacate", false)]
+    [TestCase("tostada-pesto-rosso", false)]
     [TestCase("carrot-cake", false)]
     [TestCase("cheesecake", false)]
     [TestCase("lemon-pie", true)]
@@ -335,6 +336,12 @@ public class RecetasAnimadasTest
     [TestCase("negro-borracho", "Huevos", "huevos", false)]
     [TestCase("negro-borracho", "Azúcar", "azucar", false)]
     [TestCase("negro-borracho", "Mantequilla para el molde", "mantequilla", false)]
+    [TestCase("tostada-pesto-rosso", "Rebanadas de pan de masa madre", "pan", false)]
+    [TestCase("tostada-pesto-rosso", "Pesto rosso (por confirmar)", "pesto", false)]
+    [TestCase("tostada-pesto-rosso", "Tajín (por confirmar)", "tajin", false)]
+    [TestCase("tostada-pesto-rosso", "Sésamo negro", "sesamo", false)]
+    [TestCase("tostada-pesto-rosso", "Tarro pequeño de sal del Himalaya", "sal", false)]
+    [TestCase("tostada-pesto-rosso", "Trozo de lima", "lima", false)]
     [TestCase("cookie-bizcocho", "Harina", "harina", false)]
     [TestCase("cookie-bizcocho", "Levadura", "levadura", false)]
     [TestCase("cookie-bizcocho", "Pizca de sal", "sal", false)]
