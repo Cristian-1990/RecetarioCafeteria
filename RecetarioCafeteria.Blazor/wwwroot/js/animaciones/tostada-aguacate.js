@@ -1,6 +1,5 @@
 import { lin, tramo, mez, rep, K, st, pieza, txt, sello } from './comun.js';
-import { SERVICIO } from './bandeja.js';
-import { TOSTADA, rodaja, gajo, miga, mesa, tablero, pareja, plato, enPlato, abrir, tostar, untar, servirTostada } from './tostada.js';
+import { TOSTADA, rodaja, gajo, miga, mesa, pareja, plato, enPlato, abrir, tostar, untar } from './tostada.js';
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
 const IC={
@@ -13,14 +12,9 @@ const IC={
  lima:TOSTADA.lima,
  cuenco:`<circle r="52" fill="#fff" ${st}/><circle r="38" fill="#F4F1EA" stroke="#C9C0A8" stroke-width="3"/><path d="M-42 -10 A43 43 0 0 1 -12 -41" fill="none" stroke="#C9C0A8" stroke-width="4" stroke-linecap="round"/>`,
  cuchillo:`<g transform="rotate(-35)"><path d="M-58 -10 H16 V12 H-30 Q-50 8 -58 -10Z" fill="#E5DFD7" ${st}/><path d="M16 -11 H54 Q60 0 54 13 H16Z" fill="#111" ${st}/></g>`,
- tabla:TOSTADA.tabla,
- tostadora:TOSTADA.tostadora,
- cuchara:TOSTADA.cuchara,
- plato:TOSTADA.plato,
- bandeja:SERVICIO.bandeja,
- mantel:SERVICIO.mantel,
- servilleta:SERVICIO.servilleta,
- tenedor:SERVICIO.tenedor
+ salamandra:TOSTADA.salamandra,
+ untador:TOSTADA.untador,
+ plato:TOSTADA.plato
 };
 const ic=pieza(IC);
 
@@ -33,18 +27,18 @@ const lluvia=(k,s,n,f)=>k<=0||k>=1?'':rep(n,i=>{const v=(s*1.3+i*.137)%1,cy=k<.5
 function cortar(t,s){
   const n=lin(t,.08,.82)*8,k=Math.floor(n+.001),an=n>0&&n<8,ent=k>=4,x=500;
   const dy=an?-Math.abs(Math.sin(n*Math.PI))*34:-44;
-  return `${mesa}${tablero}${rep(Math.min(8,k),i=>rodaja(124+(i%4)*76,196+(i>3?1:0)*142+0,i*50,1.15))}
+  return `${mesa}${rep(Math.min(8,k),i=>rodaja(124+(i%4)*76,196+(i>3?1:0)*142+0,i*50,1.15))}
   ${n<8?`<g transform="translate(${x-20} 268)"><path d="M0 -40 A40 40 0 0 1 0 40 L${-mez(34,-20,(n%4)/4)} 26 V-26Z" fill="#D8301F" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="M34 -8 l14 -10 M36 2 l18 0 M34 10 l14 10" stroke="#4E8F2F" stroke-width="7" stroke-linecap="round"/></g>`:''}
   <g transform="translate(${mez(478,452,(n%4)/4)} ${190+dy})"><path d="M-7 -90 H9 V96 Q-3 78 -7 40Z" fill="#E5DFD7" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="M-11 -166 Q0 -174 13 -166 V-88 H-11Z" fill="#111" stroke="${K}" stroke-width="6" stroke-linejoin="round"/></g>
   ${txt(238,280,'4 + 4',34,'middle',K,k>=8?1:0)}${lado('cherry',k+' de 8','rodajas')}${sello(714,412,lin(t,.88,.95))}`;
 }
 function tomates(t,s){
   const n=lin(t,.08,.82)*8,A={crema:1,tomate:Math.min(4,n)},B={crema:1,tomate:Math.max(0,n-4)};
-  return `${mesa}${tablero}${pareja(A,B)}${lado('cherry','4 + 4','rodajas')}${sello(714,412,lin(t,.88,.95))}`;
+  return `${mesa}${pareja(A,B)}${lado('cherry','4 + 4','rodajas')}${sello(714,412,lin(t,.88,.95))}`;
 }
 function feta(t,s){
   const k=lin(t,.1,.8),B={crema:1,tomate:4};
-  return `${mesa}${tablero}${pareja({...B,feta:lin(k,0,.5)},{...B,feta:lin(k,.5,1)})}${lluvia(k,s,7,(x,y,r)=>miga(x,y,r,.8))}${lado('feta','feta','desmigado')}${sello(714,412,lin(t,.88,.95))}`;
+  return `${mesa}${pareja({...B,feta:lin(k,0,.5)},{...B,feta:lin(k,.5,1)})}${lluvia(k,s,7,(x,y,r)=>miga(x,y,r,.8))}${lado('feta','feta','desmigado')}${sello(714,412,lin(t,.88,.95))}`;
 }
 function sesamo(t,s){
   const k=lin(t,.1,.8),cx=310,cy=258;
@@ -67,20 +61,17 @@ function aparte(t,s){
   ${txt(664,118,'Aparte',44,'middle',K,d)}${sello(664,434,lin(t,.84,.92))}`;
 }
 
-const servir=servirTostada(enPlato(0,0,1,1,{...LISTA,sesamo:1}));
-
 /* ================= Lo que usa la app ================= */
 export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
 export const pasos={
  abrir:{f:abrir,seg:7,quieto:.95,a:'Se abren las tapas de tres tarrinas redondas de crema de aguacate.'},
  cortar:{f:cortar,seg:9,quieto:.96,a:'Un cuchillo corta tomates cherry en ocho rodajas.'},
- tostar:{f:tostar,seg:8,quieto:.95,a:'Dos rebanadas bajan en la tostadora y saltan doradas.'},
- untar:{f:untar,seg:9,quieto:.96,a:'Una cuchara extiende la crema de aguacate en las dos tostadas.'},
+ tostar:{f:tostar,seg:8,quieto:.95,a:'Dos rebanadas se tuestan en la salamandra, con el calor por arriba, hasta que están doradas.'},
+ untar:{f:untar,seg:9,quieto:.96,a:'Un cuchillo de punta redonda extiende la crema de aguacate en las dos tostadas.'},
  tomates:{f:tomates,seg:9,quieto:.96,a:'Caen cuatro rodajas de tomate cherry sobre cada tostada.'},
  feta:{f:feta,seg:7,quieto:.96,a:'Caen migas de queso feta sobre las tostadas.'},
  emplatar:{f:emplatar,seg:7,quieto:.95,a:'Las dos tostadas se colocan en un plato negro redondo.'},
  sesamo:{f:sesamo,seg:7,quieto:.96,a:'Cae sésamo negro sobre las tostadas, ya en el plato.'},
- aparte:{f:aparte,seg:9,quieto:.96,a:'Junto al plato se coloca un recipiente pequeño con sal rosa y un tercio de lima.'},
- servir:{f:servir,seg:8,quieto:.97,a:'En la bandeja ovalada de madera se ponen un mantel de papel de periódico, el plato negro con las dos tostadas, una servilleta y un tenedor.'}
+ aparte:{f:aparte,seg:9,quieto:.96,a:'Junto al plato se coloca un recipiente pequeño con sal rosa y un tercio de lima.'}
 };

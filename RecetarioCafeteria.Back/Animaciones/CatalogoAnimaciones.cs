@@ -59,8 +59,7 @@ public static class CatalogoAnimaciones
                 ("feta", "Desmigar el queso feta"),
                 ("emplatar", "Pasar al plato"),
                 ("sesamo", "Espolvorear el sésamo"),
-                ("aparte", "Sal y lima aparte"),
-                ("servir", "Servir en la bandeja")
+                ("aparte", "Sal y lima aparte")
             ],
             Ingredientes:
             [
@@ -69,10 +68,8 @@ public static class CatalogoAnimaciones
             ],
             Utensilios:
             [
-                new("tabla", "tabla"), new("cuchillo", "cuchillo"), new("tostadora", "tostadora"),
-                new("cuchara", "cuchara"), new("plato", "plato"), new("cuenco", "recipiente", "cuenco"),
-                new("bandeja", "bandeja"), new("mantel", "mantel"),
-                new("servilleta", "servilleta"), new("tenedor", "tenedor")
+                new("salamandra", "salamandra"),
+                new("untador", "punta redonda"), new("cuchillo", "cuchillo"), new("plato", "plato"), new("cuenco", "recipiente", "cuenco")
             ]),
         new("tostada-pesto-rosso", "Tostada de pesto rosso",
             Pasos:
@@ -82,8 +79,7 @@ public static class CatalogoAnimaciones
                 ("untar", "Untar el aguacate"),
                 ("pesto", "Poner el pesto en zigzag"),
                 ("espolvorear", "Espolvorear tajín y sésamo"),
-                ("emplatar", "Pasar al plato con la sal y la lima"),
-                ("servir", "Servir en la bandeja")
+                ("emplatar", "Pasar al plato con la sal y la lima")
             ],
             Ingredientes:
             [
@@ -92,10 +88,8 @@ public static class CatalogoAnimaciones
             ],
             Utensilios:
             [
-                new("tabla", "tabla"), new("tostadora", "tostadora"), new("cuchara", "cuchara"), new("biberon", "biberon"),
-                new("plato", "plato"), new("tarro", "tarro"),
-                new("bandeja", "bandeja"), new("mantel", "mantel"),
-                new("servilleta", "servilleta"), new("tenedor", "tenedor")
+                new("salamandra", "salamandra"), new("untador", "punta redonda"), new("biberon", "biberon"),
+                new("plato", "plato"), new("tarro", "tarro")
             ]),
         new("carrot-cake", "Carrot cake",
             Pasos:

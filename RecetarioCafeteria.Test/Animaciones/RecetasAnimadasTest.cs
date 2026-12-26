@@ -184,8 +184,18 @@ public class RecetasAnimadasTest
         CatalogoAnimaciones.VaAparte("carrot-cake", nombre).Should().Be(aparte);
     }
 
-    [TestCase("tostada-aguacate", false)]
-    [TestCase("tostada-pesto-rosso", false)]
+    [TestCase("tostada-aguacate")]
+    [TestCase("tostada-pesto-rosso")]
+    public void Tostada_SeSirveEnSuPlatoSinBandeja(string clave)
+    {
+        var tostada = RecetasAnimadas.Todas().Single(r => r.FotoUrl == $"/images/{clave}.webp");
+
+        tostada.Utensilios.Should().Contain(["Salamandra", "Cuchillo de punta redonda", "Plato negro"]);
+        tostada.Utensilios.Should().NotContain(u => u.Contains("Bandeja") || u.Contains("Tabla") || u.Contains("Servilleta") || u.Contains("Mantel") || u.Contains("Tenedor"));
+        CatalogoAnimaciones.DibujoUtensilio(clave, "Salamandra").Should().Be($"{clave}/salamandra");
+        CatalogoAnimaciones.DibujoUtensilio(clave, "Cuchillo de punta redonda").Should().Be($"{clave}/untador");
+    }
+
     [TestCase("carrot-cake", false)]
     [TestCase("cheesecake", false)]
     [TestCase("lemon-pie", true)]

@@ -1,6 +1,5 @@
-// Lo que comparten las tostadas: el pan, las tarrinas de aguacate, el plato negro y los pasos iguales.
-import { lin, tramo, mez, color, rep, K, st, pieza, txt, vapor, sello } from './comun.js';
-import { bandeja, periodico, servilleta, tenedor } from './bandeja.js';
+// Lo que comparten las tostadas: el pan, las tarrinas de aguacate, el pesto, el plato negro y los pasos iguales.
+import { lin, tramo, mez, color, rep, K, st, pieza, txt, sello } from './comun.js';
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
 export const PAN='M-130 10 C-134 -24 -96 -50 -42 -56 C22 -63 88 -55 118 -27 C140 -5 132 31 94 46 C42 63 -54 62 -98 47 C-119 39 -129 27 -130 10Z';
@@ -10,14 +9,13 @@ export const gajo=(x,y,r=0,e=1,o=1)=>`<g transform="translate(${x} ${y}) rotate(
 export const miga=(x,y,r=0,e=1)=>`<path transform="translate(${x} ${y}) rotate(${r}) scale(${e})" d="M-12 -6 L-2 -12 L11 -7 L12 6 L2 12 L-11 7Z" fill="#fff" stroke="${K}" stroke-width="3.5" stroke-linejoin="round"/>`;
 export const tarrina=(x,y,e=1,llena=1,tapa=0,dy=0,g=0)=>`<g transform="translate(${x} ${y}) scale(${e})"><path d="M-44 -16 L-35 34 Q0 46 35 34 L44 -16Z" fill="#fff" ${st}/><ellipse cy="-16" rx="44" ry="15" fill="#fff" ${st}/><ellipse cy="-14" rx="37" ry="11" fill="#E6DFCC"/>${llena>0?`<ellipse cy="${-15+(1-llena)*2}" rx="${37*Math.sqrt(llena)}" ry="${11*Math.sqrt(llena)}" fill="#A9C75C" stroke="#7E9C3A" stroke-width="2"/><path d="M-18 -15 Q-6 -22 4 -15 T22 -16" transform="scale(${Math.sqrt(llena)})" fill="none" stroke="#C7DD86" stroke-width="4" stroke-linecap="round"/>`:''}<text y="25" font-size="21" text-anchor="middle" fill="${K}">30 g</text>${tapa>0?`<g opacity="${tapa}" transform="translate(${g*.3} ${-dy}) rotate(${g} 0 -18)"><path d="M-47 -20 V-14 A47 16 0 0 0 47 -14 V-20Z" fill="#111" ${st}/><ellipse cy="-20" rx="47" ry="16" fill="#4A4A4A" ${st}/></g>`:''}</g>`;
 export const TOSTADA={
- tabla:`<path d="M-54 -20 Q-54 -28 -46 -28 H34 Q42 -28 42 -20 V-8 H54 Q60 -8 60 0 V4 Q60 12 54 12 H42 V24 Q42 32 34 32 H-46 Q-54 32 -54 24Z" fill="#E9C98F" ${st}/><path d="M52 2h.1" ${st} stroke-width="7"/><path d="M-40 -10 H20 M-34 6 H28 M-40 20 H10" stroke="#C99A62" stroke-width="3" stroke-linecap="round"/>`,
  pan:`<g transform="translate(5 -22) scale(.41)">${rebanada()}</g><g transform="translate(-5 18) scale(.41)">${rebanada()}</g>`,
  aguacate:tarrina(-27,-22,.8)+tarrina(29,-20,.8)+tarrina(0,28,.86),
  sesamo:`<path d="M-50 0 H50 C48 34 26 46 0 46 C-26 46 -48 34 -50 0Z" fill="#fff" ${st}/><path d="M-44 0 Q-26 -26 0 -26 Q26 -26 44 0Z" fill="#111" ${st}/>${rep(10,i=>`<ellipse transform="translate(${-30+(i*23)%62} ${-6-(i*7)%13}) rotate(${i*40})" rx="5" ry="2.6" fill="#666"/>`)}${[[-26,-42],[0,-50],[24,-40]].map(([x,y],i)=>`<ellipse transform="translate(${x} ${y}) rotate(${i*50})" rx="7" ry="4" fill="#111"/>`).join('')}`,
  sal:`<path d="M-50 4 H50 C48 36 26 46 0 46 C-26 46 -48 36 -50 4Z" fill="#111" ${st}/><path d="M-44 4 L-30 -18 L-14 -10 L-2 -32 L14 -12 L30 -20 L44 4Z" fill="#F4B1A6" ${st}/><path d="M-20 -4 L-10 -2 M6 -14 L10 0" stroke="#fff" stroke-width="4" stroke-linecap="round"/>${[[-28,-40],[8,-48],[32,-38]].map(([x,y],i)=>`<rect x="-6" y="-6" width="12" height="12" transform="translate(${x} ${y}) rotate(${i*30+15})" fill="#F4B1A6" stroke="${K}" stroke-width="3"/>`).join('')}`,
  lima:gajo(0,2,0,1.1),
- tostadora:`<g transform="translate(0 -22) scale(.35)">${rebanada()}</g><path d="M-50 -8 Q-50 -18 -40 -18 H40 Q50 -18 50 -8 V44 H-50Z" fill="#fff" ${st}/><path d="M-36 -18 H36" ${st} stroke-width="8"/><path d="M-40 44 V50 M40 44 V50" ${st} stroke-width="8"/><circle cx="24" cy="22" r="9" fill="#E0BC4F" ${st}/><path d="M50 2 H60" ${st} stroke-width="9"/>`,
- cuchara:`<g transform="rotate(35)"><path d="M0 -6 V56" ${st} stroke-width="13"/><path d="M0 -4 V54" stroke="#D8D2CA" stroke-width="5" stroke-linecap="round"/><ellipse cy="-30" rx="19" ry="27" fill="#E5DFD7" ${st}/><path d="M-9 -38 Q-8 -46 0 -49" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>`,
+ salamandra:`<path d="M-44 -30 H-32 V34 H-44Z M32 -30 H44 V34 H32Z" fill="#B9C0C4" ${st} stroke-width="5"/><path d="M-32 -10 H32 V30 H-32Z" fill="#FFE2C4"/><path d="M-28 -7 H28" stroke="#F0501A" stroke-width="7" stroke-linecap="round"/><path d="M-34 24 H34" ${st} stroke-width="5"/><g transform="translate(-16 16) scale(.115 .1)">${rebanada()}</g><g transform="translate(16 16) scale(.115 .1)">${rebanada()}</g><path d="M-54 -50 H54 V-14 H-54Z M-54 32 H54 V50 H-54Z" fill="#D5DADD" ${st}/><path d="M-20 -30 H20" ${st} stroke-width="7"/><circle cx="-40" cy="-32" r="5" fill="#111"/><circle cx="40" cy="-32" r="5" fill="#E2452A"/>`,
+ untador:`<g transform="rotate(35)"><path d="M-13 8 V-38 Q-13 -58 1 -58 Q14 -58 14 -38 V8Z" fill="#E5DFD7" ${st}/><path d="M-5 -36 Q-5 -48 1 -50" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M-10 8 H11 V48 Q11 58 0 58 Q-10 58 -10 48Z" fill="#111" ${st}/></g>`,
  plato:`<circle r="54" fill="#111" ${st}/><circle r="37" fill="none" stroke="#666" stroke-width="3"/><path d="M-44 -12 A46 46 0 0 1 -14 -44" fill="none" stroke="#999" stroke-width="4" stroke-linecap="round"/>`
 };
 const IC=TOSTADA, ic=pieza(TOSTADA);
@@ -25,18 +23,25 @@ const IC=TOSTADA, ic=pieza(TOSTADA);
 /* ================= Piezas de la tostada ================= */
 export const AZ=[...Array(60)].map((_,i)=>({x:(i*.57+.2)%1-.5,y:(i*.755+.1)%1-.5,r:(i*67)%180}));
 export const mesa='<rect x="-2000" y="-2000" width="5000" height="5000" fill="var(--animacion-fondo)"/>';           // vista desde arriba
-export const tablero='<rect x="60" y="92" width="566" height="350" rx="26" fill="#E9C98F" stroke="#111" stroke-width="8"/><path d="M96 134 H400 M130 408 H560" stroke="#C99A62" stroke-width="5" stroke-linecap="round"/>';
 export const SITIO=[[-84,4],[-28,-8],[28,8],[84,-5]];
 // Por dónde pasa el pesto, de lado a lado del pan
-export const ZIGZAG=[...Array(11)].map((_,i)=>[-90+i*18,i%2?27:-27]);
+export const ZIGZAG=[...Array(17)].map((_,i)=>[-96+i*12,i%2?30:-30]);
+// Pesto rosso: aceite rojizo con trocitos de albahaca, queso, piñón y pimiento. k va de 0 a 1
+const TROZOS=['#3F8A34','#FFF0C2','#8E1F16','#F2B33D','#5FAE45','#E9672F'];
+const enZigzag=u=>{const f=Math.min(15.999,u*16),i=Math.floor(f),v=f-i;return [mez(ZIGZAG[i][0],ZIGZAG[i+1][0],v),mez(ZIGZAG[i][1],ZIGZAG[i+1][1],v)]};
+const hiloPesto=k=>[['#8E3A12',6],['#D9662B',4]].map(([c,w])=>`<path d="M${ZIGZAG.map(q=>q.join(' ')).join(' L')}" pathLength="100" stroke-dasharray="${k*100} 200" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')
+  +rep(110,i=>{const u=(i+.5)/110;if(u>k)return '';const [x,y]=enZigzag(u);return `<circle cx="${x+(i*7%5-2)*.9}" cy="${y}" r="${1.5+i%3*.4}" fill="${TROZOS[i%6]}"/>`});
+// Tajín: polvo fino, con los granitos muy pequeños
+export const TAJIN=['#C8401A','#E8702A','#A92F14','#F4A04A'];
+const POLVO=[...Array(230)].map((_,i)=>{const q=Math.sqrt((i*.755+.1)%1),a=i*2.4;return [Math.cos(a)*q*106,Math.sin(a)*q*40]});
 // Tostada vista desde arriba. Cada capa va de 0 a 1 (tomate, de 0 a 4 rodajas)
 export function tosta(cx,cy,e,rot,id,{crema=0,tomate=0,feta=0,sesamo=0,pesto=0,tajin=0}={}){
   let o=rebanada();
   if(crema>0)o+=`<clipPath id="${id}"><rect x="-140" y="-80" width="${crema*285}" height="160"/></clipPath><g clip-path="url(#${id})"><path transform="scale(.8)" d="${PAN}" fill="#A9C75C" stroke="#7E9C3A" stroke-width="5"/><path d="M-88 -14 Q-52 -42 -16 -20 T48 -22 T92 -12 M-90 18 Q-50 -6 -10 16 T56 14 T92 18" fill="none" stroke="#C7DD86" stroke-width="9" stroke-linecap="round"/></g>`;
   SITIO.forEach(([x,y],i)=>{const u=Math.min(1,Math.max(0,tomate-i));if(u>0)o+=rodaja(x,y,i*40,mez(2.2,.94,u*u),Math.min(1,u*2))});
   AZ.slice(0,15).forEach((a,i)=>{const u=Math.min(1,Math.max(0,feta*15-i));if(u>0)o+=miga(a.x*196,a.y*76,a.r,mez(1.8,.6+i%3*.12,u))});
-  if(pesto>0)o+=[['#7A2412',20],['#C2452A',13]].map(([c,w])=>`<path d="M${ZIGZAG.map(q=>q.join(' ')).join(' L')}" pathLength="100" stroke-dasharray="${pesto*100} 200" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
-  AZ.forEach((a,i)=>{if(tajin*60>i)o+=`<circle cx="${a.x*204}" cy="${a.y*80}" r="${3+i%3}" fill="${i%3?'#F58A2C':'#FFD08A'}" stroke="#8E2F12" stroke-width="1.4"/>`});
+  if(pesto>0)o+=hiloPesto(pesto);
+  POLVO.forEach(([x,y],i)=>{if(tajin*POLVO.length>i)o+=`<circle cx="${x}" cy="${y}" r="${1.3+i%3*.45}" fill="${TAJIN[i%4]}"/>`});
   AZ.slice(12,58).forEach((a,i)=>{if(sesamo*46>i)o+=`<ellipse transform="translate(${-a.x*206} ${a.y*80}) rotate(${a.r*2})" rx="5" ry="2.7" fill="#111"/>`});
   return `<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${e})">${o}</g>`;
 }
@@ -47,26 +52,22 @@ export function abrir(t,s){
   return [150,326,502].map((x,i)=>{const a=lin(t,.12+i*.2,.34+i*.2),q=a*a*(3-2*a);return tarrina(x,372,1.9,1,1-lin(a,.7,1),q*92,q*50)}).join('')
   +txt(690,300,'x 3',84,'middle')+sello(690,392,lin(t,.84,.92));
 }
+// Salamandra: la parte de arriba baja con las resistencias encendidas y tuesta el pan que está en la rejilla
 export function tostar(t,s){
-  const cx=300,baja=tramo(t,.08,.2),salta=lin(t,.68,.76),q=tramo(t,.24,.68),y=mez(mez(206,304,baja),186,salta<1?Math.sin(salta*Math.PI/2):1);
-  const c=color([250,232,196],[226,170,92],q),b=color([190,130,70],[140,80,30],q),cal=q>0&&salta<=0?1:0;
-  return `<g transform="translate(${cx-14} ${y-20}) scale(1.12)">${rebanada(c,b)}</g><g transform="translate(${cx+12} ${y+8}) scale(1.12)">${rebanada(c,b)}</g>
-  <path d="M${cx-192} 268 Q${cx-192} 240 ${cx-164} 240 H${cx+164} Q${cx+192} 240 ${cx+192} 268 V430 H${cx-192}Z" fill="#fff" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>
-  <path d="M${cx-160} 242 H${cx+160}" stroke="${cal?color([240,80,20],[255,130,50],.5+.5*Math.sin(s*6)):K}" stroke-width="15" stroke-linecap="round"/>
-  <path d="M${cx-150} 432 V446 M${cx+150} 432 V446" stroke="${K}" stroke-width="16" stroke-linecap="round"/><circle cx="${cx+118}" cy="370" r="25" fill="#E0BC4F" stroke="${K}" stroke-width="7"/><path d="M${cx+118} 366 V352" stroke="${K}" stroke-width="7" stroke-linecap="round"/>
-  <path d="M${cx+194} ${mez(282,378,baja*(1-salta))} H${cx+224}" stroke="${K}" stroke-width="22" stroke-linecap="round"/><path d="M${cx-146} 300 H${cx-30}" stroke="#E6DFCC" stroke-width="12" stroke-linecap="round"/>
-  ${vapor(cx,mez(220,98,salta),tramo(t,.4,.6)*(salta>0?1:.7),s)}${ic('pan',664,196,1.5)}${txt(664,322,'x 2',62,'middle')}${sello(664,396,lin(t,.84,.92))}`;
+  const cx=300,baja=tramo(t,.06,.2)*(1-tramo(t,.72,.84)),q=tramo(t,.22,.7),h=mez(0,58,baja),on=baja>.5,c=color([250,232,196],[226,170,92],q),b=color([190,130,70],[140,80,30],q);
+  const fuego=on?color([240,80,20],[255,140,60],.5+.5*Math.sin(s*6)):'#7A6A62';
+  return `<rect x="${cx-226}" y="70" width="42" height="330" fill="#B9C0C4" stroke="${K}" stroke-width="8"/><rect x="${cx+184}" y="70" width="42" height="330" fill="#B9C0C4" stroke="${K}" stroke-width="8"/><rect x="${cx-184}" y="110" width="368" height="276" fill="#EEF1F2" stroke="${K}" stroke-width="8"/>
+  <path d="M${cx-180} ${196+h} H${cx+180} V340 H${cx-180}Z" fill="#FF8A3C" opacity="${on?.22+.06*Math.sin(s*6):0}"/>
+  <path d="M${cx-180} 348 H${cx+180}" stroke="${K}" stroke-width="7"/>${rep(12,i=>`<path d="M${cx-165+i*30} 348 V360" stroke="${K}" stroke-width="5"/>`)}
+  <g transform="translate(${cx-90} 328) scale(.64 .4)">${rebanada(c,b)}</g><g transform="translate(${cx+90} 328) scale(.64 .4)">${rebanada(c,b)}</g>
+  <path d="M${cx-240} 390 H${cx+240} V436 H${cx-240}Z" fill="#D5DADD" stroke="${K}" stroke-width="8" stroke-linejoin="round"/><path d="M${cx-206} 440 V448 M${cx+206} 440 V448" stroke="${K}" stroke-width="18" stroke-linecap="round"/>
+  <g transform="translate(0 ${h})"><path d="M${cx-150} 192 H${cx+150}" stroke="${fuego}" stroke-width="16" stroke-linecap="round"/><path d="M${cx-240} 76 Q${cx-240} 60 ${cx-224} 60 H${cx+224} Q${cx+240} 60 ${cx+240} 76 V180 H${cx-240}Z" fill="#D5DADD" stroke="${K}" stroke-width="8" stroke-linejoin="round"/><path d="M${cx-210} 84 H${cx+60}" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M${cx-90} 146 H${cx+90}" stroke="${K}" stroke-width="17" stroke-linecap="round"/><circle cx="${cx-184}" cy="138" r="17" fill="#111"/><circle cx="${cx+184}" cy="138" r="17" fill="${on?'#E2452A':'#111'}"/></g>
+  ${ic('pan',664,196,1.5)}${txt(664,322,'x 2',62,'middle')}${sello(664,396,lin(t,.88,.95))}`;
 }
 export function untar(t,s){
   const a=lin(t,.08,.4),b=lin(t,.48,.8),una=t<.45,k=una?a:b,o=tramo(t,.02,.08)*(1-tramo(t,.82,.88)),gasto=(a+b)*1.5;
-  return `${mesa}${tablero}${pareja({crema:a},{crema:b})}<g opacity="${o}" transform="translate(${mez(200,486,k)} ${(una?182:352)+Math.sin(s*7)*24}) rotate(-20) scale(1.7) translate(-17 25)">${IC.cuchara}<ellipse cx="17" cy="-26" rx="13" ry="17" transform="rotate(35 17 -26)" fill="#A9C75C"/></g>
+  return `${mesa}${pareja({crema:a},{crema:b})}<g opacity="${o}" transform="translate(${mez(200,486,k)} ${(una?182:352)+Math.sin(s*7)*24}) rotate(-20) scale(1.7) translate(-17 25)">${IC.untador}<path transform="rotate(35)" d="M-9 -8 V-38 Q-9 -53 1 -53 Q10 -53 10 -38 V-8 Q2 -2 -9 -8Z" fill="#A9C75C"/></g>
   ${[0,1,2].map(i=>tarrina(714,150+i*96,.98,Math.max(0,1-Math.min(1,Math.max(0,gasto-i))))).join('')}${sello(714,430,lin(t,.88,.95))}`;
 }
 export const enPlato=(cx,cy,a,b,A,B=A)=>tosta(mez(-240,cx,a),cy-76,1.28,mez(-30,-5,a),'pa',A)+tosta(mez(1010,cx,b),cy+76,1.28,mez(30,-5,b),'pb',B);
 export const plato=(cx,cy)=>`<ellipse cx="${cx+8}" cy="${cy+12}" rx="236" ry="236" fill="var(--animacion-sombra)"/><circle cx="${cx}" cy="${cy}" r="236" fill="#111"/><circle cx="${cx}" cy="${cy}" r="196" fill="#1E1E1E" stroke="#444" stroke-width="4"/><path d="M${cx-206} ${cy-60} A216 216 0 0 1 ${cx-70} ${cy-203}" fill="none" stroke="#666" stroke-width="8" stroke-linecap="round"/>`;
-// La misma bandeja, vista desde arriba como el plato
-export const servirTostada=encima=>(t,s)=>{
-  const a=tramo(t,.02,.14),cae=(i,f)=>{const v=lin(t,i,f);return [1+(1-v)*(1-v)*.5,Math.min(1,v*4)]},pon=([e,o],x,y,g,d,k)=>o<=0?'':`<g opacity="${o}" transform="translate(${x} ${y}) rotate(${g}) scale(${e*k})">${d}</g>`;
-  return `${mesa}<g transform="translate(${mez(-440,392,a)} 252)">${bandeja(376,234)}</g>${pon(cae(.17,.28),300,254,-4,periodico,1.4)}
-  ${pon(cae(.33,.46),290,254,0,plato(0,0)+encima,.8)}${pon(cae(.54,.64),602,254,4,servilleta,1.25)}${pon(cae(.68,.78),602,254,8,tenedor,1.25)}${sello(740,66,lin(t,.84,.91))}`;
-};
