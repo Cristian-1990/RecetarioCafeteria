@@ -181,22 +181,19 @@ public static class RecetasAnimadas
         Ingredientes =
         [
             new() { Nombre = "Bloque de helado de nata", Cantidad = 0.125m, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Sirope Monin del sabor elegido", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Sirope de vainilla", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Sirope de chocolate", Cantidad = 15, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Nata en spray", Cantidad = 20, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Cacao en polvo", Cantidad = 1, Unidad = UnidadMedida.Gramos }
         ],
-        Utensilios = ["Batidor de hélices", "Vaso del batidor", "Vaso XL frío de 400 ml", "Pajita", "Cuchara larga"],
+        Utensilios = ["Batidor de hélices", "Vaso del batidor", "Vasito medidor de ml", "Vaso XL frío de 400 ml", "Pajita", "Cuchara larga"],
         Pasos =
         [
-            Preparar(1, "milkshake/helado", "Echa 1/8 del bloque de helado", "Helado de nata, en el vaso del batidor."),
-            Preparar(2, "milkshake/sirope", "Añade 20 ml de sirope Monin", "Es el que le da el sabor al batido."),
-            Elaborar(1, "milkshake/batir", "Ponlo a batir", "Encaja el vaso en el batidor. Mientras se bate, prepara el vaso de servir."),
-            Elaborar(2, "milkshake/pintar", "Pinta el vaso con chocolate", "Un vaso frío, del mismo tamaño que el del ice matcha: 400 ml."),
-            Elaborar(3, "milkshake/verter", "Vierte el batido", "Deja dos dedos libres arriba para la nata."),
-            Elaborar(4, "milkshake/nata", "Añade la nata en spray", "En los dos dedos que has dejado libres."),
-            Elaborar(5, "milkshake/cacao", "Espolvorea el cacao", "Por encima de la nata."),
-            Elaborar(6, "milkshake/servir", "Pajita, cuchara larga y listo", "¡A servir!")
+            Preparar(1, "milkshake/helado", "Echa el helado y el sirope", "1/8 del bloque de helado y 20 ml de sirope de vainilla."),
+            Elaborar(1, "milkshake/batir", "Bate un minuto", "Mientras se bate, prepara el vaso de servir."),
+            Elaborar(2, "milkshake/llenar", "Pinta el vaso y llénalo", "Chocolate en un vaso frío de 400 ml. Después, el batido hasta la línea."),
+            Elaborar(3, "milkshake/nata", "Añade la nata y el cacao", "Primero la nata en spray y después el cacao espolvoreado."),
+            Elaborar(4, "milkshake/servir", "Pajita, cuchara larga y listo", "¡A servir!")
         ]
     };
 

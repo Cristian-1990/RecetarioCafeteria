@@ -1,9 +1,9 @@
 import { lin, tramo, mez, color, rep, K, st, pieza, txt, sello, rec, VASO_XL, verter } from './comun.js';
+import { reloj } from './reposteria.js';
 
-// El batido sale rosa como ejemplo: el color de verdad depende del sirope
-const HELADO=[255,246,224], SIROPE=[226,72,104], BATIDO=[248,190,202], CHOCO='#5A2E18', CACAO='#6E3B1E', ACERO='#D5D8DB';
+const HELADO=[255,246,224], SIROPE=[222,152,48], BATIDO=[250,222,156], CHOCO='#5A2E18', CACAO='#6E3B1E', ACERO='#D5D8DB';
 const COPA='M-58 -80 H58 L43 80 H-43Z';
-const RESTO=218;                                                // hasta aquí llega el batido: quedan dos dedos
+const RESTO=218;                                                // hasta aquí llega el batido: encima va la nata
 
 /* ================= El batidor de hélices ================= */
 // Vaso de acero, medio transparente para ver lo que pasa dentro
@@ -25,11 +25,12 @@ function batidor(x,s,on,baja,nivel,col,dentro,id){
 const trozo=(x,y,r=0,e=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})"><path d="M-23 -50 L-9 -64 H37 L23 -50Z" fill="#fff" ${st}/><path d="M23 -50 L37 -64 V46 L23 60Z" fill="#E9D9B4" ${st}/><path d="M-23 -50 H23 V60 H-23Z" fill="rgb(${HELADO})" ${st}/></g>`;
 const IC={
  helado:`<path d="M-54 -14 L-32 -34 H56 L34 -14Z" fill="#fff" ${st}/><path d="M34 -14 L56 -34 V14 L34 36Z" fill="#E9D9B4" ${st}/><path d="M-54 -14 H34 V36 H-54Z" fill="rgb(${HELADO})" ${st}/><path d="M12 -14 V36 M12 -14 L34 -34" ${st} stroke-dasharray="7 7"/>`,
- monin:`<path d="M-7 -56 H7 V-26 Q22 -18 22 0 V48 Q22 56 14 56 H-14 Q-22 56 -22 48 V0 Q-22 -18 -7 -26Z" fill="rgb(${SIROPE})" ${st}/><rect x="-10" y="-63" width="20" height="14" rx="3" fill="${K}"/><rect x="-22" y="4" width="44" height="32" fill="#fff" stroke="${K}" stroke-width="3"/><text y="25" font-size="14" text-anchor="middle" fill="${K}">sirope</text><path d="M-13 -8 Q-12 -16 -5 -20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
+ sirope:`<path d="M-7 -56 H7 V-26 Q22 -18 22 0 V48 Q22 56 14 56 H-14 Q-22 56 -22 48 V0 Q-22 -18 -7 -26Z" fill="rgb(${SIROPE})" ${st}/><rect x="-10" y="-63" width="20" height="14" rx="3" fill="${K}"/><rect x="-22" y="4" width="44" height="32" fill="#fff" stroke="${K}" stroke-width="3"/><text y="25" font-size="10.5" text-anchor="middle" fill="${K}">vainilla</text><path d="M-13 -8 Q-12 -16 -5 -20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
  chocolate:`<path d="M-5 -60 H5 L10 -34 H-10Z" fill="#fff" ${st}/><path d="M-16 -34 H16 V-24 H-16Z" fill="${K}" ${st}/><path d="M-22 -24 H22 Q28 -18 28 -8 V46 Q28 56 18 56 H-18 Q-28 56 -28 46 V-8 Q-28 -18 -22 -24Z" fill="${CHOCO}" ${st}/><path d="M0 -2 Q16 18 0 30 Q-16 18 0 -2Z" fill="#fff"/>`,
  nata:`<path d="M-5 -60 H5 L9 -40 H-9Z" fill="#fff" ${st}/><path d="M-15 -40 H15 V-28 H-15Z" fill="#B9B1A8" ${st}/><path d="M-24 -14 Q-24 -28 0 -28 Q24 -28 24 -14 V50 Q24 56 18 56 H-18 Q-24 56 -24 50Z" fill="#7FB2DC" ${st}/><path d="M-24 2 H24 V34 H-24Z" fill="#fff" ${st}/><text y="25" font-size="19" text-anchor="middle" fill="${K}">nata</text>`,
  cacao:`<path d="M-26 -26 H26 L30 52 H-30Z" fill="${CACAO}" ${st}/><path d="M-26 -26 Q-26 -50 0 -50 Q26 -50 26 -26Z" fill="${ACERO}" ${st}/><path d="M-12 -36h.1M0 -41h.1M12 -36h.1M0 -31h.1" ${st} stroke-width="5"/><path d="M-28 4 H28 L29 32 H-29Z" fill="#fff"/><text y="25" font-size="17" text-anchor="middle" fill="${K}">cacao</text>`,
  batidor:`<g transform="translate(2 -66) scale(.27)">${batidor(0,0,0,0,null,'','','ib')}</g>`,
+ medidor:`<path d="M-34 -26 H34 L26 44 H-26Z" fill="#fff" ${st}/><path d="M-31 -2 H31 L26 41 H-26Z" fill="rgb(${SIROPE})"/><path d="M-32 -2 h18 M-30 20 h12" stroke="${K}" stroke-width="4"/><text x="8" y="25" font-size="22" text-anchor="middle" fill="${K}">ml</text><path d="M-34 -26 H34 L26 44 H-26Z" fill="none" ${st}/>`,
  copa:`<path d="M-36 -48 H36 L27 52 H-27Z" fill="${ACERO}" ${st}/><path d="M-22 -38 L-16 42" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M-42 -48 H42" ${st} stroke-width="9"/>`,
  vaso:`<path d="M-30 -56 H30 L23 56 H-23Z" fill="#E8F4F9" ${st}/><path d="M0 -24 V24 M-21 -12 L21 12 M-21 12 L21 -12" stroke="#3E8FB5" stroke-width="6" stroke-linecap="round"/>`,
  pajita:`<g transform="rotate(18)"><path d="M0 -58 V58" stroke="${K}" stroke-width="17" stroke-linecap="round"/><path d="M-3 -52 V46" stroke="#777" stroke-width="3.5" stroke-linecap="round"/></g>`,
@@ -48,48 +49,45 @@ const nata=(cx,k)=>VUELTAS.map(([w,y,h],i)=>{const v=tramo(k,i*.25,i*.25+.25);re
 const MOTAS=[...Array(34)].map((_,i)=>{const [w,y,h]=VUELTAS[i%7===6?3:i%3],q=((i*.618)%1-.5)*1.5;return {x:q*w*.92,y:y-h*(.45+.35*((i*.37)%1))}});
 const cacao=(cx,k)=>MOTAS.slice(0,Math.round(k*34)).map((m,i)=>`<circle cx="${cx+m.x}" cy="${m.y}" r="${3.4+i%3}" fill="${CACAO}"/>`).join('');
 
-/* ================= Los 8 pasos ================= */
+/* ================= Los 5 pasos ================= */
+// Vasito medidor con las marcas de los mililitros, de pie o inclinado
+const MEDIDOR='M-32 -40 H32 L25 40 H-25Z';
+const marcas=(x,y,ang)=>`<g transform="translate(${x} ${y}) rotate(${-ang}) scale(1.5)">${[[-28,30],[-12,20],[6,10]].map(([m,n])=>`<path d="M${-31-(m+40)*-.0875} ${m} h${n===20?18:11}" stroke="${K}" stroke-width="3.5"/><text x="9" y="${m+5}" font-size="14" text-anchor="middle" fill="${K}">${n}</text>`).join('')}</g>`;
 function helado(t,s){
-  const sube=tramo(t,.12,.3),va=tramo(t,.3,.52),cae=lin(t,.54,.66),cx=622,x=mez(395,cx-6,va),y=mez(386,190,sube)+(cae*cae)*mez(0,186,1);
+  const cx=505,cae=lin(t,.26,.32),x=mez(395,cx-6,tramo(t,.12,.25)),y=mez(386,180,tramo(t,.04,.14))+cae*cae*196;
   const corte=i=>`<path d="M${50+i*46} 336 L${64+i*46} 322 H${110+i*46} L${96+i*46} 336Z" fill="#fff" ${st}/><path d="M${50+i*46} 336 H${96+i*46} V446 H${50+i*46}Z" fill="rgb(${HELADO})" ${st}/>`;
-  return `${rep(7,corte)}<path d="M372 336 L386 322 V432 L372 446Z" fill="#E9D9B4" ${st}/>${trozo(x,y)}${copa(cx,362,1.05,null,'',cae>0?trozo(x,y):'','h1')}
-  ${txt(234,280,'1 bloque',46,'middle')}${txt(x+6,y-84,'1/8',56,'middle',K,1-lin(t,.5,.55))}${sello(cx+92,240,lin(t,.74,.82))}`;
-}
-function sirope(t,s){
-  const cx=290,o=tramo(t,.04,.12)*(1-tramo(t,.74,.82)),k=lin(t,.22,.7),gi=tramo(t,.1,.22)*-112,niv=mez(444,402,k);
-  return `${k>0&&k<1?`<path d="M${cx} 134 V300" stroke="rgb(${SIROPE})" stroke-width="13" stroke-linecap="round"/>`:''}${copa(cx,362,1.05,k>0?niv:null,`rgb(${SIROPE})`,`${trozo(cx-6,376)}${k>0?`<path d="M${cx-29} ${330} H${cx+17} V${mez(334,400,Math.min(1,k*2))} q-8 14 -14 0 q-8 -16 -16 2 q-8 10 -16 -6Z" fill="rgb(${SIROPE})"/><rect x="${cx-90}" y="${niv}" width="180" height="60" fill="rgb(${SIROPE})" opacity=".55"/>`:''}${k>0&&k<1?`<path d="M${cx} 250 V332" stroke="rgb(${SIROPE})" stroke-width="13"/>`:''}`,'s1')}
-  ${o>0?`<g opacity="${o}" transform="translate(${cx+92} 98) rotate(${gi}) scale(1.6)">${IC.monin.replace(/<rect x="-10"[^>]*>/,'')}</g>`:''}
-  ${txt(500,268,'20 ml',66)}${txt(500,318,'sirope Monin',38)}${sello(600,392,lin(t,.84,.92))}`;
+  const o=tramo(t,.34,.42)*(1-tramo(t,.86,.92)),k=lin(t,.54,.8),ang=tramo(t,.46,.54)*35+lin(t,.54,.8)*61,giro=t<.81?ang:99,Y=150;
+  const [,j,X]=verter(MEDIDOR,[-32,-40],1.5,cx,Y,giro,`rgb(${SIROPE})`,`rgb(${SIROPE})`,322,18,'md',12);
+  const kb=lin(k,.1,1),bano=kb>0?`<path d="M${cx-29} 330 H${cx+17} V${mez(334,400,Math.min(1,kb*1.6))} q-8 14 -14 0 q-8 -16 -16 2 q-8 10 -16 -6Z" fill="rgb(${SIROPE})"/><rect x="${cx-90}" y="${mez(446,420,kb)}" width="180" height="60" fill="rgb(${SIROPE})" opacity=".6"/>`:'';
+  return `${rep(7,corte)}<path d="M372 336 L386 322 V432 L372 446Z" fill="#E9D9B4" ${st}/>${cae>0?'':trozo(x,y)}${cae>0&&cae<1?trozo(x,y):''}${copa(cx,362,1.05,null,'',cae>0?trozo(x,y)+bano:'','h1')}
+  ${txt(234,280,'1 bloque',46,'middle')}${txt(x+6,y-84,'1/8',56,'middle',K,1-lin(t,.24,.28))}
+  ${o>0?`<g opacity="${o}">${j}${marcas(X,Y,giro)}</g>`:''}${txt(606,296,'20 ml',52,'start',K,tramo(t,.36,.44))}${sello(672,372,lin(t,.9,.96))}`;
 }
 function batir(t,s){
-  const x=230,enc=tramo(t,.04,.16),on=t>.18&&t<.92,m=tramo(t,.2,.82),X=x+42,niv=mez(392,318,m),col=color([238,120,146],BATIDO,m);
-  const trozos=(cx,cy,r,n)=>rep(n,i=>{const q=i*2.4+s*(on?5:0),d=r*(.25+.6*((i*.37)%1)),e=(1-m)*(.8+.4*((i*.61)%1));return e<.05?'':`<rect x="-13" y="-13" width="26" height="26" rx="6" transform="translate(${cx+Math.cos(q)*d} ${cy+Math.sin(q)*d*.75}) rotate(${q*57}) scale(${e*r/52})" fill="rgb(${HELADO})" stroke="${K}" stroke-width="3"/>`});
-  return `${batidor(x,s,on,(1-enc)*46,niv,col,trozos(X,372,40,6)+(on?`<path d="M${X-52} ${niv+4} Q${X-20} ${niv+22+Math.sin(s*12)*4} ${X} ${niv+24} Q${X+20} ${niv+22-Math.sin(s*12)*4} ${X+52} ${niv+4} V${niv-6} H${X-52}Z" fill="#fff" opacity=".5"/>`:''),'b1')}
-  <path d="M${X+66} 300 L500 170 M${X+66} 392 L520 330" stroke="${K}" stroke-width="4" stroke-dasharray="3 13" stroke-linecap="round"/><clipPath id="lu"><circle cx="600" cy="244" r="112"/></clipPath><circle cx="600" cy="244" r="112" fill="${col}"/><g clip-path="url(#lu)">${rep(5,i=>`<path d="M${470} ${160+i*42} q65 ${Math.sin(s*3+i)*26} 130 0 t130 0" fill="none" stroke="#fff" stroke-width="7" opacity="${.2+m*.35}"/>`)}${trozos(600,250,104,9)}</g><circle cx="600" cy="244" r="112" fill="none" stroke="${K}" stroke-width="9"/>${sello(690,346,lin(t,.88,.95))}`;
+  const x=230,enc=tramo(t,.02,.12),on=t>.14&&t<.9,m=tramo(t,.16,.7),k=lin(t,.14,.86),X=x+42,niv=mez(372,318,m);
+  // Remolino con vetas de sirope, que se van mezclando hasta quedar todo igual
+  const giro=on?s*7:0,vetas=rep(5,i=>{const y=niv+22+i*24,w=46-i*5,d=Math.sin(giro+i*1.3)*9;return y<410?`<path d="M${X-w} ${y+d} Q${X-w/3} ${y+16-d} ${X} ${y} T${X+w} ${y-d}" fill="none" stroke="${i%2?'#fff':`rgb(${SIROPE})`}" stroke-width="${mez(9,5,m)}" stroke-linecap="round" opacity="${i%2?.75:mez(.8,.12,m)}"/>`:''});
+  const ola=on?`<path d="M${X-52} ${niv+4} Q${X-20} ${niv+22+Math.sin(s*12)*4} ${X} ${niv+24} Q${X+20} ${niv+22-Math.sin(s*12)*4} ${X+52} ${niv+4} V${niv-6} H${X-52}Z" fill="#fff" opacity=".6"/>`:'';
+  return `${batidor(x,s,on,(1-enc)*46,niv,color([252,236,200],BATIDO,m),vetas+ola,'b1')}${reloj(580,240,k,Math.round(60*k),'seg')}${sello(676,364,lin(t,.89,.95))}`;
 }
-function pintar(t,s){
-  const cx=310,k=lin(t,.1,.8),an=k>0&&k<1,px=cx+Math.sin(k*24)*46,o=tramo(t,.02,.08)*(1-tramo(t,.82,.88)),y=166+k*250;
-  return `${an?`<path d="M${px} 116 Q${px} ${mez(130,y,.5)} ${cx+Math.sin(k*24)*mez(64,50,k)} ${y}" fill="none" stroke="${CHOCO}" stroke-width="8" stroke-linecap="round"/>`:''}${vaso(cx,{ch:k})}
+function llenar(t,s){
+  const cx=310,p=lin(t,.06,.4),an=p>0&&p<1,px=cx+Math.sin(p*24)*46,o=tramo(t,.01,.05)*(1-tramo(t,.41,.45)),y=166+p*250;
+  const k=lin(t,.56,.86),niv=k>0?mez(444,RESTO,k):null,ov=tramo(t,.45,.5)*(1-tramo(t,.88,.92)),giro=t<.87?25+tramo(t,.49,.56)*10+k*59:99;
+  const [,j,X]=verter(COPA,[-58,-80],.95,cx,82,giro,`rgb(${BATIDO})`,`rgb(${BATIDO})`,Math.min(428,(niv??428)+8),40,'v2',26);
+  return `${an?`<path d="M${px} 116 Q${px} ${mez(130,y,.5)} ${cx+Math.sin(p*24)*mez(64,50,p)} ${y}" fill="none" stroke="${CHOCO}" stroke-width="8" stroke-linecap="round"/>`:''}${vaso(cx,{ch:p,nivel:niv})}
   ${o>0?`<g opacity="${o}" transform="translate(${px+47} 83) rotate(-125) scale(.95)">${IC.chocolate}</g>`:''}
-  <g transform="translate(620 190)" stroke="#3E8FB5" stroke-width="11" stroke-linecap="round" fill="none">${[0,60,120].map(a=>`<path transform="rotate(${a})" d="M0 -62 V62 M-16 -50 L0 -34 L16 -50 M-16 50 L0 34 L16 50"/>`).join('')}</g>${txt(620,306,'Vaso frío',44,'middle')}${sello(620,378,lin(t,.88,.95))}`;
-}
-function verterBatido(t,s){
-  const cx=400,ang=25+tramo(t,.06,.2)*10+lin(t,.2,.72)*59,k=lin(t,.2,.74),niv=k>0?mez(444,RESTO,k):null,o=tramo(t,0,.06)*(1-tramo(t,.76,.84)),d=tramo(t,.76,.86);
-  const giro=t<.75?ang:99,[,j,X]=verter(COPA,[-58,-80],.95,cx,82,giro,`rgb(${BATIDO})`,`rgb(${BATIDO})`,Math.min(428,(niv??428)+8),40,'v2',26);
-  const dedo=y=>`<path d="M96 ${y} H262 A17 17 0 0 1 262 ${y+34} H96Z" fill="#F0C9A8" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="M250 ${y+8} H264 A9 9 0 0 1 264 ${y+26} H250Z" fill="#FFE9DA" stroke="${K}" stroke-width="3"/>`;
-  return `${vaso(cx,{nivel:niv})}<path d="M${cx-104} ${RESTO} H${cx+96}" stroke="${K}" stroke-width="6" stroke-dasharray="13 10"/>
-  <g opacity="${mez(.35,1,d)}">${dedo(145)}${dedo(181)}</g>${txt(180,264,'dos dedos',44,'middle')}${o>0?`<g opacity="${o}">${j}${acero(X,82,.95,giro)}</g>`:''}${sello(620,300,lin(t,.88,.95))}`;
+  <path d="M${cx-104} ${RESTO} H${cx+104}" stroke="${K}" stroke-width="6" stroke-dasharray="13 10" opacity="${tramo(t,.42,.48)}"/>${ov>0?`<g opacity="${ov}">${j}${acero(X,82,.95,giro)}</g>`:''}
+  <g transform="translate(630 190)" stroke="#3E8FB5" stroke-width="11" stroke-linecap="round" fill="none">${[0,60,120].map(a=>`<path transform="rotate(${a})" d="M0 -62 V62 M-16 -50 L0 -34 L16 -50 M-16 50 L0 34 L16 50"/>`).join('')}</g>${txt(630,306,'Vaso frío',44,'middle')}${sello(630,378,lin(t,.92,.97))}`;
 }
 function ponerNata(t,s){
-  const cx=340,k=lin(t,.12,.8),an=k>0&&k<1,i=Math.min(3,Math.floor(k*4)),v=k*4-i,[w]=VUELTAS[i],o=tramo(t,.02,.1)*(1-tramo(t,.82,.89));
-  const x=cx+(an?Math.cos(v*Math.PI*2)*w*.45:0),y=[176,140,110,80][i]+(an?0:t<.5?0:-6);
+  const cx=340,k=lin(t,.05,.46),an=k>0&&k<1,i=Math.min(3,Math.floor(k*4)),v=k*4-i,[w]=VUELTAS[i],o=tramo(t,.01,.05)*(1-tramo(t,.47,.51));
+  const x=cx+(an?Math.cos(v*Math.PI*2)*w*.45:0),y=[176,140,110,80][i]-(k>=1?6:0);
+  const c=lin(t,.58,.86),cayendo=c>0&&c<1,oc=tramo(t,.51,.57)*(1-tramo(t,.87,.91)),mu=cayendo?Math.sin(s*16)*9:0;
   return `${vaso(cx,{nivel:RESTO})}${nata(cx,k)}${an?`<path d="M${x} ${y-4} V${y+22}" stroke="${K}" stroke-width="20" stroke-linecap="round"/><path d="M${x} ${y-4} V${y+22}" stroke="#fff" stroke-width="12" stroke-linecap="round"/>`:''}
-  ${o>0?`<g opacity="${o}" transform="translate(${x+57} ${y-26}) rotate(-112) scale(1.05)">${IC.nata}</g>`:''}${sello(590,300,lin(t,.89,.95))}`;
-}
-function ponerCacao(t,s){
-  const cx=340,k=lin(t,.14,.76),an=k>0&&k<1,o=tramo(t,.02,.1)*(1-tramo(t,.78,.86)),mu=an?Math.sin(s*16)*9:0;
-  return `${vaso(cx,{nivel:RESTO})}${nata(cx,1)}${cacao(cx,k)}${an?rep(26,p=>{const v=(s*1.4+p*.137)%1;return `<circle cx="${cx+mu*.6+((p*37)%92)-46}" cy="${mez(66,172,v)}" r="${2.4+p%3}" fill="${CACAO}"/>`}):''}
-  ${o>0?`<g opacity="${o}" transform="translate(${cx+44+mu} 46) rotate(-110) scale(.9)">${IC.cacao}</g>`:''}${sello(590,300,lin(t,.86,.93))}`;
+  ${o>0?`<g opacity="${o}" transform="translate(${x+57} ${y-26}) rotate(-112) scale(1.05)">${IC.nata}</g>`:''}
+  ${cacao(cx,c)}${cayendo?rep(26,p=>{const q=(s*1.4+p*.137)%1;return `<circle cx="${cx+mu*.6+((p*37)%92)-46}" cy="${mez(66,172,q)}" r="${2.4+p%3}" fill="${CACAO}"/>`}):''}
+  ${oc>0?`<g opacity="${oc}" transform="translate(${cx+44+mu} 46) rotate(-110) scale(.9)">${IC.cacao}</g>`:''}
+  ${ic('nata',550,250,1.1,0,mez(.3,1,tramo(t,.02,.1)))}${ic('cacao',680,250,1.1,0,mez(.3,1,tramo(t,.5,.58)))}${sello(615,374,lin(t,.92,.97))}`;
 }
 function servir(t,s){
   const cx=310,a=tramo(t,.08,.32),b=tramo(t,.36,.6);
@@ -104,12 +102,9 @@ function servir(t,s){
 export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
 export const pasos={
- helado:{f:helado,seg:8,quieto:.4,a:'Un bloque de helado está partido en ocho trozos. Uno cae en el vaso de acero del batidor.'},
- sirope:{f:sirope,seg:8,quieto:.5,a:'Una botella echa 20 mililitros de sirope sobre el helado.'},
- batir:{f:batir,seg:10,quieto:.6,a:'El vaso de acero se encaja en el batidor de hélices, que mezcla el helado y el sirope hasta que quedan cremosos.'},
- pintar:{f:pintar,seg:9,quieto:.72,a:'Un bote pinta con sirope de chocolate la pared de un vaso frío.'},
- verter:{f:verterBatido,seg:9,quieto:.96,a:'El batido llena el vaso y quedan dos dedos libres arriba.'},
- nata:{f:ponerNata,seg:9,quieto:.6,a:'Un espray pone nata en espiral encima del batido.'},
- cacao:{f:ponerCacao,seg:8,quieto:.6,a:'Cae cacao espolvoreado sobre la nata.'},
+ helado:{f:helado,seg:12,quieto:.68,a:'Un octavo del bloque de helado cae en el vaso de acero. Después, un vasito medidor echa 20 mililitros de sirope de vainilla.'},
+ batir:{f:batir,seg:11,quieto:.88,a:'El batidor de hélices mezcla el helado y el sirope mientras el reloj llega a 60 segundos.'},
+ llenar:{f:llenar,seg:13,quieto:.72,a:'Se pinta un vaso frío con sirope de chocolate y después se llena de batido hasta la línea de puntos.'},
+ nata:{f:ponerNata,seg:12,quieto:.8,a:'Un espray pone nata en espiral y después cae cacao espolvoreado por encima.'},
  servir:{f:servir,seg:8,quieto:.95,a:'Una pajita y una cuchara larga entran en el batido terminado.'}
 };

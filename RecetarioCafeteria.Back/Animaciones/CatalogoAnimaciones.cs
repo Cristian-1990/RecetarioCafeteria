@@ -17,6 +17,9 @@ public static class CatalogoAnimaciones
     {
         // Ingrediente que no va en la masa, sino en la crema o la decoración
         public bool Aparte { get; init; }
+
+        // Enseña los gramos o mililitros en la lista de ingredientes, que normalmente no salen
+        public bool ConCantidad { get; init; }
     }
 
     private sealed record Receta(
@@ -135,23 +138,20 @@ public static class CatalogoAnimaciones
         new("milkshake", "Milkshake",
             Pasos:
             [
-                ("helado", "Echar el helado"),
-                ("sirope", "Añadir el sirope"),
-                ("batir", "Batir en el batidor de hélices"),
-                ("pintar", "Pintar el vaso con chocolate"),
-                ("verter", "Verter el batido"),
-                ("nata", "Poner la nata en spray"),
-                ("cacao", "Espolvorear el cacao"),
+                ("helado", "Echar el helado y el sirope"),
+                ("batir", "Batir un minuto"),
+                ("llenar", "Pintar el vaso y llenarlo"),
+                ("nata", "Poner la nata y el cacao"),
                 ("servir", "Poner pajita y cuchara")
             ],
             Ingredientes:
             [
-                new("helado", "helado"), new("chocolate", "sirope de chocolate"), new("monin", "sirope", "monin"),
+                new("helado", "helado"), new("chocolate", "sirope de chocolate"), new("sirope", "sirope") { ConCantidad = true },
                 new("nata", "nata"), new("cacao", "cacao")
             ],
             Utensilios:
             [
-                new("copa", "vaso del batidor", "vaso de acero"), new("batidor", "batidor"), new("vaso", "vaso"),
+                new("medidor", "medidor", "chupito"), new("copa", "vaso del batidor", "vaso de acero"), new("batidor", "batidor"), new("vaso", "vaso"),
                 new("pajita", "pajita"), new("cuchara", "cuchara")
             ])
     ];
@@ -177,6 +177,9 @@ public static class CatalogoAnimaciones
     /// <summary>Si el ingrediente es de la crema o la decoración, para ponerle la tarjeta de otro color.</summary>
     public static bool VaAparte(string? receta, string nombre) =>
         Buscar(receta, nombre, r => r.Ingredientes)?.Aparte == true;
+
+    public static bool EnseñaCantidad(string? receta, string nombre) =>
+        Buscar(receta, nombre, r => r.Ingredientes)?.ConCantidad == true;
 
     /// <summary>Todos los dibujos sueltos, como "ice-matcha/hielo".</summary>
     public static IEnumerable<string> Dibujos =>
