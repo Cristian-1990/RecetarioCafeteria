@@ -23,10 +23,10 @@ const IC={
 const ic=pieza(IC);
 
 /* ================= Los 2 pasos ================= */
-const HIELO=[[-32,293],[2,295],[34,291],[-14,260]];
+const HIELO=[[-32,293],[2,295],[34,291],[-16,260],[19,258]];
 // Café y leche en un vaso, hielo y azúcar en la jarra, se junta todo y a batir
 function batir(t,s){
-  const x=190,xv=430,ca=lin(t,.055,.125),le=lin(t,.2,.27),nh=lin(t,.32,.42)*4,az=lin(t,.46,.58)*3,ve=lin(t,.67,.74),baja=1-tramo(t,.77,.83),on=t>.84&&t<.95,m=tramo(t,.85,.935),vib=on?Math.sin(s*50)*1.5:0;
+  const x=190,xv=430,ca=lin(t,.055,.125),le=lin(t,.2,.27),nh=lin(t,.32,.42)*5,az=lin(t,.46,.58)*3,ve=lin(t,.67,.74),baja=1-tramo(t,.77,.83),on=t>.84&&t<.95,m=tramo(t,.85,.935),vib=on?Math.sin(s*50)*1.5:0;
   const niv=ve>0?mez(mez(312,226,ve),196,m):null,dib=hielos(x,HIELO,nh,m,on,s);
   // El vaso se llena en la mesa y después se levanta y se vuelca en la jarra
   const sube=tramo(t,.6,.65),ov=1-tramo(t,.745,.77),giro=ve<1?tramo(t,.645,.675)*42+ve*50:99,medio=mez(mez(-72,-46,ca),18,le),mezclado=color(CAFE,LATTE,Math.sqrt(le));
@@ -41,7 +41,7 @@ function batir(t,s){
   return `${licuadora(x,baja*330,niv,color(LATTE,FRAPPE,m),(m>0?masa(x,64,niv+6,316,on?0:12,color(LATTE,FRAPPE,m),tramo(m,.25,.8)):'')+dib(h=>h[1]>150)+montonAzucar(x,246,az*(1-ve)*(1-m),MORENO,BORDE_MORENO)+(m<.9&&on?ola(x,niv,s,on):''),'c2',vib,t>.75,4)}${dib(h=>h[1]<=150)}${granosAzucar(x,234,az,3,s,MORENO,BORDE_MORENO)}${cucharada(x,az,3,tramo(t,.435,.46)*(1-tramo(t,.58,.605)),MORENO)}
   ${le>0&&le<1?`<path d="M${xv} 200 V${nivVaso+4}" stroke="#FFFDF7" stroke-width="15" stroke-linecap="round"/>`:''}${ov>0?`<g opacity="${ov}">${vaso}</g>`:''}
   ${oc>0?`<g opacity="${oc}">${cafe}<g transform="translate(${X} 186) scale(.733) translate(${-X} -186)">${marcasVasito(X,186,gc)}</g></g>`:''}${ob>0?`<g opacity="${ob}" transform="translate(${xv-58*Math.sin(r)} ${192+58*Math.cos(r)}) rotate(${gb})">${BRIK_LECHE}</g>`:''}
-  ${f1>0?fila('cafe',270,'30 ml',590,41,.85,f1)+fila('leche',384,'80 ml',590,41,.85,luz(.145,f1)):''}${f2>0?fila('hielo',86,'4 hielos',432,37,.85,f2)+fila('azucar',200,'3 cucharadas',432,37,.85,luz(.435,f2)):''}
+  ${f1>0?fila('cafe',270,'30 ml',590,41,.85,f1)+fila('leche',384,'80 ml',590,41,.85,luz(.145,f1)):''}${f2>0?fila('hielo',86,'5 hielos',432,37,.85,f2)+fila('azucar',200,'3 cucharadas',432,37,.85,luz(.435,f2)):''}
   ${luego>0?`<g opacity="${luego}"><rect x="482" y="92" width="196" height="170" rx="20" fill="#1F4FA3" stroke="${K}" stroke-width="9"/>${txt(580,226,'4',140,'middle','#fff')}${txt(580,332,'Potencia 4',50,'middle')}</g>`:''}${sello(580,396,lin(t,.955,.99))}`;
 }
 const NIVEL=172;
@@ -60,6 +60,6 @@ function servir(t,s){
 export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
 export const pasos={
- batir:{f:batir,seg:13,quieto:.56,a:'En un vaso se juntan 30 mililitros de doble espresso y 80 mililitros de leche. En la jarra de la Blendtec caen 4 hielos y 3 cucharadas de azúcar moreno. Se echa el café con leche, baja la cúpula y bate a potencia 4.'},
+ batir:{f:batir,seg:13,quieto:.56,a:'En un vaso se juntan 30 mililitros de doble espresso y 80 mililitros de leche. En la jarra de la Blendtec caen 5 hielos y 3 cucharadas de azúcar moreno. Se echa el café con leche, baja la cúpula y bate a potencia 4.'},
  servir:{f:servir,seg:8,quieto:.97,a:'El frappe, espeso, llena un vaso grande y frío, y después entra una pajita.'}
 };
