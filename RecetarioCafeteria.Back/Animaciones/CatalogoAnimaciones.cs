@@ -165,6 +165,23 @@ public static class CatalogoAnimaciones
             [
                 new("jarra", "jarra"), new("licuadora", "blendtec", "licuadora"),
                 new("vaso", "vaso"), new("pajita", "pajita")
+            ]),
+        new("ice-capuchino", "Ice capuchino",
+            Pasos:
+            [
+                ("batir", "Echar todo en la jarra y batir"),
+                ("copa", "Pintar la copa y llenarla"),
+                ("acabar", "Poner el cacao y la pajita")
+            ],
+            Ingredientes:
+            [
+                new("hielo", "hielo"), new("azucar", "azucar"), new("chocolate", "sirope de chocolate"),
+                new("sirope", "sirope") { ConCantidad = true }, new("cafe", "cafe") { ConCantidad = true }, new("cacao", "cacao")
+            ],
+            Utensilios:
+            [
+                new("jarra", "jarra"), new("batidora", "blendtec", "licuadora"), new("medidor", "medidor", "chupito"),
+                new("cuchara", "cuchara"), new("copa", "copa"), new("pajita", "pajita")
             ])
     ];
 

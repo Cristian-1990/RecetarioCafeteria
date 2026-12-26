@@ -8,7 +8,7 @@ namespace RecetarioCafeteria.Back.Seed;
 /// </summary>
 public static class RecetasAnimadas
 {
-    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie()];
+    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino()];
 
     private static Receta IceMatcha() => new()
     {
@@ -215,6 +215,33 @@ public static class RecetasAnimadas
         [
             Preparar(1, "smoothie/batir", "Echa todo y bate a potencia 5", "350 ml de zumo y una bolsa de fruta. Cierra la cúpula: tarda 45 segundos."),
             Elaborar(1, "smoothie/servir", "Sirve en un vaso muy frío", "Tiene que quedar espeso. Pajita y listo.")
+        ]
+    };
+
+    private static Receta IceCapuchino() => new()
+    {
+        Titulo = "Ice capuchino",
+        Categoria = CategoriaReceta.Bebidas,
+        // Por confirmar
+        TiempoMinutos = 3,
+        Raciones = 1,
+        // Sin alérgenos a propósito: hay que mirar las etiquetas de los siropes y del cacao, y confirmar si lleva leche
+        // Las cantidades de sirope de chocolate y cacao son aproximadas: van a ojo y no se enseñan
+        Ingredientes =
+        [
+            new() { Nombre = "Hielos", Cantidad = 7, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Cucharadas de azúcar blanco", Cantidad = 3, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Sirope", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Café", Cantidad = 30, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Sirope de chocolate", Cantidad = 15, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Cacao en polvo", Cantidad = 1, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios = ["Blendtec", "Jarra de la Blendtec", "Vasito medidor de ml", "Cuchara", "Copa de balón", "Pajita"],
+        Pasos =
+        [
+            Preparar(1, "ice-capuchino/batir", "Echa todo y bate a potencia 4", "7 hielos, 3 cucharadas de azúcar, 20 ml de sirope y 30 ml de café."),
+            Elaborar(1, "ice-capuchino/copa", "Pinta la copa y llénala", "Sirope de chocolate en una copa de balón. Después, la mezcla."),
+            Elaborar(2, "ice-capuchino/acabar", "Cacao, pajita y listo", "¡A servir!")
         ]
     };
 
