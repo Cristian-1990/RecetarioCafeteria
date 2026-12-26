@@ -175,7 +175,8 @@ public static class CatalogoAnimaciones
             Ingredientes:
             [
                 new("hielo", "hielo"), new("azucar", "azucar"), new("chocolate", "sirope de chocolate"),
-                new("sirope", "sirope") { ConCantidad = true }, new("cafe", "cafe") { ConCantidad = true }, new("cacao", "cacao")
+                new("sirope", "sirope") { ConCantidad = true }, new("cafe", "cafe") { ConCantidad = true },
+                new("leche", "leche") { ConCantidad = true }, new("cacao", "cacao")
             ],
             Utensilios:
             [

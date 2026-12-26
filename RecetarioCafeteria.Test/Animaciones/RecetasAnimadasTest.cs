@@ -139,8 +139,8 @@ public class RecetasAnimadasTest
         foreach (var receta in RecetasAnimadas.Todas())
         {
             new RecetaValidador().Validar(receta).IsSuccess.Should().BeTrue(receta.Titulo);
-            // Estas dos están pendientes de mirar las etiquetas: salen como "Sin especificar"
-            if (receta.Titulo is not ("Smoothie" or "Ice capuchino"))
+            // El smoothie está pendiente de mirar las etiquetas: sale como "Sin especificar"
+            if (receta.Titulo != "Smoothie")
                 receta.Alergenos.Should().NotBeEmpty(receta.Titulo);
             receta.Pasos.Should().OnlyContain(p => CatalogoAnimaciones.Existe(p.Animacion));
 
@@ -191,8 +191,9 @@ public class RecetasAnimadasTest
     [TestCase("Sirope", "ice-capuchino/sirope", true)]
     [TestCase("Sirope de chocolate", "ice-capuchino/chocolate", false)]
     [TestCase("Café", "ice-capuchino/cafe", true)]
+    [TestCase("Leche", "ice-capuchino/leche", true)]
     [TestCase("Cacao en polvo", "ice-capuchino/cacao", false)]
-    public void IceCapuchino_EnseñaLosMlDelSiropeYDelCafe(string nombre, string dibujo, bool enseñaCantidad)
+    public void IceCapuchino_EnseñaLosMlDeLoQueVaEnLaJarra(string nombre, string dibujo, bool enseñaCantidad)
     {
         CatalogoAnimaciones.DibujoIngrediente("ice-capuchino", nombre).Should().Be(dibujo);
         CatalogoAnimaciones.EnseñaCantidad("ice-capuchino", nombre).Should().Be(enseñaCantidad);
