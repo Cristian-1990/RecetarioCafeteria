@@ -15,7 +15,7 @@ public static class RecetasAnimadas
         Titulo = "Ice matcha",
         Categoria = CategoriaReceta.Bebidas,
         FotoUrl = "/images/ice-matcha.webp",
-        TiempoMinutos = 5,
+        TiempoMinutos = 3,
         Raciones = 1,
         Alergenos = [Alergeno.Lacteos],
         Ingredientes =
@@ -224,7 +224,6 @@ public static class RecetasAnimadas
         Titulo = "Ice capuchino",
         Categoria = CategoriaReceta.Bebidas,
         FotoUrl = "/images/ice-capuchino.webp",
-        // Por confirmar
         TiempoMinutos = 3,
         Raciones = 1,
         // Falta mirar las etiquetas del sirope y del cacao, por si llevan algo más
@@ -304,7 +303,6 @@ public static class RecetasAnimadas
         Titulo = "Ice latte",
         Categoria = CategoriaReceta.Bebidas,
         FotoUrl = "/images/ice-latte.webp",
-        // Por confirmar
         TiempoMinutos = 3,
         Raciones = 1,
         Alergenos = [Alergeno.Lacteos],
@@ -329,11 +327,11 @@ public static class RecetasAnimadas
         Titulo = "Ice choco",
         Categoria = CategoriaReceta.Bebidas,
         FotoUrl = "/images/ice-choco.webp",
-        // Por confirmar, igual que los ml de agua: los dos salen del ice matcha
-        TiempoMinutos = 5,
+        TiempoMinutos = 3,
         Raciones = 1,
         // Falta mirar la etiqueta del chocolate: suele llevar soja y trazas de frutos secos
         Alergenos = [Alergeno.Lacteos],
+        // Los 20 ml de agua salen del ice matcha: por confirmar
         Ingredientes =
         [
             new() { Nombre = "Hielos", Cantidad = 4, Unidad = UnidadMedida.Unidades },
