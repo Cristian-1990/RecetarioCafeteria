@@ -139,18 +139,19 @@ public static class CatalogoAnimaciones
                 ("triturar", "Triturar las galletas"),
                 ("base", "Hacer la base en el molde"),
                 ("congelar", "Congelar la base"),
-                ("crema", "Mezclar la crema"),
-                ("huevos", "Añadir los huevos"),
-                ("hornear", "Llenar el molde y hornear")
+                ("crema", "Mezclar la crema y los huevos"),
+                ("hornear", "Llenar el molde y hornear"),
+                ("dulce", "Calentar el dulce de leche"),
+                ("cubrir", "Cubrir con el dulce de leche")
             ],
             Ingredientes:
             [
                 new("galletas", "galleta"), new("mantequilla", "mantequilla"), new("queso", "queso"),
-                new("vainilla", "vainilla"), new("condensada", "leche"), new("huevos", "huevo")
+                new("vainilla", "vainilla"), new("nata", "nata"), new("dulce", "dulce"), new("condensada", "leche"), new("huevos", "huevo")
             ],
             Utensilios:
             [
-                new("batidora", "blendtec"), new("molde", "molde"), new("papel", "papel"), new("bol", "bol"),
+                new("trituradora", "trituradora"), new("molde", "molde"), new("micro", "microondas"), new("cuchara", "cuchara"), new("papel", "papel"), new("bol", "bol"),
                 new("varillas", "varilla"), new("espatula", "espatula"), new("bascula", "bascula"), new("guante", "guante")
             ]),
         new("negro-borracho", "Negro borracho",

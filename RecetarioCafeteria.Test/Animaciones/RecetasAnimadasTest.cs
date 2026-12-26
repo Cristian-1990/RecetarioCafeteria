@@ -291,11 +291,13 @@ public class RecetasAnimadasTest
     }
 
     [TestCase("cheesecake", "Galletas digestive", "galletas", false)]
-    [TestCase("cheesecake", "Mantequilla (por confirmar)", "mantequilla", false)]
-    [TestCase("cheesecake", "Queso crema", "queso", false)]
+    [TestCase("cheesecake", "Mantequilla", "mantequilla", false)]
+    [TestCase("cheesecake", "Queso crema tipo Philadelphia", "queso", false)]
     [TestCase("cheesecake", "Vainilla líquida", "vainilla", false)]
     [TestCase("cheesecake", "Leche condensada", "condensada", false)]
     [TestCase("cheesecake", "Huevos", "huevos", false)]
+    [TestCase("cheesecake", "Nata líquida", "nata", false)]
+    [TestCase("cheesecake", "Dulce de leche (por confirmar)", "dulce", false)]
     [TestCase("negro-borracho", "Azúcar glas para decorar", "glas", true)]
     [TestCase("negro-borracho", "Azúcar para el almíbar", "azucar", true)]
     [TestCase("negro-borracho", "Brandy (por confirmar)", "brandy", true)]

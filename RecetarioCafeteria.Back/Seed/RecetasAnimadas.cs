@@ -479,27 +479,30 @@ public static class RecetasAnimadas
         // Por confirmar: es la suma aproximada de los pasos
         TiempoMinutos = 80,
         Raciones = 12,
-        // Falta mirar la etiqueta de las galletas, por si llevan algo más
+        // Falta mirar las etiquetas de las galletas y del dulce de leche, por si llevan algo más
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
         Ingredientes =
         [
             new() { Nombre = "Galletas digestive", Cantidad = 200, Unidad = UnidadMedida.Gramos },
-            new() { Nombre = "Mantequilla (por confirmar)", Cantidad = 100, Unidad = UnidadMedida.Gramos },
-            new() { Nombre = "Queso crema", Cantidad = 600, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Mantequilla", Cantidad = 75, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Queso crema tipo Philadelphia", Cantidad = 600, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Vainilla líquida", Cantidad = 30, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Leche condensada", Cantidad = 100, Unidad = UnidadMedida.Gramos },
-            new() { Nombre = "Huevos", Cantidad = 3, Unidad = UnidadMedida.Unidades }
+            new() { Nombre = "Nata líquida", Cantidad = 400, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Huevos", Cantidad = 3, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Dulce de leche (por confirmar)", Cantidad = 200, Unidad = UnidadMedida.Gramos }
         ],
-        Utensilios = ["Blendtec", "Molde redondo", "Papel de horno", "Bol grande", "Varillas de mano", "Espátula", "Báscula digital", "Guantes de horno"],
+        Utensilios = ["Trituradora", "Molde redondo bajo", "Papel de horno", "Bol grande", "Varillas de mano", "Espátula", "Báscula digital", "Guantes de horno", "Microondas", "Cuchara"],
         Pasos =
         [
             Preparar(1, "cheesecake/encender", "Enciende el horno a 180 °C", "Saca el queso y los huevos de la nevera: todo tiene que estar a temperatura ambiente."),
-            Preparar(2, "cheesecake/triturar", "Tritura las galletas", "Los 200 g, hasta que parezcan polvo."),
-            Preparar(3, "cheesecake/base", "Haz la base en el molde", "Papel en el fondo. Galleta y mantequilla hasta que sea una pasta. La pared no llega a la mitad y la esquina va a 90°, sin montañas."),
+            Preparar(2, "cheesecake/triturar", "Tritura las galletas", "Un paquete completo, 200 g. Pulsa el botón hasta que parezcan polvo."),
+            Preparar(3, "cheesecake/base", "Haz la base en el molde", "Papel en el fondo. Galleta y 75 g de mantequilla hasta que sea una pasta. La pared no llega a la mitad y la esquina va a 90°, sin montañas."),
             Preparar(4, "cheesecake/congelar", "Mete el molde en el congelador", "Mientras haces la crema."),
-            Elaborar(1, "cheesecake/crema", "Mezcla la crema a mano", "600 g de queso crema, 30 ml de vainilla y 100 g de leche condensada. Debe quedar un poco espesa."),
-            Elaborar(2, "cheesecake/huevos", "Añade los 3 huevos y bate", "Hasta que estén bien integrados."),
-            Elaborar(3, "cheesecake/hornear", "Al molde y al horno 40 minutos", "A 180 °C.")
+            Elaborar(1, "cheesecake/crema", "Mezcla la crema y después los huevos", "Con las varillas de mano: queso, vainilla, leche condensada y nata. Cuando esté mezclado, añade los 3 huevos y bate."),
+            Elaborar(2, "cheesecake/hornear", "Al molde y al horno 40 minutos", "A 180 °C."),
+            Elaborar(3, "cheesecake/dulce", "Calienta el dulce de leche", "30 segundos, remueve y otros 30, hasta que se pueda extender. Siempre tapado: quema mucho."),
+            Elaborar(4, "cheesecake/cubrir", "Extiéndelo por encima", "Una capa de dulce de leche sobre toda la tarta.")
         ],
         NotaFinal = "Salen 12 raciones (por confirmar)."
     };
