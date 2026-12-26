@@ -2,13 +2,26 @@
 .animacion {
     position: absolute;
     inset: 0;
+    overflow: hidden;
     background-color: var(--animacion-fondo);
+    container-type: size;
 }
 
+/* Arriba se deja sitio para los botones, que si no tapan el dibujo en una tablet apaisada. */
 .animacion ::deep svg {
-    display: block;
+    position: absolute;
+    inset: 64px 0 0;
     width: 100%;
-    height: 100%;
+    height: calc(100% - 64px);
+    overflow: visible;
+}
+
+/* En una pantalla ancha los botones caen a los lados y el dibujo usa todo el alto. */
+@container (min-aspect-ratio: 9 / 4) {
+    .animacion ::deep svg {
+        top: 0;
+        height: 100%;
+    }
 }
 
 .animacion ::deep svg text {
