@@ -1,4 +1,4 @@
-// Lo que comparten las bebidas con hielo en vaso alto (ice matcha e ice latte): el vaso, los hielos, la leche y la pajita.
+// Lo que comparten las bebidas con hielo en vaso alto (ice matcha, ice latte e ice choco): el vaso, los hielos, la leche y la pajita.
 import { lin, tramo, mez, K, st, txt, sello, rec, VASO_XL, verter, cubo, BRIK_LECHE } from './comun.js';
 
 export const LINEA=203;                                                // cuatro quintos del vaso
@@ -15,12 +15,19 @@ export function vaso(cx,s,{hielos=4,nivel=null,mat=0,extra='',tono}={}){
 }
 export const VASO_ALTO=`<path d="M-30 -56 H30 L23 56 H-23Z" fill="#fff" ${st}/><path d="M-22 -40 L-17 40" stroke="#D9D3C6" stroke-width="5" stroke-linecap="round"/><text x="3" y="10" font-size="27" text-anchor="middle" fill="${K}">XL</text>`;
 
+// n hielos (0 a 4) cayendo de uno en uno en el vaso, y cuántos han llegado ya
+export const puestos=n=>Math.floor(n+.201);
+export function caen(cx,s,n){
+  const hechos=Math.floor(n+.001);
+  return `${n>0&&hechos<4&&n-hechos<.8?cubo(cx+PILA[hechos][0],mez(-60,PILA[hechos][1],((n-hechos)/.8)**2),PILA[hechos][2]+(1-(n-hechos)/.8)*90,GRANDE):''}${vaso(cx,s,{hielos:puestos(n)})}`;
+}
+
 // Escenas
 export function hielo(t,s){
-  const cx=330,n=lin(t,.12,.72)*4,hechos=Math.floor(n+.001),h=hechos>=4?4:hechos+Math.min(1,(n-hechos)/.8);
-  return `${n>0&&hechos<4&&n-hechos<.8?cubo(cx+PILA[hechos][0],mez(-60,PILA[hechos][1],((n-hechos)/.8)**2),PILA[hechos][2]+(1-(n-hechos)/.8)*90,GRANDE):''}${vaso(cx,s,{hielos:hechos+(n-hechos>=.8?1:0)})}
+  const cx=330,n=lin(t,.12,.72)*4;
+  return `${caen(cx,s,n)}
   <path d="M${cx-108} 146 V444 M${cx-122} 146 H${cx-94} M${cx-122} 444 H${cx-94}" stroke="${K}" stroke-width="6" stroke-linecap="round"/>${txt(cx-134,310,'400 ml',46,'end')}
-  ${cubo(570,250,-6,1.7)}${txt(632,272,'x '+Math.min(4,hechos+(n-hechos>=.8?1:0)),62)}${sello(620,382,lin(t,.8,.88))}`;
+  ${cubo(570,250,-6,1.7)}${txt(632,272,'x '+puestos(n),62)}${sello(620,382,lin(t,.8,.88))}`;
 }
 export function leche(t,s){
   const cx=310,ang=tramo(t,.06,.2)*40+lin(t,.2,.72)*50-tramo(t,.78,.88)*90,k=lin(t,.2,.74),niv=k>0?mez(444,LINEA,k):null,o=tramo(t,0,.06)*(1-tramo(t,.8,.88));

@@ -1,25 +1,24 @@
-import { lin, tramo, mez, color, rep, K, st, pieza, txt, vapor, sello, rec, PAJITA, verter, HIELOS, BRIK_LECHE } from './comun.js';
-import { LINEA, vaso, VASO_ALTO, hielo, leche, pajita } from './vaso-hielo.js';
+import { lin, tramo, mez, color, rep, K, st, pieza, txt, vapor, sello, PAJITA, HIELOS, BRIK_LECHE } from './comun.js';
+import { VASO_ALTO, hielo, leche, pajita } from './vaso-hielo.js';
+import { GOTA_CALIENTE, BOL, BATIDOR, bascula, cuenco, hervidor, lupa, verterBol } from './bol.js';
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
 const IC={
  matcha:`<path d="M-38 -26 H38 V44 Q0 58 -38 44Z" fill="#111" ${st}/><ellipse cy="-26" rx="38" ry="13" fill="#F6E7B4" ${st}/><path d="M-26 -27 Q-12 -50 2 -46 Q18 -48 26 -27 Q0 -18 -26 -27Z" fill="#7FA63C" ${st}/><rect x="-26" y="-2" width="52" height="34" rx="5" fill="#F6E7B4"/><path d="M-14 24 Q-14 4 14 4 Q14 24 -14 24Z M-14 24 L4 12" fill="#7FA63C" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`,
- agua:`<path d="M0 -34 C24 -4 34 10 34 24 A34 32 0 0 1 -34 24 C-34 10 -24 -4 0 -34Z" fill="#8FCDE2" ${st}/><path d="M-18 24 Q-18 38 -5 42" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>${[-26,26].map(x=>`<path d="M${x} -26 q-8 -10 0 -18 t0 -16" fill="none" stroke="#A3956A" stroke-width="5" stroke-linecap="round"/>`).join('')}`,
+ agua:GOTA_CALIENTE,
  leche:BRIK_LECHE,
  hielo:HIELOS,
  vaso:VASO_ALTO,
- bol:`<path d="M-54 -22 H54 C54 16 34 34 20 34 H-20 C-34 34 -54 16 -54 -22Z" fill="#4A4A4A" ${st}/><path d="M-19 34 H19 V42 H-19Z" fill="#4A4A4A" ${st}/><path d="M-42 -8 Q-38 10 -26 20" fill="none" stroke="#8a8a8a" stroke-width="5" stroke-linecap="round"/><path d="M-57 -22 H57" ${st} stroke-width="8"/>`,
+ bol:BOL,
  colador:`<path d="M-50 -10 Q-46 38 -8 38 Q30 38 34 -10Z" fill="#fff" ${st}/><path d="M-30 -8 Q-26 24 -16 36 M-8 -8 V36 M14 -8 Q10 24 0 36 M-46 10 H30 M-36 26 H20" stroke="#8a8078" stroke-width="3" fill="none"/><path d="M-54 -10 H38" ${st} stroke-width="8"/><path d="M40 -10 H58" stroke="#E0BC4F" stroke-width="11" stroke-linecap="round"/>`,
- batidor:`<path d="M-13 -58 H13 V-6 H-13Z" fill="#E9C98F" ${st}/><path d="M-13 -40 H13" stroke="#C99A62" stroke-width="3"/><path d="M-13 -6 H13 L30 54 Q0 64 -30 54Z" fill="#F3DDB0" ${st}/><path d="M-8 0 L-20 54 M-3 0 L-8 57 M3 0 L8 57 M8 0 L20 54" stroke="#A97F45" stroke-width="3"/><path d="M-15 -2 H15" stroke="#111" stroke-width="7" stroke-linecap="round"/>`,
- bascula:`<path d="M-40 -22 H40 L57 18 H-57Z" fill="#fff" ${st}/><path d="M-57 18 H57 V26 Q57 32 50 32 H-50 Q-57 32 -57 26Z" fill="#4A4A4A" ${st}/><ellipse cy="-13" rx="27" ry="5" fill="none" stroke="#b9b1a8" stroke-width="2.5"/><path d="M-25 -4 H25 L29 13 H-29Z" fill="#111"/><text y="10" font-size="15" text-anchor="middle" fill="#F2D98B">1,2 g</text>`,
+ batidor:BATIDOR,
+ bascula:bascula('1,2 g'),
  pajita:PAJITA
 };
 const ic=pieza(IC);
 
 /* ================= Piezas del ice matcha ================= */
 const VERDE=[124,160,54], ESPUMA=[176,203,98], TONO={arriba:VERDE,medio:[140,172,74],espuma:ESPUMA};
-const CUENCO='M-150 -62 H150 C150 24 100 62 58 62 H-58 C-100 62 -150 24 -150 -62Z';
-const cuenco=(cx,nivel,col,dentro)=>`<path d="M${cx-52} 440 H${cx+52} V450 H${cx-52}Z" fill="${K}"/>`+rec(CUENCO,cx,378,0,1,nivel,col,dentro,'c1');
 const colador=(x,y,alto,o)=>o<=0?'':`<g opacity="${o}" transform="translate(${x} ${y})"><path d="M-92 0 Q-84 66 0 66 Q84 66 92 0Z" fill="#fff" fill-opacity=".75"/>${alto>1?`<path d="M${-50-alto*.5} ${58-alto*.6} Q0 ${20-alto} ${50+alto*.5} ${58-alto*.6} Q36 65 0 65 Q-36 65 ${-50-alto*.5} ${58-alto*.6}Z" fill="#7FA63C" stroke="#55752A" stroke-width="3"/>`:''}<path d="M-92 0 Q-84 66 0 66 Q84 66 92 0 M-54 0 Q-48 44 -28 62 M0 0 V66 M54 0 Q48 44 28 62 M-86 22 H86 M-70 43 H70" fill="none" stroke="#8a8078" stroke-width="3.5"/><path d="M-104 0 H104" stroke="${K}" stroke-width="12" stroke-linecap="round"/><path d="M104 0 H184" stroke="#E0BC4F" stroke-width="18" stroke-linecap="round"/></g>`;
 
 /* ================= Los 7 pasos ================= */
@@ -33,21 +32,15 @@ function agua(t,s){
   const cx=270,e=tramo(t,.04,.16)*(1-tramo(t,.7,.8)),k=lin(t,.18,.68),niv=k>0?mez(444,404,k):null;
   return `${cuenco(cx,niv,color([143,205,226],VERDE,Math.min(1,k*1.6)),`<path d="M${cx-94} 446 Q${cx-34} 418 ${cx} 398 Q${cx+34} 418 ${cx+94} 446Z" fill="#7FA63C" stroke="#55752A" stroke-width="3" opacity="${1-tramo(t,.4,.68)}"/>${rep(9,i=>`<ellipse cx="${cx-86+i*22}" cy="${416+(i*7)%22}" rx="8" ry="4" fill="#55752A" opacity="${k*.7}"/>`)}`)}
   ${k>0&&k<1?`<path d="M${cx} 176 V${niv+6}" stroke="#8FCDE2" stroke-width="13" stroke-linecap="round"/>`:''}
-  ${e>0?`<g opacity="${e}" transform="translate(${cx+4+(1-e)*160} 172) rotate(${-26*e})"><path d="M0 0 Q26 -8 34 -44 L64 -30 Q58 30 30 34 Z" fill="#fff" stroke="${K}" stroke-width="8" stroke-linejoin="round"/><path d="M50 -78 H168 L182 62 H36Z" fill="#fff" stroke="${K}" stroke-width="8" stroke-linejoin="round"/><path d="M44 -80 H174" stroke="${K}" stroke-width="16" stroke-linecap="round"/><path d="M176 -46 H206 Q226 -46 224 -26 L218 18 Q216 38 196 38 H182" fill="none" stroke="${K}" stroke-width="15"/></g>`:''}
+  ${hervidor(cx,e)}
   ${txt(536,268,'20 ml',66)}${txt(536,316,'agua caliente',35)}${vapor(cx,302,tramo(t,.62,.8),s)}${sello(610,384,lin(t,.84,.92))}`;
 }
 function batir(t,s){
   const cx=212,g=tramo(t,.04,.14),k=lin(t,.14,.62),x=cx+Math.sin(s*17)*52*g,niv=404-k*8,a=lin(t,.46,.54),b=lin(t,.66,.74);
-  const lupa=(y,o,col,dentro,l1,l2,no)=>o<=0?'':`<g opacity="${Math.min(1,o*2)}"><circle cx="530" cy="${y}" r="88" fill="${col}" stroke="${K}" stroke-width="8"/>${dentro}${txt(634,y-2,l1,33,'start',no?'#A32D2D':'#2F6B1F')}${txt(634,y+36,l2,33,'start',no?'#A32D2D':'#2F6B1F')}</g>${sello(452,y-60,o,no)}`;
   return `<g transform="translate(${x} ${mez(-140,316,g)}) rotate(${Math.sin(s*17)*4*g}) scale(1.85)">${IC.batidor}</g>
   ${cuenco(cx,niv,color(VERDE,[134,168,60],k),`<rect x="${cx-160}" y="${niv}" width="320" height="${k*17}" fill="${color(ESPUMA,ESPUMA,0)}"/>${rep(12,i=>`<circle cx="${cx-118+i*21+Math.sin(s*6+i)*6}" cy="${niv+9+(i%3)*4}" r="${mez(9,2.5,k)}" fill="#DDEBB4" stroke="#7FA63C" stroke-width="${mez(2,.8,k)}"/>`)}`)}
   ${lupa(124,a,'rgb(150,180,78)',[[-34,-30,24],[22,-38,17],[40,8,26],[-8,18,20],[-46,30,15],[14,50,17],[-4,-8,9],[58,-26,9]].map(([X,Y,r])=>`<circle cx="${530+X}" cy="${124+Y}" r="${r}" fill="#DDEBB4" fill-opacity=".75" stroke="#4d6a22" stroke-width="4"/>`).join(''),'Burbujas','grandes',1)}
   ${lupa(344,b,'rgb(182,208,108)',rep(60,i=>{const q=Math.sqrt((i+.5)/60)*76;return `<circle cx="${530+Math.cos(i*2.4)*q}" cy="${344+Math.sin(i*2.4)*q}" r="2.6" fill="#E9F3C8"/>`}),'Crema','fina',0)}`;
-}
-function verterMatcha(t,s){
-  const cx=310,ang=tramo(t,.06,.2)*24+lin(t,.2,.66)*66,k=lin(t,.2,.7),o=tramo(t,0,.06)*(1-tramo(t,.74,.82));
-  const niv=LINEA-k*17,[,j]=verter(CUENCO,[-150,-62],.52,cx,84,t<.7?ang:99,color(VERDE,VERDE,0),color(VERDE,VERDE,0),niv+12,-2,'j2',15);
-  return `${vaso(cx,s,{nivel:niv,mat:k,tono:TONO})}${o>0?`<g opacity="${o}">${j}</g>`:''}${sello(560,300,lin(t,.84,.92))}`;
 }
 /* ================= Lo que usa la app ================= */
 export const dibujos=IC;
@@ -58,6 +51,6 @@ export const pasos={
  agua:{f:agua,seg:8,quieto:.45,a:'Un hervidor echa un poco de agua caliente sobre el matcha.'},
  batir:{f:batir,seg:11,quieto:.9,a:'Un batidor de bambú se mueve rápido en el bol. Con burbujas grandes hay que seguir; con crema fina está listo.'},
  leche:{f:leche,seg:9,quieto:.96,a:'La leche llena el vaso con hielos hasta la marca de cuatro quintos.'},
- verter:{f:verterMatcha,seg:9,quieto:.96,a:'El matcha se vierte sobre la leche y forma una capa verde arriba.'},
+ verter:{f:(t,s)=>verterBol(t,s,TONO),seg:9,quieto:.96,a:'El matcha se vierte sobre la leche y forma una capa verde arriba.'},
  pajita:{f:(t,s)=>pajita(t,s,TONO),seg:7,quieto:.95,a:'Una pajita negra entra en el vaso de ice matcha terminado.'}
 };
