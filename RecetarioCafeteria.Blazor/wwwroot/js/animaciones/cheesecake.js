@@ -88,7 +88,7 @@ function cubrir(t,s){
   return `<path d="M${CX-150} ${FON} V${Y} H${CX+150} V${FON}Z" fill="#FFF0C8"/><path d="M${CX-150} ${Y} H${CX+150} V${Y+13} H${CX-150}Z" fill="#E9B467"/>${perfil(final,`rgb(${PASTA})`)}${cae?`<path d="M${L} 176 V${Y-8}" stroke="rgb(${DDL})" stroke-width="22" stroke-linecap="round"/>`:''}${capa}${paredes}
   ${ob>0?`<g opacity="${ob}" transform="translate(${L+74} 132) rotate(${-62*tramo(t,.02,.09)})"><path d="M-80 -30 H80 C76 14 42 40 24 40 H-24 C-42 40 -76 14 -80 -30Z" fill="rgb(${DDL})" stroke="${K}" stroke-width="7" stroke-linejoin="round"/></g>`:''}
   ${k>0&&k<1?`<g transform="translate(${x0+w} ${Y-32}) rotate(70) scale(1.75)">${TARTA.espatula}</g>`:''}
-  ${ic('dulce',620,120,1.35)}${txt(620,242,'Por encima',44,'middle')}${sello(620,330,lin(t,.88,.94))}`;
+  ${ic('dulce',620,120,1.35)}${txt(620,248,'300 g',54,'middle')}${txt(620,300,'Por encima',40,'middle')}${sello(620,374,lin(t,.88,.94))}`;
 }
 
 /* ================= Lo que usa la app ================= */
@@ -102,5 +102,5 @@ export const pasos={
  crema:{f:conPausa(crema,1.05),seg:13,quieto:.98,a:'Caen al bol 600 gramos de queso, 30 mililitros de vainilla, 100 gramos de leche condensada y 400 mililitros de nata, y se mezclan con varillas de mano. En el mismo bol se añaden después 3 huevos y se bate otra vez.'},
  hornear:{f:alHorno({min:40,masa:[255,240,198],hecho:[226,160,84],alto:6,lleno:362,base:enMolde,forma:'M-165 -36 H165 L157 66 H-157Z',altoMolde:46}),seg:9,quieto:.72,a:'La crema llena un molde bajo con la base de galleta y se hornea a 180 grados durante 40 minutos.'},
  dulce:{f:conPausa(dulce),seg:10,quieto:.5,a:'El dulce de leche se calienta tapado en el microondas 30 segundos, se remueve y se calienta otros 30. Quema mucho.'},
- cubrir:{f:conPausa(cubrir),seg:7,quieto:.98,a:'El dulce de leche caliente se echa sobre la tarta y se extiende con una espátula por encima.'}
+ cubrir:{f:conPausa(cubrir),seg:7,quieto:.98,a:'Los 300 gramos de dulce de leche caliente se echan sobre la tarta, dentro del molde, y se extienden con una espátula por encima.'}
 };

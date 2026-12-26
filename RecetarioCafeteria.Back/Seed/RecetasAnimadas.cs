@@ -490,7 +490,7 @@ public static class RecetasAnimadas
             new() { Nombre = "Leche condensada", Cantidad = 100, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Nata líquida", Cantidad = 400, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Huevos", Cantidad = 3, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Dulce de leche (por confirmar)", Cantidad = 200, Unidad = UnidadMedida.Gramos }
+            new() { Nombre = "Dulce de leche", Cantidad = 300, Unidad = UnidadMedida.Gramos }
         ],
         Utensilios = ["Trituradora", "Molde redondo bajo", "Papel de horno", "Bol grande", "Varillas de mano", "Espátula", "Báscula digital", "Guantes de horno", "Microondas", "Cuchara"],
         Pasos =
@@ -502,7 +502,7 @@ public static class RecetasAnimadas
             Elaborar(1, "cheesecake/crema", "Mezcla la crema y después los huevos", "Con las varillas de mano: queso, vainilla, leche condensada y nata. Cuando esté mezclado, añade los 3 huevos y bate."),
             Elaborar(2, "cheesecake/hornear", "Al molde y al horno 40 minutos", "A 180 °C."),
             Elaborar(3, "cheesecake/dulce", "Calienta el dulce de leche", "30 segundos, remueve y otros 30, hasta que se pueda extender. Siempre tapado: quema mucho."),
-            Elaborar(4, "cheesecake/cubrir", "Extiéndelo por encima", "Una capa de dulce de leche sobre toda la tarta.")
+            Elaborar(4, "cheesecake/cubrir", "Extiéndelo por encima", "Los 300 g de dulce de leche sobre toda la tarta, sin sacarla del molde.")
         ],
         NotaFinal = "Salen 12 raciones (por confirmar)."
     };
