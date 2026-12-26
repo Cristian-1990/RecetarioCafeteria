@@ -8,7 +8,7 @@ namespace RecetarioCafeteria.Back.Seed;
 /// </summary>
 public static class RecetasAnimadas
 {
-    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio()];
+    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake()];
 
     private static Receta IceMatcha() => new()
     {
@@ -369,6 +369,30 @@ public static class RecetasAnimadas
         [
             Preparar(1, "colacao-frio/batir", "Echa todo y bate a potencia 2", "300 ml de leche, 2 cucharadas de Colacao y una punta de azúcar blanco."),
             Elaborar(1, "colacao-frio/servir", "Sirve en vaso frío", "Con pajita y nada más.")
+        ]
+    };
+
+    private static Receta Matchashake() => new()
+    {
+        Titulo = "Matchashake",
+        Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/matchashake.webp",
+        // Por confirmar
+        TiempoMinutos = 3,
+        Raciones = 1,
+        // Falta mirar las etiquetas del helado y del sirope de matcha, por si llevan algo más
+        Alergenos = [Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Trozo de helado de nata", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Sirope de matcha", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Leche", Cantidad = 250, Unidad = UnidadMedida.Mililitros }
+        ],
+        Utensilios = ["Blendtec", "Jarra de la Blendtec", "Vasito medidor de ml", "Vaso frío", "Pajita"],
+        Pasos =
+        [
+            Preparar(1, "matchashake/batir", "Echa todo y bate a potencia 4", "Un trozo de helado de nata, 20 ml de sirope de matcha y 250 ml de leche."),
+            Elaborar(1, "matchashake/servir", "Sirve en vaso frío", "Con pajita y nada más.")
         ]
     };
 

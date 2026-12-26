@@ -254,6 +254,15 @@ public class RecetasAnimadasTest
         CatalogoAnimaciones.EnseñaCantidad("colacao-frio", nombre).Should().Be(enseñaCantidad);
     }
 
+    [TestCase("Trozo de helado de nata", "matchashake/helado", false)]
+    [TestCase("Sirope de matcha", "matchashake/sirope", true)]
+    [TestCase("Leche", "matchashake/leche", true)]
+    public void Matchashake_EnseñaLosMl(string nombre, string dibujo, bool enseñaCantidad)
+    {
+        CatalogoAnimaciones.DibujoIngrediente("matchashake", nombre).Should().Be(dibujo);
+        CatalogoAnimaciones.EnseñaCantidad("matchashake", nombre).Should().Be(enseñaCantidad);
+    }
+
     [Test]
     public void Catalogo_TodoEstaDibujadoEnJavaScript()
     {
