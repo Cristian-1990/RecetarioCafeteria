@@ -150,8 +150,8 @@ public class RecetasAnimadasTest
         foreach (var receta in RecetasAnimadas.Todas())
         {
             new RecetaValidador().Validar(receta).IsSuccess.Should().BeTrue(receta.Titulo);
-            // El smoothie está pendiente de mirar las etiquetas: sale como "Sin especificar"
-            if (receta.Titulo != "Smoothie")
+            // Estas están pendientes de mirar las etiquetas: salen como "Sin especificar"
+            if (receta.Titulo is not ("Smoothie" or "Espresso tonic"))
                 receta.Alergenos.Should().NotBeEmpty(receta.Titulo);
             receta.Pasos.Should().OnlyContain(p => CatalogoAnimaciones.Existe(p.Animacion));
 
@@ -270,6 +270,15 @@ public class RecetasAnimadasTest
     {
         CatalogoAnimaciones.DibujoIngrediente("ice-caramel-latte", nombre).Should().Be(dibujo);
         CatalogoAnimaciones.EnseñaCantidad("ice-caramel-latte", nombre).Should().Be(enseñaCantidad);
+    }
+
+    [TestCase("Tónica, hasta 4/5 del vaso", "espresso-tonic/tonica", false)]
+    [TestCase("Rodaja de naranja", "espresso-tonic/naranja", false)]
+    [TestCase("Doble espresso", "espresso-tonic/cafe", true)]
+    public void EspressoTonic_EnseñaLosMl(string nombre, string dibujo, bool enseñaCantidad)
+    {
+        CatalogoAnimaciones.DibujoIngrediente("espresso-tonic", nombre).Should().Be(dibujo);
+        CatalogoAnimaciones.EnseñaCantidad("espresso-tonic", nombre).Should().Be(enseñaCantidad);
     }
 
     [Test]

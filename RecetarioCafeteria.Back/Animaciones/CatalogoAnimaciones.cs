@@ -267,6 +267,21 @@ public static class CatalogoAnimaciones
             [
                 new("mezcla", "mezclar"), new("medidor", "medidor"), new("cuchara", "cuchara"), new("vaso", "vaso"), new("pajita", "pajita")
             ]),
+        new("espresso-tonic", "Espresso tonic",
+            Pasos:
+            [
+                ("llenar", "Poner los hielos, la tónica y la naranja"),
+                ("servir", "Verter el doble espresso y poner la pajita")
+            ],
+            Ingredientes:
+            [
+                new("hielo", "hielo"), new("tonica", "tonica"), new("naranja", "naranja"),
+                new("cafe", "espresso", "cafe") { ConCantidad = true }
+            ],
+            Utensilios:
+            [
+                new("vaso", "vaso"), new("medidor", "medidor"), new("pajita", "pajita")
+            ]),
         new("ice-choco", "Ice choco",
             Pasos:
             [

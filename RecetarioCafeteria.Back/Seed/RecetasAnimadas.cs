@@ -8,7 +8,7 @@ namespace RecetarioCafeteria.Back.Seed;
 /// </summary>
 public static class RecetasAnimadas
 {
-    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte()];
+    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic()];
 
     private static Receta IceMatcha() => new()
     {
@@ -418,6 +418,31 @@ public static class RecetasAnimadas
         [
             Preparar(1, "ice-caramel-latte/mezclar", "Mezcla la leche y el caramelo", "La leche con 20 ml de sirope salted caramel. Remueve bien."),
             Elaborar(1, "ice-caramel-latte/servir", "Monta el vaso y listo", "4 hielos hasta el ras, la mezcla hasta cuatro quintos, el doble espresso encima y la pajita.")
+        ]
+    };
+
+    private static Receta EspressoTonic() => new()
+    {
+        Titulo = "Espresso tonic",
+        Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/espresso-tonic.webp",
+        // Por confirmar
+        TiempoMinutos = 3,
+        Raciones = 1,
+        // Sin alérgenos a la vista. Falta mirar la etiqueta de la tónica: sale como "Sin especificar"
+        Alergenos = [],
+        Ingredientes =
+        [
+            new() { Nombre = "Hielos", Cantidad = 4, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Tónica, hasta 4/5 del vaso", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Rodaja de naranja", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Doble espresso", Cantidad = 30, Unidad = UnidadMedida.Mililitros }
+        ],
+        Utensilios = ["Vaso frío", "Vasito medidor de ml", "Pajita"],
+        Pasos =
+        [
+            Preparar(1, "espresso-tonic/llenar", "Hielos, tónica y naranja", "4 hielos hasta el ras, una tónica hasta cuatro quintos y una rodaja de naranja."),
+            Elaborar(1, "espresso-tonic/servir", "Doble espresso, pajita y listo", "Viértelo despacio, para que se vaya fundiendo con la tónica.")
         ]
     };
 
