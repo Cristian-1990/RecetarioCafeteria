@@ -2,6 +2,7 @@ import { lin, tramo, mez, color, rep, K, st, pieza, txt, vapor, sello, rec, bote
 import { PIEZAS, VASO } from './reposteria.js';
 import { TARTA, batir, conPausa, alHorno, YOGUR, TABLETA } from './bizcocho.js';
 import { DDL, DULCE, MICRO, micro, dulce } from './microondas.js';
+import { SERVICIO, bandeja, cara, servirEn } from './bandeja.js';
 
 const HUEVO=[250,226,142], AMARILLA=[249,222,130], NEGRA=[104,60,34], HECHO=[70,38,20], BRANDY=[178,94,30], ALMIBAR=[214,146,60];
 const rgb=c=>`rgb(${c})`;
@@ -37,7 +38,12 @@ const IC={
  cuchillo:TARTA.cuchillo,
  espatula:TARTA.espatula,
  colador:TARTA.colador,
- bascula:PIEZAS.bascula
+ bascula:PIEZAS.bascula,
+ bandeja:SERVICIO.bandeja,
+ mantel:SERVICIO.mantel,
+ servilleta:SERVICIO.servilleta,
+ tenedor:SERVICIO.tenedor,
+ cuchilloMesa:SERVICIO.cuchillo
 };
 const ic=pieza(IC);
 // Medio bizcocho con forma de flor. cy: su cara de arriba; h: lo que tiene de alto
@@ -91,13 +97,19 @@ function mojar(t,s){
 function montar(t,s){
   const cx=286,R=172,ky=.42,a=lin(t,.06,.32),b=tramo(t,.38,.5),g=lin(t,.58,.86),yT=mez(-140,272,b*b),mu=g>0&&g<1?Math.sin(s*14)*50:0,os=tramo(t,.54,.58)*(1-tramo(t,.87,.91)),x0=cx-190;
   const D=e=>rep(3,i=>`<path d="${flor(cx,330-i*6,R+5,ky)}" ${e}/>`);
-  return `<ellipse cx="${cx}" cy="368" rx="222" ry="82" fill="#fff" stroke="${K}" stroke-width="8"/>${pieza3d(cx,330,R,ky,44,rgb(MIGA))}
+  return `<g transform="translate(${cx} 356)">${bandeja(240,76)}</g>${pieza3d(cx,330,R,ky,44,rgb(MIGA))}
   ${a>0?`<clipPath id="dl"><rect x="${x0}" y="180" width="${380*a}" height="260"/></clipPath><g clip-path="url(#dl)">${D(`fill="none" stroke="${K}" stroke-width="12" stroke-linejoin="round"`)}${D(`fill="${rgb(DDL)}"`)}<ellipse cx="${cx}" cy="318" rx="${R*HUECO}" ry="${R*HUECO*ky}" fill="#1E0E06"/></g>`:''}
   ${a>0&&a<1?`<g transform="translate(${mez(x0+20,cx+180,a)} 306) rotate(76) scale(1.75)">${TARTA.espatula}</g>`:''}${b>0?`<g opacity="${Math.min(1,b*6)}">${pieza3d(cx,yT,R,ky,44)}</g>`:''}
   ${rep(Math.round(g*150),i=>{const q=i*2.4,d=R*mez(.38,.92,Math.sqrt((i*.755)%1));return `<circle cx="${cx+d*Math.cos(q)}" cy="${272+d*Math.sin(q)*ky}" r="${3+i%4*1.3}" fill="#fff"/>`})}
   ${g>0&&g<1?rep(34,i=>{const v=(s*1.4+i*.137)%1;return `<circle cx="${cx+mu*.7+((i*37)%150)-75}" cy="${mez(140,268,v)}" r="${2.5+i%3}" fill="#fff" stroke="#b9a58c" stroke-width="1.2"/>`}):''}${os>0?`<g opacity="${os}" transform="translate(${cx+16+mu} 96) scale(1.7)">${IC.colador}</g>`:''}
   ${[['dulce','200 g',0],['glas','Azúcar glas',.54]].map(([n,c,m],i)=>{const o=mez(.28,1,tramo(t,m,m+.05));return ic(n,566,124+i*116,.9,0,o)+txt(620,138+i*116,c,i?26:46,'start',K,o)}).join('')}${sello(660,356,lin(t,.92,.97))}`;
 }
+
+// Porción: el corte con sus dos capas y, por fuera, dos semicírculos de la flor
+const PT=[-124,-84], PF=[66,-64], GAJO='M-124 -84 L66 -64 A24 20 0 0 0 102 -88 A24 20 0 0 0 130 -114 L-100 -102Z';
+const pila=e=>rep(16,i=>`<path transform="translate(0 ${90-i*6})" d="${GAJO}" ${e}/>`);
+const porcion=`${pila(`fill="none" stroke="${K}" stroke-width="12" stroke-linejoin="round"`)}${pila(`fill="${rgb(HECHO)}"`)}${cara(PT,PF,0,1,rgb(MIGA))}${cara(PT,PF,.34,.62,rgb(ALMIBAR))}${cara(PT,PF,.42,.55,rgb(DDL))}<path d="M66 ${-64+.42*92} A24 20 0 0 0 102 ${-88+.42*92} A24 20 0 0 0 127 ${-108+.42*92}" fill="none" stroke="${rgb(DDL)}" stroke-width="11"/><path d="${GAJO}" fill="${rgb(CORTEZA)}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>${rep(44,i=>{const u=(i*.618)%1,v=(i*.755)%1;return `<circle cx="${mez(-96,98,u)+v*10}" cy="${mez(mez(-86,-70,u),mez(-98,-104,u),v)}" r="${2.6+i%3}" fill="#fff"/>`})}`;
+const servir=servirEn(`<g transform="scale(1.12)">${porcion}</g>`,1);
 
 /* ================= Lo que usa la app ================= */
 export const dibujos=IC;
@@ -111,5 +123,6 @@ export const pasos={
  almibar:{f:conPausa(almibar),seg:11,quieto:.45,a:'En un vaso se juntan 50 mililitros de brandy, 50 de agua y 50 gramos de azúcar, y se calienta un minuto y medio en el microondas, hasta que hierve y salen burbujas.'},
  mojar:{f:conPausa(mojar),seg:10,quieto:.98,a:'Un cuchillo abre por la mitad el bizcocho, que tiene forma de flor con un hueco en medio, y un pincel moja con el almíbar las dos caras de dentro.'},
  dulce:{f:conPausa(dulce),seg:10,quieto:.5,a:'El dulce de leche se calienta tapado en el microondas 30 segundos, se remueve y se calienta otros 30. Quema mucho.'},
- montar:{f:conPausa(montar),seg:8,quieto:.98,a:'Se extiende el dulce de leche, se tapa con la otra mitad y se espolvorea azúcar glas por encima.'}
+ montar:{f:conPausa(montar),seg:8,quieto:.98,a:'Se extiende el dulce de leche, se tapa con la otra mitad y se espolvorea azúcar glas por encima.'},
+ servir:{f:servir,seg:8,quieto:.97,a:'En la bandeja ovalada de madera se ponen un mantel de papel de periódico, una porción de bizcocho negro relleno de dulce de leche, una servilleta, un tenedor y un cuchillo.'}
 };

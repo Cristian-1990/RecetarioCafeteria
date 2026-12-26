@@ -184,6 +184,23 @@ public class RecetasAnimadasTest
         CatalogoAnimaciones.VaAparte("carrot-cake", nombre).Should().Be(aparte);
     }
 
+    [TestCase("tostada-aguacate", false)]
+    [TestCase("carrot-cake", false)]
+    [TestCase("cheesecake", false)]
+    [TestCase("lemon-pie", true)]
+    [TestCase("negro-borracho", true)]
+    [TestCase("cookie-bizcocho", true)]
+    public void Comida_SeSirveEnLaBandejaDeMadera(string receta, bool cuchillo)
+    {
+        var comida = RecetasAnimadas.Todas().Single(r => r.Pasos[^1].Animacion == $"{receta}/servir");
+
+        comida.Utensilios.Should().Contain(["Bandeja ovalada de madera", "Servilleta", "Tenedor"]);
+        comida.Utensilios.Contains("Cuchillo de mesa").Should().Be(cuchillo);
+        CatalogoAnimaciones.DibujoUtensilio(receta, "Bandeja ovalada de madera").Should().Be($"{receta}/bandeja");
+        if (cuchillo)
+            CatalogoAnimaciones.DibujoUtensilio(receta, "Cuchillo de mesa").Should().Be($"{receta}/cuchilloMesa");
+    }
+
     [TestCase("carrot-cake", "Crema y decoración")]
     [TestCase("negro-borracho", "Relleno y decoración")]
     [TestCase("cheesecake", null)]

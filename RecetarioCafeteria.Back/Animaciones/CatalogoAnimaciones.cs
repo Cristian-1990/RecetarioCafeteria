@@ -59,7 +59,8 @@ public static class CatalogoAnimaciones
                 ("feta", "Desmigar el queso feta"),
                 ("emplatar", "Pasar al plato"),
                 ("sesamo", "Espolvorear el sésamo"),
-                ("aparte", "Sal y lima aparte")
+                ("aparte", "Sal y lima aparte"),
+                ("servir", "Servir en la bandeja")
             ],
             Ingredientes:
             [
@@ -69,7 +70,9 @@ public static class CatalogoAnimaciones
             Utensilios:
             [
                 new("tabla", "tabla"), new("cuchillo", "cuchillo"), new("tostadora", "tostadora"),
-                new("cuchara", "cuchara"), new("plato", "plato"), new("cuenco", "recipiente", "cuenco")
+                new("cuchara", "cuchara"), new("plato", "plato"), new("cuenco", "recipiente", "cuenco"),
+                new("bandeja", "bandeja"), new("mantel", "mantel"),
+                new("servilleta", "servilleta"), new("tenedor", "tenedor")
             ]),
         new("carrot-cake", "Carrot cake",
             Pasos:
@@ -127,7 +130,8 @@ public static class CatalogoAnimaciones
                 ("echar-azucar", "Echar el azúcar en lluvia"),
                 ("voltear", "Dar la vuelta al bol"),
                 ("decorar", "Decorar con la manga"),
-                ("dorar", "Dorar el merengue")
+                ("dorar", "Dorar el merengue"),
+                ("servir", "Servir en la bandeja")
             ],
             Ingredientes:
             [
@@ -136,8 +140,11 @@ public static class CatalogoAnimaciones
             ],
             Utensilios:
             [
+                new("cuchilloMesa", "cuchillo de mesa"),
                 new("rallador", "rallador"), new("exprimidor", "exprimidor"), new("bascula", "bascula"),
-                new("bol", "bol"), new("batidora", "batidora"), new("jarra", "jarra"), new("manga", "manga")
+                new("bol", "bol"), new("batidora", "batidora"), new("jarra", "jarra"), new("manga", "manga"),
+                new("bandeja", "bandeja"), new("mantel", "mantel"),
+                new("servilleta", "servilleta"), new("tenedor", "tenedor")
             ]),
         new("cheesecake", "Cheesecake",
             Pasos:
@@ -150,7 +157,8 @@ public static class CatalogoAnimaciones
                 ("hornear", "Llenar el molde y hornear"),
                 ("enfriar", "Dejar enfriar la tarta"),
                 ("dulce", "Calentar el dulce de leche"),
-                ("cubrir", "Cubrir con el dulce de leche")
+                ("cubrir", "Cubrir con el dulce de leche"),
+                ("servir", "Servir una porción")
             ],
             Ingredientes:
             [
@@ -160,7 +168,9 @@ public static class CatalogoAnimaciones
             Utensilios:
             [
                 new("trituradora", "trituradora"), new("molde", "molde"), new("micro", "microondas"), new("cuchara", "cuchara"), new("papel", "papel"), new("bol", "bol"),
-                new("varillas", "varilla"), new("espatula", "espatula"), new("bascula", "bascula"), new("guante", "guante")
+                new("varillas", "varilla"), new("espatula", "espatula"), new("bascula", "bascula"), new("guante", "guante"),
+                new("bandeja", "bandeja"), new("mantel", "mantel"),
+                new("servilleta", "servilleta"), new("tenedor", "tenedor")
             ]),
         new("negro-borracho", "Negro borracho",
             Pasos:
@@ -173,7 +183,8 @@ public static class CatalogoAnimaciones
                 ("almibar", "Hacer el almíbar"),
                 ("mojar", "Abrir y mojar el bizcocho"),
                 ("dulce", "Calentar el dulce de leche"),
-                ("montar", "Rellenar y decorar")
+                ("montar", "Rellenar y decorar"),
+                ("servir", "Servir una porción")
             ],
             Ingredientes:
             [
@@ -185,9 +196,12 @@ public static class CatalogoAnimaciones
             ],
             Utensilios:
             [
+                new("cuchilloMesa", "cuchillo de mesa"),
                 new("bol", "bol"), new("batidora", "batidora"), new("molde", "molde"), new("pincel", "pincel"),
                 new("colador", "colador"), new("vasito", "vaso"), new("micro", "microondas"), new("cuchillo", "cuchillo"),
-                new("espatula", "espatula"), new("bascula", "bascula")
+                new("espatula", "espatula"), new("bascula", "bascula"),
+                new("bandeja", "bandeja"), new("mantel", "mantel"),
+                new("servilleta", "servilleta"), new("tenedor", "tenedor")
             ])
         {
             TituloAparte = "Relleno y decoración"
@@ -201,7 +215,8 @@ public static class CatalogoAnimaciones
                 ("aceite", "Añadir aceite, vainilla y yogur"),
                 ("harina", "Añadir la harina"),
                 ("chocolate", "Mezclar el chocolate"),
-                ("hornear", "Llenar el molde y hornear")
+                ("hornear", "Llenar el molde y hornear"),
+                ("servir", "Servir una rebanada")
             ],
             Ingredientes:
             [
@@ -211,8 +226,11 @@ public static class CatalogoAnimaciones
             ],
             Utensilios:
             [
+                new("cuchilloMesa", "cuchillo de mesa"),
                 new("bol", "bol"), new("batidora", "batidora"), new("molde", "molde"), new("pincel", "pincel"),
-                new("cuchillo", "cuchillo"), new("bascula", "bascula")
+                new("cuchillo", "cuchillo"), new("bascula", "bascula"),
+                new("bandeja", "bandeja"), new("mantel", "mantel"),
+                new("servilleta", "servilleta"), new("tenedor", "tenedor")
             ]),
         new("milkshake", "Milkshake",
             Pasos:

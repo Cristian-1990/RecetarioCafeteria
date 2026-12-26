@@ -1,5 +1,6 @@
 import { lin, tramo, mez, color, rep, K, st, pieza, txt, vapor, sello, rec } from './comun.js';
 import { PIEZAS, batidora, piel, BOL, VASO, enBol, bolGrande, reloj, horno } from './reposteria.js';
+import { SERVICIO, servirEn } from './bandeja.js';
 
 // Las raciones de esta receta cambian, así que ningún dibujo lleva cantidades
 const YEMA=[247,168,27], CREMA=[253,226,120], CLARA=[238,224,160], BLANCO=[255,255,255];
@@ -31,7 +32,12 @@ const IC={
  batidora:batidora(.6),
  jarra:jarra(`<path d="M-35 -8 H28 L26 48 H-32Z" fill="rgb(${CREMA})"/>`),
  manga:`<g transform="rotate(24)"><path d="M-30 -38 Q0 -52 30 -38 L9 34 H-9Z" fill="#fff" ${st}/><path d="M-30 -38 Q-10 -46 -14 -60 H14 Q10 -46 30 -38 Q0 -28 -30 -38Z" fill="#7FB2DC" ${st}/><path d="M-9 34 H9 L4 56 H-4Z" fill="#B9B1A8" ${st}/></g>`,
- bascula:PIEZAS.bascula
+ bascula:PIEZAS.bascula,
+ bandeja:SERVICIO.bandeja,
+ mantel:SERVICIO.mantel,
+ servilleta:SERVICIO.servilleta,
+ tenedor:SERVICIO.tenedor,
+ cuchilloMesa:SERVICIO.cuchillo
 };
 const ic=pieza(IC);
 
@@ -124,6 +130,8 @@ function dorar(t,s){
   +`${tartaleta(630,446,1.75,{crema:1,mer:1,dor:k})}<g opacity="${tramo(k,.75,1)}"><path d="M724 176 H672 m18 -17 l-20 17 l20 17" fill="none" stroke="${K}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>${sello(560,128,lin(t,.84,.91))}`;
 }
 
+const servir=servirEn(tartaleta(0,24,1.55,{crema:1,mer:1,dor:1}),1);
+
 /* ================= Lo que usa la app ================= */
 export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
@@ -138,5 +146,6 @@ export const pasos={
  'echar-azucar':{f:echarAzucar,seg:11,quieto:.5,a:'El azúcar cae de una jarra en forma de lluvia sobre las claras sin parar la batidora, entre 20 y 30 minutos.'},
  voltear:{f:voltear,seg:8,quieto:.85,a:'Se le da la vuelta al bol y el merengue no se cae: está listo.'},
  decorar:{f:decorar,seg:11,quieto:.6,a:'Una manga pastelera pone merengue en punta encima de cada tartaleta.'},
- dorar:{f:dorar,seg:9,quieto:.82,a:'Las tartaletas se hornean a 160 grados hasta que la punta del merengue queda un poco dorada.'}
+ dorar:{f:dorar,seg:9,quieto:.82,a:'Las tartaletas se hornean a 160 grados hasta que la punta del merengue queda un poco dorada.'},
+ servir:{f:servir,seg:8,quieto:.97,a:'En la bandeja ovalada de madera se ponen un mantel de papel de periódico, una tartaleta de lemon pie, una servilleta, un tenedor y un cuchillo.'}
 };

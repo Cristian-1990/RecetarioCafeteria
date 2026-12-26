@@ -55,7 +55,11 @@ public static class RecetasAnimadas
             new() { Nombre = "Sal del Himalaya, una pizca (opcional)", Cantidad = 1, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Lima (opcional)", Cantidad = 0.33m, Unidad = UnidadMedida.Unidades }
         ],
-        Utensilios = ["Tabla", "Cuchillo", "Tostadora", "Cuchara para untar", "Plato negro", "Recipiente para sal y lima"],
+        Utensilios =
+        [
+            "Tabla", "Cuchillo", "Tostadora", "Cuchara para untar", "Plato negro", "Recipiente para sal y lima",
+            "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Tenedor"
+        ],
         Pasos =
         [
             Preparar(1, "tostada-aguacate/abrir", "Abre 3 tarrinas de aguacate", "Ya viene hecho. Son 30 g cada una, 90 g en total."),
@@ -66,7 +70,8 @@ public static class RecetasAnimadas
             Elaborar(3, "tostada-aguacate/feta", "Desmiga el queso feta", "Con los dedos limpios o con guantes, por encima de las dos."),
             Elaborar(4, "tostada-aguacate/emplatar", "Pásalas al plato negro", "Una junto a la otra y un poco giradas."),
             Elaborar(5, "tostada-aguacate/sesamo", "Espolvorea el sésamo negro", "Ya en el plato y desde un poco de altura, para que se reparta mejor."),
-            Elaborar(6, "tostada-aguacate/aparte", "Sal y lima, aparte", "Son opcionales. En su recipiente: una pizca de sal del Himalaya y un tercio de lima. El cliente decide.")
+            Elaborar(6, "tostada-aguacate/aparte", "Sal y lima, aparte", "Son opcionales. En su recipiente: una pizca de sal del Himalaya y un tercio de lima. El cliente decide."),
+            Elaborar(7, "tostada-aguacate/servir", "Sírvelas en la bandeja", "En la bandeja de madera, con el mantel de papel, la servilleta y el tenedor.")
         ]
     };
 
@@ -149,7 +154,8 @@ public static class RecetasAnimadas
         ],
         Utensilios =
         [
-            "Báscula digital", "Rallador", "Exprimidor", "Dos boles", "Batidora de varillas", "Jarra", "Mangas pasteleras"
+            "Báscula digital", "Rallador", "Exprimidor", "Dos boles", "Batidora de varillas", "Jarra",
+            "Mangas pasteleras", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Tenedor", "Cuchillo de mesa"
         ],
         Pasos =
         [
@@ -163,7 +169,8 @@ public static class RecetasAnimadas
             Elaborar(5, "lemon-pie/echar-azucar", "Echa el azúcar en forma de lluvia", "Poco a poco y sin parar de batir. Tarda entre 20 y 30 minutos: está listo cuando queda espeso."),
             Elaborar(6, "lemon-pie/voltear", "Dale la vuelta al bol", "Si el merengue se queda pegado, está listo. Si se mueve, sigue batiendo."),
             Elaborar(7, "lemon-pie/decorar", "Decora con la manga pastelera", "Llena las mangas de merengue y cubre cada tartaleta."),
-            Elaborar(8, "lemon-pie/dorar", "Hornea todo a 160 °C", "Cuando la punta esté un poco dorada, el merengue está listo.")
+            Elaborar(8, "lemon-pie/dorar", "Hornea todo a 160 °C", "Cuando la punta esté un poco dorada, el merengue está listo."),
+            Elaborar(9, "lemon-pie/servir", "Sirve la tartaleta", "En la bandeja de madera, con el mantel de papel, la servilleta, el tenedor y el cuchillo.")
         ]
     };
 
@@ -492,7 +499,12 @@ public static class RecetasAnimadas
             new() { Nombre = "Huevos", Cantidad = 3, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Dulce de leche", Cantidad = 300, Unidad = UnidadMedida.Gramos }
         ],
-        Utensilios = ["Trituradora", "Molde redondo bajo", "Papel de horno", "Bol grande", "Varillas de mano", "Espátula", "Báscula digital", "Guantes de horno", "Microondas", "Cuchara"],
+        Utensilios =
+        [
+            "Trituradora", "Molde redondo bajo", "Papel de horno", "Bol grande", "Varillas de mano", "Espátula",
+            "Báscula digital", "Guantes de horno", "Microondas", "Cuchara", "Bandeja ovalada de madera", "Mantel de papel de periódico",
+            "Servilleta", "Tenedor"
+        ],
         Pasos =
         [
             Preparar(1, "cheesecake/encender", "Enciende el horno a 180 °C", "Saca el queso y los huevos de la nevera: todo tiene que estar a temperatura ambiente."),
@@ -503,7 +515,8 @@ public static class RecetasAnimadas
             Elaborar(2, "cheesecake/hornear", "Al molde y al horno 40 minutos", "A 180 °C."),
             Elaborar(3, "cheesecake/enfriar", "Deja enfriar la tarta", "Dentro del molde y antes de echar el dulce de leche. Tiempo por confirmar."),
             Elaborar(4, "cheesecake/dulce", "Calienta el dulce de leche", "30 segundos, remueve y otros 30, hasta que se pueda extender. Siempre tapado: quema mucho."),
-            Elaborar(5, "cheesecake/cubrir", "Extiéndelo por encima", "Los 300 g de dulce de leche sobre toda la tarta, sin sacarla del molde.")
+            Elaborar(5, "cheesecake/cubrir", "Extiéndelo por encima", "Los 300 g de dulce de leche sobre toda la tarta, sin sacarla del molde."),
+            Elaborar(6, "cheesecake/servir", "Sirve la porción", "En la bandeja de madera, con el mantel de papel, la servilleta y el tenedor.")
         ],
         NotaFinal = "Salen 12 raciones (por confirmar)."
     };
@@ -536,7 +549,12 @@ public static class RecetasAnimadas
             new() { Nombre = "Azúcar para el almíbar", Cantidad = 50, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Azúcar glas para decorar", Cantidad = 10, Unidad = UnidadMedida.Gramos }
         ],
-        Utensilios = ["Bol grande", "Batidora de varillas", "Molde en forma de flor", "Pincel", "Colador fino", "Vaso para el almíbar", "Microondas", "Cuchillo de sierra", "Espátula", "Báscula digital"],
+        Utensilios =
+        [
+            "Bol grande", "Batidora de varillas", "Molde en forma de flor", "Pincel", "Colador fino", "Vaso para el almíbar",
+            "Microondas", "Cuchillo de sierra", "Espátula", "Báscula digital", "Bandeja ovalada de madera", "Mantel de papel de periódico",
+            "Servilleta", "Tenedor", "Cuchillo de mesa"
+        ],
         Pasos =
         [
             Preparar(1, "negro-borracho/engrasar", "Enciende el horno y prepara el molde", "Horno a 180 °C. Unta el molde de flor con mantequilla y espolvorea harina."),
@@ -547,7 +565,8 @@ public static class RecetasAnimadas
             Elaborar(5, "negro-borracho/almibar", "Haz el almíbar en el microondas", "50 ml de brandy (por confirmar), 50 ml de agua y 50 g de azúcar. 1 minuto y medio, hasta que hierva y salgan burbujas."),
             Elaborar(6, "negro-borracho/mojar", "Ábrelo por la mitad y mójalo", "Unta el almíbar por las dos caras de dentro."),
             Elaborar(7, "negro-borracho/dulce", "Calienta el dulce de leche", "30 segundos, remueve y otros 30, hasta que se pueda extender. Siempre tapado: quema mucho."),
-            Elaborar(8, "negro-borracho/montar", "Rellena, tapa y decora", "Dulce de leche dentro y azúcar glas por encima.")
+            Elaborar(8, "negro-borracho/montar", "Rellena, tapa y decora", "Dulce de leche dentro y azúcar glas por encima."),
+            Elaborar(9, "negro-borracho/servir", "Sirve la porción", "En la bandeja de madera, con el mantel de papel, la servilleta, el tenedor y el cuchillo.")
         ],
         NotaFinal = "Lleva alcohol: avisa al cliente."
     };
@@ -574,7 +593,11 @@ public static class RecetasAnimadas
             new() { Nombre = "Huevos", Cantidad = 3, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Tableta de chocolate", Cantidad = 300, Unidad = UnidadMedida.Gramos }
         ],
-        Utensilios = ["Bol grande", "Batidora de varillas", "Molde rectangular alargado", "Pincel", "Cuchillo", "Báscula digital"],
+        Utensilios =
+        [
+            "Bol grande", "Batidora de varillas", "Molde rectangular alargado", "Pincel", "Cuchillo", "Báscula digital",
+            "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Tenedor", "Cuchillo de mesa"
+        ],
         Pasos =
         [
             Preparar(1, "cookie-bizcocho/engrasar", "Enciende el horno y prepara el molde", "Horno a 180 °C. Unta el molde alargado con mantequilla y espolvorea harina."),
@@ -583,7 +606,8 @@ public static class RecetasAnimadas
             Elaborar(2, "cookie-bizcocho/aceite", "Añade el aceite, la vainilla y el yogur", "180 ml de aceite con 15 ml de vainilla. Bate y añade el yogur."),
             Elaborar(3, "cookie-bizcocho/harina", "Añade la harina, la levadura y la sal", "230 g de harina, 15 g de levadura (un sobre) y sal. Mezcla con la batidora apagada y después enciéndela."),
             Elaborar(4, "cookie-bizcocho/chocolate", "Mezcla el chocolate", "Los cuadraditos, repartidos por toda la masa."),
-            Elaborar(5, "cookie-bizcocho/hornear", "Al molde y al horno 48 minutos", "A 180 °C.")
+            Elaborar(5, "cookie-bizcocho/hornear", "Al molde y al horno 48 minutos", "A 180 °C."),
+            Elaborar(6, "cookie-bizcocho/servir", "Sirve la rebanada", "En la bandeja de madera, con el mantel de papel, la servilleta, el tenedor y el cuchillo.")
         ],
         NotaFinal = "Salen 12 raciones (por confirmar)."
     };

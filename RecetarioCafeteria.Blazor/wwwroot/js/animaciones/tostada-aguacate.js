@@ -1,4 +1,5 @@
 import { lin, tramo, mez, color, rep, K, st, pieza, txt, vapor, sello } from './comun.js';
+import { SERVICIO, bandeja, periodico, servilleta, tenedor } from './bandeja.js';
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
 const PAN='M-130 10 C-134 -24 -96 -50 -42 -56 C22 -63 88 -55 118 -27 C140 -5 132 31 94 46 C42 63 -54 62 -98 47 C-119 39 -129 27 -130 10Z';
@@ -20,7 +21,11 @@ const IC={
  tabla:`<path d="M-54 -20 Q-54 -28 -46 -28 H34 Q42 -28 42 -20 V-8 H54 Q60 -8 60 0 V4 Q60 12 54 12 H42 V24 Q42 32 34 32 H-46 Q-54 32 -54 24Z" fill="#E9C98F" ${st}/><path d="M52 2h.1" ${st} stroke-width="7"/><path d="M-40 -10 H20 M-34 6 H28 M-40 20 H10" stroke="#C99A62" stroke-width="3" stroke-linecap="round"/>`,
  tostadora:`<g transform="translate(0 -22) scale(.35)">${rebanada()}</g><path d="M-50 -8 Q-50 -18 -40 -18 H40 Q50 -18 50 -8 V44 H-50Z" fill="#fff" ${st}/><path d="M-36 -18 H36" ${st} stroke-width="8"/><path d="M-40 44 V50 M40 44 V50" ${st} stroke-width="8"/><circle cx="24" cy="22" r="9" fill="#E0BC4F" ${st}/><path d="M50 2 H60" ${st} stroke-width="9"/>`,
  cuchara:`<g transform="rotate(35)"><path d="M0 -6 V56" ${st} stroke-width="13"/><path d="M0 -4 V54" stroke="#D8D2CA" stroke-width="5" stroke-linecap="round"/><ellipse cy="-30" rx="19" ry="27" fill="#E5DFD7" ${st}/><path d="M-9 -38 Q-8 -46 0 -49" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>`,
- plato:`<circle r="54" fill="#111" ${st}/><circle r="37" fill="none" stroke="#666" stroke-width="3"/><path d="M-44 -12 A46 46 0 0 1 -14 -44" fill="none" stroke="#999" stroke-width="4" stroke-linecap="round"/>`
+ plato:`<circle r="54" fill="#111" ${st}/><circle r="37" fill="none" stroke="#666" stroke-width="3"/><path d="M-44 -12 A46 46 0 0 1 -14 -44" fill="none" stroke="#999" stroke-width="4" stroke-linecap="round"/>`,
+ bandeja:SERVICIO.bandeja,
+ mantel:SERVICIO.mantel,
+ servilleta:SERVICIO.servilleta,
+ tenedor:SERVICIO.tenedor
 };
 const ic=pieza(IC);
 
@@ -103,6 +108,13 @@ function aparte(t,s){
   ${txt(664,118,'Aparte',44,'middle',K,d)}${sello(664,434,lin(t,.84,.92))}`;
 }
 
+// La misma bandeja, vista desde arriba como el plato
+function servir(t,s){
+  const a=tramo(t,.02,.14),cae=(i,f)=>{const v=lin(t,i,f);return [1+(1-v)*(1-v)*.5,Math.min(1,v*4)]},pon=([e,o],x,y,g,d,k)=>o<=0?'':`<g opacity="${o}" transform="translate(${x} ${y}) rotate(${g}) scale(${e*k})">${d}</g>`;
+  return `${mesa}<g transform="translate(${mez(-440,392,a)} 252)">${bandeja(376,234)}</g>${pon(cae(.17,.28),300,254,-4,periodico,1.4)}
+  ${pon(cae(.33,.46),290,254,0,plato(0,0)+enPlato(0,0,1,1,{...LISTA,sesamo:1}),.8)}${pon(cae(.54,.64),602,254,4,servilleta,1.25)}${pon(cae(.68,.78),602,254,8,tenedor,1.25)}${sello(740,66,lin(t,.84,.91))}`;
+}
+
 /* ================= Lo que usa la app ================= */
 export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
@@ -115,5 +127,6 @@ export const pasos={
  feta:{f:feta,seg:7,quieto:.96,a:'Caen migas de queso feta sobre las tostadas.'},
  emplatar:{f:emplatar,seg:7,quieto:.95,a:'Las dos tostadas se colocan en un plato negro redondo.'},
  sesamo:{f:sesamo,seg:7,quieto:.96,a:'Cae sésamo negro sobre las tostadas, ya en el plato.'},
- aparte:{f:aparte,seg:9,quieto:.96,a:'Junto al plato se coloca un recipiente pequeño con sal rosa y un tercio de lima.'}
+ aparte:{f:aparte,seg:9,quieto:.96,a:'Junto al plato se coloca un recipiente pequeño con sal rosa y un tercio de lima.'},
+ servir:{f:servir,seg:8,quieto:.97,a:'En la bandeja ovalada de madera se ponen un mantel de papel de periódico, el plato negro con las dos tostadas, una servilleta y un tenedor.'}
 };

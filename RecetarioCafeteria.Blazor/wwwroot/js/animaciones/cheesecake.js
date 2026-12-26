@@ -2,6 +2,7 @@ import { lin, tramo, mez, color, rep, K, st, pieza, txt, sello, CUCHARA } from '
 import { PIEZAS } from './reposteria.js';
 import { TARTA, encender, batir, conPausa, alHorno } from './bizcocho.js';
 import { DDL, DULCE, MICRO, dulce } from './microondas.js';
+import { SERVICIO, cara, servirEn } from './bandeja.js';
 
 const POLVO=[222,180,120], PASTA=[186,128,70], CREMA=[255,246,222], PAPEL='#F4EBD8';
 
@@ -27,7 +28,11 @@ const IC={
  bol:PIEZAS.bol,
  varillas:PIEZAS.varillas,
  bascula:PIEZAS.bascula,
- guante:PIEZAS.guante
+ guante:PIEZAS.guante,
+ bandeja:SERVICIO.bandeja,
+ mantel:SERVICIO.mantel,
+ servilleta:SERVICIO.servilleta,
+ tenedor:SERVICIO.tenedor
 };
 const ic=pieza(IC);
 
@@ -99,6 +104,11 @@ function cubrir(t,s){
   ${ic('dulce',620,120,1.35)}${txt(620,248,'300 g',54,'middle')}${txt(620,300,'Por encima',40,'middle')}${sello(620,374,lin(t,.88,.94))}`;
 }
 
+// Porción en triángulo: base de galleta con su pared, crema y dulce de leche
+const PT=[-170,-150], PF=[70,-118], PB=[170,-184], AP=104, cp=(a,b,y0,y1,c)=>cara(a,b,y0,y1,c,AP);
+const porcion=`${cp(PF,PB,0,1,'#F3D9A0')}${cp(PF,PB,.45,1,'#A86F3A')}${cp(PT,PF,0,1,'#FFF3D2')}<path d="M${PT[0]} ${PT[1]+.82*AP} L46 ${PF[1]-3+.82*AP} V${PF[1]-3+.45*AP} L${PF[0]} ${PF[1]+.45*AP} V${PF[1]+AP} L${PT[0]} ${PT[1]+AP}Z" fill="rgb(${PASTA})" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="M${PT} L${PF} L${PB} v18 q-8 12 -18 8 q-10 8 -20 8 q-14 10 -24 6 L${PF[0]} ${PF[1]+17} q-20 14 -40 0 q-24 14 -46 -4 q-26 12 -48 -4 q-26 10 -50 -5 q-30 8 -56 -10Z" fill="rgb(${DDL})" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="M${PT} L${PF} L${PB}Z" fill="#C47834" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>`;
+const servir=servirEn(`<g transform="translate(0 40) scale(.84)">${porcion}</g>`);
+
 /* ================= Lo que usa la app ================= */
 export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
@@ -111,5 +121,6 @@ export const pasos={
  hornear:{f:alHorno({min:40,masa:[255,240,198],hecho:[226,160,84],alto:6,lleno:362,base:enMolde,forma:'M-165 -36 H165 L157 66 H-157Z',altoMolde:46}),seg:9,quieto:.72,a:'La crema llena un molde bajo con la base de galleta y se hornea a 180 grados durante 40 minutos.'},
  enfriar:{f:conPausa(enfriar),seg:6,quieto:.98,a:'La tarta reposa en el molde: el vapor desaparece y el termómetro baja hasta que está fría.'},
  dulce:{f:conPausa(dulce),seg:10,quieto:.5,a:'El dulce de leche se calienta tapado en el microondas 30 segundos, se remueve y se calienta otros 30. Quema mucho.'},
- cubrir:{f:conPausa(cubrir),seg:7,quieto:.98,a:'Los 300 gramos de dulce de leche caliente se echan sobre la tarta, dentro del molde, y se extienden con una espátula por encima.'}
+ cubrir:{f:conPausa(cubrir),seg:7,quieto:.98,a:'Los 300 gramos de dulce de leche caliente se echan sobre la tarta, dentro del molde, y se extienden con una espátula por encima.'},
+ servir:{f:servir,seg:8,quieto:.97,a:'En la bandeja ovalada de madera se ponen un mantel de papel de periódico, una porción de cheesecake con dulce de leche, una servilleta y un tenedor.'}
 };
