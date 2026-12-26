@@ -17,7 +17,8 @@ export const piel=(x,y,r)=>`<path transform="translate(${x} ${y}) rotate(${r})" 
 export const BOL='M-150 -75 H150 C146 25 90 75 58 75 H-58 C-90 75 -146 25 -150 -75Z';
 export const VASO='M-53 -58 H53 L44 58 H-44Z';
 export const enBol=(cx,s,g,on)=>g<=0?'':`<g transform="translate(${cx+Math.sin(s*(on?2.6:3.4))*(on?30:44)*g} ${mez(-200,286,g)}) scale(2.7)"><path d="M50 -30 C90 -30 70 -80 90 -140" fill="none" stroke="${K}" stroke-width="4"/>${batidora(on?s*17:.6)}</g>`;
-export const estado=(cx,on,g,o=tramo(g,.8,1))=>o<=0?'':`<g transform="translate(${cx-10} 52)" opacity="${o}"><rect x="-134" y="-31" width="268" height="62" rx="31" fill="${on?'#2F6B1F':'#A32D2D'}"/><path d="M-109 -9 A17 17 0 1 0 -87 -9 M-98 -19 V-2" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>${txt(-66,12,on?'Encendida':'Apagada',33,'start','#fff')}</g>`;
+// Letrero para cuando se mezcla moviendo la batidora a mano
+export const apagada=(cx,g,o=tramo(g,.8,1))=>o<=0?'':`<g transform="translate(${cx-10} 52)" opacity="${o}"><rect x="-134" y="-31" width="268" height="62" rx="31" fill="#A32D2D"/><path d="M-109 -9 A17 17 0 1 0 -87 -9 M-98 -19 V-2" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>${txt(-66,12,'Apagada',33,'start','#fff')}</g>`;
 const BY=352, BE=1.25;               // bol grande sobre la mesa: borde en 258, fondo en 446
 export const bolGrande=(cx,nivel,col,dentro,id)=>rec(BOL,cx,BY,0,BE,nivel,col,dentro,id);
 export function reloj(cx,cy,frac,num,un,op=1){

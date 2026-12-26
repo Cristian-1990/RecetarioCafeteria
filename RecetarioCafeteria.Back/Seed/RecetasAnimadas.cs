@@ -150,8 +150,7 @@ public static class RecetasAnimadas
         ],
         Utensilios =
         [
-            "Báscula digital", "Bandeja de horno", "Guantes de horno", "Rallador", "Exprimidor",
-            "Dos boles", "Batidora de varillas", "Jarra para repartir", "Mangas pasteleras"
+            "Báscula digital", "Rallador", "Exprimidor", "Dos boles", "Batidora de varillas", "Jarra", "Mangas pasteleras"
         ],
         Pasos =
         [
@@ -161,7 +160,7 @@ public static class RecetasAnimadas
             Elaborar(1, "lemon-pie/batir-yemas", "Bate las yemas con la leche condensada", "Hasta que quede todo mezclado."),
             Elaborar(2, "lemon-pie/echar-limon", "Añade el zumo y la ralladura", "Cuando la crema ya esté mezclada. Vuelve a batir."),
             Elaborar(3, "lemon-pie/repartir", "Reparte la crema en las tartaletas", "La misma cantidad en cada una."),
-            Elaborar(4, "lemon-pie/montar-claras", "Bate las claras 1 minuto", "Hasta que parezcan espuma de afeitar."),
+            Elaborar(4, "lemon-pie/montar-claras", "Bate las claras 45 segundos", "Hasta que parezcan espuma de afeitar."),
             Elaborar(5, "lemon-pie/echar-azucar", "Echa el azúcar en forma de lluvia", "Poco a poco y sin parar de batir. Tarda entre 20 y 30 minutos: está listo cuando queda espeso."),
             Elaborar(6, "lemon-pie/voltear", "Dale la vuelta al bol", "Si el merengue se queda pegado, está listo. Si se mueve, sigue batiendo."),
             Elaborar(7, "lemon-pie/decorar", "Decora con la manga pastelera", "Llena las mangas de merengue y cubre cada tartaleta."),

@@ -129,9 +129,8 @@ public static class CatalogoAnimaciones
             ],
             Utensilios:
             [
-                new("bandeja", "bandeja"), new("guante", "guante"), new("rallador", "rallador"),
-                new("exprimidor", "exprimidor"), new("bascula", "bascula"), new("bol", "bol"),
-                new("batidora", "batidora"), new("jarra", "jarra"), new("manga", "manga")
+                new("rallador", "rallador"), new("exprimidor", "exprimidor"), new("bascula", "bascula"),
+                new("bol", "bol"), new("batidora", "batidora"), new("jarra", "jarra"), new("manga", "manga")
             ])
     ];
 

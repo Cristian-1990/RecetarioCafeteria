@@ -1,5 +1,5 @@
 import { lin, tramo, mez, color, rep, K, st, pieza, txt, vapor, sello, rec } from './comun.js';
-import { PIEZAS, batidora, BOL, VASO, enBol, estado, bolGrande, reloj, horno } from './reposteria.js';
+import { PIEZAS, batidora, BOL, VASO, enBol, apagada, bolGrande, reloj, horno } from './reposteria.js';
 
 const CREMA='#FFF3D6';
 
@@ -108,13 +108,13 @@ function batir(cosas,final){return (t,s)=>{
   return `${medio}${enBol(cx,s,g,1)}
   ${(V?(...a)=>rec(VASO,a[0],331,0,1.98,...a.slice(1)):bolGrande)(cx,hay?nivel-mix*final.sube:null,c2,vai+yemas+(final.motas?AZ.slice(0,Math.round(24*lin(t,fin*(n-1)/n+.08,fin))).map((a,i)=>`<path transform="translate(${cx+a.x*(V?150:mez(200,250,mix))} ${nivel-mix*final.sube+14+a.y*mez(12,V?112:96,rep1)}) rotate(${a.r})" d="M-5 0 H5" stroke="#F59331" stroke-width="4" stroke-linecap="round"/>`).join(''):'')+(g>0?rep(5,i=>`<circle cx="${cx-120+i*60+Math.sin(s*5+i)*12}" cy="${nivel+34+(i%3)*22}" r="${7+i%3*3}" fill="#fff" opacity="${.6*g}"/>`):''),'b1')}
 
-  ${estado(cx,1,g)}${arriba}${et}${final.doble&&t>fin?`<path d="M${cx-170} ${nivel} H${cx+176}" stroke="${K}" stroke-width="5" stroke-dasharray="12 10"/><g opacity="${tramo(mix,.05,.3)}"><path d="M${cx+206} ${nivel} V${nivel-mix*final.sube} m-13 15 l13 -15 l13 15" fill="none" stroke="${K}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>${txt(cx+232,nivel-14,'x2',62)}</g>`:''}${sello(final.doble?652:610,final.doble?250:330,lin(t,.94,.985))}`}}
+  ${arriba}${et}${final.doble&&t>fin?`<path d="M${cx-170} ${nivel} H${cx+176}" stroke="${K}" stroke-width="5" stroke-dasharray="12 10"/><g opacity="${tramo(mix,.05,.3)}"><path d="M${cx+206} ${nivel} V${nivel-mix*final.sube} m-13 15 l13 -15 l13 15" fill="none" stroke="${K}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>${txt(cx+232,nivel-14,'x2',62)}</g>`:''}${sello(final.doble?652:610,final.doble?250:330,lin(t,.94,.985))}`}}
 function tamizar(t,s){
   const cx=270,k=lin(t,.05,.5),va=tramo(t,.52,.59),g=tramo(t,.57,.66),m=tramo(t,.66,.92),mueve=k>0&&k<1?Math.sin(s*15)*13:0,NIV=304;
   const cosas=[['harina','300 g',0],['levadura','10 g',.45],['canela','13 g',.62],['sal','3 g',.78]];
   const tono=color([255,250,240],[222,178,136],tramo(k,.55,.8)), alto=mez(62,0,k);
   const sub=(1-m)*(20*k),pun=(1-m)*(14+k*40);
-  return `${enBol(cx,s,g,0)}${estado(cx,0,g)}${bolGrande(cx,NIV,color([249,222,130],[240,205,150],m),k>0&&m<1?`<path d="M${cx-200} ${NIV+6} Q${cx-90} ${NIV-sub} ${cx} ${NIV-pun} Q${cx+90} ${NIV-sub} ${cx+200} ${NIV+6}Z" fill="${color([255,250,240],[238,212,184],tramo(k,.55,1))}" stroke="#cbb89f" stroke-width="3"/>`+(m>0?AZ.slice(0,30).map((a,i)=>`<ellipse cx="${cx+a.x*230+Math.sin(s*2+i)*10}" cy="${NIV+12+a.y*100*Math.min(1,m*2)}" rx="15" ry="6" fill="#F6E3CC" opacity="${1-m}"/>`).join(''):''):'','b2')}
+  return `${enBol(cx,s,g,0)}${apagada(cx,g)}${bolGrande(cx,NIV,color([249,222,130],[240,205,150],m),k>0&&m<1?`<path d="M${cx-200} ${NIV+6} Q${cx-90} ${NIV-sub} ${cx} ${NIV-pun} Q${cx+90} ${NIV-sub} ${cx+200} ${NIV+6}Z" fill="${color([255,250,240],[238,212,184],tramo(k,.55,1))}" stroke="#cbb89f" stroke-width="3"/>`+(m>0?AZ.slice(0,30).map((a,i)=>`<ellipse cx="${cx+a.x*230+Math.sin(s*2+i)*10}" cy="${NIV+12+a.y*100*Math.min(1,m*2)}" rx="15" ry="6" fill="#F6E3CC" opacity="${1-m}"/>`).join(''):''):'','b2')}
   ${k>0&&k<1?rep(46,p=>{const v=(s*1.3+p*.137)%1;return `<circle cx="${cx+mueve*.5+((p*37)%150)-75}" cy="${mez(196,NIV-30*k,v)}" r="${3+p%3}" fill="${tono}" stroke="#b9a58c" stroke-width="1.2"/>`}):''}
   <g opacity="${1-va}" transform="translate(${cx+mueve} ${132-va*120})"><path d="M-104 0 Q-94 74 0 74 Q94 74 104 0Z" fill="#fff" fill-opacity=".75"/>${alto>1?`<path d="M${-60-alto*.6} ${66-alto*.75} Q0 ${10-alto} ${60+alto*.6} ${66-alto*.75} Q40 73 0 73 Q-40 73 ${-60-alto*.6} ${66-alto*.75}Z" fill="${tono}" stroke="#b9a58c" stroke-width="3"/>`:''}
    <path d="M-104 0 Q-94 74 0 74 Q94 74 104 0 M-62 0 Q-54 50 -32 70 M0 0 V74 M62 0 Q54 50 32 70 M-98 24 H98 M-80 48 H80" fill="none" stroke="#8a8078" stroke-width="4"/><path d="M-118 0 H118" stroke="${K}" stroke-width="13" stroke-linecap="round"/><path d="M118 0 H206" stroke="#E0BC4F" stroke-width="20" stroke-linecap="round"/></g>
@@ -127,7 +127,7 @@ const mezclar=frutos=>(t,s)=>{
   const cae=z>0&&z<1?rep(14,i=>{const v=(s*1.4+i/14)%1;return cosa(i,cx+Math.sin(i*7)*70,mez(20,NIV,v),v*260+i*40)}):'';
   let den=AZ.map((a,i)=>!frutos&&i/40>z?'':hebra(...pos(a,mc,i),a.r)).join('');
   if(frutos)den+=AZ.slice(0,18).map((a,i)=>i/18>=z?'':cosa(i,...pos({x:(a.x+.81)%1-.5,y:(a.y+.43)%1},m,i),a.r)).join('');
-  return `${enBol(cx,s,g,1)}${estado(cx,1,g)}
+  return `${enBol(cx,s,g,1)}
   ${bolGrande(cx,NIV,frutos?'rgb(226,160,84)':color([240,205,150],[226,160,84],m),den,'b3')}${cae}
   ${frutos?ic('pasas',590,100,.95)+txt(660,116,'20 g',46)+ic('nueces',590,226,.95)+txt(660,242,'25 g',46):ic('zanahoria',650,120,1.25)+txt(650,240,'500 g',54,'middle')}${sello(640,370,lin(t,.92,.98))}`;
 };
