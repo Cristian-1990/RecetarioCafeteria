@@ -157,10 +157,8 @@ public static class CatalogoAnimaciones
         new("smoothie", "Smoothie",
             Pasos:
             [
-                ("echar", "Echar el zumo y la fruta"),
-                ("batir", "Batir con la cúpula cerrada"),
-                ("servir", "Verter en el vaso frío"),
-                ("pajita", "Poner la pajita")
+                ("batir", "Echar el zumo y la fruta, y batir"),
+                ("servir", "Servir en vaso frío con pajita")
             ],
             Ingredientes: [new("zumo", "zumo") { ConCantidad = true }, new("fruta", "fruta")],
             Utensilios:

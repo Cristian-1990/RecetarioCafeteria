@@ -213,10 +213,8 @@ public static class RecetasAnimadas
         Utensilios = ["Blendtec", "Jarra de la Blendtec", "Vaso muy frío", "Pajita"],
         Pasos =
         [
-            Preparar(1, "smoothie/echar", "Echa el zumo y la fruta", "Zumo hasta la marca de 350 ml y una bolsa de fresa y plátano."),
-            Elaborar(1, "smoothie/batir", "Bate a potencia 5", "Cierra la cúpula. Tarda 45 segundos."),
-            Elaborar(2, "smoothie/servir", "Vierte en un vaso muy frío", "Tiene que quedar espeso."),
-            Elaborar(3, "smoothie/pajita", "Pajita y listo", "¡A servir!")
+            Preparar(1, "smoothie/batir", "Echa todo y bate a potencia 5", "350 ml de zumo y una bolsa de fruta. Cierra la cúpula: tarda 45 segundos."),
+            Elaborar(1, "smoothie/servir", "Sirve en un vaso muy frío", "Tiene que quedar espeso. Pajita y listo.")
         ]
     };
 
