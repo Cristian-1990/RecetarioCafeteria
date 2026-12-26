@@ -21,7 +21,7 @@ const medioLimon=`<path d="M-44 6 C-46 -34 -18 -46 -8 -46 Q0 -58 8 -46 C18 -46 4
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
 const IC={
  tartaletas:tartaleta(0,30,.92),
- leche:`<path d="M-36 -42 V44 Q0 62 36 44 V-42Z" fill="#fff" ${st}/><path d="M-36 -18 Q0 -2 36 -18 V26 Q0 42 -36 26Z" fill="#7FB2DC" ${st}/><ellipse cy="-42" rx="36" ry="12" fill="#D8D2CA" ${st}/><ellipse cy="-42" rx="24" ry="6" fill="#FFF6DC" stroke="${K}" stroke-width="2.5"/><path d="M0 -4 Q16 14 0 24 Q-16 14 0 -4Z" fill="#fff"/>`,
+ leche:PIEZAS.condensada,
  huevos:PIEZAS.huevos,
  azucar:PIEZAS.azucar,
  limones:`<path d="M-50 10 Q-60 4 -48 -4 C-40 -34 10 -42 32 -14 Q46 -10 46 2 Q44 12 34 14 C14 44 -36 40 -50 10Z" fill="#FFD21F" ${st}/><path d="M-26 -8h.1M-10 6h.1M8 -10h.1M16 10h.1M-20 18h.1" ${st} stroke="#C99A00" stroke-width="5"/><path d="M34 -20 Q28 -48 56 -52 Q58 -26 34 -20Z" fill="#5E9438" ${st}/>`,
