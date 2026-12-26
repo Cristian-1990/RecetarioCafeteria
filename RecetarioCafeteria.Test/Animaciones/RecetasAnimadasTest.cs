@@ -323,7 +323,7 @@ public class RecetasAnimadasTest
     [TestCase("cheesecake", "Dulce de leche", "dulce", false)]
     [TestCase("negro-borracho", "Azúcar glas para decorar", "glas", true)]
     [TestCase("negro-borracho", "Azúcar para el almíbar", "azucar", true)]
-    [TestCase("negro-borracho", "Brandy (por confirmar)", "brandy", true)]
+    [TestCase("negro-borracho", "Brandy", "brandy", true)]
     [TestCase("negro-borracho", "Agua", "agua", true)]
     [TestCase("negro-borracho", "Dulce de leche", "dulce", true)]
     [TestCase("negro-borracho", "Chocolate 70 %", "chocolate", false)]
