@@ -483,8 +483,8 @@ public static class RecetasAnimadas
         Titulo = "Cheesecake",
         Categoria = CategoriaReceta.Reposteria,
         FotoUrl = "/images/cheesecake.webp",
-        // Por confirmar: es la suma aproximada de los pasos
-        TiempoMinutos = 80,
+        // Por confirmar: es la suma aproximada de los pasos, con las 2 horas de enfriado y sin contar la nevera
+        TiempoMinutos = 200,
         Raciones = 12,
         // Falta mirar las etiquetas de las galletas y del dulce de leche, por si llevan algo más
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
@@ -513,7 +513,7 @@ public static class RecetasAnimadas
             Preparar(4, "cheesecake/congelar", "Mete el molde en el congelador", "Mientras haces la crema."),
             Elaborar(1, "cheesecake/crema", "Mezcla la crema y después los huevos", "Con las varillas de mano: queso, vainilla, leche condensada y nata. Cuando esté mezclado, añade los 3 huevos y bate."),
             Elaborar(2, "cheesecake/hornear", "Al molde y al horno 40 minutos", "A 180 °C."),
-            Elaborar(3, "cheesecake/enfriar", "Deja enfriar la tarta", "Dentro del molde y antes de echar el dulce de leche. Tiempo por confirmar."),
+            Elaborar(3, "cheesecake/enfriar", "Enfríala 2 horas y a la nevera", "2 horas a temperatura ambiente, dentro del molde. Después, a la nevera."),
             Elaborar(4, "cheesecake/dulce", "Calienta el dulce de leche", "30 segundos, remueve y otros 30, hasta que se pueda extender. Siempre tapado: quema mucho."),
             Elaborar(5, "cheesecake/cubrir", "Extiéndelo por encima", "Los 300 g de dulce de leche sobre toda la tarta, sin sacarla del molde."),
             Elaborar(6, "cheesecake/servir", "Sirve la porción", "Bandeja, servilleta y tenedor.")
