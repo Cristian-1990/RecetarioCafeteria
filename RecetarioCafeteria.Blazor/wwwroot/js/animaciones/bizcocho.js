@@ -33,7 +33,7 @@ const IC=TARTA, ic=pieza(IC);
 export const hebra=(x,y,r)=>`<path transform="translate(${x} ${y}) rotate(${r})" d="M-11 0 Q0 -6 11 0" fill="none" stroke="#E8701A" stroke-width="6" stroke-linecap="round"/>`;
 export const AZ=[...Array(40)].map((_,i)=>({x:(i*.57+.2)%1-.5,y:(i*.755+.1)%1,r:(i*67)%180}));
 export const MOLDE='M-165 -66 H165 L154 66 H-154Z';
-export const moldeFrente=(cx,by,e,alto,col,h=72)=>`<g transform="translate(${cx} ${by}) scale(${e})"><path d="M-136 ${12-h} V${6-h-alto*.35} Q-120 ${-h-2-alto} 0 ${-h-6-alto} Q120 ${-h-2-alto} 136 ${6-h-alto*.35} V${12-h}Z" fill="${col}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><path d="M-146 ${-h} H146 L136 0 H-136Z" fill="#B9B1A8" stroke="${K}" stroke-width="8" stroke-linejoin="round"/><path d="M-120 ${18-h} L-114 -18" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".7"/></g>`;
+export const moldeFrente=(cx,by,e,alto,col,h=72,flor)=>`<g transform="translate(${cx} ${by}) scale(${e})"><path d="M-136 ${12-h} V${6-h-alto*.35} Q-120 ${-h-2-alto} 0 ${-h-6-alto} Q120 ${-h-2-alto} 136 ${6-h-alto*.35} V${12-h}Z" fill="${col}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><path d="M-146 ${-h} H146 L136 0 H-136Z" fill="#B9B1A8" stroke="${K}" stroke-width="8" stroke-linejoin="round"/><path d="M-120 ${18-h} L-114 -18" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".7"/>${flor?`<path d="${[-88,-30,30,88].map(x=>`M${x} ${-h+6} L${x*.94} -6`).join(' ')}" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`:''}</g>`;
 export const tabla=(cx,w)=>`<rect x="${cx-w/2}" y="430" width="${w}" height="20" rx="8" fill="#fff" stroke="${K}" stroke-width="7"/>`;
 
 export function encender(t,s){
@@ -88,8 +88,8 @@ export const conPausa=(f,x=1.1)=>(v,s)=>f(Math.min(1,v*x),s);
 export const YOGUR=`<path d="M-36 -34 H36 L27 48 H-27Z" fill="#fff" ${st}/><path d="M-33 -8 H33 L29 26 H-29Z" fill="#7FB2DC" ${st}/><path d="M-41 -34 H41" ${st} stroke-width="8"/><path d="M36 -36 Q56 -44 50 -58" fill="none" ${st}/><text y="16" font-size="17" text-anchor="middle" fill="${K}">yogur</text>`;
 export const TABLETA=`<g transform="rotate(-10)"><path d="M-40 -54 H40 V54 H-40Z" fill="#5A2E18" ${st}/><path d="M-13 -54 V4 M13 -54 V4 M-40 -34 H40 M-40 -14 H40" stroke="#331707" stroke-width="4"/><path d="M-44 0 l9 -8 l9 8 l9 -8 l9 8 l9 -8 l9 8 l9 -8 l9 8 l9 -8 l7 8 V56 H-44Z" fill="#E0BC4F" ${st}/><text y="36" font-size="19" text-anchor="middle" fill="${K}">choco</text></g>`;
 // La masa pasa del bol al molde y va al horno. masa y hecho: colores antes y después; alto: cuánto sube; base: lo que ya hay
-// en el molde; forma y altoMolde: para un molde más bajo; trozo: dibujo de lo que lleva la masa
-export const alHorno=({min,masa,hecho,alto=58,lleno=358,base='',trozo,forma=MOLDE,altoMolde=72})=>conPausa((t,s)=>{
+// en el molde; forma y altoMolde: para un molde más bajo; flor: molde con ondas; trozo: dibujo de lo que lleva la masa
+export const alHorno=({min,masa,hecho,alto=58,lleno=358,base='',trozo,forma=MOLDE,altoMolde=72,flor})=>conPausa((t,s)=>{
   const u=lin(t,0,.42),d=tramo(t,.42,.48),k=lin(t,.5,.9);
   if(d<.5){
     const cx=300,e=.82,ang=tramo(u,.06,.2)*32+lin(u,.2,.8)*62,X=cx+146,Y=136,r=ang*Math.PI/180,lx=-150*e,ly=-75*e,px=X+lx*Math.cos(r)+ly*Math.sin(r),py=Y-lx*Math.sin(r)+ly*Math.cos(r);
@@ -97,5 +97,5 @@ export const alHorno=({min,masa,hecho,alto=58,lleno=358,base='',trozo,forma=MOLD
     return `<g opacity="${1-d*2}">${rec(forma,cx,380,0,1,k2>0?sup:null,M,(trozo&&k2>0?AZ.slice(0,22).map(a=>trozo(cx+a.x*290,sup+16+a.y*66,a.r)).join(''):'')+base,'h4')}${vert?`<path d="M${px+4} ${py} Q${px-10} ${py+14} ${px-10} ${py+50} V${Math.min(422,sup+10)}" fill="none" stroke="${M}" stroke-width="34" stroke-linecap="round"/>`:''}${rec(BOL,X,Y,ang,e,u<.84?Math.max(ini,py):null,M,'','h5')}</g>`;
   }
   const a=mez(-6,alto,tramo(k,.05,.75));
-  return `<g opacity="${d*2-1}">${horno(60,1,`<path d="M90 386 H430" stroke="${K}" stroke-width="7"/>${moldeFrente(260,384,.86,a,color(masa,hecho,k),altoMolde)}${vapor(260,264,.5*k,s)}`,180,230)}${reloj(640,240,k,Math.round(min*k),'min')}</g>${sello(728,372,lin(t,.92,.97))}`;
+  return `<g opacity="${d*2-1}">${horno(60,1,`<path d="M90 386 H430" stroke="${K}" stroke-width="7"/>${moldeFrente(260,384,.86,a,color(masa,hecho,k),altoMolde,flor)}${vapor(260,264,.5*k,s)}`,180,230)}${reloj(640,240,k,Math.round(min*k),'min')}</g>${sello(728,372,lin(t,.92,.97))}`;
 });

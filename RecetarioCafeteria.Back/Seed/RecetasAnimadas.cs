@@ -520,11 +520,6 @@ public static class RecetasAnimadas
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
         Ingredientes =
         [
-            new() { Nombre = "Azúcar glas para decorar", Cantidad = 10, Unidad = UnidadMedida.Gramos },
-            new() { Nombre = "Azúcar para el almíbar", Cantidad = 50, Unidad = UnidadMedida.Gramos },
-            new() { Nombre = "Brandy (por confirmar)", Cantidad = 50, Unidad = UnidadMedida.Mililitros },
-            new() { Nombre = "Agua", Cantidad = 50, Unidad = UnidadMedida.Mililitros },
-            new() { Nombre = "Dulce de leche", Cantidad = 200, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Chocolate 70 %", Cantidad = 80, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Harina", Cantidad = 130, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Levadura", Cantidad = 15, Unidad = UnidadMedida.Gramos },
@@ -533,17 +528,23 @@ public static class RecetasAnimadas
             new() { Nombre = "Yogur natural", Cantidad = 1, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Huevos", Cantidad = 3, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Azúcar", Cantidad = 220, Unidad = UnidadMedida.Gramos },
-            new() { Nombre = "Mantequilla para el molde", Cantidad = 10, Unidad = UnidadMedida.Gramos }
+            new() { Nombre = "Mantequilla para el molde", Cantidad = 10, Unidad = UnidadMedida.Gramos },
+            // Relleno, almíbar y decoración: salen abajo, en su propia sección
+            new() { Nombre = "Dulce de leche", Cantidad = 200, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Brandy (por confirmar)", Cantidad = 50, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Agua", Cantidad = 50, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Azúcar para el almíbar", Cantidad = 50, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Azúcar glas para decorar", Cantidad = 10, Unidad = UnidadMedida.Gramos }
         ],
-        Utensilios = ["Bol grande", "Batidora de varillas", "Molde redondo", "Pincel", "Colador fino", "Vaso para el almíbar", "Microondas", "Cuchillo de sierra", "Cuchara", "Espátula", "Báscula digital"],
+        Utensilios = ["Bol grande", "Batidora de varillas", "Molde en forma de flor", "Pincel", "Colador fino", "Vaso para el almíbar", "Microondas", "Cuchillo de sierra", "Espátula", "Báscula digital"],
         Pasos =
         [
-            Preparar(1, "negro-borracho/engrasar", "Enciende el horno y prepara el molde", "Horno a 180 °C. Unta el molde con mantequilla y espolvorea harina."),
+            Preparar(1, "negro-borracho/engrasar", "Enciende el horno y prepara el molde", "Horno a 180 °C. Unta el molde de flor con mantequilla y espolvorea harina."),
             Elaborar(1, "negro-borracho/huevos", "Bate los huevos y el azúcar", "3 huevos y 220 g de azúcar, hasta que doblen su volumen."),
             Elaborar(2, "negro-borracho/aceite", "Añade el aceite y el yogur", "180 ml de aceite y un yogur natural. Sigue batiendo."),
             Elaborar(3, "negro-borracho/harina", "Añade la harina y lo demás", "130 g de harina, 15 g de levadura, 80 g de chocolate y sal. Remueve con la batidora apagada; cuando se integre, enciéndela."),
             Elaborar(4, "negro-borracho/hornear", "Al molde y al horno 38 minutos", "A 180 °C."),
-            Elaborar(5, "negro-borracho/almibar", "Haz el almíbar en el microondas", "50 ml de brandy (por confirmar), 50 ml de agua y 50 g de azúcar. Caliéntalo para que se evapore."),
+            Elaborar(5, "negro-borracho/almibar", "Haz el almíbar en el microondas", "50 ml de brandy (por confirmar), 50 ml de agua y 50 g de azúcar. 1 minuto y medio, hasta que hierva y salgan burbujas."),
             Elaborar(6, "negro-borracho/mojar", "Ábrelo por la mitad y mójalo", "Unta el almíbar por las dos caras de dentro."),
             Elaborar(7, "negro-borracho/dulce", "Calienta el dulce de leche", "30 segundos, remueve y otros 30, hasta que se pueda extender. Siempre tapado: quema mucho."),
             Elaborar(8, "negro-borracho/montar", "Rellena, tapa y decora", "Dulce de leche dentro y azúcar glas por encima.")
