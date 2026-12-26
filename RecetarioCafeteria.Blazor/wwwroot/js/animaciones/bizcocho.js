@@ -88,8 +88,8 @@ export const conPausa=(f,x=1.1)=>(v,s)=>f(Math.min(1,v*x),s);
 export const YOGUR=`<path d="M-36 -34 H36 L27 48 H-27Z" fill="#fff" ${st}/><path d="M-33 -8 H33 L29 26 H-29Z" fill="#7FB2DC" ${st}/><path d="M-41 -34 H41" ${st} stroke-width="8"/><path d="M36 -36 Q56 -44 50 -58" fill="none" ${st}/><text y="16" font-size="17" text-anchor="middle" fill="${K}">yogur</text>`;
 export const TABLETA=`<g transform="rotate(-10)"><path d="M-40 -54 H40 V54 H-40Z" fill="#5A2E18" ${st}/><path d="M-13 -54 V4 M13 -54 V4 M-40 -34 H40 M-40 -14 H40" stroke="#331707" stroke-width="4"/><path d="M-44 0 l9 -8 l9 8 l9 -8 l9 8 l9 -8 l9 8 l9 -8 l9 8 l9 -8 l7 8 V56 H-44Z" fill="#E0BC4F" ${st}/><text y="36" font-size="19" text-anchor="middle" fill="${K}">choco</text></g>`;
 // La masa pasa del bol al molde y va al horno. masa y hecho: colores antes y después; alto: cuánto sube; base: lo que ya hay
-// en el molde; forma y altoMolde: para un molde más bajo; trozo: dibujo de lo que lleva la masa; encima: lo que se ve arriba dentro del horno
-export const alHorno=({min,masa,hecho,alto=58,lleno=358,base='',trozo,encima=()=>'',forma=MOLDE,altoMolde=72})=>conPausa((t,s)=>{
+// en el molde; forma y altoMolde: para un molde más bajo; trozo: dibujo de lo que lleva la masa
+export const alHorno=({min,masa,hecho,alto=58,lleno=358,base='',trozo,forma=MOLDE,altoMolde=72})=>conPausa((t,s)=>{
   const u=lin(t,0,.42),d=tramo(t,.42,.48),k=lin(t,.5,.9);
   if(d<.5){
     const cx=300,e=.82,ang=tramo(u,.06,.2)*32+lin(u,.2,.8)*62,X=cx+146,Y=136,r=ang*Math.PI/180,lx=-150*e,ly=-75*e,px=X+lx*Math.cos(r)+ly*Math.sin(r),py=Y-lx*Math.sin(r)+ly*Math.cos(r);
@@ -97,5 +97,5 @@ export const alHorno=({min,masa,hecho,alto=58,lleno=358,base='',trozo,encima=()=
     return `<g opacity="${1-d*2}">${rec(forma,cx,380,0,1,k2>0?sup:null,M,(trozo&&k2>0?AZ.slice(0,22).map(a=>trozo(cx+a.x*290,sup+16+a.y*66,a.r)).join(''):'')+base,'h4')}${vert?`<path d="M${px+4} ${py} Q${px-10} ${py+14} ${px-10} ${py+50} V${Math.min(422,sup+10)}" fill="none" stroke="${M}" stroke-width="34" stroke-linecap="round"/>`:''}${rec(BOL,X,Y,ang,e,u<.84?Math.max(ini,py):null,M,'','h5')}</g>`;
   }
   const a=mez(-6,alto,tramo(k,.05,.75));
-  return `<g opacity="${d*2-1}">${horno(60,1,`<path d="M90 386 H430" stroke="${K}" stroke-width="7"/>${moldeFrente(260,384,.86,a,color(masa,hecho,k),altoMolde)}${encima(260,384,a)}${vapor(260,264,.5*k,s)}`,180,230)}${reloj(640,240,k,Math.round(min*k),'min')}</g>${sello(728,372,lin(t,.92,.97))}`;
+  return `<g opacity="${d*2-1}">${horno(60,1,`<path d="M90 386 H430" stroke="${K}" stroke-width="7"/>${moldeFrente(260,384,.86,a,color(masa,hecho,k),altoMolde)}${vapor(260,264,.5*k,s)}`,180,230)}${reloj(640,240,k,Math.round(min*k),'min')}</g>${sello(728,372,lin(t,.92,.97))}`;
 });

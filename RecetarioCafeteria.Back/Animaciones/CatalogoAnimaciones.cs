@@ -196,13 +196,12 @@ public static class CatalogoAnimaciones
             [
                 new("harina", "harina"), new("levadura", "levadura"), new("sal", "sal"),
                 new("aceite", "aceite"), new("vainilla", "vainilla"), new("yogur", "yogur"),
-                new("azucar", "azucar"), new("huevos", "huevo"), new("chocolate", "chocolate"),
-                new("mantequilla", "mantequilla")
+                new("azucar", "azucar"), new("huevos", "huevo"), new("chocolate", "chocolate")
             ],
             Utensilios:
             [
                 new("bol", "bol"), new("batidora", "batidora"), new("molde", "molde"), new("pincel", "pincel"),
-                new("tabla", "tabla"), new("cuchillo", "cuchillo"), new("bascula", "bascula")
+                new("cuchillo", "cuchillo"), new("bascula", "bascula")
             ]),
         new("milkshake", "Milkshake",
             Pasos:

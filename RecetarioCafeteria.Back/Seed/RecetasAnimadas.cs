@@ -563,24 +563,23 @@ public static class RecetasAnimadas
         Ingredientes =
         [
             new() { Nombre = "Harina", Cantidad = 230, Unidad = UnidadMedida.Gramos },
-            new() { Nombre = "Levadura (por confirmar)", Cantidad = 25, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Levadura", Cantidad = 15, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Pizca de sal", Cantidad = 1, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Aceite (por confirmar)", Cantidad = 180, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Aceite", Cantidad = 180, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Vainilla líquida", Cantidad = 15, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Yogur", Cantidad = 1, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Azúcar", Cantidad = 220, Unidad = UnidadMedida.Gramos },
-            new() { Nombre = "Huevos", Cantidad = 4, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Tableta de chocolate", Cantidad = 300, Unidad = UnidadMedida.Gramos },
-            new() { Nombre = "Mantequilla para el molde", Cantidad = 10, Unidad = UnidadMedida.Gramos }
+            new() { Nombre = "Huevos", Cantidad = 3, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Tableta de chocolate", Cantidad = 300, Unidad = UnidadMedida.Gramos }
         ],
-        Utensilios = ["Bol grande", "Batidora de varillas", "Molde rectangular", "Pincel", "Tabla de cortar", "Cuchillo", "Báscula digital"],
+        Utensilios = ["Bol grande", "Batidora de varillas", "Molde rectangular alargado", "Pincel", "Cuchillo", "Báscula digital"],
         Pasos =
         [
-            Preparar(1, "cookie-bizcocho/engrasar", "Enciende el horno y prepara el molde", "Horno a 180 °C. Unta el molde rectangular con mantequilla y espolvorea harina."),
+            Preparar(1, "cookie-bizcocho/engrasar", "Enciende el horno y prepara el molde", "Horno a 180 °C. Unta el molde alargado con mantequilla y espolvorea harina."),
             Preparar(2, "cookie-bizcocho/cortar", "Corta el chocolate", "La tableta de 300 g, en cuadraditos."),
-            Elaborar(1, "cookie-bizcocho/huevos", "Bate los huevos y el azúcar", "4 huevos y 220 g de azúcar, hasta que doblen su volumen."),
-            Elaborar(2, "cookie-bizcocho/aceite", "Añade el aceite, la vainilla y el yogur", "El aceite, con 15 ml de vainilla. Bate y añade el yogur. Cantidad de aceite por confirmar."),
-            Elaborar(3, "cookie-bizcocho/harina", "Añade la harina, la levadura y la sal", "230 g de harina y 25 g de levadura (por confirmar). Mezcla con la batidora apagada y después enciéndela."),
+            Elaborar(1, "cookie-bizcocho/huevos", "Bate los huevos y el azúcar", "3 huevos y 220 g de azúcar, hasta que doblen su volumen."),
+            Elaborar(2, "cookie-bizcocho/aceite", "Añade el aceite, la vainilla y el yogur", "180 ml de aceite con 15 ml de vainilla. Bate y añade el yogur."),
+            Elaborar(3, "cookie-bizcocho/harina", "Añade la harina, la levadura y la sal", "230 g de harina, 15 g de levadura (un sobre) y sal. Mezcla con la batidora apagada y después enciéndela."),
             Elaborar(4, "cookie-bizcocho/chocolate", "Mezcla el chocolate", "Los cuadraditos, repartidos por toda la masa."),
             Elaborar(5, "cookie-bizcocho/hornear", "Al molde y al horno 48 minutos", "A 180 °C.")
         ],

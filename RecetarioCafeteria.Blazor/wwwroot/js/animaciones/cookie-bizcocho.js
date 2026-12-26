@@ -1,6 +1,6 @@
 import { lin, tramo, mez, rep, K, st, pieza, txt, sello } from './comun.js';
 import { PIEZAS } from './reposteria.js';
-import { TARTA, AZ, batir, conPausa, alHorno, YOGUR, TABLETA } from './bizcocho.js';
+import { TARTA, batir, conPausa, alHorno, YOGUR, TABLETA } from './bizcocho.js';
 
 const HUEVO=[250,226,142], AMARILLA=[249,222,130], MASA=[240,205,140], HECHO=[208,142,72];
 
@@ -15,12 +15,10 @@ const IC={
  azucar:TARTA.azucar,
  huevos:TARTA.huevos,
  chocolate:TABLETA,
- mantequilla:TARTA.mantequilla,
  bol:PIEZAS.bol,
  batidora:TARTA.batidora,
- molde:`<path d="M-42 -24 H42 L56 -2 H-56Z" fill="#E5DFD7" ${st}/><path d="M-56 -2 H56 L49 32 H-49Z" fill="#B9B1A8" ${st}/><path d="M-36 -17 H36 L44 -5 H-44Z" fill="#9B9288"/>`,
+ molde:`<path d="M-48 -14 H48 L58 0 H-58Z" fill="#E5DFD7" ${st}/><path d="M-58 0 H58 L52 24 H-52Z" fill="#B9B1A8" ${st}/><path d="M-43 -9 H43 L49 -2 H-49Z" fill="#9B9288"/>`,
  pincel:TARTA.pincel,
- tabla:TARTA.tabla,
  cuchillo:TARTA.cuchillo,
  bascula:PIEZAS.bascula
 };
@@ -28,15 +26,15 @@ const ic=pieza(IC);
 const cuadrado=(x,y,r=0,e=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})"><rect x="-11" y="-11" width="22" height="22" rx="4" fill="#5A2E18" stroke="${K}" stroke-width="3.5"/><path d="M-5 -5 H4" stroke="#9A6440" stroke-width="3" stroke-linecap="round"/></g>`;
 
 /* ================= Los pasos ================= */
-// Molde rectangular visto desde arriba
+// Molde alargado (tres veces más largo que ancho) visto desde arriba
 function engrasar(t,s){
-  const k=lin(t,.04,.44),h=lin(t,.54,.86),va=tramo(t,.44,.5),so=tramo(t,.48,.54)*(1-tramo(t,.86,.91));
-  const P=q=>{const f=Math.min(4.999,q*5),i=Math.floor(f),u=f-i;return [i%2?mez(478,142,u):mez(142,478,u),152+i*58]},[px,py]=P(k);
-  return `<rect x="70" y="84" width="480" height="366" rx="30" fill="#D8D2CA" stroke="${K}" stroke-width="9"/><rect x="104" y="116" width="412" height="302" rx="18" fill="#A79E94" stroke="${K}" stroke-width="6"/><clipPath id="mr"><rect x="107" y="119" width="406" height="296" rx="16"/></clipPath>
-  <g clip-path="url(#mr)">${k>0?`<path d="${rep(61,i=>(i?'L':'M')+P(i/60*k).join(' '))}" fill="none" stroke="#FFD84F" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/>`:''}${rep(Math.round(h*130),i=>`<circle cx="${116+(i*61.8)%388}" cy="${128+(i*97.3)%278}" r="${4+i%4*1.6}" fill="#fff"/>`)}</g>
-  ${h>0&&h<1?rep(34,i=>{const v=(s*1.5+i*.137)%1;return `<circle cx="${310+Math.sin(s*3)*90+((i*37)%130)-65}" cy="${mez(150,300,v)}" r="${3+i%3}" fill="#fff" stroke="#b9a58c" stroke-width="1.2"/>`}):''}
-  ${va<1?`<g opacity="${1-va}" transform="translate(${px} ${py-va*90}) scale(2.1) rotate(8) translate(30 -46)">${IC.pincel}</g>`:''}${so>0?`<g opacity="${so}" transform="translate(${324+Math.sin(s*3)*90+Math.sin(s*15)*11} 100) scale(1.7)">${TARTA.colador}</g>`:''}
-  ${ic('mantequilla',668,390,1.35,0,1-va*.65)}${ic('harina',668,262,1.25,0,mez(.35,1,va))}${sello(668,128,lin(t,.92,.97))}`;
+  const k=lin(t,.04,.44),h=lin(t,.54,.86),va=tramo(t,.44,.5),so=tramo(t,.48,.54)*(1-tramo(t,.86,.91)),mu=Math.sin(s*3)*150;
+  const P=q=>{const f=Math.min(2.999,q*3),i=Math.floor(f),u=f-i;return [i%2?mez(540,90,u):mez(90,540,u),320+i*32]},[px,py]=P(k);
+  return `<rect x="35" y="262" width="560" height="184" rx="24" fill="#D8D2CA" stroke="${K}" stroke-width="9"/><rect x="63" y="288" width="504" height="130" rx="14" fill="#A79E94" stroke="${K}" stroke-width="6"/><clipPath id="mr"><rect x="66" y="291" width="498" height="124" rx="12"/></clipPath>
+  <g clip-path="url(#mr)">${k>0?`<path d="M90 320 ${rep(3,i=>i<k*3?`${i?`V${320+i*32}`:''} H${P(Math.min(k,(i+.999)/3))[0]}`:'')}" fill="none" stroke="#FFD84F" stroke-width="70" stroke-linecap="square" stroke-linejoin="miter"/>`:''}${rep(Math.round(h*110),i=>`<circle cx="${74+(i*.618%1)*482}" cy="${298+(i*.755%1)*110}" r="${4+i%4*1.6}" fill="#fff"/>`)}</g>
+  ${h>0&&h<1?rep(34,i=>{const v=(s*1.5+i*.137)%1;return `<circle cx="${315+mu+((i*37)%130)-65}" cy="${mez(196,350,v)}" r="${3+i%3}" fill="#fff" stroke="#b9a58c" stroke-width="1.2"/>`}):''}
+  ${va<1?`<g opacity="${1-va}" transform="translate(${px} ${py-va*90}) scale(2.1) rotate(8) translate(30 -46)">${IC.pincel}</g>`:''}${so>0?`<g opacity="${so}" transform="translate(${329+mu+Math.sin(s*15)*11} 140) scale(1.7)">${TARTA.colador}</g>`:''}
+  ${pieza({m:TARTA.mantequilla})('m',684,384,1.3,0,1-va*.65)}${ic('harina',684,262,1.2,0,mez(.35,1,va))}${sello(684,128,lin(t,.92,.97))}`;
 }
 // La tableta se corta en cuadraditos
 function cortar(t,s){
@@ -44,25 +42,24 @@ function cortar(t,s){
   const sep=c=>vivo||k>=1?Math.min(c,k>=1?C:n+(u>.6?1:0))*7:0,sepF=q*9;
   const cu=rep(F*C,i=>{const c=i%C,f=Math.floor(i/C),r=q*((i*37)%26-13);return `<g transform="translate(${x0+c*L+sep(c)+25} ${y0+f*(L+sepF)+25-q*14}) rotate(${r})"><rect x="-25" y="-25" width="50" height="50" rx="5" fill="#5A2E18" stroke="${K}" stroke-width="5"/><rect x="-14" y="-14" width="28" height="28" rx="4" fill="none" stroke="#8A5230" stroke-width="4"/></g>`});
   const kx=x0+(n+1)*L+sep(n+1)-3,ky=mez(-60,14,vivo?Math.sin(Math.min(1,u/.6)*Math.PI/2)*(1-tramo(u,.7,1)):0);
-  return `<rect x="70" y="118" width="500" height="320" rx="26" fill="#E9C98F" stroke="${K}" stroke-width="9"/><path d="M96 154 H540 M96 402 H540" stroke="#C99A62" stroke-width="5" stroke-linecap="round"/>${cu}
+  return `<path d="M84 128 ${rep(12,i=>`L${104+i*40} ${i%2?128:142}`)} L556 128 L562 436 ${rep(12,i=>`L${540-i*40} ${i%2?436:424}`)} L78 436Z" fill="#E0BC4F" stroke="${K}" stroke-width="8" stroke-linejoin="round"/><rect x="104" y="156" width="432" height="256" rx="8" fill="#F3EEE6"/>${cu}
   ${vivo?`<g transform="translate(${kx} ${ky+150})"><path d="M-7 -40 H9 V240 Q-7 226 -7 200Z" fill="#E5DFD7" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="M-13 -128 Q0 -140 14 -128 V-40 H-13Z" fill="#E0BC4F" stroke="${K}" stroke-width="7" stroke-linejoin="round"/></g>`:''}
   ${ic('chocolate',682,150,1.2)}${txt(682,270,'300 g',52,'middle')}${sello(682,350,lin(t,.88,.94))}`;
 }
-const huevos=batir([{k:'huevo',num:4,q:'4',n:'huevos',alto:32,c:[252,226,140]},{k:'polvo',q:'220 g',n:'azúcar',alto:32,c:[253,232,165]}],{c:HUEVO,sube:66,doble:1});
-const aceite=batir([{k:'chorro',q:'Aceite',n:'',alto:12,c:[249,220,118]},{k:'chorro',i:'vainilla',col:'#6b4420',gr:9,q:'15 ml',n:'vainilla',alto:3,c:[247,216,120]},{k:'chorro',d:YOGUR,col:'#fff',gr:26,q:'1',n:'yogur',alto:11,c:[252,230,160]}],{base:{n:316,c:HUEVO},c:AMARILLA,sube:0});
-const harina=batir([{k:'polvo',d:IC.harina,pc:'#FFF8EC',q:'230 g',n:'harina',alto:18,c:[250,228,170]},{k:'polvo',d:IC.levadura,q:'25 g',n:'levadura',alto:2,c:[250,228,170]},{k:'polvo',d:IC.sal,q:'Sal',n:'',alto:1,c:[250,228,170]}],{base:{n:312,c:AMARILLA},c:MASA,sube:0,mano:1});
+const huevos=batir([{k:'huevo',num:3,q:'3',n:'huevos',alto:28,c:[252,226,140]},{k:'polvo',q:'220 g',n:'azúcar',alto:32,c:[253,232,165]}],{c:HUEVO,sube:66,doble:1});
+const aceite=batir([{k:'chorro',q:'180 ml',n:'aceite',alto:12,c:[249,220,118]},{k:'chorro',i:'vainilla',col:'#6b4420',gr:9,q:'15 ml',n:'vainilla',alto:3,c:[247,216,120]},{k:'chorro',d:YOGUR,col:'#fff',gr:26,q:'1',n:'yogur',alto:11,c:[252,230,160]}],{base:{n:316,c:HUEVO},c:AMARILLA,sube:0});
+const harina=batir([{k:'polvo',d:IC.harina,pc:'#FFF8EC',q:'230 g',n:'harina',alto:18,c:[250,228,170]},{k:'polvo',d:IC.levadura,q:'15 g',n:'levadura',alto:2,c:[250,228,170]},{k:'polvo',d:IC.sal,q:'Sal',n:'',alto:1,c:[250,228,170]}],{base:{n:312,c:AMARILLA},c:MASA,sube:0,mano:1});
 const chocolate=batir([{k:'lluvia',q:'300 g',n:'chocolate',alto:16,c:MASA}],{base:{n:306,c:MASA},c:MASA,sube:0,trozo:cuadrado});
-const encima=(cx,by,a)=>AZ.slice(0,11).map((p,i)=>cuadrado(cx-96+i*19.2,by-(66+a)*.86+10+(i%3)*9-Math.sin(i/10*Math.PI)*4,p.r,.7)).join('');
 
 /* ================= Lo que usa la app ================= */
 export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
 export const pasos={
- engrasar:{f:conPausa(engrasar),seg:7,quieto:.72,a:'Un pincel unta un molde rectangular con mantequilla y después se espolvorea harina.'},
- cortar:{f:conPausa(cortar),seg:7,quieto:.98,a:'Un cuchillo corta una tableta de 300 gramos de chocolate en cuadraditos.'},
- huevos:{f:conPausa(huevos),seg:9,quieto:.92,a:'Caen al bol cuatro huevos y 220 gramos de azúcar. Se baten hasta que doblan su volumen.'},
- aceite:{f:conPausa(aceite),seg:10,quieto:.85,a:'Se añaden el aceite con 15 mililitros de vainilla y el yogur, y se sigue batiendo.'},
- harina:{f:conPausa(harina,1.06),seg:11,quieto:.7,a:'Caen 230 gramos de harina, 25 de levadura y la sal. Primero se mezcla a mano con la batidora apagada y después se enciende.'},
+ engrasar:{f:conPausa(engrasar),seg:7,quieto:.72,a:'Un pincel unta un molde rectangular y alargado con mantequilla y después se espolvorea harina.'},
+ cortar:{f:conPausa(cortar),seg:7,quieto:.98,a:'Un cuchillo corta una tableta de 300 gramos de chocolate en cuadraditos, sobre su propio envoltorio abierto.'},
+ huevos:{f:conPausa(huevos),seg:9,quieto:.92,a:'Caen al bol tres huevos y 220 gramos de azúcar. Se baten hasta que doblan su volumen.'},
+ aceite:{f:conPausa(aceite),seg:10,quieto:.85,a:'Se añaden 180 mililitros de aceite con 15 mililitros de vainilla y el yogur, y se sigue batiendo.'},
+ harina:{f:conPausa(harina,1.06),seg:11,quieto:.7,a:'Caen 230 gramos de harina, 15 de levadura y la sal. Primero se mezcla a mano con la batidora apagada y después se enciende.'},
  chocolate:{f:conPausa(chocolate),seg:7,quieto:.9,a:'Los cuadraditos de chocolate caen en la masa y se mezclan.'},
- hornear:{f:alHorno({min:48,masa:MASA,hecho:HECHO,trozo:cuadrado,encima}),seg:9,quieto:.72,a:'La masa con chocolate llena el molde rectangular y se hornea a 180 grados durante 48 minutos.'}
+ hornear:{f:alHorno({min:48,masa:MASA,hecho:HECHO,trozo:cuadrado}),seg:9,quieto:.72,a:'La masa con chocolate llena el molde alargado y se hornea a 180 grados durante 48 minutos.'}
 };
