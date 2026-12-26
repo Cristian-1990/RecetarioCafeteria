@@ -8,7 +8,7 @@ namespace RecetarioCafeteria.Back.Seed;
 /// </summary>
 public static class RecetasAnimadas
 {
-    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate()];
+    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), CarrotCake()];
 
     private static Receta IceMatcha() => new()
     {
@@ -71,6 +71,61 @@ public static class RecetasAnimadas
             Elaborar(5, "tostada-aguacate/sesamo", "Espolvorea el sésamo negro", "Ya en el plato y desde un poco de altura, para que se reparta mejor."),
             Elaborar(6, "tostada-aguacate/aparte", "Sal y lima, aparte", "Son opcionales. En su recipiente: una pizca de sal del Himalaya y un tercio de lima. El cliente decide.")
         ]
+    };
+
+    private static Receta CarrotCake() => new()
+    {
+        Titulo = "Carrot cake",
+        Categoria = CategoriaReceta.Reposteria,
+        TiempoMinutos = 210,
+        Raciones = 12,
+        FotoUrl = "/images/carrotcake.png",
+        // Sulfitos por precaución: falta mirar la etiqueta de las pasas
+        Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos, Alergeno.FrutosDeCascara, Alergeno.Sulfitos],
+        Ingredientes =
+        [
+            new() { Nombre = "Zanahoria", Cantidad = 500, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Harina", Cantidad = 300, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Azúcar", Cantidad = 465, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Huevos (por confirmar)", Cantidad = 4, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Aceite de girasol (por confirmar)", Cantidad = 180, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Vainilla líquida", Cantidad = 15, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Piel de naranja, masa", Cantidad = 0.5m, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Levadura (por confirmar)", Cantidad = 10, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Canela", Cantidad = 13, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Sal (por confirmar)", Cantidad = 3, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Pasas (sulfitos por confirmar)", Cantidad = 20, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Nueces para la masa", Cantidad = 25, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Queso de untar (por confirmar)", Cantidad = 300, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Azúcar para la crema (por confirmar)", Cantidad = 100, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Piel de naranja, crema", Cantidad = 0.5m, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Nueces para decorar", Cantidad = 12, Unidad = UnidadMedida.Unidades }
+        ],
+        Utensilios =
+        [
+            "Báscula digital", "Bol grande", "Batidora de varillas", "Espátula", "Rallador eléctrico", "Rallador de mano",
+            "Colador fino", "Molde redondo de 22 cm (por confirmar)", "Pincel", "Guantes de horno", "Palillo largo", "Cuchillo de sierra"
+        ],
+        Pasos =
+        [
+            Preparar(1, "carrot-cake/encender", "Enciende el horno a 180 °C", "Calor arriba y abajo. Hazlo lo primero, para que esté caliente cuando acabes la masa. Temperatura por confirmar."),
+            Preparar(2, "carrot-cake/engrasar", "Prepara el molde", "Úntalo con mantequilla y después espolvorea harina por encima. Así la tarta no se pega."),
+            Preparar(3, "carrot-cake/rallar", "Ralla la zanahoria", "Ya pelada, en el rallador eléctrico. Empújala con el empujador, nunca con los dedos."),
+            Preparar(4, "carrot-cake/llenar-vaso", "Prepara el vaso de aceite", "Aceite, vainilla y la ralladura de media naranja. La vainilla se va al fondo: es normal."),
+            Elaborar(1, "carrot-cake/batir-masa", "Bate los huevos y el azúcar", "Solo eso, sin el aceite. Sigue hasta que la mezcla doble su volumen."),
+            Elaborar(2, "carrot-cake/echar-vaso", "Echa el vaso en la mezcla", "Cuando haya doblado su volumen. Poco a poco, y vuelve a batir."),
+            Elaborar(3, "carrot-cake/tamizar", "Cuela la harina y mezcla a mano", "Con levadura, canela y sal. Mueve tú la batidora, siempre apagada, para que no salte el polvo."),
+            Elaborar(4, "carrot-cake/zanahoria", "Añade la zanahoria", "Cuando ya no veas harina suelta. Enciende la batidora y mezcla hasta repartirla."),
+            Elaborar(5, "carrot-cake/frutos", "Lo último: pasas y nueces", "Un poco más de batidora para repartirlas y la masa está lista."),
+            Elaborar(6, "carrot-cake/llenar", "Echa la masa en el molde", "Llénalo solo hasta dos tercios: la masa sube en el horno."),
+            Elaborar(7, "carrot-cake/hornear", "Hornea 90 minutos", "No abras la puerta durante la primera hora o se hundirá."),
+            Elaborar(8, "carrot-cake/pinchar", "Pincha el centro con un palillo", "Usa los guantes: el molde quema. Si sale con masa, hornea 10 minutos más y repite."),
+            Elaborar(9, "carrot-cake/enfriar", "Desmolda y deja enfriar 1 hora", "Espera 10 minutos antes de quitar el molde. Si está caliente, la crema se derrite. Tiempo por confirmar."),
+            Elaborar(10, "carrot-cake/batir-crema", "Bate la crema", "Con el bol ya limpio: queso, azúcar y la ralladura de la otra media naranja. Para cuando esté lisa: si te pasas, se queda líquida."),
+            Elaborar(11, "carrot-cake/cortar", "Corta la tarta en dos capas", "Cuchillo de sierra, en horizontal y despacio, como si serraras."),
+            Elaborar(12, "carrot-cake/montar", "Rellena, cubre y decora", "Crema, la otra capa, más crema y las 12 nueces en círculo, por el borde.")
+        ],
+        NotaFinal = "Salen 12 raciones (por confirmar)."
     };
 
     private static Paso Preparar(int orden, string animacion, string titulo, string apoyo) =>
