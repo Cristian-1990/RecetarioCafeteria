@@ -184,6 +184,12 @@ public class RecetasAnimadasTest
         CatalogoAnimaciones.VaAparte("carrot-cake", nombre).Should().Be(aparte);
     }
 
+    [TestCase("carrot-cake", "Crema y decoración")]
+    [TestCase("negro-borracho", "Relleno y decoración")]
+    [TestCase("cheesecake", null)]
+    public void TituloAparte_SoloLoTienenLasRecetasConIngredientesAparte(string receta, string? titulo) =>
+        CatalogoAnimaciones.TituloAparte(receta).Should().Be(titulo);
+
     [TestCase("Bloque de helado de nata", "milkshake/helado", false)]
     [TestCase("Nata en spray", "milkshake/nata", false)]
     [TestCase("Sirope de chocolate", "milkshake/chocolate", false)]

@@ -19,7 +19,8 @@
             {
                 <SelectorRaciones Raciones="Raciones" RacionesChanged="RacionesChanged" RacionesReceta="Receta.Raciones" ConAnimaciones="true"/>
             }
-            <ListaConDibujos @key="Vista" Titulo="Ingredientes" Elementos="Ingredientes()" Marcados="_ingredientesMarcados"/>
+            <ListaConDibujos @key="Vista" Titulo="Ingredientes" Elementos="Ingredientes()" Marcados="_ingredientesMarcados"
+                             TituloAparte="@CatalogoAnimaciones.TituloAparte(_dibujos)"/>
         </div>
     }
     else if (Vista == VistaReceta.Utensilios)

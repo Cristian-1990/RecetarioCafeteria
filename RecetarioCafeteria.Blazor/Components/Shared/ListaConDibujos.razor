@@ -8,28 +8,14 @@
     <h2>@Titulo</h2>
     <p aria-live="polite">@Resumen</p>
 </div>
-<div @ref="_rejilla" class="rejilla">
-    @for (var i = 0; i < Elementos.Count; i++)
+<div @ref="_dibujos">
+    <div class="rejilla">@Tarjetas(false)</div>
+    @if (Elementos.Any(e => e.Aparte))
     {
-        var indice = i;
-        var elemento = Elementos[i];
-        <button type="button" class="@(elemento.Aparte ? "aparte" : null)" aria-pressed="@(Marcados.Contains(indice) ? "true" : "false")" @onclick="() => Marcar(indice)">
-            @if (elemento.Dibujo is not null)
-            {
-                <svg data-dibujo="@elemento.Dibujo" viewBox="-64 -64 128 128" aria-hidden="true"></svg>
-            }
-            @if (elemento.Cantidad is not null)
-            {
-                <b>@elemento.Cantidad</b>
-            }
-            <span>@elemento.Nombre</span>
-        </button>
+        <h3>@TituloAparte</h3>
+        <div class="rejilla">@Tarjetas(true)</div>
     }
 </div>
-@if (Elementos.Any(e => e.Aparte))
-{
-    <p class="nota">Las tarjetas de otro color son para la crema y la decoración.</p>
-}
 
 @code {
     public sealed record Elemento(string? Dibujo, string? Cantidad, string Nombre, bool Aparte = false);
@@ -37,11 +23,37 @@
     [Parameter, EditorRequired] public string Titulo { get; set; } = string.Empty;
     [Parameter, EditorRequired] public IReadOnlyList<Elemento> Elementos { get; set; } = [];
 
+    /// <summary>Título de la sección de abajo, para los elementos que van aparte.</summary>
+    [Parameter] public string TituloAparte { get; set; } = string.Empty;
+
     /// <summary>Posiciones marcadas. Las guarda quien usa la lista, para no perderlas al cambiar de parte.</summary>
     [Parameter, EditorRequired] public HashSet<int> Marcados { get; set; } = [];
 
-    private ElementReference _rejilla;
+    private ElementReference _dibujos;
     private IJSObjectReference? _modulo;
+
+    // Cada tarjeta conserva su posición en Elementos, que es con lo que se marca
+    private RenderFragment Tarjetas(bool aparte) =>
+        @<text>
+            @for (var i = 0; i < Elementos.Count; i++)
+            {
+                var indice = i;
+                var elemento = Elementos[i];
+                if (elemento.Aparte != aparte)
+                    continue;
+                <button type="button" @key="indice" class="@(aparte ? "aparte" : null)" aria-pressed="@(Marcados.Contains(indice) ? "true" : "false")" @onclick="() => Marcar(indice)">
+                    @if (elemento.Dibujo is not null)
+                    {
+                        <svg data-dibujo="@elemento.Dibujo" viewBox="-64 -64 128 128" aria-hidden="true"></svg>
+                    }
+                    @if (elemento.Cantidad is not null)
+                    {
+                        <b>@elemento.Cantidad</b>
+                    }
+                    <span>@elemento.Nombre</span>
+                </button>
+            }
+        </text>;
 
     private string Resumen => Marcados.Count == 0 ? "Toca lo que ya tengas"
         : Marcados.Count == Elementos.Count ? "¡Lo tienes todo!"
@@ -61,7 +73,7 @@
         try
         {
             _modulo = await JS.InvokeAsync<IJSObjectReference>("import", "./js/animaciones/reproductor.js");
-            await _modulo.InvokeVoidAsync("dibujar", _rejilla);
+            await _modulo.InvokeVoidAsync("dibujar", _dibujos);
         }
         catch (Exception ex) when (ex is JSException or JSDisconnectedException or OperationCanceledException)
         {

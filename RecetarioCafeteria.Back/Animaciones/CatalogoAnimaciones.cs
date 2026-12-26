@@ -15,7 +15,7 @@ public static class CatalogoAnimaciones
 {
     private sealed record Dibujo(string Clave, params string[] Palabras)
     {
-        // Ingrediente que no va en la masa, sino en la crema o la decoración
+        // Ingrediente que no va en la masa, sino en la crema, el relleno o la decoración
         public bool Aparte { get; init; }
 
         // Enseña los gramos o mililitros en la lista de ingredientes, que normalmente no salen
@@ -27,7 +27,11 @@ public static class CatalogoAnimaciones
         string Nombre,
         (string Clave, string Nombre)[] Pasos,
         Dibujo[] Ingredientes,
-        Dibujo[] Utensilios);
+        Dibujo[] Utensilios)
+    {
+        // Título de la sección de abajo, donde van los ingredientes marcados como Aparte
+        public string? TituloAparte { get; init; }
+    }
 
     // El dibujo de un ingrediente o utensilio se busca por su nombre. Gana el primero que encaje.
     private static readonly Receta[] Recetas =
@@ -106,7 +110,10 @@ public static class CatalogoAnimaciones
                 new("molde", "molde"), new("pincel", "pincel"), new("guante", "guante"),
                 new("palillos", "palillo"), new("cuchillo", "cuchillo"), new("bandeja", "bandeja"),
                 new("mantel", "mantel"), new("servilleta", "servilleta"), new("tenedor", "tenedor")
-            ]),
+            ])
+        {
+            TituloAparte = "Crema y decoración"
+        },
         new("lemon-pie", "Lemon pie",
             Pasos:
             [
@@ -180,8 +187,11 @@ public static class CatalogoAnimaciones
             [
                 new("bol", "bol"), new("batidora", "batidora"), new("molde", "molde"), new("pincel", "pincel"),
                 new("colador", "colador"), new("vasito", "vaso"), new("micro", "microondas"), new("cuchillo", "cuchillo"),
-                new("cuchara", "cuchara"), new("espatula", "espatula"), new("bascula", "bascula")
-            ]),
+                new("espatula", "espatula"), new("bascula", "bascula")
+            ])
+        {
+            TituloAparte = "Relleno y decoración"
+        },
         new("cookie-bizcocho", "Cookie bizcocho",
             Pasos:
             [
@@ -406,7 +416,11 @@ public static class CatalogoAnimaciones
     public static string? DibujoUtensilio(string? receta, string nombre) =>
         Buscar(receta, nombre, r => r.Utensilios) is { } dibujo ? $"{receta}/{dibujo.Clave}" : null;
 
-    /// <summary>Si el ingrediente es de la crema o la decoración, para ponerle la tarjeta de otro color.</summary>
+    /// <summary>Título de la sección de los ingredientes que van aparte. Null si la receta no tiene.</summary>
+    public static string? TituloAparte(string? receta) =>
+        Recetas.FirstOrDefault(r => r.Clave == receta)?.TituloAparte;
+
+    /// <summary>Si el ingrediente es de la crema, el relleno o la decoración, para ponerlo abajo, en su sección.</summary>
     public static bool VaAparte(string? receta, string nombre) =>
         Buscar(receta, nombre, r => r.Ingredientes)?.Aparte == true;
 
