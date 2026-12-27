@@ -455,9 +455,9 @@ public static class RecetasAnimadas
             new() { Nombre = "Huevo", Cantidad = 1, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Pizca de sal", Cantidad = 1, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Tarrina de aguacate", Cantidad = 1, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Salsa Bombay (por confirmar)", Cantidad = 15, Unidad = UnidadMedida.Gramos },
-            new() { Nombre = "Tajín (por confirmar)", Cantidad = 1, Unidad = UnidadMedida.Gramos },
-            new() { Nombre = "Sésamo negro (por confirmar)", Cantidad = 1, Unidad = UnidadMedida.Gramos }
+            new() { Nombre = "Salsa Bombay", Cantidad = 15, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Tajín", Cantidad = 1, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Sésamo negro", Cantidad = 1, Unidad = UnidadMedida.Gramos }
         ],
         Utensilios = ["Grill", "Cuchillo de sierra", "Recipiente de plástico con tapa", "Microondas", "Cuchillo de punta redonda", "Plato negro"],
         Pasos =
