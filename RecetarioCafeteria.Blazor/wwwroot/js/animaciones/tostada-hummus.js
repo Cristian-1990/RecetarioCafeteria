@@ -29,21 +29,22 @@ const arandanos=n=>FILA.map(([x,y],i)=>{const u=Math.min(1,Math.max(0,n-i));retu
 // Hojas de rúcula, encima del queso y en los huecos para que se vean los arándanos. h va de 0 a 1
 const HUECOS=[[-107,4,-70],[-66,24,60],[-68,-26,-50],[-22,-28,70],[-26,27,-60],[21,-27,-75],[24,29,75],[62,24,-55],[64,-27,50],[104,-12,20]];
 const rucula=h=>HUECOS.map(([x,y,r],i)=>{const u=Math.min(1,Math.max(0,h*10-i));return u>0?hoja(x,y,r,mez(1.7,.78,u)):''}).join('');
-const con=(n,f,h,p=0,g=0)=>({tono:'hummus',crema:1,capas:arandanos(n),feta:f,remate:rucula(h)+polvo(p,PIMENTON)+hilo(3,g,ORO)});
+// p: pimentón, g: hilo de aceite, v: cuánto se ve ese hilo
+const con=(n,f,h,p=0,g=0,v=1)=>({tono:'hummus',crema:1,capas:arandanos(n),feta:f,remate:rucula(h)+polvo(p,PIMENTON)+(g>0&&v>0?`<g opacity="${v}">${hilo(3,g,ORO)}</g>`:'')});
 const untar=untarCon('hummus',()=>ic('hummus',704,180,1.4)+txt(704,306,'Hummus',36,'middle'));
 function cubrir(t,s){
   const n=lin(t,.05,.31)*10,f=lin(t,.37,.6),h=lin(t,.66,.88);
   return `${mesa}${pareja(con(Math.min(5,n),lin(f,0,.5),lin(h,0,.5)),con(Math.max(0,n-5),lin(f,.5,1),lin(h,.5,1)))}${lluvia(f,s,7,(x,y,r)=>miga(x,y,r,.8))}
   ${columna(ic,[['arandanos','5 + 5',.02],['feta','Feta',.34],['rucula','Rúcula',.63]],t)}${sello(704,448,lin(t,.91,.97))}`;
 }
-// Primero cae el pimentón y después un hilo fino de aceite
+// Primero cae el pimentón y después un hilo fino de aceite, que se empapa y deja de verse
 function alinar(t,s){
-  const p=lin(t,.05,.4),a=lin(t,.5,.68),b=lin(t,.7,.88),una=t<.69,k=una?a:b,[x,y]=enOnda(3,k),X=343+1.24*x,Y=(una?182:352)+1.24*y,o=tramo(t,.45,.5)*(1-tramo(t,.88,.92));
-  return `${mesa}${pareja(con(5,1,1,lin(p,0,.5),a),con(5,1,1,lin(p,.5,1),b))}${lluvia(p,s,110,(x,y,r)=>`<circle cx="${x}" cy="${y}" r="2.2" fill="${PIMENTON[Math.round(r)%4]}"/>`)}
+  const p=lin(t,.05,.4),a=lin(t,.48,.65),b=lin(t,.67,.84),una=t<.66,k=una?a:b,[x,y]=enOnda(3,k),X=343+1.24*x,Y=(una?182:352)+1.24*y,o=tramo(t,.45,.5)*(1-tramo(t,.84,.88));
+  return `${mesa}${pareja(con(5,1,1,lin(p,0,.5),a,1-tramo(t,.7,.8)),con(5,1,1,lin(p,.5,1),b,1-tramo(t,.86,.94)))}${lluvia(p,s,110,(x,y,r)=>`<circle cx="${x}" cy="${y}" r="2.2" fill="${PIMENTON[Math.round(r)%4]}"/>`)}
   ${o>0?`<g opacity="${o}"><path d="M${X} ${Y} V${Y-60}" stroke="#F2C230" stroke-width="4" stroke-linecap="round"/><g transform="translate(${X+46} ${Y-78}) rotate(-110) scale(.9)">${IC.aceite}</g></g>`:''}
-  ${ic('pimenton',714,104,1.05)}${txt(708,200,'Pimentón',28,'middle')}${ic('aceite',714,272,1,0,mez(.28,1,tramo(t,.44,.5)))}${txt(714,362,'Aceite',34,'middle',K,mez(.28,1,tramo(t,.44,.5)))}${sello(714,430,lin(t,.93,.98))}`;
+  ${ic('pimenton',714,104,1.05)}${txt(708,200,'Pimentón',28,'middle')}${ic('aceite',714,272,1,0,mez(.28,1,tramo(t,.44,.5)))}${txt(714,362,'Aceite',34,'middle',K,mez(.28,1,tramo(t,.44,.5)))}${sello(714,430,lin(t,.94,.98))}`;
 }
-const LISTA=con(5,1,1,1,1);
+const LISTA=con(5,1,1,1);
 const emplatar=(t,s)=>conSalYLima(LISTA,tramo(t,.06,.26),tramo(t,.22,.42),tramo(t,.46,.6),tramo(t,.64,.78),lin(t,.86,.93));
 
 /* ================= Lo que usa la app ================= */
@@ -53,6 +54,6 @@ export const pasos={
  tostar:{f:tostar,seg:4,quieto:.95,a:'Dos rebanadas se tuestan en el tostador, con el calor por arriba, hasta que están doradas.'},
  untar:{f:untar,seg:4.5,quieto:.96,a:'Un cuchillo de punta redonda extiende el hummus en las dos tostadas.'},
  cubrir:{f:cubrir,seg:8,quieto:.99,a:'Caen cinco arándanos en cada tostada, después migas de queso feta y, por encima, hojas de rúcula.'},
- alinar:{f:alinar,seg:6,quieto:.99,a:'Cae pimentón sobre las dos tostadas y después un hilo fino de aceite.'},
+ alinar:{f:alinar,seg:6,quieto:.99,a:'Cae pimentón sobre las dos tostadas y después un hilo fino de aceite, que se empapa y deja de verse.'},
  emplatar:{f:emplatar,seg:4,quieto:.97,a:'Las dos tostadas se colocan en un plato negro redondo, con un tarro pequeño de sal del Himalaya y un trozo de lima al lado.'}
 };
