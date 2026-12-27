@@ -1,5 +1,5 @@
 import { lin, tramo, mez, rep, K, st, pieza, txt, sello } from './comun.js';
-import { TOSTADA, rodaja, miga, mesa, pareja, plato, conSalYLima, abrir, tostar, untar } from './tostada.js';
+import { TOSTADA, rodaja, miga, mesa, pareja, plato, conSalYLima, lluvia, columna, abrir, tostar, untar } from './tostada.js';
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
 const IC={
@@ -19,8 +19,6 @@ const ic=pieza(IC);
 
 
 const lado=(n,q,l,o=1)=>ic(n,714,196,1.15,0,o)+txt(714,312,q,40,'middle',K,o)+(l?txt(714,346,l,24,'middle',K,o):'');
-// Cosas que caen desde arriba sobre las dos tostadas
-const lluvia=(k,s,n,f)=>k<=0||k>=1?'':rep(n,i=>{const v=(s*1.3+i*.137)%1,cy=k<.5?182:352;return f(343+((i*i*13+i*67)%250)-125,mez(-30,cy+((i*53)%80)-40,v),v*220+i*40)});
 
 /* ================= Los 9 pasos ================= */
 function cortar(t,s){
@@ -36,7 +34,7 @@ function cubrir(t,s){
   const n=lin(t,.05,.4)*8,f=lin(t,.46,.66),e=lin(t,.71,.88);
   const A={crema:1,tomate:Math.min(4,n),feta:lin(f,0,.5),sesamo:lin(e,0,.5)},B={crema:1,tomate:Math.max(0,n-4),feta:lin(f,.5,1),sesamo:lin(e,.5,1)};
   return `${mesa}${pareja(A,B)}${lluvia(f,s,7,(x,y,r)=>miga(x,y,r,.8))}${lluvia(e,s,24,(x,y,r)=>`<ellipse transform="translate(${x} ${y}) rotate(${r})" rx="7" ry="4" fill="#111"/>`)}
-  ${[['cherry','4 + 4',.02],['feta','Feta',.42],['sesamo','Sésamo',.67]].map(([d,l,m],i)=>{const o=mez(.28,1,tramo(t,m,m+.05));return ic(d,704,76+i*122,.8,0,o)+txt(704,152+i*122,l,30,'middle',K,o)}).join('')}${sello(704,448,lin(t,.91,.97))}`;
+  ${columna(ic,[['cherry','4 + 4',.02],['feta','Feta',.42],['sesamo','Sésamo',.67]],t)}${sello(704,448,lin(t,.91,.97))}`;
 }
 const emplatar=(t,s)=>conSalYLima({crema:1,tomate:4,feta:1,sesamo:1},tramo(t,.06,.26),tramo(t,.22,.42),tramo(t,.46,.6),tramo(t,.64,.78),lin(t,.86,.93));
 
