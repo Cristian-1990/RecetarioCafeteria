@@ -260,6 +260,7 @@ public class RecetasAnimadasTest
     [TestCase("lemon-pie", true)]
     [TestCase("negro-borracho", true)]
     [TestCase("cookie-bizcocho", true)]
+    [TestCase("juan-limon", true)]
     public void Comida_SeSirveEnLaBandejaDeMadera(string receta, bool cuchillo)
     {
         var comida = RecetasAnimadas.Todas().Single(r => r.Pasos[^1].Animacion == $"{receta}/servir");
@@ -273,6 +274,7 @@ public class RecetasAnimadasTest
 
     [TestCase("carrot-cake", "Crema y decoración")]
     [TestCase("negro-borracho", "Relleno y decoración")]
+    [TestCase("juan-limon", "Cobertura")]
     [TestCase("cheesecake", null)]
     public void TituloAparte_SoloLoTienenLasRecetasConIngredientesAparte(string receta, string? titulo) =>
         CatalogoAnimaciones.TituloAparte(receta).Should().Be(titulo);
@@ -476,6 +478,19 @@ public class RecetasAnimadasTest
     [TestCase("cookie-bizcocho", "Azúcar", "azucar", false)]
     [TestCase("cookie-bizcocho", "Huevos", "huevos", false)]
     [TestCase("cookie-bizcocho", "Tableta de chocolate", "chocolate", false)]
+    [TestCase("juan-limon", "Limones, piel y zumo", "limones", false)]
+    [TestCase("juan-limon", "Huevos", "huevos", false)]
+    [TestCase("juan-limon", "Azúcar blanco", "azucar", false)]
+    [TestCase("juan-limon", "Aceite", "aceite", false)]
+    [TestCase("juan-limon", "Leche condensada", "leche", false)]
+    [TestCase("juan-limon", "Harina", "harina", false)]
+    [TestCase("juan-limon", "Cucharadas de amapola", "amapola", false)]
+    [TestCase("juan-limon", "Levadura", "levadura", false)]
+    [TestCase("juan-limon", "Pizca de sal", "sal", false)]
+    [TestCase("juan-limon", "Mantequilla para el molde", "mantequilla", false)]
+    [TestCase("juan-limon", "Azúcar glas", "glas", true)]
+    [TestCase("juan-limon", "Zumo de limón", "zumo", true)]
+    [TestCase("juan-limon", "Amapola para decorar", "amapola", true)]
     public void Tartas_CadaIngredienteTieneSuDibujo(string receta, string nombre, string dibujo, bool aparte)
     {
         CatalogoAnimaciones.DibujoIngrediente(receta, nombre).Should().Be($"{receta}/{dibujo}");

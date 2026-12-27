@@ -417,6 +417,39 @@ public static class CatalogoAnimaciones
                 new("bandeja", "bandeja"), new("mantel", "mantel"),
                 new("servilleta", "servilleta"), new("tenedor", "tenedor")
             ]),
+        new("juan-limon", "Juan de limón",
+            Pasos:
+            [
+                ("engrasar", "Preparar el molde rectangular"),
+                ("limones", "Rallar, exprimir y guardar en frío"),
+                ("huevos", "Batir huevos y azúcar"),
+                ("aceite", "Añadir aceite y leche condensada"),
+                ("harina", "Añadir la harina y la amapola"),
+                ("limon", "Añadir el zumo y la ralladura"),
+                ("hornear", "Llenar el molde y hornear"),
+                ("glaseado", "Hacer el glaseado"),
+                ("cubrir", "Cubrir y decorar con amapola"),
+                ("servir", "Servir una rebanada")
+            ],
+            Ingredientes:
+            [
+                new("glas", "azucar glas") { Aparte = true }, new("amapola", "amapola para decorar") { Aparte = true },
+                new("limones", "limones"), new("zumo", "zumo") { Aparte = true },
+                new("harina", "harina"), new("amapola", "amapola"), new("levadura", "levadura"), new("sal", "sal"),
+                new("aceite", "aceite"), new("leche", "leche condensada"), new("huevos", "huevo"),
+                new("azucar", "azucar"), new("mantequilla", "mantequilla")
+            ],
+            Utensilios:
+            [
+                new("cuchilloMesa", "cuchillo de mesa"),
+                new("bol", "bol"), new("batidora", "batidora"), new("molde", "molde"), new("pincel", "pincel"),
+                new("rallador", "rallador"), new("exprimidor", "exprimidor"), new("bascula", "bascula"),
+                new("bandeja", "bandeja"), new("mantel", "mantel"),
+                new("servilleta", "servilleta"), new("tenedor", "tenedor")
+            ])
+        {
+            TituloAparte = "Cobertura"
+        },
         new("milkshake", "Milkshake",
             Pasos:
             [

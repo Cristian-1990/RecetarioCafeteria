@@ -9,7 +9,7 @@ namespace RecetarioCafeteria.Back.Seed;
 public static class RecetasAnimadas
 {
     public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), TostadaDePestoRosso(), TostadaDeHummus(), TostadaDeCacahuete(), TostadaBombay(), RellenoDeJamonConTomate(), RellenoDeYorkYQueso(),
-        RellenoDePavoYQueso(), RellenoDeSalmonYQueso(), RellenoCaprese(), RellenoDeAtunConMayonesa(), CroissantMixto(), CroissantALaPlancha(), Cheesegg(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake(), NegroBorracho(), CookieBizcocho()];
+        RellenoDePavoYQueso(), RellenoDeSalmonYQueso(), RellenoCaprese(), RellenoDeAtunConMayonesa(), CroissantMixto(), CroissantALaPlancha(), Cheesegg(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake(), NegroBorracho(), CookieBizcocho(), JuanDeLimon()];
 
     private static Receta IceMatcha() => new()
     {
@@ -966,6 +966,55 @@ public static class RecetasAnimadas
             Elaborar(9, "negro-borracho/servir", "Sirve la porción", "Bandeja, servilleta, tenedor y cuchillo.")
         ],
         NotaFinal = "Lleva alcohol: avisa al cliente."
+    };
+
+    private static Receta JuanDeLimon() => new()
+    {
+        Titulo = "Juan de limón",
+        Categoria = CategoriaReceta.Reposteria,
+        FotoUrl = "/images/juan-limon.webp",
+        // Por confirmar: es la suma aproximada de los pasos
+        TiempoMinutos = 90,
+        // Por confirmar: las mismas que el cookie bizcocho, que usa el mismo molde
+        Raciones = 10,
+        // Por confirmar en las etiquetas
+        Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Limones, piel y zumo", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Huevos", Cantidad = 4, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Azúcar blanco", Cantidad = 250, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Aceite", Cantidad = 180, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Leche condensada", Cantidad = 100, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Harina", Cantidad = 220, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Cucharadas de amapola", Cantidad = 3, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Levadura", Cantidad = 15, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Pizca de sal", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Mantequilla para el molde (por confirmar)", Cantidad = 10, Unidad = UnidadMedida.Gramos },
+            // Cobertura: sale abajo, en su propia sección
+            new() { Nombre = "Azúcar glas", Cantidad = 300, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Zumo de limón", Cantidad = 60, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Amapola para decorar (por confirmar)", Cantidad = 5, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios =
+        [
+            "Báscula digital", "Rallador", "Exprimidor", "Dos boles", "Batidora de varillas", "Molde rectangular alargado", "Pincel",
+            "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Tenedor", "Cuchillo de mesa"
+        ],
+        Pasos =
+        [
+            Preparar(1, "juan-limon/engrasar", "Enciende el horno y prepara el molde", "Horno a 180 °C. Unta el molde alargado con mantequilla y espolvorea harina."),
+            Preparar(2, "juan-limon/limones", "Ralla y exprime 2 limones", "Reserva el zumo y la ralladura en frío."),
+            Elaborar(1, "juan-limon/huevos", "Bate los huevos y el azúcar", "4 huevos y 250 g de azúcar blanco."),
+            Elaborar(2, "juan-limon/aceite", "Añade el aceite y la leche condensada", "180 ml de aceite y 100 g de leche condensada. Sigue batiendo."),
+            Elaborar(3, "juan-limon/harina", "Añade la harina y la amapola", "220 g de harina, 3 cucharadas de semillas de amapola, 15 g de levadura y una pizca de sal."),
+            Elaborar(4, "juan-limon/limon", "Añade el limón", "El zumo y la ralladura que tenías en frío. Bate."),
+            Elaborar(5, "juan-limon/hornear", "Al molde y al horno 48 minutos", "A 180 °C."),
+            Elaborar(6, "juan-limon/glaseado", "Haz el glaseado", "300 g de azúcar glas y 60 ml de zumo de limón."),
+            Elaborar(7, "juan-limon/cubrir", "Cúbrelo y decóralo", "El glaseado por encima y, para acabar, semillas de amapola."),
+            Elaborar(8, "juan-limon/servir", "Sirve la rebanada", "Bandeja, servilleta, tenedor y cuchillo.")
+        ],
+        NotaFinal = "Salen 10 raciones (por confirmar)."
     };
 
     private static Receta CookieBizcocho() => new()
