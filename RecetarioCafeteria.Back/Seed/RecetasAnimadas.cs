@@ -1009,9 +1009,9 @@ public static class RecetasAnimadas
             Elaborar(2, "juan-limon/aceite", "Añade el aceite y la leche condensada", "180 ml de aceite y 100 g de leche condensada. Sigue batiendo."),
             Elaborar(3, "juan-limon/harina", "Añade la harina y la amapola", "220 g de harina, 3 cucharadas de semillas de amapola, 15 g de levadura y una pizca de sal."),
             Elaborar(4, "juan-limon/limon", "Añade el limón", "El zumo y la ralladura que tenías en frío. Bate."),
-            Elaborar(5, "juan-limon/hornear", "Al molde y al horno 48 minutos", "A 180 °C."),
+            Elaborar(5, "juan-limon/hornear", "Al molde y al horno 48 minutos", "A 180 °C. Después, déjalo enfriar."),
             Elaborar(6, "juan-limon/glaseado", "Haz el glaseado", "300 g de azúcar glas y 60 ml de zumo de limón."),
-            Elaborar(7, "juan-limon/cubrir", "Cúbrelo y decóralo", "El glaseado por encima y, para acabar, semillas de amapola."),
+            Elaborar(7, "juan-limon/cubrir", "Cúbrelo y decóralo", "Con el bizcocho ya frío, echa el glaseado por encima. Para acabar, semillas de amapola."),
             Elaborar(8, "juan-limon/servir", "Sirve la rebanada", "Bandeja, servilleta, tenedor y cuchillo.")
         ],
         NotaFinal = "Salen 10 raciones (por confirmar)."

@@ -93,6 +93,6 @@ export const pasos={
  limon:{f:conPausa(limon),seg:8,quieto:.88,a:'Se añaden el zumo y la ralladura de limón, y se bate.'},
  hornear:{f:alHorno({min:48,masa:MASA,hecho:HECHO,trozo:semilla}),seg:9,quieto:.72,a:'La masa llena el molde alargado y se hornea a 180 grados durante 48 minutos.'},
  glaseado:{f:conPausa(glaseado),seg:8,quieto:.88,a:'En un bol se mezclan 300 gramos de azúcar glas y 60 mililitros de zumo de limón.'},
- cubrir:{f:cubrir,seg:8,quieto:.98,a:'El glaseado cae por encima del bizcocho y escurre por los lados. Para acabar, se echan semillas de amapola.'},
+ cubrir:{f:cubrir,seg:8,quieto:.98,a:'Con el bizcocho ya frío, el glaseado cae por encima y escurre por los lados. Para acabar, se echan semillas de amapola.'},
  servir:{f:servir,seg:8,quieto:.97,a:'En la bandeja ovalada de madera se ponen un mantel de papel de periódico, una rebanada tumbada de bizcocho de limón con glaseado y semillas de amapola, una servilleta, un tenedor y un cuchillo.'}
 };
