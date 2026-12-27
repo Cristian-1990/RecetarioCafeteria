@@ -198,6 +198,18 @@ public class RecetasAnimadasTest
         CatalogoAnimaciones.DibujoUtensilio(clave, "Cuchillo de punta redonda").Should().Be($"{clave}/untador");
     }
 
+    [TestCase("relleno-jamon-tomate")]
+    public void Relleno_SeSirveEnLaBandejaConPatatasServilletaYCuchillo(string clave)
+    {
+        var relleno = RecetasAnimadas.Todas().Single(r => r.Pasos[^1].Animacion == $"{clave}/servir");
+
+        relleno.Ingredientes.Should().Contain(i => i.Nombre == "Mollete").And.Contain(i => i.Nombre.StartsWith("Patatas fritas de bolsa"));
+        relleno.Utensilios.Should().Contain(["Bandeja ovalada de madera", "Servilleta", "Cuchillo de mesa"]);
+        relleno.Utensilios.Should().NotContain(u => u.Contains("Mantel") || u.Contains("Tenedor"));
+        CatalogoAnimaciones.DibujoUtensilio(clave, "Cuchillo de mesa").Should().Be($"{clave}/cuchilloMesa");
+        CatalogoAnimaciones.DibujoUtensilio(clave, "Cuchillo de sierra").Should().Be($"{clave}/sierra");
+    }
+
     [TestCase("carrot-cake", false)]
     [TestCase("cheesecake", false)]
     [TestCase("lemon-pie", true)]
@@ -364,6 +376,11 @@ public class RecetasAnimadasTest
     [TestCase("tostada-cacahuete", "Rodajas de plátano", "platano", false)]
     [TestCase("tostada-cacahuete", "Leche condensada", "condensada", false)]
     [TestCase("tostada-cacahuete", "Semillas de amapola", "amapola", false)]
+    [TestCase("relleno-jamon-tomate", "Mollete", "mollete", false)]
+    [TestCase("relleno-jamon-tomate", "Tomate rallado (por confirmar)", "tomate", false)]
+    [TestCase("relleno-jamon-tomate", "Lonchas de jamón", "jamon", false)]
+    [TestCase("relleno-jamon-tomate", "Aceite (por confirmar)", "aceite", false)]
+    [TestCase("relleno-jamon-tomate", "Patatas fritas de bolsa (por confirmar)", "patatas", false)]
     [TestCase("cookie-bizcocho", "Harina", "harina", false)]
     [TestCase("cookie-bizcocho", "Levadura", "levadura", false)]
     [TestCase("cookie-bizcocho", "Pizca de sal", "sal", false)]

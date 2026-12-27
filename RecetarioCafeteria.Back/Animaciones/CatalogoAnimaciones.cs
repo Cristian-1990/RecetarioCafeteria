@@ -121,6 +121,24 @@ public static class CatalogoAnimaciones
             [
                 new("untador", "punta redonda"), new("cuchillo", "cuchillo"), new("tostador", "tostador"), new("plato", "plato")
             ]),
+        new("relleno-jamon-tomate", "Relleno de jamón con tomate",
+            Pasos:
+            [
+                ("abrir", "Abrir el mollete"),
+                ("tomate", "Poner el tomate en la base"),
+                ("poner", "Poner el jamón y el aceite"),
+                ("servir", "Servir en la bandeja con patatas")
+            ],
+            Ingredientes:
+            [
+                new("mollete", "mollete"), new("tomate", "tomate"), new("jamon", "jamon"), new("aceite", "aceite"),
+                new("patatas", "patatas")
+            ],
+            Utensilios:
+            [
+                new("cuchilloMesa", "cuchillo de mesa"), new("sierra", "cuchillo de sierra"), new("cuchara", "cuchara"),
+                new("bandeja", "bandeja"), new("servilleta", "servilleta")
+            ]),
         new("carrot-cake", "Carrot cake",
             Pasos:
             [

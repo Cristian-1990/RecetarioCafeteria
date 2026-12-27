@@ -8,7 +8,7 @@ namespace RecetarioCafeteria.Back.Seed;
 /// </summary>
 public static class RecetasAnimadas
 {
-    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), TostadaDePestoRosso(), TostadaDeHummus(), TostadaDeCacahuete(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake(), NegroBorracho(), CookieBizcocho()];
+    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), TostadaDePestoRosso(), TostadaDeHummus(), TostadaDeCacahuete(), RellenoDeJamonConTomate(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake(), NegroBorracho(), CookieBizcocho()];
 
     private static Receta IceMatcha() => new()
     {
@@ -159,6 +159,34 @@ public static class RecetasAnimadas
             Elaborar(1, "tostada-cacahuete/untar", "Unta la crema de cacahuete", "60 g entre las dos, con el cuchillo de punta redonda."),
             Elaborar(2, "tostada-cacahuete/cubrir", "Plátano, leche condensada y amapola", "5 rodajas en cada una, 20 g de leche condensada en hilo fino y 2 g de semillas de amapola."),
             Elaborar(3, "tostada-cacahuete/emplatar", "Pásalas al plato negro", "Una junto a la otra y un poco giradas.")
+        ]
+    };
+
+    private static Receta RellenoDeJamonConTomate() => new()
+    {
+        Titulo = "Relleno de jamón con tomate",
+        FotoUrl = "/images/relleno-jamon-tomate.webp",
+        Categoria = CategoriaReceta.Salados,
+        // Por confirmar
+        TiempoMinutos = 5,
+        Raciones = 1,
+        // Por confirmar en las etiquetas del pan, el jamón y las patatas
+        Alergenos = [Alergeno.Gluten],
+        Ingredientes =
+        [
+            new() { Nombre = "Mollete", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Tomate rallado (por confirmar)", Cantidad = 40, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Lonchas de jamón", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Aceite (por confirmar)", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Patatas fritas de bolsa (por confirmar)", Cantidad = 30, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios = ["Cuchillo de sierra", "Cuchara", "Bandeja ovalada de madera", "Servilleta", "Cuchillo de mesa"],
+        Pasos =
+        [
+            Preparar(1, "relleno-jamon-tomate/abrir", "Abre el mollete por la mitad", "Con el cuchillo de sierra."),
+            Elaborar(1, "relleno-jamon-tomate/tomate", "Pon el tomate en la base", "Extiéndelo bien con la cuchara."),
+            Elaborar(2, "relleno-jamon-tomate/poner", "Jamón y aceite", "2 lonchas de jamón y un chorro de aceite en el interior de cada mitad."),
+            Elaborar(3, "relleno-jamon-tomate/servir", "Ciérralo y sírvelo", "En la bandeja de madera, con patatas fritas de bolsa, la servilleta y el cuchillo.")
         ]
     };
 
