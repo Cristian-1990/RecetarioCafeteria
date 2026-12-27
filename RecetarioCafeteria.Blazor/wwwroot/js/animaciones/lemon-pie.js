@@ -57,7 +57,7 @@ function hornearBases(t,s){
   return horno(60,1,`<path d="M90 392 H430" stroke="${K}" stroke-width="7"/>${[158,260,362].map(x=>tartaleta(x,388,.74,{masa})).join('')}${vapor(260,320,.5*k,s)}`,180,230)
   +reloj(640,240,k,Math.round(17*k),'min')+sello(728,372,lin(t,.87,.94));
 }
-function limones(t,s){
+export function limones(t,s){
   const a=lin(t,.06,.44),b=lin(t,.54,.86),ra=a>0&&a<1,ex=b>0&&b<1,mx=ra?Math.sin(s*9)*26:0,gira=ex?Math.sin(s*5)*16:0;
   const n=Math.round(a*34),nivel=mez(440,352,b);
   return `${rec(BOL,205,390,0,.76,null,'',PUNTOS.slice(0,n).map((p,i)=>piel(205+p.x*mez(90,150,i/34),440-Math.max(0,1-Math.abs(p.x)*2)*p.y*58,p.r)).join(''),'l1')}
