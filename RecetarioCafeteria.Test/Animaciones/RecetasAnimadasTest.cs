@@ -199,6 +199,11 @@ public class RecetasAnimadasTest
     }
 
     [TestCase("relleno-jamon-tomate")]
+    [TestCase("relleno-york-queso")]
+    [TestCase("relleno-pavo-queso")]
+    [TestCase("relleno-salmon-queso")]
+    [TestCase("relleno-caprese")]
+    [TestCase("relleno-atun-mayonesa")]
     public void Relleno_SeSirveEnLaBandejaConPatatasServilletaYCuchillo(string clave)
     {
         var relleno = RecetasAnimadas.Todas().Single(r => r.Pasos[^1].Animacion == $"{clave}/servir");
@@ -207,6 +212,7 @@ public class RecetasAnimadasTest
         relleno.Utensilios.Should().Contain(["Bandeja ovalada de madera", "Servilleta", "Cuchillo de mesa"]);
         relleno.Utensilios.Should().NotContain(u => u.Contains("Mantel") || u.Contains("Tenedor"));
         CatalogoAnimaciones.DibujoUtensilio(clave, "Cuchillo de mesa").Should().Be($"{clave}/cuchilloMesa");
+        CatalogoAnimaciones.DibujoUtensilio(clave, "Tostador").Should().Be($"{clave}/tostador");
         CatalogoAnimaciones.DibujoUtensilio(clave, "Cuchillo de sierra").Should().Be($"{clave}/sierra");
     }
 
@@ -381,6 +387,23 @@ public class RecetasAnimadasTest
     [TestCase("relleno-jamon-tomate", "Lonchas de jamón", "jamon", false)]
     [TestCase("relleno-jamon-tomate", "Aceite (por confirmar)", "aceite", false)]
     [TestCase("relleno-jamon-tomate", "Patatas fritas de bolsa (por confirmar)", "patatas", false)]
+    [TestCase("relleno-jamon-tomate", "Toque de sal", "sal", false)]
+    [TestCase("relleno-york-queso", "Lonchas de jamón york", "york", false)]
+    [TestCase("relleno-york-queso", "Loncha de queso", "queso", false)]
+    [TestCase("relleno-york-queso", "Tomate rallado (por confirmar)", "tomate", false)]
+    [TestCase("relleno-pavo-queso", "Queso de untar (por confirmar)", "crema", false)]
+    [TestCase("relleno-pavo-queso", "Lonchas de pavo", "pavo", false)]
+    [TestCase("relleno-pavo-queso", "Toque de sal", "sal", false)]
+    [TestCase("relleno-salmon-queso", "Paquete de salmón ahumado al vacío", "salmon", false)]
+    [TestCase("relleno-salmon-queso", "Queso de untar (por confirmar)", "crema", false)]
+    [TestCase("relleno-salmon-queso", "Toque de sal", "sal", false)]
+    [TestCase("relleno-caprese", "Lonchas de queso", "queso", false)]
+    [TestCase("relleno-caprese", "Rodajas de tomate", "tomate", false)]
+    [TestCase("relleno-caprese", "Rúcula (por confirmar)", "rucula", false)]
+    [TestCase("relleno-caprese", "Pesto rosso (por confirmar)", "pesto", false)]
+    [TestCase("relleno-atun-mayonesa", "Lata de atún", "atun", false)]
+    [TestCase("relleno-atun-mayonesa", "Cucharada colmada de mayonesa", "mayonesa", false)]
+    [TestCase("relleno-atun-mayonesa", "Pizca de aceite (por confirmar)", "aceite", false)]
     [TestCase("cookie-bizcocho", "Harina", "harina", false)]
     [TestCase("cookie-bizcocho", "Levadura", "levadura", false)]
     [TestCase("cookie-bizcocho", "Pizca de sal", "sal", false)]

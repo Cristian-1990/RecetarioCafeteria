@@ -125,20 +125,77 @@ public static class CatalogoAnimaciones
             Pasos:
             [
                 ("abrir", "Abrir el mollete"),
-                ("tomate", "Poner el tomate en la base"),
+                ("tostar", "Tostar el pan"),
+                ("tomate", "Poner el tomate y la sal"),
                 ("poner", "Poner el jamón y el aceite"),
                 ("servir", "Servir en la bandeja con patatas")
             ],
             Ingredientes:
             [
-                new("mollete", "mollete"), new("tomate", "tomate"), new("jamon", "jamon"), new("aceite", "aceite"),
-                new("patatas", "patatas")
+                new("mollete", "mollete"), new("tomate", "tomate"), new("sal", "sal"), new("jamon", "jamon"),
+                new("aceite", "aceite"), new("patatas", "patatas")
             ],
             Utensilios:
             [
-                new("cuchilloMesa", "cuchillo de mesa"), new("sierra", "cuchillo de sierra"), new("cuchara", "cuchara"),
-                new("bandeja", "bandeja"), new("servilleta", "servilleta")
+                new("cuchilloMesa", "cuchillo de mesa"), new("sierra", "cuchillo de sierra"), new("tostador", "tostador"),
+                new("cuchara", "cuchara"), new("bandeja", "bandeja"), new("servilleta", "servilleta")
             ]),
+        new("relleno-york-queso", "Relleno de york y queso",
+            Pasos:
+            [
+                ("abrir", "Abrir el mollete"),
+                ("tostar", "Tostar el pan"),
+                ("tomate", "Poner el tomate y la sal"),
+                ("poner", "Poner el york, el queso y el aceite"),
+                ("fundir", "Fundir el queso en el tostador"),
+                ("servir", "Servir en la bandeja con patatas")
+            ],
+            Ingredientes: [new("mollete", "mollete"), new("tomate", "tomate"), new("sal", "sal"), new("york", "york"), new("queso", "queso"), new("aceite", "aceite"), new("patatas", "patatas")],
+            Utensilios: [new("cuchilloMesa", "cuchillo de mesa"), new("sierra", "cuchillo de sierra"), new("tostador", "tostador"), new("bandeja", "bandeja"), new("servilleta", "servilleta"), new("cuchara", "cuchara")]),
+        new("relleno-pavo-queso", "Relleno de pavo y queso crema",
+            Pasos:
+            [
+                ("abrir", "Abrir el mollete"),
+                ("tostar", "Tostar el pan"),
+                ("untar", "Untar el queso y poner la sal"),
+                ("poner", "Poner el pavo y el aceite"),
+                ("servir", "Servir en la bandeja con patatas")
+            ],
+            Ingredientes: [new("mollete", "mollete"), new("pavo", "pavo"), new("crema", "queso"), new("sal", "sal"), new("aceite", "aceite"), new("patatas", "patatas")],
+            Utensilios: [new("cuchilloMesa", "cuchillo de mesa"), new("sierra", "cuchillo de sierra"), new("tostador", "tostador"), new("bandeja", "bandeja"), new("servilleta", "servilleta"), new("untador", "punta redonda")]),
+        new("relleno-salmon-queso", "Relleno de salmón y queso crema",
+            Pasos:
+            [
+                ("abrir", "Abrir el mollete"),
+                ("tostar", "Tostar el pan"),
+                ("untar", "Untar el queso y poner la sal"),
+                ("poner", "Poner el salmón y el aceite"),
+                ("servir", "Servir en la bandeja con patatas")
+            ],
+            Ingredientes: [new("mollete", "mollete"), new("salmon", "salmon"), new("crema", "queso"), new("sal", "sal"), new("aceite", "aceite"), new("patatas", "patatas")],
+            Utensilios: [new("cuchilloMesa", "cuchillo de mesa"), new("sierra", "cuchillo de sierra"), new("tostador", "tostador"), new("bandeja", "bandeja"), new("servilleta", "servilleta"), new("untador", "punta redonda")]),
+        new("relleno-caprese", "Relleno caprese",
+            Pasos:
+            [
+                ("abrir", "Abrir el mollete"),
+                ("queso", "Poner el queso en las dos mitades"),
+                ("fundir", "Fundir el queso en el tostador"),
+                ("rellenar", "Poner el tomate, la rúcula y el pesto"),
+                ("servir", "Servir en la bandeja con patatas")
+            ],
+            Ingredientes: [new("mollete", "mollete"), new("queso", "queso"), new("tomate", "tomate"), new("rucula", "rucula"), new("pesto", "pesto"), new("patatas", "patatas")],
+            Utensilios: [new("cuchilloMesa", "cuchillo de mesa"), new("sierra", "cuchillo de sierra"), new("tostador", "tostador"), new("bandeja", "bandeja"), new("servilleta", "servilleta")]),
+        new("relleno-atun-mayonesa", "Relleno de atún con mayonesa",
+            Pasos:
+            [
+                ("abrir", "Abrir el mollete"),
+                ("tostar", "Tostar el pan"),
+                ("mezclar", "Mezclar el atún con la mayonesa"),
+                ("untar", "Untar la mitad de la mezcla"),
+                ("servir", "Servir en la bandeja con patatas")
+            ],
+            Ingredientes: [new("mollete", "mollete"), new("atun", "atun"), new("mayonesa", "mayonesa"), new("aceite", "aceite"), new("patatas", "patatas")],
+            Utensilios: [new("cuchilloMesa", "cuchillo de mesa"), new("sierra", "cuchillo de sierra"), new("tostador", "tostador"), new("bandeja", "bandeja"), new("servilleta", "servilleta"), new("cuchara", "cuchara"), new("untador", "punta redonda"), new("bol", "bol")]),
         new("carrot-cake", "Carrot cake",
             Pasos:
             [
