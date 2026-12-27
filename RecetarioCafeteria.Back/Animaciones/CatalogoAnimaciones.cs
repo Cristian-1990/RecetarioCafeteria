@@ -218,6 +218,47 @@ public static class CatalogoAnimaciones
             ],
             Ingredientes: [new("mollete", "mollete"), new("atun", "atun"), new("mayonesa", "mayonesa"), new("aceite", "aceite"), new("patatas", "patatas")],
             Utensilios: [new("cuchilloMesa", "cuchillo de mesa"), new("sierra", "cuchillo de sierra"), new("tostador", "tostador"), new("bandeja", "bandeja"), new("mantel", "mantel"), new("servilleta", "servilleta"), new("cuchara", "cuchara"), new("untador", "punta redonda"), new("bol", "bol")]),
+        new("croissant-mixto", "Croissant mixto",
+            Pasos:
+            [
+                ("abrir", "Abrir el croissant"),
+                ("tostar", "Tostar el croissant"),
+                ("poner", "Poner el york y el queso"),
+                ("calentar", "Calentar un poco en la salamandra"),
+                ("servir", "Servir en la bandeja con patatas")
+            ],
+            Ingredientes: [new("croissant", "croissant", "croissants"), new("york", "york"), new("queso", "queso"), new("patatas", "patatas")],
+            Utensilios: [new("cuchilloMesa", "cuchillo de mesa"), new("sierra", "cuchillo de sierra"), new("bandeja", "bandeja"), new("mantel", "mantel"), new("servilleta", "servilleta"), new("tenedor", "tenedor"), new("salamandra", "salamandra")]),
+        new("croissant-plancha", "Croissant a la plancha",
+            Pasos:
+            [
+                ("abrir", "Abrir el croissant"),
+                ("dorar", "Dorar en la salamandra"),
+                ("servir", "Servir con la mantequilla y la mermelada")
+            ],
+            Ingredientes: [new("croissant", "croissant", "croissants"), new("mantequilla", "mantequilla"), new("mermelada", "mermelada")],
+            Utensilios: [new("cuchilloMesa", "cuchillo de mesa"), new("sierra", "cuchillo de sierra"), new("bandeja", "bandeja"), new("mantel", "mantel"), new("servilleta", "servilleta"), new("tenedor", "tenedor"), new("salamandra", "salamandra")]),
+        new("croissant-cheesegg", "Cheesegg",
+            Pasos:
+            [
+                ("abrir", "Calentar el grill y abrir los croissants"),
+                ("queso", "Cortar y poner el queso"),
+                ("grill", "Enfrentar los croissants y aplastarlos en el grill"),
+                ("huevo", "Hacer el huevo en el microondas"),
+                ("montar", "Repartir el aguacate y poner el huevo"),
+                ("alinar", "Echar la salsa Bombay, el tajín y el sésamo"),
+                ("emplatar", "Pasar al plato negro")
+            ],
+            Ingredientes:
+            [
+                new("croissant", "croissant", "croissants"), new("queso", "queso"), new("aguacate", "aguacate"), new("huevo", "huevo"), new("sal", "sal"),
+                new("salsa", "salsa"), new("tajin", "tajin"), new("sesamo", "sesamo")
+            ],
+            Utensilios:
+            [
+                new("grill", "grill"), new("sierra", "cuchillo de sierra"), new("recipiente", "recipiente"), new("microondas", "microondas"),
+                new("untador", "punta redonda"), new("plato", "plato")
+            ]),
         new("carrot-cake", "Carrot cake",
             Pasos:
             [
@@ -376,6 +417,109 @@ public static class CatalogoAnimaciones
                 new("bandeja", "bandeja"), new("mantel", "mantel"),
                 new("servilleta", "servilleta"), new("tenedor", "tenedor")
             ]),
+        new("juan-limon", "Juan de limón",
+            Pasos:
+            [
+                ("engrasar", "Preparar el molde rectangular"),
+                ("limones", "Rallar, exprimir y guardar en frío"),
+                ("huevos", "Batir huevos, azúcar, aceite y leche condensada"),
+                ("harina", "Añadir la harina, la amapola y el limón"),
+                ("hornear", "Llenar el molde y hornear"),
+                ("glaseado", "Hacer el glaseado"),
+                ("cubrir", "Cubrir y decorar con amapola"),
+                ("servir", "Servir una rebanada")
+            ],
+            Ingredientes:
+            [
+                new("glas", "azucar glas") { Aparte = true }, new("amapola", "amapola para decorar") { Aparte = true },
+                new("limones", "limones"), new("zumo", "zumo") { Aparte = true },
+                new("harina", "harina"), new("amapola", "amapola"), new("levadura", "levadura"), new("sal", "sal"),
+                new("aceite", "aceite"), new("leche", "leche condensada"), new("huevos", "huevo"),
+                new("azucar", "azucar"), new("mantequilla", "mantequilla")
+            ],
+            Utensilios:
+            [
+                new("cuchilloMesa", "cuchillo de mesa"),
+                new("bol", "bol"), new("batidora", "batidora"), new("molde", "molde"), new("pincel", "pincel"),
+                new("rallador", "rallador"), new("exprimidor", "exprimidor"), new("bascula", "bascula"),
+                new("bandeja", "bandeja"), new("mantel", "mantel"),
+                new("servilleta", "servilleta"), new("tenedor", "tenedor")
+            ])
+        {
+            TituloAparte = "Cobertura"
+        },
+        new("banana-bread", "Banana bread",
+            Pasos:
+            [
+                ("engrasar", "Preparar el molde rectangular"),
+                ("remojo", "Poner el lino en remojo"),
+                ("platanos", "Pisar los plátanos y dejarlos reposar con el azúcar"),
+                ("semillas", "Añadir el lino, el aceite y la vainilla"),
+                ("harina", "Añadir la harina, las semillas y las nueces"),
+                ("molde", "Llenar el molde y decorar"),
+                ("hornear", "Hornear"),
+                ("servir", "Servir una rebanada")
+            ],
+            Ingredientes:
+            [
+                new("amapola", "amapola para decorar") { Aparte = true }, new("nueces", "nueces para decorar") { Aparte = true },
+                new("platanos", "platano"), new("moreno", "azucar moreno"), new("lino", "lino"),
+                new("aceite", "aceite"), new("vainilla", "vainilla"), new("harina", "harina"), new("canela", "canela"),
+                new("amapola", "amapola"), new("avena", "avena"), new("levadura", "levadura"), new("sal", "sal"),
+                new("nueces", "nueces"), new("mantequilla", "mantequilla")
+            ],
+            Utensilios:
+            [
+                new("cuchilloMesa", "cuchillo de mesa"),
+                new("bol", "bol"), new("plato", "plato"), new("batidora", "batidora"), new("varillas", "varilla"), new("molde", "molde"),
+                new("pincel", "pincel"), new("colador", "colador"), new("bascula", "bascula"),
+                new("bandeja", "bandeja"), new("mantel", "mantel"),
+                new("servilleta", "servilleta"), new("tenedor", "tenedor")
+            ])
+        {
+            TituloAparte = "Para decorar"
+        },
+        new("cinnamon-roll", "Cinnamon roll",
+            Pasos:
+            [
+                ("seco", "Juntar las harinas, el azúcar y la sal"),
+                ("levadura", "Deshacer la levadura con la leche"),
+                ("mantequilla", "Añadir la mantequilla y los huevos"),
+                ("amasar", "Amasar en la mesa con harina"),
+                ("reposar", "Dejar que la masa suba y a la nevera"),
+                ("atemperar", "Sacar la masa de la nevera"),
+                ("manzanas", "Rallar y secar las manzanas"),
+                ("estirar", "Quitar el aire y estirar"),
+                ("rellenar", "Poner el relleno"),
+                ("enrollar", "Enrollar y cortar"),
+                ("congelar", "Pintar, filmar y congelar"),
+                ("hornear", "Descongelar y hornear"),
+                ("crema", "Batir la crema"),
+                ("servir", "Decorar y servir")
+            ],
+            Ingredientes:
+            [
+                new("pomada", "mantequilla para el relleno") { Aparte = true }, new("chai", "sirope de chai") { Aparte = true },
+                new("panela", "panela") { Aparte = true }, new("canela", "canela") { Aparte = true },
+                new("manzanas", "manzana") { Aparte = true }, new("huevo", "huevo para pintar") { Aparte = true },
+                new("queso", "queso") { Aparte = true }, new("azucar", "azucar para la crema") { Aparte = true },
+                new("galleta", "sirope de galleta") { Aparte = true },
+                new("fuerza", "harina de fuerza"), new("trigo", "harina"), new("azucar", "azucar"), new("sal", "sal"),
+                new("leche", "leche"), new("vainilla", "vainilla"), new("levadura", "levadura"),
+                new("pomada", "mantequilla"), new("huevos", "huevo"), new("aceite", "aceite")
+            ],
+            Utensilios:
+            [
+                new("cuchilloMesa", "cuchillo de mesa"), new("bandejaHorno", "bandejas metalicas"), new("mantel", "mantel"),
+                new("bol", "bol"), new("jarra", "jarra"), new("bascula", "bascula"), new("espatula", "espatula"),
+                new("rodillo", "rodillo"), new("film", "film"), new("rallador", "rallador"), new("papel", "papel"),
+                new("brocha", "brocha"), new("colador", "colador"), new("cuchillo", "cuchillo"),
+                new("batidora", "batidora"), new("manga", "manga"), new("bandeja", "bandeja"),
+                new("servilleta", "servilleta"), new("tenedor", "tenedor")
+            ])
+        {
+            TituloAparte = "Relleno y crema"
+        },
         new("milkshake", "Milkshake",
             Pasos:
             [
@@ -604,7 +748,7 @@ public static class CatalogoAnimaciones
     }
 
     // "Báscula  Digital" -> "bascula digital"
-    private static string Normalizar(string texto)
+    internal static string Normalizar(string texto)
     {
         var letras = texto.Normalize(NormalizationForm.FormD)
             .Where(c => CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark)

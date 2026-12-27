@@ -24,9 +24,29 @@ public class GruposRecetasTest
     [TestCase("Tostadas especiales", "Tostada de pesto rosso", "Pesto rosso")]
     [TestCase("Tostadas especiales", "Tostada Bombay", "Bombay")]
     [TestCase("Rellenos", "Relleno caprese", "Caprese")]
+    [TestCase("Croissants", "Croissant a la plancha", "A la plancha")]
+    [TestCase("Croissants", "Cheesegg", "Cheesegg")]
     [TestCase("Rellenos", "Mollete de la casa", "Mollete de la casa")]
     public void NombreCorto_QuitaLoQueYaDiceElGrupo(string grupo, string titulo, string esperado) =>
         GruposRecetas.Todos.Single(g => g.Titulo == grupo).NombreCorto(new Receta { Titulo = titulo }).Should().Be(esperado);
+
+    [Test]
+    public void Croissants_TieneLosTres() =>
+        TitulosDe("Croissants").Should().BeEquivalentTo("Croissant mixto", "Croissant a la plancha", "Cheesegg");
+
+    [Test]
+    public void Bizcochos_TieneLosCuatro() =>
+        TitulosDe("Bizcochos").Should().BeEquivalentTo("Banana bread", "Cookie bizcocho", "Juan de limón", "Negro borracho");
+
+    [Test]
+    public void Tartas_TieneLasDos() =>
+        TitulosDe("Tartas").Should().BeEquivalentTo("Carrot cake", "Cheesecake");
+
+    [Test]
+    public void Reposteria_LemonPieYCinnamonRollVanSueltos() =>
+        RecetasAnimadas.Todas()
+            .Where(r => r.Categoria == CategoriaReceta.Reposteria && !GruposRecetas.Todos.Any(g => g.Contiene(r)))
+            .Select(r => r.Titulo).Should().BeEquivalentTo("Lemon pie", "Cinnamon roll");
 
     [Test]
     public void RecetaSinDibujos_NoEntraEnNingunGrupo()

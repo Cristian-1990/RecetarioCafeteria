@@ -184,6 +184,26 @@ public class RecetasAnimadasTest
         CatalogoAnimaciones.VaAparte("carrot-cake", nombre).Should().Be(aparte);
     }
 
+    [TestCase("croissant-mixto", true)]
+    [TestCase("croissant-plancha", true)]
+    [TestCase("croissant-cheesegg", false)]
+    public void Croissant_SeSirveEnBandejaMenosElCheeseggQueVaEnPlatoNegro(string clave, bool bandeja)
+    {
+        var croissant = RecetasAnimadas.Todas().Single(r => r.FotoUrl == $"/images/{clave}.webp");
+
+        croissant.Utensilios.Contains("Bandeja ovalada de madera").Should().Be(bandeja);
+        croissant.Utensilios.Contains("Tenedor").Should().Be(bandeja);
+        croissant.Utensilios.Contains("Salamandra").Should().Be(bandeja);
+        croissant.Utensilios.Contains("Plato negro").Should().Be(!bandeja);
+        croissant.Ingredientes.Any(i => i.Nombre.StartsWith("Patatas")).Should().Be(clave == "croissant-mixto");
+    }
+
+    [TestCase("tostada-bombay")]
+    [TestCase("croissant-cheesegg")]
+    public void HuevoAlMicro_DiceLaPotencia(string clave) =>
+        RecetasAnimadas.Todas().SelectMany(r => r.Pasos).Single(p => p.Animacion == $"{clave}/huevo")
+            .Consejo.Should().Contain("100 %");
+
     [Test]
     public void TostadaBombay_LlevaUnaRebanadaYPlatoClaro()
     {
@@ -240,6 +260,9 @@ public class RecetasAnimadasTest
     [TestCase("lemon-pie", true)]
     [TestCase("negro-borracho", true)]
     [TestCase("cookie-bizcocho", true)]
+    [TestCase("juan-limon", true)]
+    [TestCase("banana-bread", true)]
+    [TestCase("cinnamon-roll", true)]
     public void Comida_SeSirveEnLaBandejaDeMadera(string receta, bool cuchillo)
     {
         var comida = RecetasAnimadas.Todas().Single(r => r.Pasos[^1].Animacion == $"{receta}/servir");
@@ -253,6 +276,9 @@ public class RecetasAnimadasTest
 
     [TestCase("carrot-cake", "Crema y decoración")]
     [TestCase("negro-borracho", "Relleno y decoración")]
+    [TestCase("juan-limon", "Cobertura")]
+    [TestCase("banana-bread", "Para decorar")]
+    [TestCase("cinnamon-roll", "Relleno y crema")]
     [TestCase("cheesecake", null)]
     public void TituloAparte_SoloLoTienenLasRecetasConIngredientesAparte(string receta, string? titulo) =>
         CatalogoAnimaciones.TituloAparte(receta).Should().Be(titulo);
@@ -411,6 +437,20 @@ public class RecetasAnimadasTest
     [TestCase("tostada-bombay", "Sésamo negro", "sesamo", false)]
     [TestCase("tostada-bombay", "Brotes de micromezclum", "brotes", false)]
     [TestCase("tostada-bombay", "Aceite", "aceite", false)]
+    [TestCase("croissant-mixto", "Croissant", "croissant", false)]
+    [TestCase("croissant-mixto", "Lonchas de jamón york", "york", false)]
+    [TestCase("croissant-mixto", "Loncha de queso", "queso", false)]
+    [TestCase("croissant-mixto", "Patatas fritas de bolsa", "patatas", false)]
+    [TestCase("croissant-plancha", "Tarrina de mantequilla", "mantequilla", false)]
+    [TestCase("croissant-plancha", "Tarrina de mermelada de melocotón", "mermelada", false)]
+    [TestCase("croissant-cheesegg", "Croissants", "croissant", false)]
+    [TestCase("croissant-cheesegg", "Lonchas de queso", "queso", false)]
+    [TestCase("croissant-cheesegg", "Tarrina de aguacate", "aguacate", false)]
+    [TestCase("croissant-cheesegg", "Huevo", "huevo", false)]
+    [TestCase("croissant-cheesegg", "Pizca de sal", "sal", false)]
+    [TestCase("croissant-cheesegg", "Salsa Bombay", "salsa", false)]
+    [TestCase("croissant-cheesegg", "Tajín", "tajin", false)]
+    [TestCase("croissant-cheesegg", "Sésamo negro", "sesamo", false)]
     [TestCase("relleno-jamon-tomate", "Mollete", "mollete", false)]
     [TestCase("relleno-jamon-tomate", "Tomate rallado", "tomate", false)]
     [TestCase("relleno-jamon-tomate", "Lonchas de jamón", "jamon", false)]
@@ -442,6 +482,53 @@ public class RecetasAnimadasTest
     [TestCase("cookie-bizcocho", "Azúcar", "azucar", false)]
     [TestCase("cookie-bizcocho", "Huevos", "huevos", false)]
     [TestCase("cookie-bizcocho", "Tableta de chocolate", "chocolate", false)]
+    [TestCase("juan-limon", "Limones, piel y zumo", "limones", false)]
+    [TestCase("juan-limon", "Huevos", "huevos", false)]
+    [TestCase("juan-limon", "Azúcar blanco", "azucar", false)]
+    [TestCase("juan-limon", "Aceite", "aceite", false)]
+    [TestCase("juan-limon", "Leche condensada", "leche", false)]
+    [TestCase("juan-limon", "Harina", "harina", false)]
+    [TestCase("juan-limon", "Cucharadas de amapola", "amapola", false)]
+    [TestCase("juan-limon", "Levadura", "levadura", false)]
+    [TestCase("juan-limon", "Pizca de sal", "sal", false)]
+    [TestCase("juan-limon", "Mantequilla para el molde", "mantequilla", false)]
+    [TestCase("juan-limon", "Azúcar glas", "glas", true)]
+    [TestCase("juan-limon", "Zumo de limón", "zumo", true)]
+    [TestCase("juan-limon", "Amapola para decorar", "amapola", true)]
+    [TestCase("banana-bread", "Plátanos muy maduros", "platanos", false)]
+    [TestCase("banana-bread", "Azúcar moreno", "moreno", false)]
+    [TestCase("banana-bread", "Semillas de lino", "lino", false)]
+    [TestCase("banana-bread", "Aceite", "aceite", false)]
+    [TestCase("banana-bread", "Vainilla", "vainilla", false)]
+    [TestCase("banana-bread", "Harina", "harina", false)]
+    [TestCase("banana-bread", "Canela", "canela", false)]
+    [TestCase("banana-bread", "Cucharada de amapola", "amapola", false)]
+    [TestCase("banana-bread", "Cucharada de copos de avena", "avena", false)]
+    [TestCase("banana-bread", "Levadura", "levadura", false)]
+    [TestCase("banana-bread", "Pizca de sal", "sal", false)]
+    [TestCase("banana-bread", "Nueces partidas", "nueces", false)]
+    [TestCase("banana-bread", "Mantequilla para el molde", "mantequilla", false)]
+    [TestCase("banana-bread", "Amapola para decorar", "amapola", true)]
+    [TestCase("banana-bread", "Nueces para decorar, muy picadas", "nueces", true)]
+    [TestCase("cinnamon-roll", "Harina de trigo", "trigo", false)]
+    [TestCase("cinnamon-roll", "Harina de fuerza", "fuerza", false)]
+    [TestCase("cinnamon-roll", "Azúcar", "azucar", false)]
+    [TestCase("cinnamon-roll", "Pizca de sal", "sal", false)]
+    [TestCase("cinnamon-roll", "Leche templada", "leche", false)]
+    [TestCase("cinnamon-roll", "Vainilla", "vainilla", false)]
+    [TestCase("cinnamon-roll", "Bloques pequeños de levadura fresca", "levadura", false)]
+    [TestCase("cinnamon-roll", "Mantequilla en pomada", "pomada", false)]
+    [TestCase("cinnamon-roll", "Huevos", "huevos", false)]
+    [TestCase("cinnamon-roll", "Aceite para el bol", "aceite", false)]
+    [TestCase("cinnamon-roll", "Mantequilla para el relleno, en pomada", "pomada", true)]
+    [TestCase("cinnamon-roll", "Sirope de chai", "chai", true)]
+    [TestCase("cinnamon-roll", "Panela", "panela", true)]
+    [TestCase("cinnamon-roll", "Canela, y un toque al servir", "canela", true)]
+    [TestCase("cinnamon-roll", "Manzanas", "manzanas", true)]
+    [TestCase("cinnamon-roll", "Huevo para pintar", "huevo", true)]
+    [TestCase("cinnamon-roll", "Queso de untar", "queso", true)]
+    [TestCase("cinnamon-roll", "Azúcar para la crema", "azucar", true)]
+    [TestCase("cinnamon-roll", "Sirope de galleta", "galleta", true)]
     public void Tartas_CadaIngredienteTieneSuDibujo(string receta, string nombre, string dibujo, bool aparte)
     {
         CatalogoAnimaciones.DibujoIngrediente(receta, nombre).Should().Be($"{receta}/{dibujo}");

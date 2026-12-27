@@ -9,7 +9,7 @@ namespace RecetarioCafeteria.Back.Seed;
 public static class RecetasAnimadas
 {
     public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), TostadaDePestoRosso(), TostadaDeHummus(), TostadaDeCacahuete(), TostadaBombay(), RellenoDeJamonConTomate(), RellenoDeYorkYQueso(),
-        RellenoDePavoYQueso(), RellenoDeSalmonYQueso(), RellenoCaprese(), RellenoDeAtunConMayonesa(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake(), NegroBorracho(), CookieBizcocho()];
+        RellenoDePavoYQueso(), RellenoDeSalmonYQueso(), RellenoCaprese(), RellenoDeAtunConMayonesa(), CroissantMixto(), CroissantALaPlancha(), Cheesegg(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake(), NegroBorracho(), CookieBizcocho(), JuanDeLimon(), BananaBread(), CinnamonRoll()];
 
     private static Receta IceMatcha() => new()
     {
@@ -193,7 +193,7 @@ public static class RecetasAnimadas
         Pasos =
         [
             Preparar(1, "tostada-bombay/tostar", "Tuesta la rebanada", "En el tostador, hasta que el pan esté dorado y crujiente."),
-            Preparar(2, "tostada-bombay/huevo", "Haz el huevo al micro", "Échalo en el recipiente de plástico con una pizca de sal, tápalo y ponlo 30 segundos."),
+            Preparar(2, "tostada-bombay/huevo", "Haz el huevo al micro", "Échalo en el recipiente de plástico con una pizca de sal, tápalo y ponlo 30 segundos a potencia 100 %."),
             Preparar(3, "tostada-bombay/cortar", "Corta medio aguacate", "En láminas muy finas."),
             Elaborar(1, "tostada-bombay/untar", "Unta el queso crema", "30 g, con el cuchillo de punta redonda."),
             Elaborar(2, "tostada-bombay/montar", "Pon el aguacate y el huevo", "Primero las láminas de aguacate y el huevo encima."),
@@ -385,6 +385,93 @@ public static class RecetasAnimadas
         ]
     };
 
+    private static Receta CroissantMixto() => new()
+    {
+        Titulo = "Croissant mixto",
+        FotoUrl = "/images/croissant-mixto.webp",
+        Categoria = CategoriaReceta.Salados,
+        // Por confirmar
+        TiempoMinutos = 5,
+        Raciones = 1,
+        // Por confirmar en las etiquetas. El huevo, por el brillo del croissant
+        Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Croissant", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Lonchas de jamón york", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Loncha de queso", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Patatas fritas de bolsa", Cantidad = 30, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios = ["Cuchillo de sierra", "Salamandra", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Tenedor", "Cuchillo de mesa"],
+        Pasos =
+        [
+            Preparar(1, "croissant-mixto/abrir", "Abre el croissant por la mitad", "Con el cuchillo de sierra."),
+            Preparar(2, "croissant-mixto/tostar", "Tuesta las dos mitades", "En la salamandra, hasta que estén doradas."),
+            Elaborar(1, "croissant-mixto/poner", "Jamón york y queso", "2 lonchas de york y, encima, 1 de queso."),
+            Elaborar(2, "croissant-mixto/calentar", "Caliéntalo un poco", "Otra vez a la salamandra, hasta que el queso se ablande."),
+            Elaborar(3, "croissant-mixto/servir", "Ciérralo y sírvelo", "Encima del mantel de periódico. A un lado, las patatas; al otro, la servilleta, el tenedor y el cuchillo.")
+        ]
+    };
+
+    private static Receta CroissantALaPlancha() => new()
+    {
+        Titulo = "Croissant a la plancha",
+        FotoUrl = "/images/croissant-plancha.webp",
+        Categoria = CategoriaReceta.Salados,
+        // Por confirmar
+        TiempoMinutos = 5,
+        Raciones = 1,
+        // Por confirmar en las etiquetas. El huevo, por el brillo del croissant
+        Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Croissant", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Tarrina de mantequilla", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Tarrina de mermelada de melocotón", Cantidad = 1, Unidad = UnidadMedida.Unidades }
+        ],
+        Utensilios = ["Cuchillo de sierra", "Salamandra", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Tenedor", "Cuchillo de mesa"],
+        Pasos =
+        [
+            Preparar(1, "croissant-plancha/abrir", "Abre el croissant por la mitad", "Con el cuchillo de sierra."),
+            Elaborar(1, "croissant-plancha/dorar", "Dóralo en la salamandra", "Hasta que esté tostado y doradito."),
+            Elaborar(2, "croissant-plancha/servir", "Sírvelo abierto", "Las dos mitades hacia arriba, encima del mantel de periódico. A un lado, 1 tarrina de mantequilla y 1 de mermelada de melocotón; al otro, la servilleta, el tenedor y el cuchillo.")
+        ]
+    };
+
+    private static Receta Cheesegg() => new()
+    {
+        Titulo = "Cheesegg",
+        FotoUrl = "/images/croissant-cheesegg.webp",
+        Categoria = CategoriaReceta.Salados,
+        // Por confirmar
+        TiempoMinutos = 10,
+        Raciones = 1,
+        // Por confirmar en las etiquetas. El huevo, por el brillo del croissant
+        Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos, Alergeno.Mostaza, Alergeno.Sesamo],
+        Ingredientes =
+        [
+            new() { Nombre = "Croissants", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Lonchas de queso", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Huevo", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Pizca de sal", Cantidad = 1, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Tarrina de aguacate", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Salsa Bombay", Cantidad = 15, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Tajín", Cantidad = 1, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Sésamo negro", Cantidad = 1, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios = ["Grill", "Cuchillo de sierra", "Recipiente de plástico con tapa", "Microondas", "Cuchillo de punta redonda", "Plato negro"],
+        Pasos =
+        [
+            Preparar(1, "croissant-cheesegg/abrir", "Calienta el grill y abre 2 croissants", "El grill, a temperatura máxima. Los croissants, por la mitad."),
+            Preparar(2, "croissant-cheesegg/queso", "Corta el queso y ponlo", "Corta cada loncha por la mitad. Van 2 medias lonchas en cada croissant, siguiendo su forma, hasta cubrir todo el interior."),
+            Preparar(3, "croissant-cheesegg/grill", "Enfrentados, 1 minuto en el grill", "Las puntas de uno tienen que tocar las del otro. Cierra el grill a temperatura máxima, hasta que se unan en un círculo."),
+            Preparar(4, "croissant-cheesegg/huevo", "Haz el huevo al micro", "Échalo en el recipiente de plástico con una pizca de sal, tápalo y ponlo 30 segundos a potencia 100 %."),
+            Elaborar(1, "croissant-cheesegg/montar", "Aguacate y huevo", "Reparte 1 tarrina de aguacate en círculo por encima de los dos y pon el huevo en el centro."),
+            Elaborar(2, "croissant-cheesegg/alinar", "Salsa Bombay, tajín y sésamo", "La salsa, encima del huevo. Después, el tajín y el sésamo negro."),
+            Elaborar(3, "croissant-cheesegg/emplatar", "Pásalo al plato negro", "Sin nada más.")
+        ]
+    };
+
     private static Receta CarrotCake() => new()
     {
         Titulo = "Carrot cake",
@@ -539,7 +626,7 @@ public static class RecetasAnimadas
     private static Receta IceCapuchino() => new()
     {
         Titulo = "Ice capuchino",
-        Categoria = CategoriaReceta.Bebidas,
+        Categoria = CategoriaReceta.Cafe,
         FotoUrl = "/images/ice-capuchino.webp",
         TiempoMinutos = 3,
         Raciones = 1,
@@ -566,7 +653,7 @@ public static class RecetasAnimadas
     private static Receta FrappeLatte() => new()
     {
         Titulo = "Frappe latte",
-        Categoria = CategoriaReceta.Bebidas,
+        Categoria = CategoriaReceta.Cafe,
         FotoUrl = "/images/frappe-latte.webp",
         // Por confirmar
         TiempoMinutos = 3,
@@ -618,7 +705,7 @@ public static class RecetasAnimadas
     private static Receta IceLatte() => new()
     {
         Titulo = "Ice latte",
-        Categoria = CategoriaReceta.Bebidas,
+        Categoria = CategoriaReceta.Cafe,
         FotoUrl = "/images/ice-latte.webp",
         TiempoMinutos = 3,
         Raciones = 1,
@@ -716,7 +803,7 @@ public static class RecetasAnimadas
     private static Receta IceCaramelLatte() => new()
     {
         Titulo = "Ice caramel latte",
-        Categoria = CategoriaReceta.Bebidas,
+        Categoria = CategoriaReceta.Cafe,
         FotoUrl = "/images/ice-caramel-latte.webp",
         // Por confirmar
         TiempoMinutos = 3,
@@ -741,7 +828,7 @@ public static class RecetasAnimadas
     private static Receta EspressoTonic() => new()
     {
         Titulo = "Espresso tonic",
-        Categoria = CategoriaReceta.Bebidas,
+        Categoria = CategoriaReceta.Cafe,
         FotoUrl = "/images/espresso-tonic.webp",
         // Por confirmar
         TiempoMinutos = 3,
@@ -766,7 +853,7 @@ public static class RecetasAnimadas
     private static Receta Shakerato() => new()
     {
         Titulo = "Shakerato",
-        Categoria = CategoriaReceta.Bebidas,
+        Categoria = CategoriaReceta.Cafe,
         FotoUrl = "/images/shakerato.webp",
         // Por confirmar
         TiempoMinutos = 3,
@@ -881,6 +968,160 @@ public static class RecetasAnimadas
         NotaFinal = "Lleva alcohol: avisa al cliente."
     };
 
+    private static Receta CinnamonRoll() => new()
+    {
+        Titulo = "Cinnamon roll",
+        Categoria = CategoriaReceta.Reposteria,
+        FotoUrl = "/images/cinnamon-roll.webp",
+        // Solo el trabajo, sin contar los reposos, la nevera ni el congelador
+        TiempoMinutos = 120,
+        Raciones = 16,
+        // Por confirmar en las etiquetas
+        Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Harina de trigo", Cantidad = 850, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Harina de fuerza", Cantidad = 150, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Azúcar", Cantidad = 300, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Pizca de sal", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Leche templada", Cantidad = 400, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Vainilla", Cantidad = 30, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Bloques pequeños de levadura fresca", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Mantequilla en pomada", Cantidad = 300, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Huevos", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Aceite para el bol", Cantidad = 5, Unidad = UnidadMedida.Mililitros },
+            // Relleno y crema: sale abajo, en su propia sección
+            new() { Nombre = "Mantequilla para el relleno, en pomada", Cantidad = 150, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Sirope de chai", Cantidad = 40, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Panela", Cantidad = 220, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Canela, y un toque al servir", Cantidad = 30, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Manzanas", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Huevo para pintar", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Queso de untar", Cantidad = 150, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Azúcar para la crema", Cantidad = 90, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Sirope de galleta", Cantidad = 20, Unidad = UnidadMedida.Mililitros }
+        ],
+        Utensilios =
+        [
+            "Báscula digital", "Bol grande", "Jarra", "Espátula", "Rodillo", "Film transparente", "Rallador", "Papel de cocina",
+            "Brocha de silicona", "Colador", "Cuchillo", "2 bandejas metálicas con papel de horno", "Batidora de varillas", "Manga pastelera",
+            "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Tenedor", "Cuchillo de mesa"
+        ],
+        Pasos =
+        [
+            // Preparación: el día antes. Elaboración: al día siguiente
+            Preparar(1, "cinnamon-roll/seco", "Junta lo seco en un bol grande", "850 g de harina de trigo, 150 g de harina de fuerza, 300 g de azúcar y un poco de sal."),
+            Preparar(2, "cinnamon-roll/levadura", "Deshaz la levadura con la leche", "400 ml de leche templada y 30 ml de vainilla en una jarra. Al bol con 2 bloques de levadura fresca. Mezcla bien."),
+            Preparar(3, "cinnamon-roll/mantequilla", "Añade la mantequilla y los huevos", "300 g de mantequilla en pomada, no líquida, y 2 huevos. Mezcla hasta que todo se integre."),
+            Preparar(4, "cinnamon-roll/amasar", "Amasa en la mesa", "Con harina, poco a poco, hasta que no se pegue en las manos pero siga pegajosa. Rodillo una vez y haz una bola."),
+            Preparar(5, "cinnamon-roll/reposar", "Deja que suba y a la nevera", "Bol limpio, muy poco aceite y film. 2 horas fuera, hasta que doble su volumen, y 24 horas en la nevera."),
+            Elaborar(1, "cinnamon-roll/atemperar", "Al día siguiente, saca la masa", "2 horas antes de usarla, para que se atempere."),
+            Elaborar(2, "cinnamon-roll/manzanas", "Ralla 2 manzanas", "Sécalas con papel y resérvalas."),
+            Elaborar(3, "cinnamon-roll/estirar", "Quita el aire y estira la masa", "Aplástala con la palma. Con el rodillo, haz un rectángulo: si queda muy fina, se quiebra."),
+            Elaborar(4, "cinnamon-roll/rellenar", "Pon el relleno", "150 g de mantequilla en pomada y 40 ml de sirope de chai. Tamiza 220 g de panela y 30 g de canela. Encima, la manzana."),
+            Elaborar(5, "cinnamon-roll/enrollar", "Enrolla y corta", "Como un canelón. Mínimo 16 trozos."),
+            Elaborar(6, "cinnamon-roll/congelar", "Pinta con huevo y congela", "En 2 bandejas metálicas con papel de horno. Tapa con film. Se quedan congelados y se usan poco a poco."),
+            Elaborar(7, "cinnamon-roll/hornear", "Al horno 17 minutos", "Saca solo 1 o 2 al día, según se pidan. Descongélalos unos minutos y al horno, a 180 °C."),
+            Elaborar(8, "cinnamon-roll/crema", "Bate la crema", "150 g de queso de untar, 90 g de azúcar blanco y 20 ml de sirope de galleta."),
+            Elaborar(9, "cinnamon-roll/servir", "Decora y sirve", "La crema en forma de rejilla y un toque de canela.")
+        ],
+        NotaFinal = "Salen 16. La masa se empieza el día antes."
+    };
+
+    private static Receta BananaBread() => new()
+    {
+        Titulo = "Banana bread",
+        Categoria = CategoriaReceta.Reposteria,
+        FotoUrl = "/images/banana-bread.webp",
+        // Suma aproximada de los pasos, el lino se remoja mientras tanto
+        TiempoMinutos = 90,
+        Raciones = 8,
+        // Por confirmar en las etiquetas
+        Alergenos = [Alergeno.Gluten, Alergeno.FrutosDeCascara, Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Plátanos muy maduros", Cantidad = 4, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Azúcar moreno", Cantidad = 220, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Semillas de lino", Cantidad = 30, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Aceite", Cantidad = 180, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Vainilla", Cantidad = 30, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Harina", Cantidad = 220, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Canela", Cantidad = 30, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Cucharada de amapola", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Cucharada de copos de avena", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Levadura", Cantidad = 15, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Pizca de sal", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Nueces partidas", Cantidad = 5, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Mantequilla para el molde", Cantidad = 10, Unidad = UnidadMedida.Gramos },
+            // Para decorar: sale abajo, en su propia sección
+            new() { Nombre = "Amapola para decorar", Cantidad = 5, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Nueces para decorar, muy picadas", Cantidad = 30, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios =
+        [
+            "Báscula digital", "Dos boles", "Plato cuadrado", "Tenedor", "Colador", "Batidora de varillas", "Varillas de mano", "Molde rectangular alargado", "Pincel",
+            "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"
+        ],
+        Pasos =
+        [
+            Preparar(1, "banana-bread/engrasar", "Enciende el horno y prepara el molde", "Horno a 180 °C. Unta el molde rectangular con mantequilla y espolvorea harina."),
+            Preparar(2, "banana-bread/remojo", "Pon el lino en remojo", "30 g de semillas con agua del grifo. Déjalas unos 10 minutos."),
+            Elaborar(1, "banana-bread/platanos", "Pisa los plátanos y déjalos reposar", "4 muy maduros, casi negros, en un plato cuadrado. Al bol con 220 g de azúcar moreno. Reposan 10 minutos: quedan más dulces."),
+            Elaborar(2, "banana-bread/semillas", "Añade el lino y el aceite", "Escurre el lino y échalo sin el agua, con 180 ml de aceite y 30 ml de vainilla. Bate."),
+            Elaborar(3, "banana-bread/harina", "Añade la harina y las nueces", "220 g de harina, 30 g de canela, 1 cucharada de amapola, 1 de avena, 15 g de levadura y sal. Bate y remueve con 5 nueces partidas."),
+            Elaborar(4, "banana-bread/molde", "Llena el molde y decora", "A lo largo: una mitad con semillas de amapola y la otra con nueces muy picadas."),
+            Elaborar(5, "banana-bread/hornear", "Al horno 48 minutos", "A 180 °C."),
+            Elaborar(6, "banana-bread/servir", "Sirve la rebanada", "Bandeja, servilleta, tenedor y cuchillo.")
+        ],
+        NotaFinal = "Salen 8 raciones."
+    };
+
+    private static Receta JuanDeLimon() => new()
+    {
+        Titulo = "Juan de limón",
+        Categoria = CategoriaReceta.Reposteria,
+        FotoUrl = "/images/juan-limon.webp",
+        // Por confirmar: es la suma aproximada de los pasos
+        TiempoMinutos = 90,
+        Raciones = 10,
+        // Por confirmar en las etiquetas
+        Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Limones, piel y zumo", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Huevos", Cantidad = 4, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Azúcar blanco", Cantidad = 250, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Aceite", Cantidad = 180, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Leche condensada", Cantidad = 100, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Harina", Cantidad = 220, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Cucharadas de amapola", Cantidad = 3, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Levadura", Cantidad = 15, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Pizca de sal", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Mantequilla para el molde", Cantidad = 10, Unidad = UnidadMedida.Gramos },
+            // Cobertura: sale abajo, en su propia sección
+            new() { Nombre = "Azúcar glas", Cantidad = 300, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Zumo de limón", Cantidad = 60, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Amapola para decorar", Cantidad = 5, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios =
+        [
+            "Báscula digital", "Rallador", "Exprimidor", "Dos boles", "Batidora de varillas", "Molde rectangular alargado", "Pincel",
+            "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Tenedor", "Cuchillo de mesa"
+        ],
+        Pasos =
+        [
+            Preparar(1, "juan-limon/engrasar", "Enciende el horno y prepara el molde", "Horno a 180 °C. Unta el molde alargado con mantequilla y espolvorea harina."),
+            Preparar(2, "juan-limon/limones", "Ralla y exprime 2 limones", "Reserva el zumo y la ralladura en frío."),
+            Elaborar(1, "juan-limon/huevos", "Prepara la mezcla", "Primero 4 huevos y 250 g de azúcar blanco. Después, 180 ml de aceite y 100 g de leche condensada."),
+            Elaborar(2, "juan-limon/harina", "Añade la harina y el limón", "220 g de harina, 3 cucharadas de amapola, 15 g de levadura, una pizca de sal, y el zumo y la ralladura. Bate."),
+            Elaborar(3, "juan-limon/hornear", "Al molde y al horno 48 minutos", "A 180 °C. Después, déjalo enfriar."),
+            Elaborar(4, "juan-limon/glaseado", "Haz el glaseado", "300 g de azúcar glas y 60 ml de zumo de limón."),
+            Elaborar(5, "juan-limon/cubrir", "Cúbrelo y decóralo", "Con el bizcocho ya frío, echa el glaseado por encima. Para acabar, semillas de amapola."),
+            Elaborar(6, "juan-limon/servir", "Sirve la rebanada", "Bandeja, servilleta, tenedor y cuchillo.")
+        ],
+        NotaFinal = "Salen 10 raciones."
+    };
+
     private static Receta CookieBizcocho() => new()
     {
         Titulo = "Cookie bizcocho",
@@ -888,7 +1129,7 @@ public static class RecetasAnimadas
         FotoUrl = "/images/cookie-bizcocho.webp",
         // Por confirmar: es la suma aproximada de los pasos
         TiempoMinutos = 80,
-        Raciones = 12,
+        Raciones = 10,
         // Falta mirar la etiqueta del chocolate, por si lleva algo más
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
         Ingredientes =
@@ -919,7 +1160,7 @@ public static class RecetasAnimadas
             Elaborar(5, "cookie-bizcocho/hornear", "Al molde y al horno 48 minutos", "A 180 °C."),
             Elaborar(6, "cookie-bizcocho/servir", "Sirve la rebanada", "Bandeja, servilleta, tenedor y cuchillo.")
         ],
-        NotaFinal = "Salen 12 raciones (por confirmar)."
+        NotaFinal = "Salen 10 raciones."
     };
 
     private static Paso Preparar(int orden, string animacion, string titulo, string apoyo) =>

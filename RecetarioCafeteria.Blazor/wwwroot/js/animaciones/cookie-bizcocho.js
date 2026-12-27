@@ -57,10 +57,17 @@ const aceite=batir([{k:'chorro',q:'180 ml',n:'aceite',alto:12,c:[249,220,118]},{
 const harina=batir([{k:'polvo',d:IC.harina,pc:'#FFF8EC',q:'230 g',n:'harina',alto:18,c:[250,228,170]},{k:'polvo',d:IC.levadura,q:'15 g',n:'levadura',alto:2,c:[250,228,170]},{k:'polvo',d:IC.sal,q:'Sal',n:'',alto:1,c:[250,228,170]}],{base:{n:312,c:AMARILLA},c:MASA,sube:0,mano:1});
 const chocolate=batir([{k:'lluvia',q:'300 g',n:'chocolate',alto:16,c:MASA}],{base:{n:306,c:MASA},c:MASA,sube:0,trozo:cuadrado});
 
-// Rebanada gruesa: el chocolate se ve en el corte, dentro de la masa
-const REB='M-62 0 V-84 Q-58 -122 0 -124 Q58 -122 62 -84 V0Z';
-const rebanada=`${rep(33,i=>`<path transform="translate(${64-i*2} ${-20+i*.625})" d="${REB}" fill="none" stroke="${K}" stroke-width="13" stroke-linejoin="round"/>`)}${rep(33,i=>`<path transform="translate(${64-i*2} ${-20+i*.625})" d="${REB}" fill="#B87A3A"/>`)}<path d="${REB}" fill="#C4843C" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="M-50 -10 V-80 Q-46 -108 0 -110 Q46 -108 50 -80 V-10Z" fill="#F0CB8C"/>${[[-30,-28,10],[2,-22,-15],[32,-34,25],[-32,-64,-8],[-4,-56,20],[28,-70,-18],[-14,-90,8],[14,-92,-25]].map(([x,y,r])=>`<rect transform="translate(${x} ${y}) rotate(${r})" x="-9.5" y="-9.5" width="19" height="19" rx="4" fill="#5A2E18" stroke="${K}" stroke-width="3"/>`).join('')}`;
-const servir=servirEn(`<g transform="translate(-34 28) scale(1.25)">${rebanada}</g>`,1);
+// Una ración: rebanada tumbada en la bandeja, con el chocolate a la vista. El grosor es el de partir el bizcocho en 10.
+// (0,0) es donde se apoya; plano pasa un punto del corte a la rebanada tumbada
+const GIRO=-.16, GRUESO=30;
+const plano=(x,y)=>{const u=x*Math.cos(GIRO)-(y+62)*Math.sin(GIRO),v=x*Math.sin(GIRO)+(y+62)*Math.cos(GIRO);return `${(1.42*(u-.3*v)).toFixed(1)} ${(.86*v-34).toFixed(1)}`};
+const corte=e=>{const p=(x,y)=>plano(x*e,-62+(y+62)*e);return `M${p(-60,-4)} Q${p(-62,0)} ${p(-56,0)} L${p(56,0)} Q${p(62,0)} ${p(62,-6)} L${p(62,-84)} Q${p(58,-122)} ${p(0,-124)} Q${p(-58,-122)} ${p(-62,-84)}Z`};
+const TROZOS=[[-36,-24,10],[-4,-20,-15],[34,-26,25],[-40,-56,-8],[-8,-50,20],[20,-54,-25],[42,-62,12],[-28,-84,30],[4,-82,-12],[30,-92,8],[-6,-106,18]];
+const trozo=([x,y,r])=>{const a=r*Math.PI/180,q=[[-9,-9],[9,-9],[9,9],[-9,9]].map(([m,n])=>plano(x+m*Math.cos(a)-n*Math.sin(a),y+m*Math.sin(a)+n*Math.cos(a)));return `<path d="M${q.join(' L')}Z" fill="#5A2E18" stroke="${K}" stroke-width="4" stroke-linejoin="round"/><path d="M${plano(x-4,y-3)} L${plano(x+4,y-3)}" stroke="#9A6440" stroke-width="3" stroke-linecap="round"/>`};
+const MIGAS=[[-20,-36],[14,-36],[-50,-40],[48,-44],[-24,-68],[8,-66],[-46,-76],[48,-82],[-12,-94],[18,-104],[14,-8],[-18,-6]];
+const canto=e=>rep(GRUESO/2+1,i=>`<path transform="translate(0 ${GRUESO-i*2})" d="${corte(1)}" ${e}/>`);
+const rebanada=`${canto(`fill="none" stroke="${K}" stroke-width="12" stroke-linejoin="round"`)}${canto('fill="#A9692C"')}<path d="${corte(1)}" fill="#C4843C" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><path d="${corte(.88)}" fill="#F0CB8C"/>${MIGAS.map(([x,y])=>`<path d="M${plano(x-3,y)} L${plano(x+3,y)}" stroke="#D9A860" stroke-width="5" stroke-linecap="round"/>`).join('')}${TROZOS.map(trozo).join('')}`;
+const servir=servirEn(rebanada,1);
 
 /* ================= Lo que usa la app ================= */
 export const dibujos=IC;
@@ -73,5 +80,5 @@ export const pasos={
  harina:{f:conPausa(harina,1.06),seg:11,quieto:.7,a:'Caen 230 gramos de harina, 15 de levadura y la sal. Primero se mezcla a mano con la batidora apagada y después se enciende.'},
  chocolate:{f:conPausa(chocolate),seg:7,quieto:.9,a:'Los cuadraditos de chocolate caen en la masa y se mezclan.'},
  hornear:{f:alHorno({min:48,masa:MASA,hecho:HECHO,trozo:cuadrado}),seg:9,quieto:.72,a:'La masa con chocolate llena el molde alargado y se hornea a 180 grados durante 48 minutos.'},
- servir:{f:servir,seg:8,quieto:.97,a:'En la bandeja ovalada de madera se ponen un mantel de papel de periódico, una rebanada de bizcocho con trozos de chocolate por dentro, una servilleta, un tenedor y un cuchillo.'}
+ servir:{f:servir,seg:8,quieto:.97,a:'En la bandeja ovalada de madera se ponen un mantel de papel de periódico, una rebanada tumbada de bizcocho con trozos de chocolate por dentro, una servilleta, un tenedor y un cuchillo.'}
 };

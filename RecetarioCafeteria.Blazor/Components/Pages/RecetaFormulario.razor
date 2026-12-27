@@ -39,10 +39,10 @@ else
         <MudTextField T="string" @bind-Value="_titulo" Label="Título" Variant="Variant.Outlined" Class="mb-4"/>
 
         <MudSelect T="CategoriaReceta" @bind-Value="_categoria" Label="Categoría" Variant="Variant.Outlined" Class="mb-4">
-            <MudSelectItem T="CategoriaReceta" Value="CategoriaReceta.Bebidas">Bebidas</MudSelectItem>
+            <MudSelectItem T="CategoriaReceta" Value="CategoriaReceta.Cafe">Bebidas con café</MudSelectItem>
+            <MudSelectItem T="CategoriaReceta" Value="CategoriaReceta.Bebidas">Bebidas sin café</MudSelectItem>
             <MudSelectItem T="CategoriaReceta" Value="CategoriaReceta.Reposteria">Repostería</MudSelectItem>
             <MudSelectItem T="CategoriaReceta" Value="CategoriaReceta.Salados">Salados</MudSelectItem>
-            <MudSelectItem T="CategoriaReceta" Value="CategoriaReceta.Cafe">Café</MudSelectItem>
         </MudSelect>
 
         <div class="d-flex gap-2 mb-4">
