@@ -2,7 +2,7 @@ import { lin, mez, K, st, pieza, txt } from './comun.js';
 import { tostarCon } from './tostada.js';
 import { SERVICIO } from './bandeja.js';
 import { RELLENO, servirRelleno } from './relleno.js';
-import { CROISSANT, deLado, mitad, abrirCon } from './croissant.js';
+import { CROISSANT, LUNA, mitad, abrirCon } from './croissant.js';
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
 // Tarrinas individuales: planas y rectangulares, con su tapa de papel
@@ -27,8 +27,11 @@ const ic=pieza(IC);
 // Las dos mitades se doran en la salamandra, con el calor por arriba
 const dorar=tostarCon((i,c,b,q)=>`<g transform="scale(1 .85)">${mitad('',q)}</g>`,()=>ic('croissant',664,196,1.4)+txt(664,308,'Doradito',36,'middle'));
 // A un lado del mantel van la mantequilla y la mermelada
-const untables=k=>[[mantequilla,-22,26,1.12,0],[mermelada,4,-36,1.02,.4]].reverse().map(([d,x,y,e,i])=>{const u=lin(k,i,i+.6);return u>0?`<g transform="translate(${x} ${mez(y-250,y,u*u)}) scale(${e})">${d}</g>`:''}).join('');
-const servir=servirRelleno('',deLado,untables,true);
+const untables=k=>[[mantequilla,38,2,.83,0],[mermelada,16,-54,.83,.4]].reverse().map(([d,x,y,e,i])=>{const u=lin(k,i,i+.6);return u>0?`<g transform="translate(${x} ${mez(y-250,y,u*u)}) scale(${e})">${d}</g>`:''}).join('');
+// El croissant se sirve abierto: las dos mitades tumbadas, con la miga dorada hacia arriba. La segunda cae después
+const tumbada=(x,y)=>`<g transform="translate(${x} ${y}) matrix(1 0 -.18 .62 0 0) scale(.82)">${[`fill="none" stroke="${K}" stroke-width="7" stroke-linejoin="round"`,'fill="#C9822F"'].map(e=>[24,18,12,6].map(d=>`<path transform="translate(0 ${d})" d="${LUNA}" ${e}/>`).join('')).join('')}${mitad('',1)}</g>`;
+const abierto=(dentro,sube,giro,cae)=>tumbada(10,-58)+(cae>0?`<g opacity="${cae}">${tumbada(-6,-4-sube)}</g>`:'');
+const servir=servirRelleno('',abierto,untables,true);
 
 /* ================= Lo que usa la app ================= */
 export const dibujos=IC;
@@ -36,5 +39,5 @@ export const dibujos=IC;
 export const pasos={
  abrir:{f:abrirCon(),seg:4,quieto:.96,a:'Un cuchillo de sierra corta el croissant por la mitad y se levanta la tapa.'},
  dorar:{f:dorar,seg:4,quieto:.95,a:'Las dos mitades del croissant se doran en la salamandra, con el calor por arriba.'},
- servir:{f:servir,seg:7,quieto:.98,a:'En la bandeja ovalada de madera se pone un mantel de papel de periódico con el croissant encima. A un lado van una tarrina de mantequilla y otra de mermelada de melocotón, y al otro una servilleta con tenedor y cuchillo.'}
+ servir:{f:servir,seg:7,quieto:.98,a:'En la bandeja ovalada de madera se pone un mantel de papel de periódico con las dos mitades del croissant encima, abiertas y con la miga dorada hacia arriba. A un lado van una tarrina de mantequilla y otra de mermelada de melocotón, y al otro una servilleta con tenedor y cuchillo.'}
 };

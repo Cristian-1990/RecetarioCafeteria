@@ -434,7 +434,7 @@ public static class RecetasAnimadas
         [
             Preparar(1, "croissant-plancha/abrir", "Abre el croissant por la mitad", "Con el cuchillo de sierra."),
             Elaborar(1, "croissant-plancha/dorar", "Dóralo en la salamandra", "Hasta que esté tostado y doradito."),
-            Elaborar(2, "croissant-plancha/servir", "Con mantequilla y mermelada", "Encima del mantel de periódico. A un lado, 1 tarrina de mantequilla y 1 de mermelada de melocotón; al otro, la servilleta, el tenedor y el cuchillo.")
+            Elaborar(2, "croissant-plancha/servir", "Sírvelo abierto", "Las dos mitades hacia arriba, encima del mantel de periódico. A un lado, 1 tarrina de mantequilla y 1 de mermelada de melocotón; al otro, la servilleta, el tenedor y el cuchillo.")
         ]
     };
 
