@@ -77,8 +77,8 @@ public static class RecetasAnimadas
         Categoria = CategoriaReceta.Salados,
         TiempoMinutos = 10,
         Raciones = 1,
-        // Por confirmar con la etiqueta del pesto: suele llevar queso y frutos de cáscara
-        Alergenos = [Alergeno.Gluten, Alergeno.Lacteos, Alergeno.FrutosDeCascara, Alergeno.Sesamo],
+        // El pesto lleva parmesano y anacardo. Los sulfitos, por la crema de aceto y el tomate seco, están por confirmar en la etiqueta
+        Alergenos = [Alergeno.Gluten, Alergeno.Lacteos, Alergeno.FrutosDeCascara, Alergeno.Sesamo, Alergeno.Sulfitos],
         Ingredientes =
         [
             new() { Nombre = "Rebanadas de pan de masa madre", Cantidad = 2, Unidad = UnidadMedida.Unidades },
@@ -97,7 +97,7 @@ public static class RecetasAnimadas
         [
             Preparar(1, "tostada-pesto-rosso/abrir", "Abre 3 tarrinas de aguacate", "Ya viene hecho. Son 30 g cada una, 90 g en total."),
             Preparar(2, "tostada-pesto-rosso/tostar", "Tuesta las dos rebanadas", "En el tostador, hasta que el pan esté dorado y crujiente."),
-            Elaborar(1, "tostada-pesto-rosso/untar", "Unta el aguacate y pon el pesto", "Tarrina y media de aguacate en cada una y 30 g de pesto en zigzag entre las dos. Alérgenos del pesto por confirmar."),
+            Elaborar(1, "tostada-pesto-rosso/untar", "Unta el aguacate y pon el pesto", "Tarrina y media de aguacate en cada una y 30 g de pesto en zigzag entre las dos."),
             Elaborar(2, "tostada-pesto-rosso/espolvorear", "Tajín y sésamo negro", "Primero 2 g de tajín entre las dos y después el sésamo."),
             Elaborar(3, "tostada-pesto-rosso/emplatar", "Pásalas al plato negro", "Al lado, un tarro pequeño de sal del Himalaya y un trozo de lima.")
         ]
