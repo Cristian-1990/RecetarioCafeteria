@@ -974,7 +974,7 @@ public static class RecetasAnimadas
         Categoria = CategoriaReceta.Reposteria,
         FotoUrl = "/images/banana-bread.webp",
         // Suma aproximada de los pasos, el lino se remoja mientras tanto
-        TiempoMinutos = 80,
+        TiempoMinutos = 90,
         Raciones = 8,
         // Por confirmar en las etiquetas
         Alergenos = [Alergeno.Gluten, Alergeno.FrutosDeCascara, Alergeno.Lacteos],
@@ -1006,7 +1006,7 @@ public static class RecetasAnimadas
         [
             Preparar(1, "banana-bread/engrasar", "Enciende el horno y prepara el molde", "Horno a 180 °C. Unta el molde rectangular con mantequilla y espolvorea harina."),
             Preparar(2, "banana-bread/remojo", "Pon el lino en remojo", "30 g de semillas con agua del grifo. Déjalas unos 10 minutos."),
-            Elaborar(1, "banana-bread/platanos", "Pisa los plátanos", "4 muy maduros, casi negros, en un plato cuadrado. Échalos al bol con 220 g de azúcar moreno."),
+            Elaborar(1, "banana-bread/platanos", "Pisa los plátanos y déjalos reposar", "4 muy maduros, casi negros, en un plato cuadrado. Al bol con 220 g de azúcar moreno. Reposan 10 minutos: quedan más dulces."),
             Elaborar(2, "banana-bread/semillas", "Añade el lino y el aceite", "Escurre el lino y échalo sin el agua, con 180 ml de aceite y 30 ml de vainilla. Bate."),
             Elaborar(3, "banana-bread/harina", "Añade la harina y las nueces", "220 g de harina, 30 g de canela, 1 cucharada de amapola, 1 de avena, 15 g de levadura y sal. Bate y remueve con 5 nueces partidas."),
             Elaborar(4, "banana-bread/molde", "Llena el molde y decora", "A lo largo: una mitad con semillas de amapola y la otra con nueces muy picadas."),

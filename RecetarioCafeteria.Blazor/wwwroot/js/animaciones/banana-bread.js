@@ -62,7 +62,7 @@ function remojo(t,s){
   ${txt(478,96,'Agua',54,'start',K,tramo(t,.02,.06)*(1-tramo(t,.3,.34)))}${txt(478,140,'del grifo',36,'start',K,tramo(t,.02,.06)*(1-tramo(t,.3,.34)))}${txt(478,86,'30 g',54,'start',K,q)}${txt(478,130,'lino en remojo',36,'start',K,q)}
   ${reloj(634,312,w,Math.round(10*w),'min',tramo(t,.62,.67))}${sello(738,420,lin(t,.93,.98))}`;
 }
-// Los plátanos se pisan en un plato cuadrado (visto desde arriba), se echan al bol y cae el azúcar moreno
+// Los plátanos se pisan en un plato cuadrado (visto desde arriba), se echan al bol, cae el azúcar moreno y reposan
 const CAEN=[[176,176,-8],[316,186,12],[178,316,6],[318,322,-14]];
 const TENEDOR=[['#111111',1],['#D5D8DB',0]].map(([c,b])=>`<path d="M0 -70 V-250" stroke="${c}" stroke-width="${b?30:17}" stroke-linecap="round"/><path d="M-30 0 V-46 Q-30 -76 0 -76 Q30 -76 30 -46 V0 M-10 0 V-70 M10 0 V-70" fill="none" stroke="${c}" stroke-width="${b?20:9}" stroke-linecap="round"/>`).join('');
 const PLATO=`<rect x="62" y="66" width="372" height="372" rx="34" fill="#fff" stroke="${K}" stroke-width="9"/><rect x="98" y="102" width="300" height="300" rx="22" fill="#F7F4EE" stroke="#CFC8BC" stroke-width="5"/>`;
@@ -75,15 +75,15 @@ function pisar(t,s){
   ${txt(478,96,'4 plátanos',46)}${txt(478,142,'muy maduros',38)}${ic('platanos',622,262,1.4)}`;
 }
 function alBol(t,s){
-  const p=lin(t,.12,.42),z=lin(t,.56,.82),o=tramo(t,.5,.55)*(1-tramo(t,.83,.88)),op=1-tramo(t,.44,.5),nivel=mez(mez(450,388,p),370,z),an=tramo(t,.02,.14)*52;
+  const p=lin(t,.08,.28),z=lin(t,.38,.56),o=tramo(t,.33,.37)*(1-tramo(t,.57,.6)),op=1-tramo(t,.29,.33),w=lin(t,.68,.92),az=tramo(t,.34,.38)*(1-tramo(t,.6,.63)),re=tramo(t,.63,.67),nivel=mez(mez(450,388,p),370,z),an=tramo(t,.01,.1)*52;
   const grumos=p>0?AZ.slice(0,18).map(a=>`<ellipse cx="${290+a.x*220}" cy="${nivel+16+a.y*50}" rx="8" ry="6" fill="${PULPA}" stroke="#D2AE5C" stroke-width="2.5" opacity="${1-z*.6}"/>`).join(''):'';
   return `${bolGrande(290,p>0?nivel:null,color(PURE,MORENO,z),grumos,'b1')}
   ${p>0&&p<1?rep(9,i=>{const v=(s*1.2+i*.137)%1;return `<ellipse cx="${276+(i*37)%44}" cy="${mez(172,nivel,v)}" rx="${15+i%3*4}" ry="${11+i%3*2}" fill="${PULPA}" stroke="${K}" stroke-width="4"/>`}):''}
   ${op>0?`<g opacity="${op}" transform="translate(400 96) rotate(${-an})"><path d="M-104 -6 Q-90 ${-6-52*(1-p)} -20 ${-6-46*(1-p)} Q60 ${-6-56*(1-p)} 100 -6Z" fill="${PULPA}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="M-138 -16 L-112 4 H112 L138 -16 L118 18 H-118Z" fill="#fff" stroke="${K}" stroke-width="7" stroke-linejoin="round"/></g>`:''}
   ${z>0&&z<1?rep(26,i=>{const v=(s*1.6+i*.137)%1;return `<circle cx="${267+(i*29)%46}" cy="${mez(130,nivel,v)}" r="${4+i%3}" fill="#B9793A" stroke="#7d4d1f" stroke-width="1.5"/>`}):''}${o>0?`<g opacity="${o}" transform="translate(364 98) rotate(-100) scale(1.6)">${IC.moreno}</g>`:''}
-  ${txt(478,104,'220 g',58,'start',K,tramo(t,.51,.56))}${txt(478,150,'azúcar moreno',38,'start',K,tramo(t,.51,.56))}${sello(610,330,lin(t,.9,.96))}`;
+  ${txt(478,104,'220 g',58,'start',K,az)}${txt(478,150,'azúcar moreno',38,'start',K,az)}${txt(478,86,'Reposar',54,'start',K,re)}${txt(478,130,'queda más dulce',34,'start',K,re)}${reloj(634,312,w,Math.round(10*w),'min',re)}${sello(738,420,lin(t,.93,.98))}`;
 }
-const platanos=(t,s)=>t<.5?pisar(t/.5,s):alBol(Math.min(1,(t-.5)/.47),s);
+const platanos=(t,s)=>t<.4?pisar(t/.4,s):alBol(Math.min(1,(t-.4)/.57),s);
 // Lo que se va viendo dentro de la masa. T guarda por dónde va la escena para que cada cosa aparezca cuando cae
 let T=0;
 const con=f=>(t,s)=>{T=t;return f(t,s)};
@@ -135,7 +135,7 @@ export const dibujos=IC;
 export const pasos={
  engrasar:{f:conPausa(engrasar),seg:7,quieto:.72,a:'Un pincel unta un molde rectangular y alargado con mantequilla y después se espolvorea harina.'},
  remojo:{f:conPausa(remojo),seg:9,quieto:.92,a:'Cae agua del grifo en un bol y después 30 gramos de semillas de lino, que se quedan en remojo unos 10 minutos.'},
- platanos:{f:platanos,seg:12,quieto:.98,a:'Un tenedor aplasta cuatro plátanos pelados y muy maduros en un plato cuadrado. Se echan al bol y se añaden 220 gramos de azúcar moreno.'},
+ platanos:{f:platanos,seg:14,quieto:.98,a:'Un tenedor aplasta cuatro plátanos pelados y muy maduros en un plato cuadrado. Se echan al bol con 220 gramos de azúcar moreno y reposan 10 minutos para que queden más dulces.'},
  semillas:{f:semillas,seg:12,quieto:.98,a:'Las semillas de lino se escurren en un colador y se echan al bol. Se añaden 180 mililitros de aceite y 30 mililitros de vainilla, y se bate.'},
  harina:{f:seco,seg:15,quieto:.98,a:'Caen 220 gramos de harina, 30 gramos de canela, una cucharada de semillas de amapola, una de copos de avena, 15 gramos de levadura y sal, y se bate. Después caen cinco nueces partidas y se remueve a mano.'},
  molde:{f:molde,seg:11,quieto:.98,a:'La masa llena el molde. Por encima, a lo largo, se cubre una mitad con semillas de amapola y la otra con nueces muy picadas.'},
