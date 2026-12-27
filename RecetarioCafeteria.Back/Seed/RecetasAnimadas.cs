@@ -1129,7 +1129,7 @@ public static class RecetasAnimadas
         FotoUrl = "/images/cookie-bizcocho.webp",
         // Por confirmar: es la suma aproximada de los pasos
         TiempoMinutos = 80,
-        Raciones = 12,
+        Raciones = 10,
         // Falta mirar la etiqueta del chocolate, por si lleva algo más
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
         Ingredientes =
@@ -1160,7 +1160,7 @@ public static class RecetasAnimadas
             Elaborar(5, "cookie-bizcocho/hornear", "Al molde y al horno 48 minutos", "A 180 °C."),
             Elaborar(6, "cookie-bizcocho/servir", "Sirve la rebanada", "Bandeja, servilleta, tenedor y cuchillo.")
         ],
-        NotaFinal = "Salen 12 raciones (por confirmar)."
+        NotaFinal = "Salen 10 raciones."
     };
 
     private static Paso Preparar(int orden, string animacion, string titulo, string apoyo) =>
