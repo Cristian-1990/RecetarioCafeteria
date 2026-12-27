@@ -1,3 +1,4 @@
+using System.Globalization;
 using CSharpFunctionalExtensions;
 using RecetarioCafeteria.Back.Errors.Common;
 using RecetarioCafeteria.Back.Models;
@@ -20,7 +21,7 @@ public class RecetaService : IRecetaService
 
     public async Task<IEnumerable<Receta>> GetAllAsync()
     {
-        return await _repository.GetAllAsync();
+        return PorTitulo(await _repository.GetAllAsync());
     }
 
     public async Task<Result<Receta, DomainError>> GetByIdAsync(int id)
@@ -62,6 +63,11 @@ public class RecetaService : IRecetaService
 
     public async Task<IEnumerable<Receta>> GetByCategoriaAsync(CategoriaReceta categoria)
     {
-        return await _repository.GetByCategoriaAsync(categoria);
+        return PorTitulo(await _repository.GetByCategoriaAsync(categoria));
     }
+
+    // Alfabético en español: sin distinguir mayúsculas y con las tildes y la ñ en su sitio
+    private static readonly StringComparer OrdenEspañol = StringComparer.Create(CultureInfo.GetCultureInfo("es-ES"), ignoreCase: true);
+
+    private static List<Receta> PorTitulo(IEnumerable<Receta> recetas) => recetas.OrderBy(r => r.Titulo, OrdenEspañol).ToList();
 }

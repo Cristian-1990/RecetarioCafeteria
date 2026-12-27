@@ -1,0 +1,46 @@
+@* Botones para recalcular los ingredientes, con el aviso de qué no cambia. *@
+
+<div class="raciones">
+    <MudText Typo="Typo.body1">Raciones</MudText>
+    <div class="d-flex align-center" style="gap:0.5rem;">
+        <MudIconButton Icon="@Icons.Material.Filled.Remove"
+                       Variant="Variant.Outlined"
+                       Color="Color.Primary"
+                       Class="raciones-boton"
+                       aria-label="Una ración menos"
+                       Disabled="@(Raciones <= 1)"
+                       OnClick="@(() => RacionesChanged.InvokeAsync(Raciones - 1))"/>
+        <span class="raciones-numero" aria-live="polite">@Raciones</span>
+        <MudIconButton Icon="@Icons.Material.Filled.Add"
+                       Variant="Variant.Outlined"
+                       Color="Color.Primary"
+                       Class="raciones-boton"
+                       aria-label="Una ración más"
+                       Disabled="@(Raciones >= CalculoRaciones.Maximo)"
+                       OnClick="@(() => RacionesChanged.InvokeAsync(Raciones + 1))"/>
+    </div>
+</div>
+@if (Raciones != RacionesReceta)
+{
+    <MudAlert Severity="Severity.Info" Dense="true" Class="mb-2">
+        Cantidades cambiadas. @(ConAnimaciones ? "Las animaciones, los pasos" : "Los pasos") y el tiempo siguen siendo los de @Texto(RacionesReceta).
+    </MudAlert>
+    <MudButton Variant="Variant.Text"
+               Color="Color.Primary"
+               StartIcon="@Icons.Material.Filled.Undo"
+               Class="mb-2"
+               OnClick="@(() => RacionesChanged.InvokeAsync(RacionesReceta))">
+        Volver a @Texto(RacionesReceta)
+    </MudButton>
+}
+
+@code {
+    [Parameter, EditorRequired] public int Raciones { get; set; }
+    [Parameter] public EventCallback<int> RacionesChanged { get; set; }
+
+    /// <summary>Raciones para las que está escrita la receta.</summary>
+    [Parameter, EditorRequired] public int RacionesReceta { get; set; }
+    [Parameter] public bool ConAnimaciones { get; set; }
+
+    public static string Texto(int raciones) => raciones == 1 ? "1 ración" : $"{raciones} raciones";
+}

@@ -99,6 +99,16 @@ dotnet run --project RecetarioCafeteria.Blazor
 
 La app se sirve por defecto en `http://localhost:5063` (perfil `http` de `launchSettings.json`). La base de datos SQLite se crea automáticamente en el primer arranque (`%LOCALAPPDATA%\recetario.db`) y se siembra con recetas de ejemplo si está vacía.
 
+## Recetas animadas
+
+Un paso puede llevar una animación, que se elige en el formulario de la receta. Si al menos un paso la tiene, la receta se enseña con dibujos: ingredientes, utensilios y pasos. Si no, se ve solo con texto.
+
+- Los dibujos están en `RecetarioCafeteria.Blazor/wwwroot/js/animaciones`: `comun.js` (piezas comunes), `reproductor.js` (el bucle) y un archivo por receta.
+- La lista de animaciones está en `RecetarioCafeteria.Back/Animaciones/CatalogoAnimaciones.cs`. Para añadir una, se dibuja en el `.js` y se apunta ahí.
+- Los ingredientes y utensilios cogen su dibujo por el nombre. Si no encaja ninguno, salen sin dibujo.
+
+En una base vacía se cargan solas. Para meterlas en una base que ya tiene recetas, arranca la app **una vez** con la variable de entorno `Siembra__RecetasAnimadas=true`. Solo añade las que faltan: no cambia ni borra ninguna.
+
 ## Copias de seguridad
 
 La app guarda una copia de la base de datos **al arrancar y una vez al día**, y conserva las 14 últimas. Se llaman `recetario-2026-12-22.db` y están en la carpeta `copias-recetario`, junto a la base de datos (en Windows, `%LOCALAPPDATA%\copias-recetario`).
@@ -113,6 +123,12 @@ Para recuperar una copia:
 4. Arranca la app.
 
 Las fotos no van en la copia: están en `wwwroot/images`, dentro del repositorio.
+
+## Fotos ligeras
+
+Las fotos originales pesan entre 1,5 y 3 MB. En `wwwroot/images/ligeras` hay una copia pequeña de cada una, con el mismo nombre y terminada en `.webp`, y la app usa esa. En la receta se sigue escribiendo la ruta de siempre (`/images/carrotcake.png`).
+
+Una foto nueva funciona sin versión ligera, solo que tarda más. Si cambias una foto por otra con el mismo nombre, cambia o borra también su versión ligera, o se seguirá viendo la antigua.
 
 ## Cómo ejecutar los tests
 
@@ -139,6 +155,8 @@ dotnet user-secrets set "Edicion:Pin" "TU-PIN" --project RecetarioCafeteria.Blaz
 En la Raspberry Pi se configura con la variable de entorno `Edicion__Pin`. Por HTTP, el PIN viaja sin cifrar por la wifi: sirve la aplicación por HTTPS.
 
 ### Servir por HTTPS
+
+Además de cifrar el PIN, hace falta para que la pantalla de la tablet no se apague dentro de una receta: los navegadores solo lo permiten con HTTPS.
 
 1. En la Raspberry Pi, crea un certificado. Cambia `192.168.1.50` por la IP fija de la Raspberry:
 

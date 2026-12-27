@@ -7,4 +7,6 @@ public record Paso
     public string Descripcion { get; set; } = string.Empty;
     public FasePaso Fase { get; set; }
     public string? Consejo { get; set; }
+    // Clave de CatalogoAnimaciones ("ice-matcha/batir"). Vacía: el paso se ve solo con texto
+    public string? Animacion { get; set; }
 }

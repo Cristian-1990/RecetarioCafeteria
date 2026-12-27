@@ -13,6 +13,7 @@ public static class RecetaMapper
             Categoria = receta.Categoria,
             TiempoMinutos = receta.TiempoMinutos,
             Raciones = receta.Raciones,
+            RacionesModificables = receta.RacionesModificables,
             FotoUrl = receta.FotoUrl,
             Ingredientes = receta.Ingredientes.Select(i => i.ToEntity()).ToList(),
             Pasos = receta.Pasos.Select(p => p.ToEntity()).ToList(),
@@ -34,6 +35,7 @@ public static class RecetaMapper
             Categoria = entity.Categoria,
             TiempoMinutos = entity.TiempoMinutos,
             Raciones = entity.Raciones,
+            RacionesModificables = entity.RacionesModificables,
             FotoUrl = entity.FotoUrl,
             Ingredientes = entity.Ingredientes.Select(i => i.ToIngrediente()).ToList(),
             Pasos = entity.Pasos.Select(p => p.ToPaso()).ToList(),
@@ -76,7 +78,8 @@ public static class RecetaMapper
             Orden = paso.Orden,
             Descripcion = paso.Descripcion,
             Fase = paso.Fase,
-            Consejo = paso.Consejo
+            Consejo = paso.Consejo,
+            Animacion = paso.Animacion
         };
     }
 
@@ -88,7 +91,8 @@ public static class RecetaMapper
             Orden = entity.Orden,
             Descripcion = entity.Descripcion,
             Fase = entity.Fase,
-            Consejo = entity.Consejo
+            Consejo = entity.Consejo,
+            Animacion = entity.Animacion
         };
     }
 }

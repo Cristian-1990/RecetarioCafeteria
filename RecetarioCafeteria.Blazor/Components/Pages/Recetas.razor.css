@@ -1,0 +1,30 @@
+.temperaturas {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.temperaturas ::deep .mud-button {
+    min-width: 9rem;
+    min-height: 3rem;
+}
+
+.titulo-grupo {
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--text-espresso, #3E2723);
+}
+
+.lista-grupo {
+    margin: 0.75rem 0 0;
+    padding-left: 1.25rem;
+    list-style: disc;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-espresso, #3E2723);
+}
+
+.lista-grupo li::marker {
+    color: var(--text-muted, #6D4C41);
+}

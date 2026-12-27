@@ -1,4 +1,5 @@
 @page "/presentaciones"
+@inject FotosLigeras Fotos
 @inject IPresentacionService PresentacionService
 @inject IRecetaService RecetaService
 
@@ -6,41 +7,32 @@
 
 <h1 class="titulo-pagina">Presentaciones</h1>
 
-<MudGrid Class="mb-4">
-    <MudItem xs="6" sm="3">
-        <MudPaper Class="pa-4 d-flex flex-column align-center justify-center tarjeta-categoria"
+<MudGrid Class="mb-4" Spacing="3">
+    <MudItem xs="4">
+        <MudPaper Class="px-1 py-4 pa-sm-4 d-flex flex-column align-center justify-center tarjeta-categoria"
                   Elevation="@(EsCategoriaActiva(CategoriaReceta.Bebidas) ? 6 : 2)"
                   Style="@EstiloTarjetaCategoria(CategoriaReceta.Bebidas)"
                   @onclick="@(() => Filtrar(CategoriaReceta.Bebidas))">
-            <MudIcon Icon="@Icons.Material.Filled.LocalDrink" Style="font-size:2.5rem; color:var(--text-muted, #6D4C41);" Class="mb-2"/>
+            <IconoCategoria Categoria="CategoriaReceta.Bebidas"/>
             <MudText Typo="Typo.subtitle1" Style="color:var(--text-espresso, #3E2723); font-weight:600;">Bebidas</MudText>
         </MudPaper>
     </MudItem>
-    <MudItem xs="6" sm="3">
-        <MudPaper Class="pa-4 d-flex flex-column align-center justify-center tarjeta-categoria"
+    <MudItem xs="4">
+        <MudPaper Class="px-1 py-4 pa-sm-4 d-flex flex-column align-center justify-center tarjeta-categoria"
                   Elevation="@(EsCategoriaActiva(CategoriaReceta.Reposteria) ? 6 : 2)"
                   Style="@EstiloTarjetaCategoria(CategoriaReceta.Reposteria)"
                   @onclick="@(() => Filtrar(CategoriaReceta.Reposteria))">
-            <MudIcon Icon="@Icons.Material.Filled.Cake" Style="font-size:2.5rem; color:var(--text-muted, #6D4C41);" Class="mb-2"/>
+            <IconoCategoria Categoria="CategoriaReceta.Reposteria"/>
             <MudText Typo="Typo.subtitle1" Style="color:var(--text-espresso, #3E2723); font-weight:600;">Repostería</MudText>
         </MudPaper>
     </MudItem>
-    <MudItem xs="6" sm="3">
-        <MudPaper Class="pa-4 d-flex flex-column align-center justify-center tarjeta-categoria"
+    <MudItem xs="4">
+        <MudPaper Class="px-1 py-4 pa-sm-4 d-flex flex-column align-center justify-center tarjeta-categoria"
                   Elevation="@(EsCategoriaActiva(CategoriaReceta.Salados) ? 6 : 2)"
                   Style="@EstiloTarjetaCategoria(CategoriaReceta.Salados)"
                   @onclick="@(() => Filtrar(CategoriaReceta.Salados))">
-            <MudIcon Icon="@Icons.Material.Filled.LunchDining" Style="font-size:2.5rem; color:var(--text-muted, #6D4C41);" Class="mb-2"/>
+            <IconoCategoria Categoria="CategoriaReceta.Salados"/>
             <MudText Typo="Typo.subtitle1" Style="color:var(--text-espresso, #3E2723); font-weight:600;">Salados</MudText>
-        </MudPaper>
-    </MudItem>
-    <MudItem xs="6" sm="3">
-        <MudPaper Class="pa-4 d-flex flex-column align-center justify-center tarjeta-categoria"
-                  Elevation="@(EsCategoriaActiva(CategoriaReceta.Cafe) ? 6 : 2)"
-                  Style="@EstiloTarjetaCategoria(CategoriaReceta.Cafe)"
-                  @onclick="@(() => Filtrar(CategoriaReceta.Cafe))">
-            <MudIcon Icon="@Icons.Material.Filled.LocalCafe" Style="font-size:2.5rem; color:var(--text-muted, #6D4C41);" Class="mb-2"/>
-            <MudText Typo="Typo.subtitle1" Style="color:var(--text-espresso, #3E2723); font-weight:600;">Café</MudText>
         </MudPaper>
     </MudItem>
 </MudGrid>
@@ -83,13 +75,22 @@
              OnClick="@(() => Filtrar(CategoriaReceta.Salados))">
         Salados
     </MudChip>
-    <MudChip T="string" Color="@(_categoriaSeleccionada == CategoriaReceta.Cafe ? Color.Primary : Color.Default)"
-             Variant="@(_categoriaSeleccionada == CategoriaReceta.Cafe ? Variant.Filled : Variant.Outlined)"
-             Style="font-size:1rem;"
-             OnClick="@(() => Filtrar(CategoriaReceta.Cafe))">
-        Café
-    </MudChip>
 </div>
+
+@if (_categoriaSeleccionada == CategoriaReceta.Bebidas)
+{
+    <div class="d-flex flex-wrap justify-center gap-2 mb-4" role="group" aria-label="Tipo de bebida">
+        @foreach (var tipo in new[] { CategoriaReceta.Cafe, CategoriaReceta.Bebidas })
+        {
+            <MudChip T="string" Color="@(_tipoBebida == tipo ? Color.Primary : Color.Default)"
+                     Variant="@(_tipoBebida == tipo ? Variant.Filled : Variant.Outlined)"
+                     Style="font-size:1rem;"
+                     OnClick="@(() => _tipoBebida = _tipoBebida == tipo ? null : tipo)">
+                @tipo.Nombre()
+            </MudChip>
+        }
+    </div>
+}
 
 @if (_cargando)
 {
@@ -112,7 +113,7 @@ else
                 <MudCard Elevation="2" Style="height:100%; display:flex; flex-direction:column;">
                     @if (RutaFoto.EsValida(item.Presentacion.FotoUrl))
                     {
-                        <MudCardMedia Image="@item.Presentacion.FotoUrl" Height="160"/>
+                        <MudCardMedia Image="@Fotos.Ruta(item.Presentacion.FotoUrl)" Height="160"/>
                     }
                     else
                     {
@@ -122,7 +123,7 @@ else
                     }
                     <MudCardContent Style="flex-grow:1;">
                         <MudText Typo="Typo.h6" Style="color:var(--text-espresso, #3E2723);">@item.Receta.Titulo</MudText>
-                        <MudText Typo="Typo.body2" Style="color:var(--text-muted, #6D4C41);">@item.Receta.Categoria</MudText>
+                        <MudText Typo="Typo.body2" Style="color:var(--text-muted, #6D4C41);">@item.Receta.Categoria.Nombre()</MudText>
                     </MudCardContent>
                     <MudCardActions>
                         <MudButton Variant="Variant.Filled"
@@ -142,12 +143,14 @@ else
 @code {
     private List<PresentacionConReceta> _presentaciones = [];
     private CategoriaReceta? _categoriaSeleccionada;
+    private CategoriaReceta? _tipoBebida;
     private bool _cargando = true;
     private string _busqueda = string.Empty;
 
     private IEnumerable<PresentacionConReceta> _presentacionesFiltradas =>
         _presentaciones
-            .Where(p => _categoriaSeleccionada is null || p.Receta.Categoria == _categoriaSeleccionada)
+            .Where(p => _categoriaSeleccionada is null || p.Receta.Categoria.Principal() == _categoriaSeleccionada)
+            .Where(p => _tipoBebida is null || p.Receta.Categoria == _tipoBebida)
             .Where(p => string.IsNullOrWhiteSpace(_busqueda) || p.Receta.Titulo.Contains(_busqueda, StringComparison.OrdinalIgnoreCase));
 
     protected override async Task OnInitializedAsync()
@@ -157,11 +160,10 @@ else
         // 1 + N (una por presentación) como antes.
         var presentaciones = await PresentacionService.GetAllAsync();
         var recetas = await RecetaService.GetAllAsync();
-        var recetasPorId = recetas.ToDictionary(r => r.Id);
 
-        _presentaciones = presentaciones
-            .Where(p => recetasPorId.ContainsKey(p.RecetaId))
-            .Select(p => new PresentacionConReceta(p, recetasPorId[p.RecetaId]))
+        // Las recetas ya vienen por orden alfabético, y Join lo respeta
+        _presentaciones = recetas
+            .Join(presentaciones, r => r.Id, p => p.RecetaId, (r, p) => new PresentacionConReceta(p, r))
             .ToList();
 
         _cargando = false;
@@ -177,7 +179,11 @@ else
             : $"{estiloBase} border:3px solid transparent;";
     }
 
-    private void Filtrar(CategoriaReceta? categoria) => _categoriaSeleccionada = categoria;
+    private void Filtrar(CategoriaReceta? categoria)
+    {
+        _categoriaSeleccionada = categoria;
+        _tipoBebida = null;
+    }
 
     private sealed record PresentacionConReceta(Presentacion Presentacion, Receta Receta);
 }

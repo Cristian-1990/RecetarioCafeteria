@@ -1,3 +1,4 @@
+using RecetarioCafeteria.Back.Animaciones;
 using RecetarioCafeteria.Back.Errors.Common;
 using RecetarioCafeteria.Back.Errors.Recetas;
 using RecetarioCafeteria.Back.Models;
@@ -53,6 +54,9 @@ public class RecetaValidador : IValidador<Receta>
 
         if (!receta.Pasos.Any(p => p.Fase == FasePaso.Elaboracion))
             errores.Add("La receta debe tener al menos un paso de Elaboración");
+
+        if (receta.Pasos.Any(p => !string.IsNullOrEmpty(p.Animacion) && !CatalogoAnimaciones.Existe(p.Animacion)))
+            errores.Add("Hay un paso con una animación que no existe. Elige una de la lista o déjalo sin animación");
 
         if (!string.IsNullOrWhiteSpace(receta.FotoUrl) && !RutaFoto.EsValida(receta.FotoUrl))
             errores.Add(RutaFoto.Ayuda);

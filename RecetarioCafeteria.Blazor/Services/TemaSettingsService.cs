@@ -16,7 +16,7 @@ public class TemaSettingsService
     private bool _initialized;
 
     /// <summary>Id del tema puesto. Siempre uno de <see cref="TemaRecetario.Todos"/>.</summary>
-    public string Actual { get; private set; } = TemaRecetario.IdCafe;
+    public string Actual { get; private set; } = TemaRecetario.Todos[0].Id;
 
     public TemaVisual Tema => TemaRecetario.Buscar(Actual);
 
@@ -35,6 +35,10 @@ public class TemaSettingsService
         var guardado = await _jsRuntime.InvokeAsync<string?>("localStorage.getItem", StorageKey);
         Actual = TemaRecetario.Buscar(guardado).Id;
         _initialized = true;
+
+        // El script de App.razor ya ha puesto lo guardado; si no era un tema de la app, hay que corregirlo
+        if (!string.IsNullOrEmpty(guardado) && guardado != Actual)
+            await _jsRuntime.InvokeVoidAsync("document.documentElement.setAttribute", "data-tema", Actual);
         TemaCambiado?.Invoke(Actual);
     }
 
