@@ -184,6 +184,21 @@ public class RecetasAnimadasTest
         CatalogoAnimaciones.VaAparte("carrot-cake", nombre).Should().Be(aparte);
     }
 
+    [Test]
+    public void TostadaBombay_LlevaUnaRebanadaYPlatoClaro()
+    {
+        var bombay = RecetasAnimadas.Todas().Single(r => r.Titulo == "Tostada Bombay");
+
+        bombay.Ingredientes.Single(i => i.Nombre.StartsWith("Rebanada")).Cantidad.Should().Be(1);
+        bombay.Ingredientes.Single(i => i.Nombre == "Aguacate").Cantidad.Should().Be(0.5m);
+        bombay.Utensilios.Should().Contain("Plato blanco y gris claro").And.NotContain("Plato negro");
+        CatalogoAnimaciones.DibujoUtensilio("tostada-bombay", "Cuchillo de punta redonda").Should().Be("tostada-bombay/untador");
+        CatalogoAnimaciones.DibujoUtensilio("tostada-bombay", "Cuchillo para el aguacate").Should().Be("tostada-bombay/cuchillo");
+        // El pan se tuesta lo primero, y el aceite va en el plato antes que la tostada
+        bombay.Pasos.First().Animacion.Should().Be("tostada-bombay/tostar");
+        bombay.Pasos.Last().Consejo.Should().StartWith("Riega un poco de aceite en el plato");
+    }
+
     [TestCase("tostada-aguacate")]
     [TestCase("tostada-pesto-rosso")]
     [TestCase("tostada-hummus")]
@@ -386,6 +401,16 @@ public class RecetasAnimadasTest
     [TestCase("tostada-cacahuete", "Rodajas de plátano", "platano", false)]
     [TestCase("tostada-cacahuete", "Leche condensada", "condensada", false)]
     [TestCase("tostada-cacahuete", "Semillas de amapola", "amapola", false)]
+    [TestCase("tostada-bombay", "Rebanada de pan de masa madre", "pan", false)]
+    [TestCase("tostada-bombay", "Queso crema", "crema", false)]
+    [TestCase("tostada-bombay", "Huevo", "huevo", false)]
+    [TestCase("tostada-bombay", "Aguacate", "aguacate", false)]
+    [TestCase("tostada-bombay", "Salsa Bombay", "salsa", false)]
+    [TestCase("tostada-bombay", "Pizca de sal", "sal", false)]
+    [TestCase("tostada-bombay", "Tajín", "tajin", false)]
+    [TestCase("tostada-bombay", "Sésamo negro", "sesamo", false)]
+    [TestCase("tostada-bombay", "Brotes de micromezclum", "brotes", false)]
+    [TestCase("tostada-bombay", "Aceite", "aceite", false)]
     [TestCase("relleno-jamon-tomate", "Mollete", "mollete", false)]
     [TestCase("relleno-jamon-tomate", "Tomate rallado", "tomate", false)]
     [TestCase("relleno-jamon-tomate", "Lonchas de jamón", "jamon", false)]

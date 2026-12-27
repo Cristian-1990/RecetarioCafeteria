@@ -17,11 +17,12 @@ public class GruposRecetasTest
             .And.BeEquivalentTo(RecetasAnimadas.Todas().Where(r => r.Titulo.StartsWith("Relleno")).Select(r => r.Titulo));
 
     [Test]
-    public void TostadasEspeciales_TieneLasCuatroTostadas() =>
-        TitulosDe("Tostadas especiales").Should().HaveCount(4)
-            .And.Contain(t => t.Contains("aguacate")).And.Contain(t => t.Contains("pesto rosso")).And.Contain(t => t.Contains("hummus")).And.Contain(t => t.Contains("cacahuete"));
+    public void TostadasEspeciales_TieneLasCincoTostadas() =>
+        TitulosDe("Tostadas especiales").Should().HaveCount(5)
+            .And.Contain(t => t.Contains("aguacate")).And.Contain(t => t.Contains("pesto rosso")).And.Contain(t => t.Contains("hummus")).And.Contain(t => t.Contains("cacahuete")).And.Contain("Tostada Bombay");
 
     [TestCase("Tostadas especiales", "Tostada de pesto rosso", "Pesto rosso")]
+    [TestCase("Tostadas especiales", "Tostada Bombay", "Bombay")]
     [TestCase("Rellenos", "Relleno caprese", "Caprese")]
     [TestCase("Rellenos", "Mollete de la casa", "Mollete de la casa")]
     public void NombreCorto_QuitaLoQueYaDiceElGrupo(string grupo, string titulo, string esperado) =>
