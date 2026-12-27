@@ -45,11 +45,13 @@ export const semilla=(x,y,r=0,e=1)=>`<ellipse transform="translate(${x} ${y}) ro
 export const azar=i=>{const v=Math.sin(i*12.9898+4.1)*43758.5453;return v-Math.floor(v)};
 
 /* ================= Los pasos ================= */
+// Nevera abierta, sin nada dentro
+export const FRIGO=`<path d="M96 40 H424 Q440 40 440 56 V446 H80 V56 Q80 40 96 40Z" fill="#D5DADD" stroke="${K}" stroke-width="8" stroke-linejoin="round"/><rect x="108" y="68" width="304" height="352" rx="10" fill="#E3F1F7" stroke="${K}" stroke-width="7"/><path d="M112 190 H408 M112 366 H408" stroke="${K}" stroke-width="7"/><path d="M118 180 H402 M118 356 H402" stroke="#A9CBDA" stroke-width="6"/><rect x="214" y="80" width="92" height="12" rx="6" fill="#fff" stroke="#A9CBDA" stroke-width="3"/>`;
 // El zumo y la ralladura esperan en la nevera
 function nevera(t){
   const a=tramo(t,.06,.36),b=tramo(t,.24,.54),p=tramo(t,.6,.7);
   const pon=(d,x,k,e)=>k<=0?'':`<g opacity="${Math.min(1,k*5)}" transform="translate(${mez(600,x,k)} ${308-Math.sin(k*Math.PI)*24}) scale(${e})">${d}</g>`;
-  return `<path d="M96 40 H424 Q440 40 440 56 V446 H80 V56 Q80 40 96 40Z" fill="#D5DADD" stroke="${K}" stroke-width="8" stroke-linejoin="round"/><rect x="108" y="68" width="304" height="352" rx="10" fill="#E3F1F7" stroke="${K}" stroke-width="7"/><path d="M112 190 H408 M112 366 H408" stroke="${K}" stroke-width="7"/><path d="M118 180 H402 M118 356 H402" stroke="#A9CBDA" stroke-width="6"/><rect x="214" y="80" width="92" height="12" rx="6" fill="#fff" stroke="#A9CBDA" stroke-width="3"/>
+  return `${FRIGO}
   ${pon(vasoZumo,188,a,1)}${pon(ralladura,322,b,1)}
   ${p>0?`<g opacity="${p}"><g transform="translate(620 150)" stroke="#3E8FB5" stroke-width="11" stroke-linecap="round" fill="none">${[0,60,120].map(g=>`<path transform="rotate(${g})" d="M0 -62 V62 M-16 -50 L0 -34 L16 -50 M-16 50 L0 34 L16 50"/>`).join('')}</g>${txt(620,268,'En frío',44,'middle')}</g>`:''}${sello(620,364,lin(t,.82,.92))}`;
 }

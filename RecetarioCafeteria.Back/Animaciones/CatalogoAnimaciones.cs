@@ -479,6 +479,47 @@ public static class CatalogoAnimaciones
         {
             TituloAparte = "Para decorar"
         },
+        new("cinnamon-roll", "Cinnamon roll",
+            Pasos:
+            [
+                ("seco", "Juntar las harinas, el azúcar y la sal"),
+                ("levadura", "Deshacer la levadura con la leche"),
+                ("mantequilla", "Añadir la mantequilla y los huevos"),
+                ("amasar", "Amasar en la mesa con harina"),
+                ("reposar", "Dejar que la masa suba y a la nevera"),
+                ("atemperar", "Sacar la masa de la nevera"),
+                ("manzanas", "Rallar y secar las manzanas"),
+                ("estirar", "Quitar el aire y estirar"),
+                ("rellenar", "Poner el relleno"),
+                ("enrollar", "Enrollar y cortar"),
+                ("congelar", "Pintar, filmar y congelar"),
+                ("hornear", "Hornear"),
+                ("crema", "Batir la crema"),
+                ("servir", "Decorar y servir")
+            ],
+            Ingredientes:
+            [
+                new("pomada", "mantequilla para el relleno") { Aparte = true }, new("chai", "sirope de chai") { Aparte = true },
+                new("panela", "panela") { Aparte = true }, new("canela", "canela") { Aparte = true },
+                new("manzanas", "manzana") { Aparte = true }, new("huevo", "huevo para pintar") { Aparte = true },
+                new("queso", "queso") { Aparte = true }, new("azucar", "azucar para la crema") { Aparte = true },
+                new("galleta", "sirope de galleta") { Aparte = true },
+                new("fuerza", "harina de fuerza"), new("trigo", "harina"), new("azucar", "azucar"), new("sal", "sal"),
+                new("leche", "leche"), new("vainilla", "vainilla"), new("levadura", "levadura"),
+                new("pomada", "mantequilla"), new("huevos", "huevo"), new("aceite", "aceite")
+            ],
+            Utensilios:
+            [
+                new("cuchilloMesa", "cuchillo de mesa"), new("bandejaHorno", "bandejas metalicas"), new("mantel", "mantel"),
+                new("bol", "bol"), new("jarra", "jarra"), new("bascula", "bascula"), new("espatula", "espatula"),
+                new("rodillo", "rodillo"), new("film", "film"), new("rallador", "rallador"), new("papel", "papel"),
+                new("brocha", "brocha"), new("colador", "colador"), new("cuchillo", "cuchillo"),
+                new("batidora", "batidora"), new("manga", "manga"), new("bandeja", "bandeja"),
+                new("servilleta", "servilleta"), new("tenedor", "tenedor")
+            ])
+        {
+            TituloAparte = "Relleno y crema"
+        },
         new("milkshake", "Milkshake",
             Pasos:
             [

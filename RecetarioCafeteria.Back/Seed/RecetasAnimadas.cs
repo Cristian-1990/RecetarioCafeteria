@@ -9,7 +9,7 @@ namespace RecetarioCafeteria.Back.Seed;
 public static class RecetasAnimadas
 {
     public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), TostadaDePestoRosso(), TostadaDeHummus(), TostadaDeCacahuete(), TostadaBombay(), RellenoDeJamonConTomate(), RellenoDeYorkYQueso(),
-        RellenoDePavoYQueso(), RellenoDeSalmonYQueso(), RellenoCaprese(), RellenoDeAtunConMayonesa(), CroissantMixto(), CroissantALaPlancha(), Cheesegg(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake(), NegroBorracho(), CookieBizcocho(), JuanDeLimon(), BananaBread()];
+        RellenoDePavoYQueso(), RellenoDeSalmonYQueso(), RellenoCaprese(), RellenoDeAtunConMayonesa(), CroissantMixto(), CroissantALaPlancha(), Cheesegg(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake(), NegroBorracho(), CookieBizcocho(), JuanDeLimon(), BananaBread(), CinnamonRoll()];
 
     private static Receta IceMatcha() => new()
     {
@@ -966,6 +966,66 @@ public static class RecetasAnimadas
             Elaborar(9, "negro-borracho/servir", "Sirve la porción", "Bandeja, servilleta, tenedor y cuchillo.")
         ],
         NotaFinal = "Lleva alcohol: avisa al cliente."
+    };
+
+    private static Receta CinnamonRoll() => new()
+    {
+        Titulo = "Cinnamon roll",
+        Categoria = CategoriaReceta.Reposteria,
+        FotoUrl = "/images/cinnamon-roll.webp",
+        // Por confirmar: solo el trabajo, sin contar los reposos, la nevera ni el congelador
+        TiempoMinutos = 120,
+        Raciones = 16,
+        // Por confirmar en las etiquetas
+        Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Harina de trigo", Cantidad = 850, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Harina de fuerza", Cantidad = 150, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Azúcar", Cantidad = 300, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Pizca de sal", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Leche templada", Cantidad = 400, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Vainilla", Cantidad = 30, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Bloques pequeños de levadura fresca", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Mantequilla en pomada", Cantidad = 300, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Huevos", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Aceite para el bol (por confirmar)", Cantidad = 5, Unidad = UnidadMedida.Mililitros },
+            // Relleno y crema: sale abajo, en su propia sección
+            new() { Nombre = "Mantequilla para el relleno, en pomada", Cantidad = 150, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Sirope de chai", Cantidad = 40, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Panela", Cantidad = 220, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Canela, y un toque al servir", Cantidad = 30, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Manzanas", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Huevo para pintar (por confirmar)", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Queso de untar", Cantidad = 150, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Azúcar para la crema", Cantidad = 90, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Sirope de galleta", Cantidad = 20, Unidad = UnidadMedida.Mililitros }
+        ],
+        Utensilios =
+        [
+            "Báscula digital", "Bol grande", "Jarra", "Espátula", "Rodillo", "Film transparente", "Rallador", "Papel de cocina",
+            "Brocha de silicona", "Colador", "Cuchillo", "2 bandejas metálicas con papel de horno", "Batidora de varillas", "Manga pastelera",
+            "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Tenedor", "Cuchillo de mesa"
+        ],
+        Pasos =
+        [
+            // Preparación: el día antes. Elaboración: al día siguiente
+            Preparar(1, "cinnamon-roll/seco", "Junta lo seco en un bol grande", "850 g de harina de trigo, 150 g de harina de fuerza, 300 g de azúcar y un poco de sal."),
+            Preparar(2, "cinnamon-roll/levadura", "Deshaz la levadura con la leche", "400 ml de leche templada y 30 ml de vainilla en una jarra. Al bol con 2 bloques de levadura fresca. Mezcla bien."),
+            Preparar(3, "cinnamon-roll/mantequilla", "Añade la mantequilla y los huevos", "300 g de mantequilla en pomada, no líquida, y 2 huevos. Mezcla hasta que todo se integre."),
+            Preparar(4, "cinnamon-roll/amasar", "Amasa en la mesa", "Con harina, poco a poco, hasta que no se pegue en las manos pero siga pegajosa. Rodillo una vez y haz una bola."),
+            Preparar(5, "cinnamon-roll/reposar", "Deja que suba y a la nevera", "Bol limpio, muy poco aceite y film. 2 horas fuera, hasta que doble su volumen, y 24 horas en la nevera."),
+            Elaborar(1, "cinnamon-roll/atemperar", "Al día siguiente, saca la masa", "2 horas antes de usarla, para que se atempere."),
+            Elaborar(2, "cinnamon-roll/manzanas", "Ralla 2 manzanas", "Sécalas con papel y resérvalas."),
+            Elaborar(3, "cinnamon-roll/estirar", "Quita el aire y estira la masa", "Aplástala con la palma. Con el rodillo, haz un rectángulo: si queda muy fina, se quiebra."),
+            Elaborar(4, "cinnamon-roll/rellenar", "Pon el relleno", "150 g de mantequilla en pomada y 40 ml de sirope de chai. Tamiza 220 g de panela y 30 g de canela. Encima, la manzana."),
+            Elaborar(5, "cinnamon-roll/enrollar", "Enrolla y corta", "Como un canelón. Mínimo 16 trozos."),
+            Elaborar(6, "cinnamon-roll/congelar", "Pinta con huevo y congela", "En 2 bandejas metálicas con papel de horno. Tapa con film y al congelador."),
+            Elaborar(7, "cinnamon-roll/hornear", "Al horno 17 minutos", "A 180 °C. Cuánto se descongelan antes, por confirmar."),
+            Elaborar(8, "cinnamon-roll/crema", "Bate la crema", "150 g de queso de untar, 90 g de azúcar blanco y 20 ml de sirope de galleta."),
+            Elaborar(9, "cinnamon-roll/servir", "Decora y sirve", "La crema en forma de rejilla y un toque de canela.")
+        ],
+        NotaFinal = "Salen 16. La masa se empieza el día antes."
     };
 
     private static Receta BananaBread() => new()
