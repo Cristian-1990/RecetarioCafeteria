@@ -36,7 +36,7 @@ public class RecetaEfRepositoryTest
     {
         Titulo = "Café con leche",
         Categoria = CategoriaReceta.Cafe,
-        TiempoMinutos = 5,
+        MinutosElaboracion = 5,
         FotoUrl = "cafe-con-leche.jpg",
         Ingredientes =
         [
@@ -110,7 +110,7 @@ public class RecetaEfRepositoryTest
     {
         // Arrange
         var creada = await _repository.CreateAsync(RecetaValida());
-        var modificada = creada.Value with { TiempoMinutos = 10 };
+        var modificada = creada.Value with { MinutosElaboracion = 10 };
 
         // Act
         var resultado = await _repository.UpdateAsync(creada.Value.Id, modificada);
@@ -130,7 +130,7 @@ public class RecetaEfRepositoryTest
         await _repository.UpdateAsync(creada.Value.Id, tabletA with { NotaFinal = "Nota de A" });
 
         // Act
-        var resultado = await _repository.UpdateAsync(creada.Value.Id, tabletB with { TiempoMinutos = 99 });
+        var resultado = await _repository.UpdateAsync(creada.Value.Id, tabletB with { MinutosElaboracion = 99 });
 
         // Assert
         resultado.Error.Should().BeOfType<RecetaError.Conflicto>();
@@ -145,7 +145,7 @@ public class RecetaEfRepositoryTest
         var creada = (await _repository.CreateAsync(RecetaValida())).Value;
 
         var resultados = await Task.WhenAll(Enumerable.Range(1, 8).Select(i =>
-            Task.Run(() => _repository.UpdateAsync(creada.Id, creada with { TiempoMinutos = 100 + i }))));
+            Task.Run(() => _repository.UpdateAsync(creada.Id, creada with { MinutosElaboracion = 100 + i }))));
 
         resultados.Count(r => r.IsSuccess).Should().Be(1);
     }

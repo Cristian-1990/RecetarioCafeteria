@@ -45,10 +45,16 @@ else
             <MudSelectItem T="CategoriaReceta" Value="CategoriaReceta.Salados">Salados</MudSelectItem>
         </MudSelect>
 
-        <div class="d-flex gap-2 mb-4">
-            <MudNumericField T="int" @bind-Value="_tiempoMinutos" Label="Tiempo (minutos)" Variant="Variant.Outlined" Min="0" Class="flex-grow-1"/>
-            <MudNumericField T="int" @bind-Value="_raciones" Label="Raciones" Variant="Variant.Outlined" Min="0" Class="flex-grow-1"/>
+        <div class="tiempos mb-2">
+            <MudNumericField T="int" @bind-Value="_minutosElaboracion" Label="Elaboración (minutos)" Variant="Variant.Outlined" Min="0" Immediate="true"
+                             HelperText="Solo el rato de trabajo"/>
+            <MudNumericField T="int" @bind-Value="_minutosHorneado" Label="Horneado (minutos)" Variant="Variant.Outlined" Min="0" Immediate="true"/>
+            <MudNumericField T="int" @bind-Value="_minutosEspera" Label="Espera (minutos)" Variant="Variant.Outlined" Min="0" Immediate="true"
+                             HelperText="Enfriar o reposar. No suma en el total"/>
         </div>
+        <MudText Typo="Typo.subtitle1" Class="mb-4">Tiempo total: @Tiempos.Texto(_minutosElaboracion + _minutosHorneado)</MudText>
+
+        <MudNumericField T="int" @bind-Value="_raciones" Label="Raciones" Variant="Variant.Outlined" Min="0" Class="mb-4"/>
         <MudSwitch T="bool" @bind-Value="_racionesModificables" Color="Color.Primary" Class="mb-4" Style="min-height: 44px"
                    Label="Dejar cambiar las raciones al consultar la receta"/>
 
@@ -208,7 +214,9 @@ else
 
     private string _titulo = string.Empty;
     private CategoriaReceta _categoria = CategoriaReceta.Bebidas;
-    private int _tiempoMinutos;
+    private int _minutosElaboracion;
+    private int _minutosHorneado;
+    private int _minutosEspera;
     private int _raciones = 4;
     private bool _racionesModificables;
     private string _fotoUrl = string.Empty;
@@ -240,7 +248,9 @@ else
                 var receta = resultado.Value;
                 _titulo = receta.Titulo;
                 _categoria = receta.Categoria;
-                _tiempoMinutos = receta.TiempoMinutos;
+                _minutosElaboracion = receta.MinutosElaboracion;
+                _minutosHorneado = receta.MinutosHorneado;
+                _minutosEspera = receta.MinutosEspera;
                 _raciones = receta.Raciones;
                 _racionesModificables = receta.RacionesModificables;
                 _fotoUrl = receta.FotoUrl;
@@ -358,7 +368,9 @@ else
             Id = Id ?? 0,
             Titulo = _titulo,
             Categoria = _categoria,
-            TiempoMinutos = _tiempoMinutos,
+            MinutosElaboracion = _minutosElaboracion,
+            MinutosHorneado = _minutosHorneado,
+            MinutosEspera = _minutosEspera,
             Raciones = _raciones,
             RacionesModificables = _racionesModificables,
             FotoUrl = _fotoUrl,
