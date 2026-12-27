@@ -124,17 +124,17 @@ public static class CatalogoAnimaciones
         new("tostada-bombay", "Tostada Bombay",
             Pasos:
             [
-                ("huevo", "Hacer el huevo en el microondas"),
                 ("tostar", "Tostar el pan"),
+                ("huevo", "Hacer el huevo en el microondas"),
                 ("cortar", "Cortar el aguacate"),
                 ("untar", "Untar el queso crema"),
                 ("montar", "Poner el aguacate y el huevo"),
                 ("alinar", "Echar la salsa Bombay, el tajín y el sésamo"),
-                ("emplatar", "Aceite en el plato, la tostada y los brotes")
+                ("emplatar", "Aceite en el plato, la tostada y los brotes alrededor")
             ],
             Ingredientes:
             [
-                new("pan", "pan", "masa madre"), new("crema", "queso"), new("huevo", "huevo"), new("aguacate", "aguacate"),
+                new("pan", "pan", "masa madre"), new("crema", "queso"), new("huevo", "huevo"), new("sal", "sal"), new("aguacate", "aguacate"),
                 new("salsa", "salsa"), new("tajin", "tajin"), new("sesamo", "sesamo"), new("brotes", "brotes"), new("aceite", "aceite")
             ],
             Utensilios:

@@ -176,6 +176,7 @@ public static class RecetasAnimadas
         [
             new() { Nombre = "Rebanada de pan de masa madre", Cantidad = 1, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Huevo", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Pizca de sal", Cantidad = 1, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Aguacate", Cantidad = 0.5m, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Queso crema", Cantidad = 30, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Salsa Bombay", Cantidad = 15, Unidad = UnidadMedida.Gramos },
@@ -191,13 +192,13 @@ public static class RecetasAnimadas
         ],
         Pasos =
         [
-            Preparar(1, "tostada-bombay/huevo", "Haz el huevo al micro", "Échalo en el recipiente de plástico, tápalo y ponlo 30 segundos."),
-            Preparar(2, "tostada-bombay/tostar", "Tuesta la rebanada", "En el tostador, hasta que el pan esté dorado y crujiente."),
-            Preparar(3, "tostada-bombay/cortar", "Corta medio aguacate", "En láminas finas."),
+            Preparar(1, "tostada-bombay/tostar", "Tuesta la rebanada", "En el tostador, hasta que el pan esté dorado y crujiente."),
+            Preparar(2, "tostada-bombay/huevo", "Haz el huevo al micro", "Échalo en el recipiente de plástico con una pizca de sal, tápalo y ponlo 30 segundos."),
+            Preparar(3, "tostada-bombay/cortar", "Corta medio aguacate", "En láminas muy finas."),
             Elaborar(1, "tostada-bombay/untar", "Unta el queso crema", "30 g, con el cuchillo de punta redonda."),
             Elaborar(2, "tostada-bombay/montar", "Pon el aguacate y el huevo", "Primero las láminas de aguacate y el huevo encima."),
-            Elaborar(3, "tostada-bombay/alinar", "Salsa Bombay, tajín y sésamo", "La salsa, solo encima del huevo. Después, una línea fina de tajín y sésamo negro."),
-            Elaborar(4, "tostada-bombay/emplatar", "Aceite, tostada y brotes", "Riega un poco de aceite en el plato, pon la tostada encima y decora con los brotes.")
+            Elaborar(3, "tostada-bombay/alinar", "Salsa Bombay, tajín y sésamo", "La salsa, solo encima del huevo. Después, una línea fina de tajín y sésamo negro por toda la tostada."),
+            Elaborar(4, "tostada-bombay/emplatar", "Aceite, tostada y brotes", "Riega un poco de aceite en el plato, pon la tostada encima y coloca los brotes alrededor.")
         ]
     };
 

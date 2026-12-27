@@ -194,7 +194,8 @@ public class RecetasAnimadasTest
         bombay.Utensilios.Should().Contain("Plato blanco y gris claro").And.NotContain("Plato negro");
         CatalogoAnimaciones.DibujoUtensilio("tostada-bombay", "Cuchillo de punta redonda").Should().Be("tostada-bombay/untador");
         CatalogoAnimaciones.DibujoUtensilio("tostada-bombay", "Cuchillo para el aguacate").Should().Be("tostada-bombay/cuchillo");
-        // El aceite va en el plato antes que la tostada
+        // El pan se tuesta lo primero, y el aceite va en el plato antes que la tostada
+        bombay.Pasos.First().Animacion.Should().Be("tostada-bombay/tostar");
         bombay.Pasos.Last().Consejo.Should().StartWith("Riega un poco de aceite en el plato");
     }
 
@@ -405,6 +406,7 @@ public class RecetasAnimadasTest
     [TestCase("tostada-bombay", "Huevo", "huevo", false)]
     [TestCase("tostada-bombay", "Aguacate", "aguacate", false)]
     [TestCase("tostada-bombay", "Salsa Bombay", "salsa", false)]
+    [TestCase("tostada-bombay", "Pizca de sal", "sal", false)]
     [TestCase("tostada-bombay", "Tajín", "tajin", false)]
     [TestCase("tostada-bombay", "Sésamo negro", "sesamo", false)]
     [TestCase("tostada-bombay", "Brotes de micromezclum", "brotes", false)]
