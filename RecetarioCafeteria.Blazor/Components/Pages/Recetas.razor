@@ -1,6 +1,7 @@
 @page "/recetas"
 @inject IRecetaService RecetaService
 @inject FotosLigeras Fotos
+@using RecetarioCafeteria.Back.Animaciones
 
 <PageTitle>Recetas</PageTitle>
 
@@ -74,13 +75,53 @@ else if (_cargando)
 {
     <MudProgressCircular Color="Color.Primary" Indeterminate="true"/>
 }
-else if (!_recetasFiltradas.Any())
+else if (!_recetasFiltradas.Any() && _gruposVisibles.Count == 0)
 {
     <MudAlert Severity="Severity.Info">No se han encontrado recetas con estos filtros.</MudAlert>
 }
 else
 {
+    @if (_grupo is not null)
+    {
+        <div class="d-flex flex-wrap align-center mb-4" style="gap:0.5rem 1rem;">
+            <MudButton Variant="Variant.Outlined"
+                       Color="Color.Primary"
+                       StartIcon="@Icons.Material.Filled.ArrowBack"
+                       OnClick="@(() => _grupo = null)">
+                Volver a @_grupo.Categoria
+            </MudButton>
+            <h2 class="titulo-grupo">@_grupo.Titulo</h2>
+        </div>
+    }
     <MudGrid>
+        @foreach (var grupo in _gruposVisibles)
+        {
+            <MudItem xs="12" sm="6" md="4" @key="grupo.Titulo">
+                <MudCard Elevation="2" Style="height:100%; display:flex; flex-direction:column;">
+                    <MudCardMedia Image="@Fotos.Ruta(grupo.Portada)" Height="160"/>
+                    <MudCardContent Style="flex-grow:1;">
+                        <MudText Typo="Typo.h6" Style="color:var(--text-espresso, #3E2723);">@grupo.Titulo</MudText>
+                        <MudText Typo="Typo.body2" Style="color:var(--text-muted, #6D4C41);">@TextoRecetas(_recetas.Count(grupo.Contiene))</MudText>
+                        <ul class="lista-grupo">
+                            @foreach (var receta in _recetas.Where(grupo.Contiene))
+                            {
+                                <li @key="receta.Id">@grupo.NombreCorto(receta)</li>
+                            }
+                        </ul>
+                    </MudCardContent>
+                    <MudCardActions>
+                        <MudButton Variant="Variant.Filled"
+                                   Color="Color.Primary"
+                                   FullWidth="true"
+                                   EndIcon="@Icons.Material.Filled.ChevronRight"
+                                   aria-label="@($"Ver recetas de {grupo.Titulo}")"
+                                   OnClick="@(() => _grupo = grupo)">
+                            Ver recetas
+                        </MudButton>
+                    </MudCardActions>
+                </MudCard>
+            </MudItem>
+        }
         @foreach (var receta in _recetasFiltradas)
         {
             <MudItem xs="12" sm="6" md="4">
@@ -128,13 +169,32 @@ else
 @code {
     private IEnumerable<Receta> _recetas = [];
     private CategoriaReceta? _categoriaSeleccionada;
+    private GrupoRecetas? _grupo;
     private bool _cargando = true;
     private string _busqueda = string.Empty;
 
-    private IEnumerable<Receta> _recetasFiltradas =>
-        string.IsNullOrWhiteSpace(_busqueda)
-            ? _recetas
-            : _recetas.Where(r => r.Titulo.Contains(_busqueda, StringComparison.OrdinalIgnoreCase));
+    private bool _buscando => !string.IsNullOrWhiteSpace(_busqueda);
+
+    // Los grupos solo salen al entrar en su categoría; al buscar se ven las recetas sueltas
+    private List<GrupoRecetas> _gruposVisibles =>
+        _grupo is not null || _buscando
+            ? []
+            : GruposRecetas.Todos.Where(g => g.Categoria == _categoriaSeleccionada && _recetas.Any(g.Contiene)).ToList();
+
+    private List<Receta> _recetasFiltradas
+    {
+        get
+        {
+            var grupo = _grupo;
+            var visibles = _gruposVisibles;
+            return _recetas
+                .Where(r => grupo is null ? !visibles.Any(g => g.Contiene(r)) : grupo.Contiene(r))
+                .Where(r => !_buscando || r.Titulo.Contains(_busqueda, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
+    }
+
+    private static string TextoRecetas(int cuantas) => cuantas == 1 ? "1 receta" : $"{cuantas} recetas";
 
     protected override async Task OnInitializedAsync()
     {
@@ -155,6 +215,7 @@ else
     {
         // Tocar otra vez la categoría elegida la quita
         _categoriaSeleccionada = EsCategoriaActiva(categoria) ? null : categoria;
+        _grupo = null;
         await CargarAsync();
     }
 

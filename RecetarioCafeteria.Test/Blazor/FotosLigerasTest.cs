@@ -33,7 +33,21 @@ public class FotosLigerasTest
     [TestCase("/images/Bizcocho de Cookies.png")]
     [TestCase("images/Bizcocho de Cookies.png")]
     public void ConVersionLigera_UsaLaLigera(string foto) =>
-        _fotos.Ruta(foto).Should().Be("/images/ligeras/Bizcocho de Cookies.webp");
+        _fotos.Ruta(foto).Should().StartWith("/images/ligeras/Bizcocho de Cookies.webp?v=");
+
+    [Test]
+    public void SiLaFotoCambia_CambiaLaRuta()
+    {
+        var foto = Path.Combine(_raiz, "images", "mollete.webp");
+        File.WriteAllText(foto, "antes");
+        File.SetLastWriteTimeUtc(foto, new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc));
+        var antes = _fotos.Ruta("/images/mollete.webp");
+
+        File.SetLastWriteTimeUtc(foto, new DateTime(2026, 1, 2, 0, 0, 0, DateTimeKind.Utc));
+
+        antes.Should().StartWith("/images/mollete.webp?v=");
+        _fotos.Ruta("/images/mollete.webp").Should().StartWith("/images/mollete.webp?v=").And.NotBe(antes);
+    }
 
     [Test]
     public void SinVersionLigera_DejaLaOriginal() =>
