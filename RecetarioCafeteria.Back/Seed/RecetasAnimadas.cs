@@ -176,11 +176,11 @@ public static class RecetasAnimadas
         Ingredientes =
         [
             new() { Nombre = "Mollete", Cantidad = 1, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Tomate rallado (por confirmar)", Cantidad = 40, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Tomate rallado", Cantidad = 40, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Toque de sal", Cantidad = 1, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Lonchas de jamón", Cantidad = 2, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Aceite (por confirmar)", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
-            new() { Nombre = "Patatas fritas de bolsa (por confirmar)", Cantidad = 30, Unidad = UnidadMedida.Gramos }
+            new() { Nombre = "Aceite", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Patatas fritas de bolsa", Cantidad = 30, Unidad = UnidadMedida.Gramos }
         ],
         Utensilios = ["Cuchillo de sierra", "Tostador", "Cuchara", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"],
         Pasos =
@@ -206,12 +206,12 @@ public static class RecetasAnimadas
         Ingredientes =
         [
             new() { Nombre = "Mollete", Cantidad = 1, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Tomate rallado (por confirmar)", Cantidad = 40, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Tomate rallado", Cantidad = 40, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Toque de sal", Cantidad = 1, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Lonchas de jamón york", Cantidad = 2, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Loncha de queso", Cantidad = 1, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Aceite (por confirmar)", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
-            new() { Nombre = "Patatas fritas de bolsa (por confirmar)", Cantidad = 30, Unidad = UnidadMedida.Gramos }
+            new() { Nombre = "Aceite", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Patatas fritas de bolsa", Cantidad = 30, Unidad = UnidadMedida.Gramos }
         ],
         Utensilios = ["Cuchillo de sierra", "Tostador", "Cuchara", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"],
         Pasos =
@@ -238,11 +238,11 @@ public static class RecetasAnimadas
         Ingredientes =
         [
             new() { Nombre = "Mollete", Cantidad = 1, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Queso de untar (por confirmar)", Cantidad = 40, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Queso de untar", Cantidad = 40, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Toque de sal", Cantidad = 1, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Lonchas de pavo", Cantidad = 2, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Aceite (por confirmar)", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
-            new() { Nombre = "Patatas fritas de bolsa (por confirmar)", Cantidad = 30, Unidad = UnidadMedida.Gramos }
+            new() { Nombre = "Aceite", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Patatas fritas de bolsa", Cantidad = 30, Unidad = UnidadMedida.Gramos }
         ],
         Utensilios = ["Cuchillo de sierra", "Tostador", "Cuchillo de punta redonda", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"],
         Pasos =
@@ -268,11 +268,11 @@ public static class RecetasAnimadas
         Ingredientes =
         [
             new() { Nombre = "Mollete", Cantidad = 1, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Queso de untar (por confirmar)", Cantidad = 40, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Queso de untar", Cantidad = 40, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Toque de sal", Cantidad = 1, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Paquete de salmón ahumado al vacío", Cantidad = 1, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Aceite (por confirmar)", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
-            new() { Nombre = "Patatas fritas de bolsa (por confirmar)", Cantidad = 30, Unidad = UnidadMedida.Gramos }
+            new() { Nombre = "Aceite", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Patatas fritas de bolsa", Cantidad = 30, Unidad = UnidadMedida.Gramos }
         ],
         Utensilios = ["Cuchillo de sierra", "Tostador", "Cuchillo de punta redonda", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"],
         Pasos =
@@ -298,12 +298,12 @@ public static class RecetasAnimadas
         Ingredientes =
         [
             new() { Nombre = "Mollete", Cantidad = 1, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Aceite (por confirmar)", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Aceite", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Lonchas de queso", Cantidad = 2, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Rodajas de tomate", Cantidad = 5, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Rúcula (por confirmar)", Cantidad = 10, Unidad = UnidadMedida.Gramos },
-            new() { Nombre = "Pesto rosso (por confirmar)", Cantidad = 15, Unidad = UnidadMedida.Gramos },
-            new() { Nombre = "Patatas fritas de bolsa (por confirmar)", Cantidad = 30, Unidad = UnidadMedida.Gramos }
+            new() { Nombre = "Rúcula", Cantidad = 10, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Pesto rosso", Cantidad = 15, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Patatas fritas de bolsa", Cantidad = 30, Unidad = UnidadMedida.Gramos }
         ],
         Utensilios = ["Cuchillo de sierra", "Tostador", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"],
         Pasos =
@@ -332,8 +332,8 @@ public static class RecetasAnimadas
             new() { Nombre = "Mollete", Cantidad = 1, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Lata de atún", Cantidad = 1, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Cucharada colmada de mayonesa", Cantidad = 1, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Aceite (por confirmar)", Cantidad = 15, Unidad = UnidadMedida.Mililitros },
-            new() { Nombre = "Patatas fritas de bolsa (por confirmar)", Cantidad = 30, Unidad = UnidadMedida.Gramos }
+            new() { Nombre = "Aceite", Cantidad = 15, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Patatas fritas de bolsa", Cantidad = 30, Unidad = UnidadMedida.Gramos }
         ],
         Utensilios = ["Cuchillo de sierra", "Tostador", "Bol", "Cuchara", "Cuchillo de punta redonda", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"],
         Pasos =
