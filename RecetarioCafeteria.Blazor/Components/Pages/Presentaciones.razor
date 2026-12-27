@@ -10,11 +10,20 @@
 <MudGrid Class="mb-4">
     <MudItem xs="6" sm="3">
         <MudPaper Class="pa-4 d-flex flex-column align-center justify-center tarjeta-categoria"
+                  Elevation="@(EsCategoriaActiva(CategoriaReceta.Cafe) ? 6 : 2)"
+                  Style="@EstiloTarjetaCategoria(CategoriaReceta.Cafe)"
+                  @onclick="@(() => Filtrar(CategoriaReceta.Cafe))">
+            <IconoCategoria Categoria="CategoriaReceta.Cafe"/>
+            <MudText Typo="Typo.subtitle1" Style="color:var(--text-espresso, #3E2723); font-weight:600;">Bebidas con café</MudText>
+        </MudPaper>
+    </MudItem>
+    <MudItem xs="6" sm="3">
+        <MudPaper Class="pa-4 d-flex flex-column align-center justify-center tarjeta-categoria"
                   Elevation="@(EsCategoriaActiva(CategoriaReceta.Bebidas) ? 6 : 2)"
                   Style="@EstiloTarjetaCategoria(CategoriaReceta.Bebidas)"
                   @onclick="@(() => Filtrar(CategoriaReceta.Bebidas))">
             <IconoCategoria Categoria="CategoriaReceta.Bebidas"/>
-            <MudText Typo="Typo.subtitle1" Style="color:var(--text-espresso, #3E2723); font-weight:600;">Bebidas</MudText>
+            <MudText Typo="Typo.subtitle1" Style="color:var(--text-espresso, #3E2723); font-weight:600;">Bebidas sin café</MudText>
         </MudPaper>
     </MudItem>
     <MudItem xs="6" sm="3">
@@ -33,15 +42,6 @@
                   @onclick="@(() => Filtrar(CategoriaReceta.Salados))">
             <IconoCategoria Categoria="CategoriaReceta.Salados"/>
             <MudText Typo="Typo.subtitle1" Style="color:var(--text-espresso, #3E2723); font-weight:600;">Salados</MudText>
-        </MudPaper>
-    </MudItem>
-    <MudItem xs="6" sm="3">
-        <MudPaper Class="pa-4 d-flex flex-column align-center justify-center tarjeta-categoria"
-                  Elevation="@(EsCategoriaActiva(CategoriaReceta.Cafe) ? 6 : 2)"
-                  Style="@EstiloTarjetaCategoria(CategoriaReceta.Cafe)"
-                  @onclick="@(() => Filtrar(CategoriaReceta.Cafe))">
-            <IconoCategoria Categoria="CategoriaReceta.Cafe"/>
-            <MudText Typo="Typo.subtitle1" Style="color:var(--text-espresso, #3E2723); font-weight:600;">Café</MudText>
         </MudPaper>
     </MudItem>
 </MudGrid>
@@ -66,11 +66,17 @@
              OnClick="@(() => Filtrar(null))">
         Todas
     </MudChip>
+    <MudChip T="string" Color="@(_categoriaSeleccionada == CategoriaReceta.Cafe ? Color.Primary : Color.Default)"
+             Variant="@(_categoriaSeleccionada == CategoriaReceta.Cafe ? Variant.Filled : Variant.Outlined)"
+             Style="font-size:1rem;"
+             OnClick="@(() => Filtrar(CategoriaReceta.Cafe))">
+        Bebidas con café
+    </MudChip>
     <MudChip T="string" Color="@(_categoriaSeleccionada == CategoriaReceta.Bebidas ? Color.Primary : Color.Default)"
              Variant="@(_categoriaSeleccionada == CategoriaReceta.Bebidas ? Variant.Filled : Variant.Outlined)"
              Style="font-size:1rem;"
              OnClick="@(() => Filtrar(CategoriaReceta.Bebidas))">
-        Bebidas
+        Bebidas sin café
     </MudChip>
     <MudChip T="string" Color="@(_categoriaSeleccionada == CategoriaReceta.Reposteria ? Color.Primary : Color.Default)"
              Variant="@(_categoriaSeleccionada == CategoriaReceta.Reposteria ? Variant.Filled : Variant.Outlined)"
@@ -83,12 +89,6 @@
              Style="font-size:1rem;"
              OnClick="@(() => Filtrar(CategoriaReceta.Salados))">
         Salados
-    </MudChip>
-    <MudChip T="string" Color="@(_categoriaSeleccionada == CategoriaReceta.Cafe ? Color.Primary : Color.Default)"
-             Variant="@(_categoriaSeleccionada == CategoriaReceta.Cafe ? Variant.Filled : Variant.Outlined)"
-             Style="font-size:1rem;"
-             OnClick="@(() => Filtrar(CategoriaReceta.Cafe))">
-        Café
     </MudChip>
 </div>
 
@@ -123,7 +123,7 @@ else
                     }
                     <MudCardContent Style="flex-grow:1;">
                         <MudText Typo="Typo.h6" Style="color:var(--text-espresso, #3E2723);">@item.Receta.Titulo</MudText>
-                        <MudText Typo="Typo.body2" Style="color:var(--text-muted, #6D4C41);">@item.Receta.Categoria</MudText>
+                        <MudText Typo="Typo.body2" Style="color:var(--text-muted, #6D4C41);">@item.Receta.Categoria.Nombre()</MudText>
                     </MudCardContent>
                     <MudCardActions>
                         <MudButton Variant="Variant.Filled"

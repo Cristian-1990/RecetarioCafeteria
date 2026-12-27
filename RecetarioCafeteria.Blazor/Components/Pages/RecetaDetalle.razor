@@ -57,7 +57,7 @@ else
                     <MudText Typo="Typo.h4" Style="color:var(--text-espresso, #3E2723); margin:0;">@_receta.Titulo</MudText>
                 </div>
                 <MudChip T="string" Color="Color.Primary" Variant="Variant.Filled" Class="mt-2">
-                    @_receta.Categoria
+                    @_receta.Categoria.Nombre()
                 </MudChip>
                 <div class="d-flex flex-wrap align-center mt-2" style="gap:0.25rem 1.25rem;">
                     <div class="d-flex align-center">

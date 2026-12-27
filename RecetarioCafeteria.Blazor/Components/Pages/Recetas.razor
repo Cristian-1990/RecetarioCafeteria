@@ -18,11 +18,20 @@
 <MudGrid Class="mb-4">
     <MudItem xs="6" sm="3">
         <MudPaper Class="pa-4 d-flex flex-column align-center justify-center tarjeta-categoria"
+                  Elevation="@(EsCategoriaActiva(CategoriaReceta.Cafe) ? 6 : 2)"
+                  Style="@EstiloTarjetaCategoria(CategoriaReceta.Cafe)"
+                  @onclick="@(() => FiltrarAsync(CategoriaReceta.Cafe))">
+            <IconoCategoria Categoria="CategoriaReceta.Cafe"/>
+            <MudText Typo="Typo.subtitle1" Style="color:var(--text-espresso, #3E2723); font-weight:600;">Bebidas con café</MudText>
+        </MudPaper>
+    </MudItem>
+    <MudItem xs="6" sm="3">
+        <MudPaper Class="pa-4 d-flex flex-column align-center justify-center tarjeta-categoria"
                   Elevation="@(EsCategoriaActiva(CategoriaReceta.Bebidas) ? 6 : 2)"
                   Style="@EstiloTarjetaCategoria(CategoriaReceta.Bebidas)"
                   @onclick="@(() => FiltrarAsync(CategoriaReceta.Bebidas))">
             <IconoCategoria Categoria="CategoriaReceta.Bebidas"/>
-            <MudText Typo="Typo.subtitle1" Style="color:var(--text-espresso, #3E2723); font-weight:600;">Bebidas</MudText>
+            <MudText Typo="Typo.subtitle1" Style="color:var(--text-espresso, #3E2723); font-weight:600;">Bebidas sin café</MudText>
         </MudPaper>
     </MudItem>
     <MudItem xs="6" sm="3">
@@ -43,15 +52,6 @@
             <MudText Typo="Typo.subtitle1" Style="color:var(--text-espresso, #3E2723); font-weight:600;">Salados</MudText>
         </MudPaper>
     </MudItem>
-    <MudItem xs="6" sm="3">
-        <MudPaper Class="pa-4 d-flex flex-column align-center justify-center tarjeta-categoria"
-                  Elevation="@(EsCategoriaActiva(CategoriaReceta.Cafe) ? 6 : 2)"
-                  Style="@EstiloTarjetaCategoria(CategoriaReceta.Cafe)"
-                  @onclick="@(() => FiltrarAsync(CategoriaReceta.Cafe))">
-            <IconoCategoria Categoria="CategoriaReceta.Cafe"/>
-            <MudText Typo="Typo.subtitle1" Style="color:var(--text-espresso, #3E2723); font-weight:600;">Café</MudText>
-        </MudPaper>
-    </MudItem>
 </MudGrid>
 
 <div class="d-flex justify-center mb-4">
@@ -67,6 +67,23 @@
     </MudPaper>
 </div>
 
+@if (_categoriaSeleccionada?.EsBebida() == true)
+{
+    <div class="temperaturas" role="group" aria-label="Filtrar por temperatura">
+        @foreach (var (temperatura, texto, icono) in Temperaturas)
+        {
+            <MudButton Variant="@(_temperatura == temperatura ? Variant.Filled : Variant.Outlined)"
+                       Color="Color.Primary"
+                       Size="Size.Large"
+                       StartIcon="@icono"
+                       aria-pressed="@(_temperatura == temperatura ? "true" : "false")"
+                       OnClick="@(() => ElegirTemperatura(temperatura))">
+                @texto
+            </MudButton>
+        }
+    </div>
+}
+
 @* De entrada solo se ven las categorías y el buscador: las recetas salen al elegir o al buscar *@
 @if (_categoriaSeleccionada is null && string.IsNullOrWhiteSpace(_busqueda))
 {
@@ -77,7 +94,7 @@ else if (_cargando)
 }
 else if (!_recetasFiltradas.Any() && _gruposVisibles.Count == 0)
 {
-    <MudAlert Severity="Severity.Info">No se han encontrado recetas con estos filtros.</MudAlert>
+    <MudAlert Severity="Severity.Info">@TextoVacio</MudAlert>
 }
 else
 {
@@ -88,7 +105,7 @@ else
                        Color="Color.Primary"
                        StartIcon="@Icons.Material.Filled.ArrowBack"
                        OnClick="@(() => _grupo = null)">
-                Volver a @_grupo.Categoria
+                Volver a @_grupo.Categoria.Nombre()
             </MudButton>
             <h2 class="titulo-grupo">@_grupo.Titulo</h2>
         </div>
@@ -138,7 +155,7 @@ else
                     }
                     <MudCardContent Style="flex-grow:1;">
                         <MudText Typo="Typo.h6" Style="color:var(--text-espresso, #3E2723);">@receta.Titulo</MudText>
-                        <MudText Typo="Typo.body2" Style="color:var(--text-muted, #6D4C41);">@receta.Categoria</MudText>
+                        <MudText Typo="Typo.body2" Style="color:var(--text-muted, #6D4C41);">@receta.Categoria.Nombre()</MudText>
                         <div class="d-flex align-center mt-2" style="gap:1rem;">
                             <div class="d-flex align-center">
                                 <MudIcon Icon="@Icons.Material.Filled.Schedule" Size="Size.Small" Class="mr-1"/>
@@ -171,6 +188,13 @@ else
     private CategoriaReceta? _categoriaSeleccionada;
     private GrupoRecetas? _grupo;
     private bool _cargando = true;
+    private TemperaturaBebida? _temperatura;
+
+    private static readonly (TemperaturaBebida, string, string)[] Temperaturas =
+    [
+        (TemperaturaBebida.Frio, "Frío", Icons.Material.Filled.AcUnit),
+        (TemperaturaBebida.Caliente, "Caliente", Icons.Material.Filled.LocalFireDepartment)
+    ];
     private string _busqueda = string.Empty;
 
     private bool _buscando => !string.IsNullOrWhiteSpace(_busqueda);
@@ -187,12 +211,25 @@ else
         {
             var grupo = _grupo;
             var visibles = _gruposVisibles;
+            var temperatura = _temperatura;
             return _recetas
                 .Where(r => grupo is null ? !visibles.Any(g => g.Contiene(r)) : grupo.Contiene(r))
+                .Where(r => temperatura is null || r.Temperatura() == temperatura)
                 .Where(r => !_buscando || r.Titulo.Contains(_busqueda, StringComparison.OrdinalIgnoreCase))
                 .ToList();
         }
     }
+
+    private string TextoVacio => (_buscando, _temperatura) switch
+    {
+        (false, TemperaturaBebida.Frio) => "Todavía no hay bebidas frías aquí.",
+        (false, TemperaturaBebida.Caliente) => "Todavía no hay bebidas calientes aquí.",
+        _ => "No se han encontrado recetas con estos filtros."
+    };
+
+    // Tocar otra vez el botón elegido quita el filtro
+    private void ElegirTemperatura(TemperaturaBebida temperatura) =>
+        _temperatura = _temperatura == temperatura ? null : temperatura;
 
     private static string TextoRecetas(int cuantas) => cuantas == 1 ? "1 receta" : $"{cuantas} recetas";
 
@@ -216,6 +253,7 @@ else
         // Tocar otra vez la categoría elegida la quita
         _categoriaSeleccionada = EsCategoriaActiva(categoria) ? null : categoria;
         _grupo = null;
+        _temperatura = null;
         await CargarAsync();
     }
 

@@ -626,7 +626,7 @@ public static class RecetasAnimadas
     private static Receta IceCapuchino() => new()
     {
         Titulo = "Ice capuchino",
-        Categoria = CategoriaReceta.Bebidas,
+        Categoria = CategoriaReceta.Cafe,
         FotoUrl = "/images/ice-capuchino.webp",
         TiempoMinutos = 3,
         Raciones = 1,
@@ -653,7 +653,7 @@ public static class RecetasAnimadas
     private static Receta FrappeLatte() => new()
     {
         Titulo = "Frappe latte",
-        Categoria = CategoriaReceta.Bebidas,
+        Categoria = CategoriaReceta.Cafe,
         FotoUrl = "/images/frappe-latte.webp",
         // Por confirmar
         TiempoMinutos = 3,
@@ -705,7 +705,7 @@ public static class RecetasAnimadas
     private static Receta IceLatte() => new()
     {
         Titulo = "Ice latte",
-        Categoria = CategoriaReceta.Bebidas,
+        Categoria = CategoriaReceta.Cafe,
         FotoUrl = "/images/ice-latte.webp",
         TiempoMinutos = 3,
         Raciones = 1,
@@ -803,7 +803,7 @@ public static class RecetasAnimadas
     private static Receta IceCaramelLatte() => new()
     {
         Titulo = "Ice caramel latte",
-        Categoria = CategoriaReceta.Bebidas,
+        Categoria = CategoriaReceta.Cafe,
         FotoUrl = "/images/ice-caramel-latte.webp",
         // Por confirmar
         TiempoMinutos = 3,
@@ -828,7 +828,7 @@ public static class RecetasAnimadas
     private static Receta EspressoTonic() => new()
     {
         Titulo = "Espresso tonic",
-        Categoria = CategoriaReceta.Bebidas,
+        Categoria = CategoriaReceta.Cafe,
         FotoUrl = "/images/espresso-tonic.webp",
         // Por confirmar
         TiempoMinutos = 3,
@@ -853,7 +853,7 @@ public static class RecetasAnimadas
     private static Receta Shakerato() => new()
     {
         Titulo = "Shakerato",
-        Categoria = CategoriaReceta.Bebidas,
+        Categoria = CategoriaReceta.Cafe,
         FotoUrl = "/images/shakerato.webp",
         // Por confirmar
         TiempoMinutos = 3,

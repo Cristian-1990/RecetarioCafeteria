@@ -748,7 +748,7 @@ public static class CatalogoAnimaciones
     }
 
     // "Báscula  Digital" -> "bascula digital"
-    private static string Normalizar(string texto)
+    internal static string Normalizar(string texto)
     {
         var letras = texto.Normalize(NormalizationForm.FormD)
             .Where(c => CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark)
