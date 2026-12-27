@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 using Moq;
 using RecetarioCafeteria.Back.Models;
+using RecetarioCafeteria.Back.Seed;
 using RecetarioCafeteria.Back.Services.Recetas;
 using RecetarioCafeteria.Blazor.Endpoints;
 using RecetarioCafeteria.Blazor.Services;
@@ -68,7 +69,7 @@ public class RecetasApiTest
 
         var esperado = JsonNode.Parse("""
             [{
-                "id": 7, "titulo": "Ice matcha", "categoria": "Bebidas", "raciones": 1,
+                "id": 7, "titulo": "Ice matcha", "categoria": "Bebidas", "subgrupo": "Bebidas sin café", "raciones": 1,
                 "minutosElaboracion": 3, "minutosHorneado": 15, "minutosEspera": 30,
                 "ingredientes": [
                     { "nombre": "Matcha ceremonial", "cantidad": 1.2, "unidad": "Gramos" },
@@ -77,6 +78,21 @@ public class RecetasApiTest
             }]
             """);
         JsonNode.DeepEquals(json, esperado).Should().BeTrue("la respuesta fue {0}", json);
+    }
+
+    [Test]
+    public async Task Subgrupo_EsElMismoQueSeVeEnRecetas()
+    {
+        var recetas = RecetasAnimadas.Todas().ToList();
+        _servicio.Setup(s => s.GetAllAsync()).ReturnsAsync(recetas);
+
+        var json = JsonNode.Parse(await _cliente.GetStringAsync("/api/recetas"))!.AsArray();
+
+        string? De(string titulo) => (string?)json.Single(r => (string?)r!["titulo"] == titulo)!["subgrupo"];
+        De("Ice latte").Should().Be("Bebidas con café");
+        De("Banana bread").Should().Be("Bizcochos");
+        De("Cinnamon roll").Should().BeNull("en el Recetario tampoco está en ningún grupo");
+        json.Count(r => (string?)r!["subgrupo"] == "Tostadas especiales").Should().Be(5);
     }
 
     [Test]
