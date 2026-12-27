@@ -109,6 +109,17 @@ Un paso puede llevar una animación, que se elige en el formulario de la receta.
 
 En una base vacía se cargan solas. Para meterlas en una base que ya tiene recetas, arranca la app **una vez** con la variable de entorno `Siembra__RecetasAnimadas=true`. Solo añade las que faltan: no cambia ni borra ninguna.
 
+## Recetas para CafeStock
+
+`GET /api/recetas` devuelve todas las recetas en JSON, para que CafeStock calcule cuánto cuesta cada una:
+
+```json
+[{ "id": 7, "titulo": "Ice matcha", "categoria": "Bebidas", "raciones": 1,
+   "ingredientes": [{ "nombre": "Leche", "cantidad": 240, "unidad": "Mililitros" }] }]
+```
+
+Es de solo lectura y no pide PIN, igual que consultar recetas en la web. CafeStock enlaza los ingredientes por su nombre: si cambias uno, allí habrá que enlazarlo otra vez.
+
 ## Copias de seguridad
 
 La app guarda una copia de la base de datos **al arrancar y una vez al día**, y conserva las 14 últimas. Se llaman `recetario-2026-12-22.db` y están en la carpeta `copias-recetario`, junto a la base de datos (en Windows, `%LOCALAPPDATA%\copias-recetario`).
