@@ -27,7 +27,7 @@ public class RecetaServiceTest
     {
         Titulo = "Café con leche",
         Categoria = CategoriaReceta.Cafe,
-        TiempoMinutos = 5,
+        MinutosElaboracion = 5,
         Ingredientes =
         [
             new Ingrediente { Nombre = "Café", Cantidad = 10, Unidad = UnidadMedida.Gramos }

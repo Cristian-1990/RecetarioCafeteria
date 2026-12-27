@@ -7,7 +7,11 @@ public class RecetaEntity
     public int Id { get; set; }
     public string Titulo { get; set; } = string.Empty;
     public CategoriaReceta Categoria { get; set; }
+    // El total. Se sigue guardando para que una versión anterior de la app pueda abrir esta base
     public int TiempoMinutos { get; set; }
+    public int MinutosElaboracion { get; set; }
+    public int MinutosHorneado { get; set; }
+    public int MinutosEspera { get; set; }
     public int Raciones { get; set; } = 4;
     // Solo en algunas recetas se dejan cambiar las raciones al consultarla
     public bool RacionesModificables { get; set; }

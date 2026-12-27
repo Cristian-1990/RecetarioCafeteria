@@ -2,6 +2,7 @@ using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using RecetarioCafeteria.Back.Models;
+using RecetarioCafeteria.Back.Seed;
 
 namespace RecetarioCafeteria.Back.Entity;
 
@@ -72,8 +73,11 @@ public class AppDbContext : DbContext
                 a => a.Aggregate(0, (hash, v) => HashCode.Combine(hash, v)),
                 a => a.ToList()));
 
-        // Si la versión cambia entre la lectura y el guardado, EF rechaza el guardado
         modelBuilder.Entity<RecetaEntity>().Property(r => r.RacionesModificables).HasDefaultValue(false);
+        modelBuilder.Entity<RecetaEntity>().Property(r => r.MinutosElaboracion).HasDefaultValue(0);
+        modelBuilder.Entity<RecetaEntity>().Property(r => r.MinutosHorneado).HasDefaultValue(0);
+        modelBuilder.Entity<RecetaEntity>().Property(r => r.MinutosEspera).HasDefaultValue(0);
+        // Si la versión cambia entre la lectura y el guardado, EF rechaza el guardado
         modelBuilder.Entity<RecetaEntity>().Property(r => r.Version).IsConcurrencyToken().HasDefaultValue(0);
         modelBuilder.Entity<PresentacionEntity>().Property(p => p.Version).IsConcurrencyToken().HasDefaultValue(0);
 
@@ -113,6 +117,52 @@ public class AppDbContext : DbContext
         // Los pasos que ya había se quedan sin animación, es decir, como estaban
         await AñadirColumnaSiFaltaAsync("""ALTER TABLE "Pasos" ADD COLUMN "Animacion" TEXT NULL;""");
         await AñadirColumnaSiFaltaAsync("""ALTER TABLE "Recetas" ADD COLUMN "RacionesModificables" INTEGER NOT NULL DEFAULT 0;""");
+        await EnsureColumnasTiemposAsync();
+    }
+
+    /// <summary>
+    /// Separa el tiempo en elaboración, horneado y espera en las bases que solo tenían el total.
+    /// Pasa una única vez, al crear las columnas: después manda lo que se edite en la app.
+    /// </summary>
+    private async Task EnsureColumnasTiemposAsync()
+    {
+        const string existe = """SELECT COUNT(*) AS "Value" FROM pragma_table_info('Recetas') WHERE name = 'MinutosEspera'""";
+        if (await Database.SqlQueryRaw<int>(existe).SingleAsync() > 0)
+            return;
+
+        // Todo o nada: si se corta a medias, el próximo arranque vuelve a empezar
+        await using var transaccion = await Database.BeginTransactionAsync();
+        if (await Database.SqlQueryRaw<int>(existe).SingleAsync() > 0)
+            return;
+
+        await Database.ExecuteSqlRawAsync("""
+            ALTER TABLE "Recetas" ADD COLUMN "MinutosElaboracion" INTEGER NOT NULL DEFAULT 0;
+            ALTER TABLE "Recetas" ADD COLUMN "MinutosHorneado" INTEGER NOT NULL DEFAULT 0;
+            ALTER TABLE "Recetas" ADD COLUMN "MinutosEspera" INTEGER NOT NULL DEFAULT 0;
+            UPDATE "Recetas" SET "MinutosElaboracion" = "TiempoMinutos";
+            """);
+
+        // Las recetas animadas se reconocen por la animación de su primer paso, no por el título
+        foreach (var receta in RecetasAnimadas.Todas())
+        {
+            await Database.ExecuteSqlAsync($"""
+                UPDATE "Recetas"
+                SET "MinutosElaboracion" = {receta.MinutosElaboracion}, "MinutosHorneado" = {receta.MinutosHorneado}, "MinutosEspera" = {receta.MinutosEspera}
+                WHERE "Id" IN (SELECT "RecetaId" FROM "Pasos" WHERE "Animacion" = {receta.Pasos[0].Animacion})
+                """);
+        }
+
+        // El horneado del cinnamon roll pasa de 17 a 15 minutos. Si alguien ya cambió el texto, se respeta
+        await Database.ExecuteSqlRawAsync("""
+            UPDATE "Pasos"
+            SET "Descripcion" = 'Al horno 15 minutos',
+                "Consejo" = 'Saca solo 1 o 2 al día, según se pidan. Descongélalos media hora antes y al horno, a 180 °C.'
+            WHERE "Animacion" = 'cinnamon-roll/hornear'
+              AND "Descripcion" = 'Al horno 17 minutos'
+              AND "Consejo" = 'Saca solo 1 o 2 al día, según se pidan. Descongélalos unos minutos y al horno, a 180 °C.';
+            """);
+
+        await transaccion.CommitAsync();
     }
 
     /// <summary>

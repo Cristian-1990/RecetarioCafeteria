@@ -19,8 +19,9 @@ public class RecetaValidador : IValidador<Receta>
             errores.Add("La receta necesita un título");
         else if (receta.Titulo.Length > LimitesTexto.Titulo)
             errores.Add($"El título no puede pasar de {LimitesTexto.Titulo} caracteres");
-        if (receta.TiempoMinutos is < 0 or > 10_080)
-            errores.Add("El tiempo tiene que estar entre 0 minutos y una semana (10080)");
+        ComprobarMinutos(errores, "elaboración", receta.MinutosElaboracion);
+        ComprobarMinutos(errores, "horneado", receta.MinutosHorneado);
+        ComprobarMinutos(errores, "espera", receta.MinutosEspera);
         if (receta.Raciones is < 1 or > 1_000)
             errores.Add("Las raciones tienen que estar entre 1 y 1000");
 
@@ -64,5 +65,11 @@ public class RecetaValidador : IValidador<Receta>
         if (errores.Any())
             return Result.Failure<Receta, DomainError>(RecetaErrors.Validation(errores));
         return Result.Success<Receta, DomainError>(receta);
+    }
+
+    private static void ComprobarMinutos(List<string> errores, string nombre, int minutos)
+    {
+        if (minutos is < 0 or > 10_080)
+            errores.Add($"El tiempo de {nombre} tiene que estar entre 0 minutos y una semana (10080)");
     }
 }

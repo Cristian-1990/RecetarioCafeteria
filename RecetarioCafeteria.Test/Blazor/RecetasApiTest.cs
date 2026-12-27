@@ -53,6 +53,9 @@ public class RecetasApiTest
                 Titulo = "Ice matcha",
                 Categoria = CategoriaReceta.Bebidas,
                 Raciones = 1,
+                MinutosElaboracion = 3,
+                MinutosHorneado = 15,
+                MinutosEspera = 30,
                 NotaFinal = "No sale en la API",
                 Ingredientes =
                 [
@@ -67,6 +70,7 @@ public class RecetasApiTest
         var esperado = JsonNode.Parse("""
             [{
                 "id": 7, "titulo": "Ice matcha", "categoria": "Bebidas", "subgrupo": "Bebidas sin café", "raciones": 1,
+                "minutosElaboracion": 3, "minutosHorneado": 15, "minutosEspera": 30,
                 "ingredientes": [
                     { "nombre": "Matcha ceremonial", "cantidad": 1.2, "unidad": "Gramos" },
                     { "nombre": "Leche", "cantidad": 240, "unidad": "Mililitros" }
