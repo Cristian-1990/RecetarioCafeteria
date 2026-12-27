@@ -1,5 +1,5 @@
 import { lin, tramo, mez, rep, K, st, pieza, txt, sello } from './comun.js';
-import { TOSTADA, ZIGZAG, TAJIN, montado, mesa, pareja, plato, abrir, tostar, untar } from './tostada.js';
+import { TOSTADA, ZIGZAG, TAJIN, conSalYLima, mesa, pareja, plato, abrir, tostar, untar } from './tostada.js';
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
 // Biberón de cocina. (0,0) es la punta de la boquilla
@@ -38,11 +38,8 @@ function espolvorear(t,s){
   ${caen(a,120,(x,y,r)=>`<circle cx="${x}" cy="${y}" r="2.2" fill="${TAJIN[Math.round(r)%4]}"/>`)}${caen(b,26,(x,y,r)=>`<ellipse transform="translate(${x} ${y}) rotate(${r})" rx="7" ry="4" fill="#111"/>`)}
   ${ic('tajin',714,104,1.05)}${txt(714,200,'Tajín',36,'middle')}${ic('sesamo',714,272,1,0,mez(.28,1,tramo(t,.44,.5)))}${txt(714,356,'Sésamo',34,'middle',K,mez(.28,1,tramo(t,.44,.5)))}${sello(714,424,lin(t,.9,.96))}`;
 }
-function emplatar(t,s){
-  const cx=290,cy=258,c=tramo(t,.46,.6),d=tramo(t,.64,.78);
-  return `${mesa}${plato(cx,cy)}${montado(LISTA,cx,cy,tramo(t,.06,.26),tramo(t,.22,.42),c,d)}
-  ${[['sal','Sal',c],['lima','Lima',d]].map(([n,l,k],i)=>{const o=mez(.28,1,k);return ic(n,660,110+i*150,1,0,o)+txt(660,196+i*150,l,36,'middle',K,o)}).join('')}${sello(660,416,lin(t,.86,.93))}`;
-}
+const emplatar=(t,s)=>conSalYLima(LISTA,tramo(t,.06,.26),tramo(t,.22,.42),tramo(t,.46,.6),tramo(t,.64,.78),lin(t,.86,.93));
+
 /* ================= Lo que usa la app ================= */
 export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla

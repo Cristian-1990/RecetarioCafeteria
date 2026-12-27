@@ -1,5 +1,5 @@
 import { lin, tramo, mez, rep, K, st, pieza, txt, sello } from './comun.js';
-import { TOSTADA, rodaja, gajo, miga, mesa, pareja, plato, enPlato, abrir, tostar, untar } from './tostada.js';
+import { TOSTADA, rodaja, miga, mesa, pareja, plato, montado, conSalYLima, abrir, tostar, untar } from './tostada.js';
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
 const IC={
@@ -10,7 +10,6 @@ const IC={
  sesamo:TOSTADA.sesamo,
  sal:TOSTADA.sal,
  lima:TOSTADA.lima,
- cuenco:`<circle r="52" fill="#fff" ${st}/><circle r="38" fill="#F4F1EA" stroke="#C9C0A8" stroke-width="3"/><path d="M-42 -10 A43 43 0 0 1 -12 -41" fill="none" stroke="#C9C0A8" stroke-width="4" stroke-linecap="round"/>`,
  cuchillo:`<g transform="rotate(-35)"><path d="M-58 -10 H16 V12 H-30 Q-50 8 -58 -10Z" fill="#E5DFD7" ${st}/><path d="M16 -11 H54 Q60 0 54 13 H16Z" fill="#111" ${st}/></g>`,
  tostador:TOSTADA.tostador,
  untador:TOSTADA.untador,
@@ -41,25 +40,16 @@ function feta(t,s){
   return `${mesa}${pareja({...B,feta:lin(k,0,.5)},{...B,feta:lin(k,.5,1)})}${lluvia(k,s,7,(x,y,r)=>miga(x,y,r,.8))}${lado('feta','feta','desmigado')}${sello(714,412,lin(t,.88,.95))}`;
 }
 function sesamo(t,s){
-  const k=lin(t,.1,.8),cx=310,cy=258;
-  return `${mesa}${plato(cx,cy)}${enPlato(cx,cy,1,1,{...LISTA,sesamo:lin(k,0,.5)},{...LISTA,sesamo:lin(k,.5,1)})}
-  ${k>0&&k<1?rep(26,i=>{const v=(s*1.3+i*.137)%1;return `<ellipse transform="translate(${cx+((i*i*13+i*67)%260)-130} ${mez(-30,cy+(k<.5?-76:76)+((i*53)%80)-40,v)}) rotate(${v*220+i*40})" rx="7" ry="4" fill="#111" stroke="var(--animacion-fondo)" stroke-width="1.6"/>`}):''}
+  const k=lin(t,.1,.8),cx=290,cy=258;
+  return `${mesa}${plato(cx,cy)}${montado({...LISTA,sesamo:lin(k,0,.5)},cx,cy,1,1,0,0,{...LISTA,sesamo:lin(k,.5,1)})}
+  ${k>0&&k<1?rep(26,i=>{const v=(s*1.3+i*.137)%1;return `<ellipse transform="translate(${cx-44+((i*i*13+i*67)%260)-130} ${mez(-30,cy+(k<.5?-76:76)+((i*53)%80)-40,v)}) rotate(${v*220+i*40})" rx="7" ry="4" fill="#111" stroke="var(--animacion-fondo)" stroke-width="1.6"/>`}):''}
   ${ic('sesamo',676,180,1.3)}${txt(676,300,'sésamo',36,'middle')}${txt(676,332,'negro',26,'middle')}${sello(676,404,lin(t,.88,.95))}`;
 }
 const LISTA={crema:1,tomate:4,feta:1};
 function emplatar(t,s){
-  const a=tramo(t,.12,.4),b=tramo(t,.36,.64),cx=310,cy=258;
-  return `${mesa}${plato(cx,cy)}${enPlato(cx,cy,a,b,LISTA)}${sello(676,258,lin(t,.74,.82))}`;
+  return `${mesa}${plato(290,258)}${montado(LISTA,290,258,tramo(t,.12,.4),tramo(t,.36,.64),0,0)}${sello(676,258,lin(t,.74,.82))}`;
 }
-function aparte(t,s){
-  const d=tramo(t,.06,.22),k=lin(t,.26,.54),l=tramo(t,.58,.72),cx=290,cy=258,X=mez(960,664,d),Y=270,B={...LISTA,sesamo:1};
-  return `${mesa}${plato(cx,cy)}${enPlato(cx,cy,1,1,B)}
-  <circle cx="${X+6}" cy="${Y+9}" r="104" fill="var(--animacion-sombra)"/><circle cx="${X}" cy="${Y}" r="104" fill="#fff" stroke="${K}" stroke-width="8"/><circle cx="${X}" cy="${Y}" r="82" fill="#F4F1EA" stroke="#C9C0A8" stroke-width="4"/>
-  ${rep(Math.round(k*38),i=>{const q=Math.sqrt((i+.5)/38);return `<rect x="-6" y="-6" width="12" height="12" transform="translate(${X-34+Math.cos(i*2.4)*q*34} ${Y-28+Math.sin(i*2.4)*q*30}) rotate(${i*33})" fill="#F7A99C" stroke="#A8483A" stroke-width="2"/>`})}
-  ${k>0&&k<1?rep(12,i=>{const v=(s*1.4+i*.137)%1;return `<rect x="-5" y="-5" width="10" height="10" transform="translate(${X-34+((i*37)%50)-25} ${mez(-20,Y-28,v)}) rotate(${v*300+i*30})" fill="#F7A99C" stroke="#A8483A" stroke-width="2"/>`}):''}
-  ${l>0?gajo(X+mez(150,26,l),mez(460,Y+28,l),(1-l)*200-14,1.05):''}
-  ${txt(664,118,'Aparte',44,'middle',K,d)}${sello(664,434,lin(t,.84,.92))}`;
-}
+const aparte=(t,s)=>conSalYLima({...LISTA,sesamo:1},1,1,tramo(t,.12,.34),tramo(t,.46,.68),lin(t,.82,.9));
 
 /* ================= Lo que usa la app ================= */
 export const dibujos=IC;
@@ -73,5 +63,5 @@ export const pasos={
  feta:{f:feta,seg:7,quieto:.96,a:'Caen migas de queso feta sobre las tostadas.'},
  emplatar:{f:emplatar,seg:7,quieto:.95,a:'Las dos tostadas se colocan en un plato negro redondo.'},
  sesamo:{f:sesamo,seg:7,quieto:.96,a:'Cae sésamo negro sobre las tostadas, ya en el plato.'},
- aparte:{f:aparte,seg:9,quieto:.96,a:'Junto al plato se coloca un recipiente pequeño con sal rosa y un tercio de lima.'}
+ aparte:{f:aparte,seg:7,quieto:.96,a:'En el plato negro, al lado de las tostadas, se ponen un tarro pequeño de sal del Himalaya y un tercio de lima.'}
 };

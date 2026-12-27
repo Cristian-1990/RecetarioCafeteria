@@ -57,7 +57,7 @@ public static class RecetasAnimadas
         ],
         Utensilios =
         [
-            "Cuchillo para el tomate", "Tostador", "Cuchillo de punta redonda", "Plato negro", "Recipiente para sal y lima"
+            "Cuchillo para el tomate", "Tostador", "Cuchillo de punta redonda", "Plato negro"
         ],
         Pasos =
         [
@@ -69,7 +69,7 @@ public static class RecetasAnimadas
             Elaborar(3, "tostada-aguacate/feta", "Desmiga el queso feta", "Con los dedos limpios o con guantes, por encima de las dos."),
             Elaborar(4, "tostada-aguacate/emplatar", "Pásalas al plato negro", "Una junto a la otra y un poco giradas."),
             Elaborar(5, "tostada-aguacate/sesamo", "Espolvorea el sésamo negro", "Ya en el plato y desde un poco de altura, para que se reparta mejor."),
-            Elaborar(6, "tostada-aguacate/aparte", "Sal y lima, aparte", "Son opcionales. En su recipiente: una pizca de sal del Himalaya y un tercio de lima. El cliente decide.")
+            Elaborar(6, "tostada-aguacate/aparte", "Pon la sal y la lima", "En el plato, al lado: un tarro pequeño de sal del Himalaya y un tercio de lima. Son opcionales.")
         ]
     };
 

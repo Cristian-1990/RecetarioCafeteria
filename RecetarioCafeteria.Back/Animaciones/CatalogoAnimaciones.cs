@@ -59,7 +59,7 @@ public static class CatalogoAnimaciones
                 ("feta", "Desmigar el queso feta"),
                 ("emplatar", "Pasar al plato"),
                 ("sesamo", "Espolvorear el sésamo"),
-                ("aparte", "Sal y lima aparte")
+                ("aparte", "Poner la sal y la lima en el plato")
             ],
             Ingredientes:
             [
@@ -69,7 +69,7 @@ public static class CatalogoAnimaciones
             Utensilios:
             [
                 new("tostador", "tostador"),
-                new("untador", "punta redonda"), new("cuchillo", "cuchillo"), new("plato", "plato"), new("cuenco", "recipiente", "cuenco")
+                new("untador", "punta redonda"), new("cuchillo", "cuchillo"), new("plato", "plato")
             ]),
         new("tostada-pesto-rosso", "Tostada de pesto rosso",
             Pasos:

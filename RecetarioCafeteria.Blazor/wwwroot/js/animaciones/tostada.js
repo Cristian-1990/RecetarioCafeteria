@@ -69,10 +69,12 @@ export function untar(t,s){
   return `${mesa}${pareja({crema:a},{crema:b})}<g opacity="${o}" transform="translate(${mez(200,486,k)} ${(una?182:352)+Math.sin(s*7)*24}) rotate(-20) scale(1.7) translate(-17 25)">${IC.untador}<path transform="rotate(35)" d="M-9 -8 V-38 Q-9 -53 1 -53 Q10 -53 10 -38 V-8 Q2 -2 -9 -8Z" fill="#A9C75C"/></g>
   ${[0,1,2].map(i=>tarrina(714,150+i*96,.98,Math.max(0,1-Math.min(1,Math.max(0,gasto-i))))).join('')}${sello(714,430,lin(t,.88,.95))}`;
 }
-export const enPlato=(cx,cy,a,b,A,B=A)=>tosta(mez(-240,cx,a),cy-76,1.28,mez(-30,-5,a),'pa',A)+tosta(mez(1010,cx,b),cy+76,1.28,mez(30,-5,b),'pb',B);
 export const plato=(cx,cy)=>`<ellipse cx="${cx+8}" cy="${cy+12}" rx="236" ry="236" fill="var(--animacion-sombra)"/><circle cx="${cx}" cy="${cy}" r="236" fill="#111"/><circle cx="${cx}" cy="${cy}" r="196" fill="#1E1E1E" stroke="#444" stroke-width="4"/><path d="M${cx-206} ${cy-60} A216 216 0 0 1 ${cx-70} ${cy-203}" fill="none" stroke="#666" stroke-width="8" stroke-linecap="round"/>`;
 // Tarro pequeño de sal del Himalaya, visto desde arriba
 export const tarro=(x,y,o=1)=>`<g opacity="${o}" transform="translate(${x} ${y})"><circle r="44" fill="#fff" stroke="${K}" stroke-width="7"/><circle r="33" fill="#F4B1A6" stroke="#C96A5C" stroke-width="3"/>${rep(16,i=>{const q=Math.sqrt((i+.5)/16)*27;return `<rect x="-5" y="-5" width="10" height="10" transform="translate(${Math.cos(i*2.4)*q} ${Math.sin(i*2.4)*q}) rotate(${i*33})" fill="#FBD0C8" stroke="#C96A5C" stroke-width="2"/>`})}</g>`;
 // Lo que va en el plato negro: las dos tostadas (a y b), el tarro de sal (c) y la lima (d)
-export const montado=(lista,cx,cy,a=1,b=1,c=1,d=1)=>tosta(mez(-260,cx-44,a),cy-68,1.12,mez(-30,-5,a),'pa',lista)+tosta(mez(-260,cx-44,b),cy+72,1.12,mez(30,-5,b),'pb',lista)
+export const montado=(lista,cx,cy,a=1,b=1,c=1,d=1,lista2=lista)=>tosta(mez(-260,cx-44,a),cy-68,1.12,mez(-30,-5,a),'pa',lista)+tosta(mez(-260,cx-44,b),cy+72,1.12,mez(30,-5,b),'pb',lista2)
   +(c>0?tarro(cx+158,mez(-80,cy-52,c)):'')+(d>0?gajo(cx+158,mez(640,cy+50,d),mez(160,-12,d),.92):'');
+// El plato terminado: entran las tostadas (a y b), la sal (c) y la lima (d), y sale el tic (ok)
+export const conSalYLima=(lista,a,b,c,d,ok)=>`${mesa}${plato(290,258)}${montado(lista,290,258,a,b,c,d)}
+  ${[['sal','Sal',c],['lima','Lima',d]].map(([n,l,k],i)=>{const o=mez(.28,1,k);return ic(n,660,110+i*150,1,0,o)+txt(660,196+i*150,l,36,'middle',K,o)}).join('')}${sello(660,416,ok)}`;
