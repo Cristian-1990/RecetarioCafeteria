@@ -177,12 +177,12 @@ public static class RecetasAnimadas
             new() { Nombre = "Rebanada de pan de masa madre", Cantidad = 1, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Huevo", Cantidad = 1, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Aguacate", Cantidad = 0.5m, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Queso crema (por confirmar)", Cantidad = 30, Unidad = UnidadMedida.Gramos },
-            new() { Nombre = "Salsa Bombay (por confirmar)", Cantidad = 15, Unidad = UnidadMedida.Gramos },
-            new() { Nombre = "Tajín (por confirmar)", Cantidad = 1, Unidad = UnidadMedida.Gramos },
-            new() { Nombre = "Sésamo negro (por confirmar)", Cantidad = 1, Unidad = UnidadMedida.Gramos },
-            new() { Nombre = "Brotes de micromezclum (por confirmar)", Cantidad = 5, Unidad = UnidadMedida.Gramos },
-            new() { Nombre = "Aceite (por confirmar)", Cantidad = 5, Unidad = UnidadMedida.Mililitros }
+            new() { Nombre = "Queso crema", Cantidad = 30, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Salsa Bombay", Cantidad = 15, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Tajín", Cantidad = 1, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Sésamo negro", Cantidad = 1, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Brotes de micromezclum", Cantidad = 5, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Aceite", Cantidad = 5, Unidad = UnidadMedida.Mililitros }
         ],
         Utensilios =
         [
