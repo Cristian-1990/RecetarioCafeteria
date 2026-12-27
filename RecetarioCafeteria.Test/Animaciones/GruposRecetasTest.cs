@@ -35,6 +35,20 @@ public class GruposRecetasTest
         TitulosDe("Croissants").Should().BeEquivalentTo("Croissant mixto", "Croissant a la plancha", "Cheesegg");
 
     [Test]
+    public void Bizcochos_TieneLosTres() =>
+        TitulosDe("Bizcochos").Should().BeEquivalentTo("Banana bread", "Cookie bizcocho", "Juan de limón");
+
+    [Test]
+    public void Tartas_TieneLasTres() =>
+        TitulosDe("Tartas").Should().BeEquivalentTo("Carrot cake", "Cheesecake", "Negro borracho");
+
+    [Test]
+    public void Reposteria_LemonPieYCinnamonRollVanSueltos() =>
+        RecetasAnimadas.Todas()
+            .Where(r => r.Categoria == CategoriaReceta.Reposteria && !GruposRecetas.Todos.Any(g => g.Contiene(r)))
+            .Select(r => r.Titulo).Should().BeEquivalentTo("Lemon pie", "Cinnamon roll");
+
+    [Test]
     public void RecetaSinDibujos_NoEntraEnNingunGrupo()
     {
         var receta = new Receta { Titulo = "Relleno a mano", Categoria = CategoriaReceta.Salados, Pasos = [new Paso { Orden = 1, Descripcion = "Abrir" }] };
