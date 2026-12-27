@@ -27,7 +27,7 @@ export const TOMATE=['#DB4630','#A92C1C','#F0745A'], QUESO_CREMA=['#FFFDF5','#C9
 const PEPITAS=rep(22,i=>`<ellipse transform="translate(${-90+(i*59)%181} ${-34+(i*37)%69}) rotate(${i*50})" rx="4.5" ry="2.5" fill="#FFE3A8"/>`);
 export const tomate=k=>extendido(k,TOMATE,PEPITAS), quesoCrema=k=>extendido(k,QUESO_CREMA);
 // Reparte n cosas por el pan sin que hagan filas: posición de la número i
-export const suelto=(i,ancho=184,alto=78)=>[((i*.618+.3)%1-.5)*ancho,((i*.755+.1)%1-.5)*alto];
+export const suelto=(i,ancho=184,alto=78)=>[((i*.7549+.3)%1-.5)*ancho,((i*.5698+.1)%1-.5)*alto];
 // Toque de sal: granitos sueltos. k va de 0 a 1
 export const sal=k=>rep(26,i=>k*26>i?`<rect x="${suelto(i)[0]}" y="${suelto(i)[1]}" width="4.5" height="4.5" fill="#fff" stroke="#6E675C" stroke-width="1.3"/>`:'');
 // Lonchas que caen una a una, a lo largo del pan. n: cuántas han caído

@@ -29,7 +29,7 @@ const ic=pieza(IC);
 // Atún, mayonesa y aceite caen al bol y se mezclan con la cuchara
 function mezclar(t,s){
   const cx=300,a=lin(t,.05,.24),b=lin(t,.3,.42),c=lin(t,.48,.58),m=lin(t,.64,.88),mueve=m>0&&m<1,o=tramo(t,.6,.64)*(1-tramo(t,.88,.92)),g=mueve?Math.sin(s*7):0;
-  const atun=rep(26,i=>{const u=lin(a,i/26*.6,.4+i/26*.6),x=cx-104+(i*67)%208,y=400-Math.floor(i/9)*19-(i*5)%9;const fin=360+((i*.755+.1)%1)*72;return u>0?trozo(mez(x,cx+((i*.618+.3)%1-.5)*(300-(fin-360)*1.6),m)+g*14*Math.sin(i),mez(mez(y-330,y,u*u),fin,m)+g*6*Math.cos(i),i*47,mez(1.7,1.15,m)):''});
+  const atun=rep(26,i=>{const u=lin(a,i/26*.6,.4+i/26*.6),x=cx-104+(i*67)%208,y=400-Math.floor(i/9)*19-(i*5)%9;const fin=360+((i*.5698+.1)%1)*72;return u>0?trozo(mez(x,cx+((i*.7549+.3)%1-.5)*(300-(fin-360)*1.6),m)+g*14*Math.sin(i),mez(mez(y-330,y,u*u),fin,m)+g*6*Math.cos(i),i*47,mez(1.7,1.15,m)):''});
   const mayo=b>0?`<path transform="translate(${cx} ${mez(20,338,b*b)}) scale(${1+m*.5} ${1-m*.6})" d="M-58 12 Q-62 -18 -34 -20 Q-24 -46 2 -34 Q34 -40 38 -14 Q62 -8 56 14 Q0 30 -58 12Z" fill="#FFF3C4" stroke="${K}" stroke-width="5" stroke-linejoin="round" opacity="${1-m}"/>`:'';
   const ace=c>0&&m<.5?`<path d="M${cx-34} 326 Q${cx} ${326+c*12} ${cx+34*c} 326" fill="none" stroke="#F2C230" stroke-width="7" stroke-linecap="round" opacity="${1-m*2}"/>`:'';
   return `<g opacity="1">${rec(BOL,cx,352,0,1.25,m>0?mez(470,340,Math.min(1,m*1.6)):null,MEZCLA[0],atun+mayo+ace,'bolat')}</g>
