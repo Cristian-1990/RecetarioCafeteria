@@ -2,7 +2,7 @@ import { lin, tramo, mez, rep, K, st, rec, CUCHARA, pieza, txt, sello } from './
 import { TARTA } from './bizcocho.js';
 import { BOL, PIEZAS } from './reposteria.js';
 import { mesa, columna } from './tostada.js';
-import { RELLENO, suelto, BASE, abiertos, abrir, tostarPan, servirRelleno, extendido, asoma } from './relleno.js';
+import { RELLENO, suelto, BASE, abiertos, abrir, tostar, servirRelleno, extendido, asoma } from './relleno.js';
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
 const MEZCLA=['#EBCDA9','#B98F63','#F8E8CF'];
@@ -19,6 +19,7 @@ const IC={
  untador:RELLENO.untador,
  sierra:RELLENO.sierra,
  bandeja:RELLENO.bandeja,
+ mantel:RELLENO.mantel,
  servilleta:RELLENO.servilleta,
  cuchilloMesa:RELLENO.cuchilloMesa,
  tostador:RELLENO.tostador
@@ -37,12 +38,12 @@ function mezclar(t,s){
   ${o>0?`<g opacity="${o}" transform="translate(${cx+g*70} 268) rotate(${g*-8}) scale(2.3)">${CUCHARA}</g>`:''}
   ${columna(ic,[['atun','1 lata',.02],['mayonesa','1 cucharada',.27,26],['aceite','Una pizca',.45]],t)}${sello(704,448,lin(t,.93,.98))}`;
 }
-const TROZOS=rep(22,i=>trozo(...suelto(i,190,80),i*47,.85));
+const TROZOS=rep(28,i=>trozo(...suelto(i,160,150),i*47,.85));
 const capa=k=>extendido(k,MEZCLA,TROZOS);
 // Solo la mitad del bol va al pan
 function untar(t,s){
   const k=lin(t,.1,.76),o=tramo(t,.03,.08)*(1-tramo(t,.79,.86));
-  return `${mesa}${abiertos(capa(k))}<g opacity="${o}" transform="translate(${BASE[0]+mez(-104,104,k)} ${BASE[1]+Math.sin(s*7)*22}) rotate(-20) scale(1.7) translate(-17 25)">${RELLENO.untador}</g>
+  return `${mesa}${abiertos(capa(k))}<g opacity="${o}" transform="translate(${BASE[0]+mez(-90,90,k)} ${BASE[1]+Math.sin(s*7)*46}) rotate(-20) scale(1.7) translate(-17 25)">${RELLENO.untador}</g>
   <g transform="translate(704 160) scale(.42)">${rec(BOL,0,0,0,1.25,mez(-70,14,k),MEZCLA[0],'','bolmi')}</g>${txt(704,268,'La mitad',34,'middle')}${sello(704,372,lin(t,.88,.95))}`;
 }
 const servir=servirRelleno(asoma(MEZCLA[2],MEZCLA[0],'#D9A47C'));
@@ -52,8 +53,8 @@ export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
 export const pasos={
  abrir:{f:abrir,seg:4,quieto:.96,a:'Un cuchillo de sierra corta el mollete por la mitad y se levanta la tapa.'},
- tostar:{f:tostarPan,seg:4,quieto:.95,a:'Las dos mitades del mollete se tuestan en el tostador, con el calor por arriba.'},
+ tostar:{f:tostar,seg:7.5,quieto:.99,a:'Las dos mitades del mollete se tuestan en el tostador y después cae un chorro de aceite en las dos caras interiores.'},
  mezclar:{f:mezclar,seg:7,quieto:.98,a:'En un bol caen una lata de atún, una cucharada bien colmada de mayonesa y una pizca de aceite, y se mezclan con una cuchara.'},
  untar:{f:untar,seg:4.5,quieto:.97,a:'Un cuchillo de punta redonda extiende la mitad de la mezcla en la base del mollete.'},
- servir:{f:servir,seg:7,quieto:.98,a:'En la bandeja ovalada de madera se ponen el mollete, que se cierra con su tapa, patatas fritas de bolsa, una servilleta y un cuchillo.'}
+ servir:{f:servir,seg:7,quieto:.98,a:'En la bandeja ovalada de madera se pone un mantel de papel de periódico en el centro, con el mollete encima, que se cierra con su tapa. A un lado van las patatas fritas de bolsa y al otro una servilleta y un cuchillo.'}
 };

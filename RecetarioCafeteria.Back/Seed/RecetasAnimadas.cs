@@ -182,14 +182,14 @@ public static class RecetasAnimadas
             new() { Nombre = "Aceite (por confirmar)", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Patatas fritas de bolsa (por confirmar)", Cantidad = 30, Unidad = UnidadMedida.Gramos }
         ],
-        Utensilios = ["Cuchillo de sierra", "Tostador", "Cuchara", "Bandeja ovalada de madera", "Servilleta", "Cuchillo de mesa"],
+        Utensilios = ["Cuchillo de sierra", "Tostador", "Cuchara", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"],
         Pasos =
         [
             Preparar(1, "relleno-jamon-tomate/abrir", "Abre el mollete por la mitad", "Con el cuchillo de sierra."),
-            Preparar(2, "relleno-jamon-tomate/tostar", "Tuesta las dos mitades", "En el tostador, hasta que el pan esté dorado."),
+            Preparar(2, "relleno-jamon-tomate/tostar", "Tuesta el pan y échale aceite", "En el tostador, hasta que esté dorado. Después, un chorro de aceite en las dos caras interiores."),
             Elaborar(1, "relleno-jamon-tomate/tomate", "Tomate y un toque de sal", "Extiéndelo en la base con la cuchara y échale la sal por encima."),
-            Elaborar(2, "relleno-jamon-tomate/poner", "Jamón y aceite", "2 lonchas de jamón y un chorro de aceite en el interior de cada mitad."),
-            Elaborar(3, "relleno-jamon-tomate/servir", "Ciérralo y sírvelo", "En la bandeja de madera, con patatas fritas de bolsa, la servilleta y el cuchillo.")
+            Elaborar(2, "relleno-jamon-tomate/poner", "Pon el jamón", "2 lonchas, encima del tomate."),
+            Elaborar(3, "relleno-jamon-tomate/servir", "Ciérralo y sírvelo", "Encima del mantel de periódico. A un lado, las patatas; al otro, la servilleta y el cuchillo.")
         ]
     };
 
@@ -213,15 +213,15 @@ public static class RecetasAnimadas
             new() { Nombre = "Aceite (por confirmar)", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Patatas fritas de bolsa (por confirmar)", Cantidad = 30, Unidad = UnidadMedida.Gramos }
         ],
-        Utensilios = ["Cuchillo de sierra", "Tostador", "Cuchara", "Bandeja ovalada de madera", "Servilleta", "Cuchillo de mesa"],
+        Utensilios = ["Cuchillo de sierra", "Tostador", "Cuchara", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"],
         Pasos =
         [
             Preparar(1, "relleno-york-queso/abrir", "Abre el mollete por la mitad", "Con el cuchillo de sierra."),
-            Preparar(2, "relleno-york-queso/tostar", "Tuesta las dos mitades", "En el tostador, hasta que el pan esté dorado."),
+            Preparar(2, "relleno-york-queso/tostar", "Tuesta el pan y échale aceite", "En el tostador, hasta que esté dorado. Después, un chorro de aceite en las dos caras interiores."),
             Elaborar(1, "relleno-york-queso/tomate", "Tomate y un toque de sal", "Extiéndelo en la base con la cuchara y échale la sal por encima."),
-            Elaborar(2, "relleno-york-queso/poner", "Jamón york, queso y aceite", "2 lonchas de york, 1 de queso y un chorro de aceite en el interior de cada mitad."),
+            Elaborar(2, "relleno-york-queso/poner", "Jamón york y queso", "2 lonchas de york y, encima, 1 de queso."),
             Elaborar(3, "relleno-york-queso/fundir", "Otra vez al tostador, 30 segundos", "Hasta que el queso esté fundido y elástico."),
-            Elaborar(4, "relleno-york-queso/servir", "Ciérralo y sírvelo", "En la bandeja de madera, con patatas fritas de bolsa, la servilleta y el cuchillo.")
+            Elaborar(4, "relleno-york-queso/servir", "Ciérralo y sírvelo", "Encima del mantel de periódico. A un lado, las patatas; al otro, la servilleta y el cuchillo.")
         ]
     };
 
@@ -244,14 +244,14 @@ public static class RecetasAnimadas
             new() { Nombre = "Aceite (por confirmar)", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Patatas fritas de bolsa (por confirmar)", Cantidad = 30, Unidad = UnidadMedida.Gramos }
         ],
-        Utensilios = ["Cuchillo de sierra", "Tostador", "Cuchillo de punta redonda", "Bandeja ovalada de madera", "Servilleta", "Cuchillo de mesa"],
+        Utensilios = ["Cuchillo de sierra", "Tostador", "Cuchillo de punta redonda", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"],
         Pasos =
         [
             Preparar(1, "relleno-pavo-queso/abrir", "Abre el mollete por la mitad", "Con el cuchillo de sierra."),
-            Preparar(2, "relleno-pavo-queso/tostar", "Tuesta las dos mitades", "En el tostador, hasta que el pan esté dorado."),
+            Preparar(2, "relleno-pavo-queso/tostar", "Tuesta el pan y échale aceite", "En el tostador, hasta que esté dorado. Después, un chorro de aceite en las dos caras interiores."),
             Elaborar(1, "relleno-pavo-queso/untar", "Queso de untar y un toque de sal", "Extiéndelo en la base con el cuchillo de punta redonda y échale la sal por encima."),
-            Elaborar(2, "relleno-pavo-queso/poner", "Pavo y aceite", "2 lonchas de pavo y un chorro de aceite en el interior de cada mitad."),
-            Elaborar(3, "relleno-pavo-queso/servir", "Ciérralo y sírvelo", "En la bandeja de madera, con patatas fritas de bolsa, la servilleta y el cuchillo.")
+            Elaborar(2, "relleno-pavo-queso/poner", "Pon el pavo", "2 lonchas, encima del queso."),
+            Elaborar(3, "relleno-pavo-queso/servir", "Ciérralo y sírvelo", "Encima del mantel de periódico. A un lado, las patatas; al otro, la servilleta y el cuchillo.")
         ]
     };
 
@@ -274,14 +274,14 @@ public static class RecetasAnimadas
             new() { Nombre = "Aceite (por confirmar)", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Patatas fritas de bolsa (por confirmar)", Cantidad = 30, Unidad = UnidadMedida.Gramos }
         ],
-        Utensilios = ["Cuchillo de sierra", "Tostador", "Cuchillo de punta redonda", "Bandeja ovalada de madera", "Servilleta", "Cuchillo de mesa"],
+        Utensilios = ["Cuchillo de sierra", "Tostador", "Cuchillo de punta redonda", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"],
         Pasos =
         [
             Preparar(1, "relleno-salmon-queso/abrir", "Abre el mollete por la mitad", "Con el cuchillo de sierra."),
-            Preparar(2, "relleno-salmon-queso/tostar", "Tuesta las dos mitades", "En el tostador, hasta que el pan esté dorado."),
+            Preparar(2, "relleno-salmon-queso/tostar", "Tuesta el pan y échale aceite", "En el tostador, hasta que esté dorado. Después, un chorro de aceite en las dos caras interiores."),
             Elaborar(1, "relleno-salmon-queso/untar", "Queso de untar y un toque de sal", "Extiéndelo en la base con el cuchillo de punta redonda y échale la sal por encima."),
-            Elaborar(2, "relleno-salmon-queso/poner", "Salmón y aceite", "1 paquete de salmón ahumado y un chorro de aceite en el interior de cada mitad."),
-            Elaborar(3, "relleno-salmon-queso/servir", "Ciérralo y sírvelo", "En la bandeja de madera, con patatas fritas de bolsa, la servilleta y el cuchillo.")
+            Elaborar(2, "relleno-salmon-queso/poner", "Pon el salmón", "1 paquete de salmón ahumado, encima del queso."),
+            Elaborar(3, "relleno-salmon-queso/servir", "Ciérralo y sírvelo", "Encima del mantel de periódico. A un lado, las patatas; al otro, la servilleta y el cuchillo.")
         ]
     };
 
@@ -298,20 +298,22 @@ public static class RecetasAnimadas
         Ingredientes =
         [
             new() { Nombre = "Mollete", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Aceite (por confirmar)", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Lonchas de queso", Cantidad = 2, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Rodajas de tomate", Cantidad = 5, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Rúcula (por confirmar)", Cantidad = 10, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Pesto rosso (por confirmar)", Cantidad = 15, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Patatas fritas de bolsa (por confirmar)", Cantidad = 30, Unidad = UnidadMedida.Gramos }
         ],
-        Utensilios = ["Cuchillo de sierra", "Tostador", "Bandeja ovalada de madera", "Servilleta", "Cuchillo de mesa"],
+        Utensilios = ["Cuchillo de sierra", "Tostador", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"],
         Pasos =
         [
             Preparar(1, "relleno-caprese/abrir", "Abre el mollete por la mitad", "Con el cuchillo de sierra."),
+            Preparar(2, "relleno-caprese/tostar", "Tuesta el pan y échale aceite", "En el tostador, hasta que esté dorado. Después, un chorro de aceite en las dos caras interiores."),
             Elaborar(1, "relleno-caprese/queso", "Una loncha de queso en cada mitad", "En la cara interior del pan, en la base y en la tapa."),
-            Elaborar(2, "relleno-caprese/fundir", "Al tostador, 30 segundos", "Hasta que el queso esté fundido y elástico."),
+            Elaborar(2, "relleno-caprese/fundir", "Otra vez al tostador, 30 segundos", "Hasta que el queso esté fundido y elástico."),
             Elaborar(3, "relleno-caprese/rellenar", "Tomate, rúcula y pesto rosso", "En la base: 5 rodajas de tomate, la rúcula y un chorro de pesto rosso."),
-            Elaborar(4, "relleno-caprese/servir", "Ciérralo y sírvelo", "En la bandeja de madera, con patatas fritas de bolsa, la servilleta y el cuchillo.")
+            Elaborar(4, "relleno-caprese/servir", "Ciérralo y sírvelo", "Encima del mantel de periódico. A un lado, las patatas; al otro, la servilleta y el cuchillo.")
         ]
     };
 
@@ -330,17 +332,17 @@ public static class RecetasAnimadas
             new() { Nombre = "Mollete", Cantidad = 1, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Lata de atún", Cantidad = 1, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Cucharada colmada de mayonesa", Cantidad = 1, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Pizca de aceite (por confirmar)", Cantidad = 5, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Aceite (por confirmar)", Cantidad = 15, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Patatas fritas de bolsa (por confirmar)", Cantidad = 30, Unidad = UnidadMedida.Gramos }
         ],
-        Utensilios = ["Cuchillo de sierra", "Tostador", "Bol", "Cuchara", "Cuchillo de punta redonda", "Bandeja ovalada de madera", "Servilleta", "Cuchillo de mesa"],
+        Utensilios = ["Cuchillo de sierra", "Tostador", "Bol", "Cuchara", "Cuchillo de punta redonda", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"],
         Pasos =
         [
             Preparar(1, "relleno-atun-mayonesa/abrir", "Abre el mollete por la mitad", "Con el cuchillo de sierra."),
-            Preparar(2, "relleno-atun-mayonesa/tostar", "Tuesta las dos mitades", "En el tostador, hasta que el pan esté dorado."),
+            Preparar(2, "relleno-atun-mayonesa/tostar", "Tuesta el pan y échale aceite", "En el tostador, hasta que esté dorado. Después, un chorro de aceite en las dos caras interiores."),
             Preparar(3, "relleno-atun-mayonesa/mezclar", "Mezcla el atún y la mayonesa", "1 lata de atún, 1 cucharada bien colmada de mayonesa y una pizca de aceite."),
             Elaborar(1, "relleno-atun-mayonesa/untar", "Unta la mitad de la mezcla", "En la base del mollete. La otra mitad queda para otro mollete."),
-            Elaborar(2, "relleno-atun-mayonesa/servir", "Ciérralo y sírvelo", "En la bandeja de madera, con patatas fritas de bolsa, la servilleta y el cuchillo.")
+            Elaborar(2, "relleno-atun-mayonesa/servir", "Ciérralo y sírvelo", "Encima del mantel de periódico. A un lado, las patatas; al otro, la servilleta y el cuchillo.")
         ]
     };
 

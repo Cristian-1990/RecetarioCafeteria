@@ -209,8 +209,12 @@ public class RecetasAnimadasTest
         var relleno = RecetasAnimadas.Todas().Single(r => r.Pasos[^1].Animacion == $"{clave}/servir");
 
         relleno.Ingredientes.Should().Contain(i => i.Nombre == "Mollete").And.Contain(i => i.Nombre.StartsWith("Patatas fritas de bolsa"));
-        relleno.Utensilios.Should().Contain(["Bandeja ovalada de madera", "Servilleta", "Cuchillo de mesa"]);
-        relleno.Utensilios.Should().NotContain(u => u.Contains("Mantel") || u.Contains("Tenedor"));
+        relleno.Utensilios.Should().Contain(["Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"]);
+        relleno.Utensilios.Should().NotContain(u => u.Contains("Tenedor"));
+        // El aceite va en el pan recién tostado, antes que el relleno
+        relleno.Pasos[1].Animacion.Should().Be($"{clave}/tostar");
+        relleno.Pasos[1].Consejo.Should().Contain("aceite en las dos caras interiores");
+        relleno.Ingredientes.Should().Contain(i => i.Nombre.StartsWith("Aceite"));
         CatalogoAnimaciones.DibujoUtensilio(clave, "Cuchillo de mesa").Should().Be($"{clave}/cuchilloMesa");
         CatalogoAnimaciones.DibujoUtensilio(clave, "Tostador").Should().Be($"{clave}/tostador");
         CatalogoAnimaciones.DibujoUtensilio(clave, "Cuchillo de sierra").Should().Be($"{clave}/sierra");
@@ -403,7 +407,7 @@ public class RecetasAnimadasTest
     [TestCase("relleno-caprese", "Pesto rosso (por confirmar)", "pesto", false)]
     [TestCase("relleno-atun-mayonesa", "Lata de atún", "atun", false)]
     [TestCase("relleno-atun-mayonesa", "Cucharada colmada de mayonesa", "mayonesa", false)]
-    [TestCase("relleno-atun-mayonesa", "Pizca de aceite (por confirmar)", "aceite", false)]
+    [TestCase("relleno-atun-mayonesa", "Aceite (por confirmar)", "aceite", false)]
     [TestCase("cookie-bizcocho", "Harina", "harina", false)]
     [TestCase("cookie-bizcocho", "Levadura", "levadura", false)]
     [TestCase("cookie-bizcocho", "Pizca de sal", "sal", false)]

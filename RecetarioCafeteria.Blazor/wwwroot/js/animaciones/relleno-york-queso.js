@@ -1,6 +1,6 @@
 import { st, pieza } from './comun.js';
 import { TARTA } from './bizcocho.js';
-import { RELLENO, TOMATE, abrir, tostarPan, untarBase, ponerConAceite, gratinar, servirRelleno, tomate, sal, lonchas, fiambre, queso, asoma } from './relleno.js';
+import { RELLENO, TOMATE, abrir, tostar, untarBase, poner, gratinar, servirRelleno, tomate, sal, lonchas, fiambre, queso, asoma } from './relleno.js';
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
 const york=fiambre('#F4AEA6','#D9776F','#FBD3CD');
@@ -15,6 +15,7 @@ const IC={
  cuchara:RELLENO.cuchara,
  sierra:RELLENO.sierra,
  bandeja:RELLENO.bandeja,
+ mantel:RELLENO.mantel,
  servilleta:RELLENO.servilleta,
  cuchilloMesa:RELLENO.cuchilloMesa,
  tostador:RELLENO.tostador
@@ -25,7 +26,7 @@ const ic=pieza(IC);
 const echarTomate=untarBase(tomate,ic,'tomate','Tomate','cuchara');
 // Las 2 lonchas de york y encima la de queso
 const FONDO=tomate(1)+sal(1);
-const poner=ponerConAceite(FONDO,k=>lonchas(york,k*3)+lonchas(queso(),k*3-2,[[0,0,0]]),ic,[['york','2 lonchas',.02],['queso','1 loncha',.26]]);
+const rellenar=poner(FONDO,k=>lonchas(york,k*3)+lonchas(queso(),k*3-2,[[0,0,0]]),ic,[['york','2 lonchas',.02],['queso','1 loncha',.5]]);
 const fundir=gratinar(q=>FONDO+lonchas(york,2)+queso(q));
 const servir=servirRelleno(asoma(TOMATE[0],'#F4AEA6','#FFC43A'));
 
@@ -34,9 +35,9 @@ export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
 export const pasos={
  abrir:{f:abrir,seg:4,quieto:.96,a:'Un cuchillo de sierra corta el mollete por la mitad y se levanta la tapa.'},
- tostar:{f:tostarPan,seg:4,quieto:.95,a:'Las dos mitades del mollete se tuestan en el tostador, con el calor por arriba.'},
+ tostar:{f:tostar,seg:7.5,quieto:.99,a:'Las dos mitades del mollete se tuestan en el tostador y después cae un chorro de aceite en las dos caras interiores.'},
  tomate:{f:echarTomate,seg:5,quieto:.98,a:'Una cuchara extiende el tomate en la base del mollete y cae un toque de sal.'},
- poner:{f:poner,seg:8,quieto:.99,a:'Caen dos lonchas de jamón york y una de queso sobre el tomate y después un chorro de aceite en el interior de las dos mitades del pan.'},
+ poner:{f:rellenar,seg:5,quieto:.99,a:'Caen dos lonchas de jamón york y una de queso sobre el tomate.'},
  fundir:{f:fundir,seg:4.5,quieto:.95,a:'El mollete vuelve al tostador 30 segundos y el queso se funde.'},
- servir:{f:servir,seg:7,quieto:.98,a:'En la bandeja ovalada de madera se ponen el mollete, que se cierra con su tapa, patatas fritas de bolsa, una servilleta y un cuchillo.'}
+ servir:{f:servir,seg:7,quieto:.98,a:'En la bandeja ovalada de madera se pone un mantel de papel de periódico en el centro, con el mollete encima, que se cierra con su tapa. A un lado van las patatas fritas de bolsa y al otro una servilleta y un cuchillo.'}
 };

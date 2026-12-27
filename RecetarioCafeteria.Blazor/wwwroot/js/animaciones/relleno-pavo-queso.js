@@ -1,6 +1,6 @@
 import { K, st, pieza } from './comun.js';
 import { TARTA } from './bizcocho.js';
-import { RELLENO, QUESO_CREMA, abrir, tostarPan, untarBase, ponerConAceite, servirRelleno, quesoCrema, sal, lonchas, fiambre, queso, asoma } from './relleno.js';
+import { RELLENO, QUESO_CREMA, abrir, tostar, untarBase, poner, servirRelleno, quesoCrema, sal, lonchas, fiambre, asoma } from './relleno.js';
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
 const pavo=fiambre('#F8E0CC','#CF9A68','#FFF3E6');
@@ -14,6 +14,7 @@ const IC={
  untador:RELLENO.untador,
  sierra:RELLENO.sierra,
  bandeja:RELLENO.bandeja,
+ mantel:RELLENO.mantel,
  servilleta:RELLENO.servilleta,
  cuchilloMesa:RELLENO.cuchilloMesa,
  tostador:RELLENO.tostador
@@ -22,7 +23,7 @@ const ic=pieza(IC);
 
 /* ================= Los pasos ================= */
 const untar=untarBase(quesoCrema,ic,'crema','Queso','cuchillo');
-const poner=ponerConAceite(quesoCrema(1)+sal(1),k=>lonchas(pavo,k*2),ic,[['pavo','2 lonchas',.02]]);
+const rellenar=poner(quesoCrema(1)+sal(1),k=>lonchas(pavo,k*2),ic,[['pavo','2 lonchas',.02]]);
 const servir=servirRelleno(asoma(QUESO_CREMA[0],'#F3CFAF','#FFF3E6'));
 
 /* ================= Lo que usa la app ================= */
@@ -30,8 +31,8 @@ export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
 export const pasos={
  abrir:{f:abrir,seg:4,quieto:.96,a:'Un cuchillo de sierra corta el mollete por la mitad y se levanta la tapa.'},
- tostar:{f:tostarPan,seg:4,quieto:.95,a:'Las dos mitades del mollete se tuestan en el tostador, con el calor por arriba.'},
+ tostar:{f:tostar,seg:7.5,quieto:.99,a:'Las dos mitades del mollete se tuestan en el tostador y después cae un chorro de aceite en las dos caras interiores.'},
  untar:{f:untar,seg:5,quieto:.98,a:'Un cuchillo de punta redonda extiende el queso de untar en la base del mollete y cae un toque de sal.'},
- poner:{f:poner,seg:7.5,quieto:.99,a:'Caen dos lonchas de pavo sobre el queso y después un chorro de aceite en el interior de las dos mitades del pan.'},
- servir:{f:servir,seg:7,quieto:.98,a:'En la bandeja ovalada de madera se ponen el mollete, que se cierra con su tapa, patatas fritas de bolsa, una servilleta y un cuchillo.'}
+ poner:{f:rellenar,seg:4,quieto:.99,a:'Caen dos lonchas de pavo sobre el queso.'},
+ servir:{f:servir,seg:7,quieto:.98,a:'En la bandeja ovalada de madera se pone un mantel de papel de periódico en el centro, con el mollete encima, que se cierra con su tapa. A un lado van las patatas fritas de bolsa y al otro una servilleta y un cuchillo.'}
 };
