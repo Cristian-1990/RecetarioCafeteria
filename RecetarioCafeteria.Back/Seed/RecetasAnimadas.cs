@@ -1054,8 +1054,8 @@ public static class RecetasAnimadas
         [
             Preparar(1, "juan-limon/engrasar", "Enciende el horno y prepara el molde", "Horno a 180 °C. Unta el molde alargado con mantequilla y espolvorea harina."),
             Preparar(2, "juan-limon/limones", "Ralla y exprime 2 limones", "Reserva el zumo y la ralladura en frío."),
-            Elaborar(1, "juan-limon/huevos", "Bate huevos, azúcar, aceite y leche condensada", "Primero 4 huevos y 250 g de azúcar blanco. Después, 180 ml de aceite y 100 g de leche condensada."),
-            Elaborar(2, "juan-limon/harina", "Añade la harina, la amapola y el limón", "220 g de harina, 3 cucharadas de amapola, 15 g de levadura, una pizca de sal, y el zumo y la ralladura. Bate."),
+            Elaborar(1, "juan-limon/huevos", "Prepara la mezcla", "Primero 4 huevos y 250 g de azúcar blanco. Después, 180 ml de aceite y 100 g de leche condensada."),
+            Elaborar(2, "juan-limon/harina", "Añade la harina y el limón", "220 g de harina, 3 cucharadas de amapola, 15 g de levadura, una pizca de sal, y el zumo y la ralladura. Bate."),
             Elaborar(3, "juan-limon/hornear", "Al molde y al horno 48 minutos", "A 180 °C. Después, déjalo enfriar."),
             Elaborar(4, "juan-limon/glaseado", "Haz el glaseado", "300 g de azúcar glas y 60 ml de zumo de limón."),
             Elaborar(5, "juan-limon/cubrir", "Cúbrelo y decóralo", "Con el bizcocho ya frío, echa el glaseado por encima. Para acabar, semillas de amapola."),
