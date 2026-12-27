@@ -54,10 +54,11 @@ function nevera(t){
   ${p>0?`<g opacity="${p}"><g transform="translate(620 150)" stroke="#3E8FB5" stroke-width="11" stroke-linecap="round" fill="none">${[0,60,120].map(g=>`<path transform="rotate(${g})" d="M0 -62 V62 M-16 -50 L0 -34 L16 -50 M-16 50 L0 34 L16 50"/>`).join('')}</g>${txt(620,268,'En frío',44,'middle')}</g>`:''}${sello(620,364,lin(t,.82,.92))}`;
 }
 const limones=(t,s)=>t<.66?rallarYExprimir(Math.min(1,t/.62),s)+txt(393,110,'x 2',62,'middle'):nevera((t-.66)/.34);
-const huevos=batir([{k:'huevo',num:4,q:'4',n:'huevos',alto:34,c:[252,226,140]},{k:'polvo',q:'250 g',n:'azúcar',alto:32,c:[253,232,165]}],{c:HUEVO,sube:46});
-const aceite=batir([{k:'chorro',q:'180 ml',n:'aceite',alto:14,c:[249,222,124]},{k:'chorro',d:IC.leche,col:'#FFF6DC',gr:22,q:'100 g',n:'condensada',alto:12,c:[252,230,150]}],{base:{n:330,c:HUEVO},c:AMARILLA,sube:0});
-const harina=batir([{k:'polvo',d:IC.harina,pc:'#FFF8EC',q:'220 g',n:'harina',alto:16,c:[251,232,160]},{k:'polvo',d:IC.amapola,pc:SEMILLA,q:'3',n:'cucharadas',alto:2,c:[251,232,160]},{k:'polvo',d:IC.levadura,q:'15 g',n:'levadura',alto:2,c:[251,232,160]},{k:'polvo',d:IC.sal,q:'Sal',n:'una pizca',alto:1,c:[251,232,160]}],{base:{n:312,c:AMARILLA},c:MASA,sube:0,trozo:semilla,desde:.24});
-const limon=batir([{k:'chorro',d:vasoZumo,col:ZUMO,q:'Zumo',n:'2 limones',alto:10,c:[252,232,140]},{k:'polvo',d:ralladura,pc:'#FFC23D',q:'Piel',n:'rallada',alto:2,c:[252,232,140]}],{base:{n:300,c:MASA},c:[253,232,136],sube:0,trozo:semilla,desde:-9});
+const huevos=batir([{k:'huevo',num:4,q:'4',n:'huevos',alto:34,c:[252,226,140]},{k:'polvo',q:'250 g',n:'azúcar',alto:32,c:[253,232,165]}],{c:HUEVO,sube:46,sigue:1,sinTic:1});
+const aceite=batir([{k:'chorro',q:'180 ml',n:'aceite',alto:14,c:[249,222,124]},{k:'chorro',d:IC.leche,col:'#FFF6DC',gr:22,q:'100 g',n:'condensada',alto:12,c:[252,230,150]}],{base:{n:328,c:HUEVO},c:AMARILLA,sube:0});
+// Primero se baten los huevos y el azúcar; después se añade lo líquido y se sigue batiendo
+const batido=(t,s)=>t<.5?huevos(t/.5,s):aceite(Math.min(1,(t-.5)/.46),s);
+const harina=batir([{k:'polvo',d:IC.harina,pc:'#FFF8EC',q:'220 g',n:'harina',alto:16,c:[251,232,160]},{k:'polvo',d:IC.amapola,pc:SEMILLA,q:'3',n:'cucharadas',alto:2,c:[251,232,160]},{k:'polvo',d:IC.levadura,q:'15 g',n:'levadura',alto:2,c:[251,232,160]},{k:'polvo',d:IC.sal,q:'Sal',n:'una pizca',alto:1,c:[251,232,160]},{k:'chorro',d:vasoZumo,col:ZUMO,q:'Zumo',n:'2 limones',alto:8,c:[252,232,140]},{k:'polvo',d:ralladura,pc:'#FFC23D',q:'Piel',n:'rallada',alto:2,c:[252,232,140]}],{base:{n:312,c:AMARILLA},c:MASA,sube:0,trozo:(x,y,r)=>semilla(x+(r*7)%31-15,y+(r*5)%27-8,r),desde:.13});
 const glaseado=batir([{k:'polvo',q:'300 g',n:'azúcar glas',alto:62,c:[255,255,255]},{k:'chorro',d:vasoZumo,col:ZUMO,gr:13,q:'60 ml',n:'zumo limón',alto:12,c:[255,254,240]}],{c:[255,253,238],sube:0});
 
 // El bizcocho entero, de lado. El glaseado cae por encima y escurre; después, las semillas
@@ -73,11 +74,11 @@ function cubrir(t,s){
   ${o>0?`<g opacity="${o}">${cae?`<path d="M${x} 150 Q${x+Math.sin(s*5)*4} 200 ${x} 268" fill="none" stroke="${K}" stroke-width="26" stroke-linecap="round"/><path d="M${x} 146 Q${x+Math.sin(s*5)*4} 200 ${x} 270" fill="none" stroke="#FFFDF2" stroke-width="15" stroke-linecap="round"/>`:''}<g transform="translate(${x+70} 84) rotate(${cae?-70:-20}) scale(1.6)">${IC.bol}<path d="M-50 -20 H50 Q46 -6 40 2 H-40 Q-48 -8 -50 -20Z" fill="#FFFDF2"/></g></g>`:''}
   ${[['glas','Glaseado',0],['amapola','Amapola',.58]].map(([n,c,m],i)=>{const q=mez(.28,1,tramo(t,m,m+.05));return ic(n,682,110+i*152,1,0,q)+txt(682,196+i*152,c,32,'middle',K,q)}).join('')}${sello(682,408,lin(t,.9,.96))}`;
 }
-// Rebanada tumbada: miga amarilla con semillas y el glaseado alrededor de la parte de arriba
-const ARCO=`M${plano(-60,-54)} L${plano(-61,-84)} Q${plano(-58,-121)} ${plano(0,-123)} Q${plano(58,-121)} ${plano(61,-84)} L${plano(60,-44)}`;
-const glasa=e=>rep(9,i=>`<path transform="translate(0 ${GRUESO-6-i*3})" d="${ARCO}" fill="none" ${e} stroke-linecap="round" stroke-linejoin="round"/>`);
+// Rebanada tumbada: miga amarilla con semillas y el glaseado solo por encima, sin bajar por los lados
+const ARCO=`M${plano(-51,-107)} Q${plano(-37,-123)} ${plano(0,-125)} Q${plano(37,-123)} ${plano(51,-107)}`;
+const glasa=e=>`<path d="${ARCO}" fill="none" ${e} stroke-linecap="round" stroke-linejoin="round"/>`;
 const enCorte=rep(42,i=>{const x=-47+azar(i)*94,y=-9-azar(i+90)*(Math.abs(x)>34?78:98);const [a,b]=plano(x,y).split(' ');return semilla(a,b,i*47,.72)});
-const enGlasa=[[-61,-74],[-59,-98],[-38,-119],[-14,-124],[12,-123],[36,-118],[56,-102],[61,-80],[60,-58],[-26,-121],[24,-121]].map(([x,y],i)=>{const [a,b]=plano(x,y).split(' ');return semilla(a,b,i*50,.72)}).join('');
+const enGlasa=[[-46,-112],[-33,-120],[-21,-123],[-9,-126],[3,-123],[15,-126],[26,-122],[37,-120],[47,-111]].map(([x,y],i)=>{const [a,b]=plano(x,y).split(' ');return semilla(a,b,i*50,.72)}).join('');
 const rebanada=tumbada({lado:'#C48A34',corteza:'#DDA748',miga:'#FAE596'},enCorte+glasa(`stroke="${K}" stroke-width="22"`)+glasa('stroke="#FFFDF2" stroke-width="13"')+enGlasa);
 const servir=servirEn(rebanada,1);
 
@@ -87,10 +88,8 @@ export const dibujos=IC;
 export const pasos={
  engrasar:{f:conPausa(engrasar),seg:7,quieto:.72,a:'Un pincel unta un molde rectangular y alargado con mantequilla y después se espolvorea harina.'},
  limones:{f:limones,seg:12,quieto:.98,a:'Se ralla la piel de dos limones y se exprimen. El zumo y la ralladura se guardan en la nevera.'},
- huevos:{f:conPausa(huevos),seg:8,quieto:.92,a:'Caen al bol cuatro huevos y 250 gramos de azúcar blanco, y se baten.'},
- aceite:{f:conPausa(aceite),seg:8,quieto:.88,a:'Se añaden 180 mililitros de aceite y 100 gramos de leche condensada, y se sigue batiendo.'},
- harina:{f:conPausa(harina),seg:11,quieto:.88,a:'Caen 220 gramos de harina, tres cucharadas de semillas de amapola, 15 gramos de levadura y una pizca de sal, y se bate.'},
- limon:{f:conPausa(limon),seg:8,quieto:.88,a:'Se añaden el zumo y la ralladura de limón, y se bate.'},
+ huevos:{f:batido,seg:11,quieto:.95,a:'Caen al bol cuatro huevos y 250 gramos de azúcar blanco, y se baten. Después se añaden 180 mililitros de aceite y 100 gramos de leche condensada, y se sigue batiendo.'},
+ harina:{f:conPausa(harina),seg:12,quieto:.88,a:'Caen 220 gramos de harina, tres cucharadas de semillas de amapola, 15 gramos de levadura, una pizca de sal, y el zumo y la ralladura de limón. Después se bate.'},
  hornear:{f:alHorno({min:48,masa:MASA,hecho:HECHO,trozo:semilla}),seg:9,quieto:.72,a:'La masa llena el molde alargado y se hornea a 180 grados durante 48 minutos.'},
  glaseado:{f:conPausa(glaseado),seg:8,quieto:.88,a:'En un bol se mezclan 300 gramos de azúcar glas y 60 mililitros de zumo de limón.'},
  cubrir:{f:cubrir,seg:8,quieto:.98,a:'Con el bizcocho ya frío, el glaseado cae por encima y escurre por los lados. Para acabar, se echan semillas de amapola.'},

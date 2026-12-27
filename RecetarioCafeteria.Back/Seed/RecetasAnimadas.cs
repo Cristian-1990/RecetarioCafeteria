@@ -1055,14 +1055,12 @@ public static class RecetasAnimadas
         [
             Preparar(1, "juan-limon/engrasar", "Enciende el horno y prepara el molde", "Horno a 180 °C. Unta el molde alargado con mantequilla y espolvorea harina."),
             Preparar(2, "juan-limon/limones", "Ralla y exprime 2 limones", "Reserva el zumo y la ralladura en frío."),
-            Elaborar(1, "juan-limon/huevos", "Bate los huevos y el azúcar", "4 huevos y 250 g de azúcar blanco."),
-            Elaborar(2, "juan-limon/aceite", "Añade el aceite y la leche condensada", "180 ml de aceite y 100 g de leche condensada. Sigue batiendo."),
-            Elaborar(3, "juan-limon/harina", "Añade la harina y la amapola", "220 g de harina, 3 cucharadas de semillas de amapola, 15 g de levadura y una pizca de sal."),
-            Elaborar(4, "juan-limon/limon", "Añade el limón", "El zumo y la ralladura que tenías en frío. Bate."),
-            Elaborar(5, "juan-limon/hornear", "Al molde y al horno 48 minutos", "A 180 °C. Después, déjalo enfriar."),
-            Elaborar(6, "juan-limon/glaseado", "Haz el glaseado", "300 g de azúcar glas y 60 ml de zumo de limón."),
-            Elaborar(7, "juan-limon/cubrir", "Cúbrelo y decóralo", "Con el bizcocho ya frío, echa el glaseado por encima. Para acabar, semillas de amapola."),
-            Elaborar(8, "juan-limon/servir", "Sirve la rebanada", "Bandeja, servilleta, tenedor y cuchillo.")
+            Elaborar(1, "juan-limon/huevos", "Bate huevos, azúcar, aceite y leche condensada", "Primero 4 huevos y 250 g de azúcar blanco. Después, 180 ml de aceite y 100 g de leche condensada."),
+            Elaborar(2, "juan-limon/harina", "Añade la harina, la amapola y el limón", "220 g de harina, 3 cucharadas de amapola, 15 g de levadura, una pizca de sal, y el zumo y la ralladura. Bate."),
+            Elaborar(3, "juan-limon/hornear", "Al molde y al horno 48 minutos", "A 180 °C. Después, déjalo enfriar."),
+            Elaborar(4, "juan-limon/glaseado", "Haz el glaseado", "300 g de azúcar glas y 60 ml de zumo de limón."),
+            Elaborar(5, "juan-limon/cubrir", "Cúbrelo y decóralo", "Con el bizcocho ya frío, echa el glaseado por encima. Para acabar, semillas de amapola."),
+            Elaborar(6, "juan-limon/servir", "Sirve la rebanada", "Bandeja, servilleta, tenedor y cuchillo.")
         ],
         NotaFinal = "Salen 10 raciones."
     };
