@@ -65,11 +65,8 @@ public static class RecetasAnimadas
             Preparar(2, "tostada-aguacate/cortar", "Corta 8 rodajas de cherry", "Lava antes los tomates. Son 4 rodajas para cada tostada."),
             Preparar(3, "tostada-aguacate/tostar", "Tuesta las dos rebanadas", "En el tostador, hasta que el pan esté dorado y crujiente."),
             Elaborar(1, "tostada-aguacate/untar", "Unta la crema de aguacate", "Con el cuchillo de punta redonda. Tarrina y media en cada tostada."),
-            Elaborar(2, "tostada-aguacate/tomates", "Pon 4 rodajas en cada una", "En fila a lo largo del pan, para que haya tomate en cada bocado."),
-            Elaborar(3, "tostada-aguacate/feta", "Desmiga el queso feta", "Con los dedos limpios o con guantes, por encima de las dos."),
-            Elaborar(4, "tostada-aguacate/emplatar", "Pásalas al plato negro", "Una junto a la otra y un poco giradas."),
-            Elaborar(5, "tostada-aguacate/sesamo", "Espolvorea el sésamo negro", "Ya en el plato y desde un poco de altura, para que se reparta mejor."),
-            Elaborar(6, "tostada-aguacate/aparte", "Pon la sal y la lima", "En el plato, al lado: un tarro pequeño de sal del Himalaya y un tercio de lima. Son opcionales.")
+            Elaborar(2, "tostada-aguacate/cubrir", "Pon el tomate, el queso y el sésamo", "4 rodajas de tomate en cada una, el queso feta desmigado y el sésamo negro por encima."),
+            Elaborar(3, "tostada-aguacate/emplatar", "Pásalas al plato negro", "Al lado, un tarro pequeño de sal del Himalaya y un tercio de lima. Son opcionales.")
         ]
     };
 

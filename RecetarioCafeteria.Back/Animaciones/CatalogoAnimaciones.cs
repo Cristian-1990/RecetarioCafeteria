@@ -55,11 +55,8 @@ public static class CatalogoAnimaciones
                 ("cortar", "Cortar el tomate cherry"),
                 ("tostar", "Tostar el pan"),
                 ("untar", "Untar el aguacate"),
-                ("tomates", "Poner el tomate"),
-                ("feta", "Desmigar el queso feta"),
-                ("emplatar", "Pasar al plato"),
-                ("sesamo", "Espolvorear el sésamo"),
-                ("aparte", "Poner la sal y la lima en el plato")
+                ("cubrir", "Poner el tomate, el queso y el sésamo"),
+                ("emplatar", "Pasar al plato con la sal y la lima")
             ],
             Ingredientes:
             [

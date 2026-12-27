@@ -1,5 +1,5 @@
 import { lin, tramo, mez, rep, K, st, pieza, txt, sello } from './comun.js';
-import { TOSTADA, rodaja, miga, mesa, pareja, plato, montado, conSalYLima, abrir, tostar, untar } from './tostada.js';
+import { TOSTADA, rodaja, miga, mesa, pareja, plato, conSalYLima, abrir, tostar, untar } from './tostada.js';
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
 const IC={
@@ -31,37 +31,23 @@ function cortar(t,s){
   <g transform="translate(${mez(478,452,(n%4)/4)} ${190+dy})"><path d="M-7 -90 H9 V96 Q-3 78 -7 40Z" fill="#E5DFD7" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="M-11 -166 Q0 -174 13 -166 V-88 H-11Z" fill="#111" stroke="${K}" stroke-width="6" stroke-linejoin="round"/></g>
   ${txt(238,280,'4 + 4',34,'middle',K,k>=8?1:0)}${lado('cherry',k+' de 8','rodajas')}${sello(714,412,lin(t,.88,.95))}`;
 }
-function tomates(t,s){
-  const n=lin(t,.08,.82)*8,A={crema:1,tomate:Math.min(4,n)},B={crema:1,tomate:Math.max(0,n-4)};
-  return `${mesa}${pareja(A,B)}${lado('cherry','4 + 4','rodajas')}${sello(714,412,lin(t,.88,.95))}`;
+// En la misma escena: las rodajas de tomate, el queso feta y, por encima, el sésamo negro
+function cubrir(t,s){
+  const n=lin(t,.05,.4)*8,f=lin(t,.46,.66),e=lin(t,.71,.88);
+  const A={crema:1,tomate:Math.min(4,n),feta:lin(f,0,.5),sesamo:lin(e,0,.5)},B={crema:1,tomate:Math.max(0,n-4),feta:lin(f,.5,1),sesamo:lin(e,.5,1)};
+  return `${mesa}${pareja(A,B)}${lluvia(f,s,7,(x,y,r)=>miga(x,y,r,.8))}${lluvia(e,s,24,(x,y,r)=>`<ellipse transform="translate(${x} ${y}) rotate(${r})" rx="7" ry="4" fill="#111"/>`)}
+  ${[['cherry','4 + 4',.02],['feta','Feta',.42],['sesamo','Sésamo',.67]].map(([d,l,m],i)=>{const o=mez(.28,1,tramo(t,m,m+.05));return ic(d,704,76+i*122,.8,0,o)+txt(704,152+i*122,l,30,'middle',K,o)}).join('')}${sello(704,448,lin(t,.91,.97))}`;
 }
-function feta(t,s){
-  const k=lin(t,.1,.8),B={crema:1,tomate:4};
-  return `${mesa}${pareja({...B,feta:lin(k,0,.5)},{...B,feta:lin(k,.5,1)})}${lluvia(k,s,7,(x,y,r)=>miga(x,y,r,.8))}${lado('feta','feta','desmigado')}${sello(714,412,lin(t,.88,.95))}`;
-}
-function sesamo(t,s){
-  const k=lin(t,.1,.8),cx=290,cy=258;
-  return `${mesa}${plato(cx,cy)}${montado({...LISTA,sesamo:lin(k,0,.5)},cx,cy,1,1,0,0,{...LISTA,sesamo:lin(k,.5,1)})}
-  ${k>0&&k<1?rep(26,i=>{const v=(s*1.3+i*.137)%1;return `<ellipse transform="translate(${cx-44+((i*i*13+i*67)%260)-130} ${mez(-30,cy+(k<.5?-76:76)+((i*53)%80)-40,v)}) rotate(${v*220+i*40})" rx="7" ry="4" fill="#111" stroke="var(--animacion-fondo)" stroke-width="1.6"/>`}):''}
-  ${ic('sesamo',676,180,1.3)}${txt(676,300,'sésamo',36,'middle')}${txt(676,332,'negro',26,'middle')}${sello(676,404,lin(t,.88,.95))}`;
-}
-const LISTA={crema:1,tomate:4,feta:1};
-function emplatar(t,s){
-  return `${mesa}${plato(290,258)}${montado(LISTA,290,258,tramo(t,.12,.4),tramo(t,.36,.64),0,0)}${sello(676,258,lin(t,.74,.82))}`;
-}
-const aparte=(t,s)=>conSalYLima({...LISTA,sesamo:1},1,1,tramo(t,.12,.34),tramo(t,.46,.68),lin(t,.82,.9));
+const emplatar=(t,s)=>conSalYLima({crema:1,tomate:4,feta:1,sesamo:1},tramo(t,.06,.26),tramo(t,.22,.42),tramo(t,.46,.6),tramo(t,.64,.78),lin(t,.86,.93));
 
 /* ================= Lo que usa la app ================= */
 export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
 export const pasos={
- abrir:{f:abrir,seg:7,quieto:.95,a:'Se abren las tapas de tres tarrinas redondas de crema de aguacate.'},
- cortar:{f:cortar,seg:9,quieto:.96,a:'Un cuchillo corta tomates cherry en ocho rodajas.'},
- tostar:{f:tostar,seg:8,quieto:.95,a:'Dos rebanadas se tuestan en el tostador, con el calor por arriba, hasta que están doradas.'},
- untar:{f:untar,seg:9,quieto:.96,a:'Un cuchillo de punta redonda extiende la crema de aguacate en las dos tostadas.'},
- tomates:{f:tomates,seg:9,quieto:.96,a:'Caen cuatro rodajas de tomate cherry sobre cada tostada.'},
- feta:{f:feta,seg:7,quieto:.96,a:'Caen migas de queso feta sobre las tostadas.'},
- emplatar:{f:emplatar,seg:7,quieto:.95,a:'Las dos tostadas se colocan en un plato negro redondo.'},
- sesamo:{f:sesamo,seg:7,quieto:.96,a:'Cae sésamo negro sobre las tostadas, ya en el plato.'},
- aparte:{f:aparte,seg:7,quieto:.96,a:'En el plato negro, al lado de las tostadas, se ponen un tarro pequeño de sal del Himalaya y un tercio de lima.'}
+ abrir:{f:abrir,seg:3.5,quieto:.95,a:'Se abren las tapas de tres tarrinas redondas de crema de aguacate.'},
+ cortar:{f:cortar,seg:4.5,quieto:.96,a:'Un cuchillo corta tomates cherry en ocho rodajas.'},
+ tostar:{f:tostar,seg:4,quieto:.95,a:'Dos rebanadas se tuestan en el tostador, con el calor por arriba, hasta que están doradas.'},
+ untar:{f:untar,seg:4.5,quieto:.96,a:'Un cuchillo de punta redonda extiende la crema de aguacate en las dos tostadas.'},
+ cubrir:{f:cubrir,seg:9,quieto:.99,a:'Caen cuatro rodajas de tomate cherry sobre cada tostada, después migas de queso feta y, por encima, sésamo negro.'},
+ emplatar:{f:emplatar,seg:4,quieto:.97,a:'Las dos tostadas se colocan en un plato negro redondo, con un tarro pequeño de sal del Himalaya y un tercio de lima al lado.'}
 };
