@@ -973,7 +973,7 @@ public static class RecetasAnimadas
         Titulo = "Cinnamon roll",
         Categoria = CategoriaReceta.Reposteria,
         FotoUrl = "/images/cinnamon-roll.webp",
-        // Por confirmar: solo el trabajo, sin contar los reposos, la nevera ni el congelador
+        // Solo el trabajo, sin contar los reposos, la nevera ni el congelador
         TiempoMinutos = 120,
         Raciones = 16,
         // Por confirmar en las etiquetas
@@ -989,14 +989,14 @@ public static class RecetasAnimadas
             new() { Nombre = "Bloques pequeños de levadura fresca", Cantidad = 2, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Mantequilla en pomada", Cantidad = 300, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Huevos", Cantidad = 2, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Aceite para el bol (por confirmar)", Cantidad = 5, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Aceite para el bol", Cantidad = 5, Unidad = UnidadMedida.Mililitros },
             // Relleno y crema: sale abajo, en su propia sección
             new() { Nombre = "Mantequilla para el relleno, en pomada", Cantidad = 150, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Sirope de chai", Cantidad = 40, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Panela", Cantidad = 220, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Canela, y un toque al servir", Cantidad = 30, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Manzanas", Cantidad = 2, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Huevo para pintar (por confirmar)", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Huevo para pintar", Cantidad = 1, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Queso de untar", Cantidad = 150, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Azúcar para la crema", Cantidad = 90, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Sirope de galleta", Cantidad = 20, Unidad = UnidadMedida.Mililitros }
