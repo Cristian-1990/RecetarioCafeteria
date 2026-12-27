@@ -19,7 +19,7 @@ public class RecetaValidadorTest
     {
         Titulo = "Café con leche",
         Categoria = CategoriaReceta.Cafe,
-        TiempoMinutos = 5,
+        MinutosElaboracion = 5,
         Ingredientes =
         [
             new Ingrediente { Nombre = "Café", Cantidad = 10, Unidad = UnidadMedida.Gramos },
@@ -55,7 +55,15 @@ public class RecetaValidadorTest
     [TestCase(5, 0, false)]
     [TestCase(0, 1, true)]
     public void Validar_TiempoYRaciones_TienenLimites(int minutos, int raciones, bool valida) =>
-        _validador.Validar(RecetaValida() with { TiempoMinutos = minutos, Raciones = raciones }).IsSuccess.Should().Be(valida);
+        _validador.Validar(RecetaValida() with { MinutosElaboracion = minutos, Raciones = raciones }).IsSuccess.Should().Be(valida);
+
+    [Test]
+    public void Validar_HorneadoYEspera_TambienTienenLimites()
+    {
+        _validador.Validar(RecetaValida() with { MinutosHorneado = -1 }).IsFailure.Should().BeTrue();
+        _validador.Validar(RecetaValida() with { MinutosEspera = 20_000 }).IsFailure.Should().BeTrue();
+        _validador.Validar(RecetaValida() with { MinutosHorneado = 15, MinutosEspera = 1710 }).IsSuccess.Should().BeTrue();
+    }
 
     [Test]
     public void Validar_TextosOListasGigantes_DevuelveFailure()

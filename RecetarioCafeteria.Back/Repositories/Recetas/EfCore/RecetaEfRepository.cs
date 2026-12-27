@@ -90,6 +90,9 @@ public class RecetaEfRepository : IRecetaRepository
             entity.Titulo = receta.Titulo;
             entity.Categoria = receta.Categoria;
             entity.TiempoMinutos = receta.TiempoMinutos;
+            entity.MinutosElaboracion = receta.MinutosElaboracion;
+            entity.MinutosHorneado = receta.MinutosHorneado;
+            entity.MinutosEspera = receta.MinutosEspera;
             entity.Raciones = receta.Raciones;
             entity.RacionesModificables = receta.RacionesModificables;
             entity.FotoUrl = receta.FotoUrl;
