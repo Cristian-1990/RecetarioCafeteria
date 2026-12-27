@@ -3,3 +3,16 @@
     font-size: 1.5rem;
     color: var(--text-espresso, #3E2723);
 }
+
+.lista-grupo {
+    margin: 0.75rem 0 0;
+    padding-left: 1.25rem;
+    list-style: disc;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-espresso, #3E2723);
+}
+
+.lista-grupo li::marker {
+    color: var(--text-muted, #6D4C41);
+}

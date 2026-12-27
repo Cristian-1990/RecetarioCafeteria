@@ -102,6 +102,12 @@ else
                     <MudCardContent Style="flex-grow:1;">
                         <MudText Typo="Typo.h6" Style="color:var(--text-espresso, #3E2723);">@grupo.Titulo</MudText>
                         <MudText Typo="Typo.body2" Style="color:var(--text-muted, #6D4C41);">@TextoRecetas(_recetas.Count(grupo.Contiene))</MudText>
+                        <ul class="lista-grupo">
+                            @foreach (var receta in _recetas.Where(grupo.Contiene))
+                            {
+                                <li @key="receta.Id">@grupo.NombreCorto(receta)</li>
+                            }
+                        </ul>
                     </MudCardContent>
                     <MudCardActions>
                         <MudButton Variant="Variant.Filled"

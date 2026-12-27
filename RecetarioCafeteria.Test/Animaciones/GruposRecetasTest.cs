@@ -21,6 +21,12 @@ public class GruposRecetasTest
         TitulosDe("Tostadas especiales").Should().HaveCount(4)
             .And.Contain(t => t.Contains("aguacate")).And.Contain(t => t.Contains("pesto rosso")).And.Contain(t => t.Contains("hummus")).And.Contain(t => t.Contains("cacahuete"));
 
+    [TestCase("Tostadas especiales", "Tostada de pesto rosso", "Pesto rosso")]
+    [TestCase("Rellenos", "Relleno caprese", "Caprese")]
+    [TestCase("Rellenos", "Mollete de la casa", "Mollete de la casa")]
+    public void NombreCorto_QuitaLoQueYaDiceElGrupo(string grupo, string titulo, string esperado) =>
+        GruposRecetas.Todos.Single(g => g.Titulo == grupo).NombreCorto(new Receta { Titulo = titulo }).Should().Be(esperado);
+
     [Test]
     public void RecetaSinDibujos_NoEntraEnNingunGrupo()
     {
