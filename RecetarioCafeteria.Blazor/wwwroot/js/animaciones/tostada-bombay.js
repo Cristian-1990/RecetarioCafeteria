@@ -78,8 +78,8 @@ function microondas(t,s){
   <rect x="${x+30}" y="${y+34}" width="328" height="238" rx="14" fill="${on?'#FFE9B0':'#EEF1F2'}" stroke="${K}" stroke-width="8"/><ellipse cx="${x+194}" cy="${y+246}" rx="132" ry="13" fill="#fff" stroke="${K}" stroke-width="5"/>
   <g transform="translate(${x+194+(on?Math.sin(s*3)*5:0)} ${y+190}) scale(.98)">${recipiente(enTarro(k),0)}</g>
   ${on?[0,1,2].map(i=>`<path d="M${x+72+i*92} ${y+58} q14 -12 28 0 t28 0" fill="none" stroke="#E8702A" stroke-width="6" stroke-linecap="round" opacity="${.45+.45*Math.sin(s*6+i*2)}"/>`).join(''):''}
-  <rect x="${x+378}" y="${y+38}" width="88" height="46" rx="6" fill="#111"/>${txt(x+422,y+72,'0:30',32,'middle','#F2D98B')}<circle cx="${x+422}" cy="${y+134}" r="25" fill="#fff" stroke="${K}" stroke-width="7"/><path d="M${x+422} ${y+130} V${y+116}" stroke="${K}" stroke-width="7" stroke-linecap="round"/><rect x="${x+384}" y="${y+196}" width="76" height="52" rx="8" fill="#fff" stroke="${K}" stroke-width="7"/>
-  <g transform="translate(664 214) scale(.92)">${reloj(0,0,k,Math.round(30*k),'seg')}</g>${sello(664,392,lin(t,.88,.95))}`;
+  <rect x="${x+378}" y="${y+38}" width="88" height="46" rx="6" fill="#111"/>${txt(x+422,y+72,'0:30',32,'middle','#F2D98B')}<circle cx="${x+422}" cy="${y+134}" r="25" fill="#fff" stroke="${K}" stroke-width="7"/><path d="M${x+422} ${y+130} V${y+116}" stroke="${K}" stroke-width="7" stroke-linecap="round"/><rect x="${x+376}" y="${y+192}" width="92" height="56" rx="8" fill="#fff" stroke="${K}" stroke-width="7"/>${txt(x+422,y+229,'100%',26,'middle')}
+  <g transform="translate(664 156) scale(.88)">${reloj(0,0,k,Math.round(30*k),'seg')}</g>${txt(664,306,'Potencia',32,'middle')}${txt(664,346,'100 %',38,'middle')}${sello(664,398,lin(t,.88,.95))}`;
 }
 export const hacerHuevo=(t,s)=>t<.55?cascar(t/.55):microondas((t-.55)/.45,s);
 const tostar=tostarCon((i,c,b)=>i?'':`<g transform="translate(140.6 0) scale(1.25)">${rebanada(c,b)}</g>`,()=>ic('pan',664,190,1.7)+txt(664,316,'x 1',62,'middle'));
@@ -127,7 +127,7 @@ export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
 export const pasos={
  tostar:{f:tostar,seg:4,quieto:.95,a:'Una rebanada se tuesta en el tostador, con el calor por arriba, hasta que está dorada.'},
- huevo:{f:hacerHuevo,seg:9,quieto:.99,a:'Se casca un huevo en un recipiente de plástico, se le echa una pizca de sal, se tapa y pasa 30 segundos en el microondas.'},
+ huevo:{f:hacerHuevo,seg:9,quieto:.99,a:'Se casca un huevo en un recipiente de plástico, se le echa una pizca de sal, se tapa y pasa 30 segundos en el microondas a potencia 100 %.'},
  cortar:{f:cortar,seg:4.5,quieto:.98,a:'Un cuchillo corta medio aguacate en láminas.'},
  untar:{f:untar,seg:4,quieto:.96,a:'Un cuchillo de punta redonda extiende el queso crema en la tostada.'},
  montar:{f:montar,seg:5,quieto:.97,a:'Las láminas de aguacate se colocan sobre el queso crema y el huevo va encima.'},

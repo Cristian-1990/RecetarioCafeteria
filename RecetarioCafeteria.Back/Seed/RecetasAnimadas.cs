@@ -193,7 +193,7 @@ public static class RecetasAnimadas
         Pasos =
         [
             Preparar(1, "tostada-bombay/tostar", "Tuesta la rebanada", "En el tostador, hasta que el pan esté dorado y crujiente."),
-            Preparar(2, "tostada-bombay/huevo", "Haz el huevo al micro", "Échalo en el recipiente de plástico con una pizca de sal, tápalo y ponlo 30 segundos."),
+            Preparar(2, "tostada-bombay/huevo", "Haz el huevo al micro", "Échalo en el recipiente de plástico con una pizca de sal, tápalo y ponlo 30 segundos a potencia 100 %."),
             Preparar(3, "tostada-bombay/cortar", "Corta medio aguacate", "En láminas muy finas."),
             Elaborar(1, "tostada-bombay/untar", "Unta el queso crema", "30 g, con el cuchillo de punta redonda."),
             Elaborar(2, "tostada-bombay/montar", "Pon el aguacate y el huevo", "Primero las láminas de aguacate y el huevo encima."),
@@ -465,7 +465,7 @@ public static class RecetasAnimadas
             Preparar(1, "croissant-cheesegg/abrir", "Calienta el grill y abre 2 croissants", "El grill, a temperatura máxima. Los croissants, por la mitad."),
             Preparar(2, "croissant-cheesegg/queso", "Pon el queso", "1 loncha dentro de cada croissant."),
             Preparar(3, "croissant-cheesegg/grill", "1 minuto en el grill", "A temperatura máxima, aplastados y juntos, hasta que se unan formando un círculo."),
-            Preparar(4, "croissant-cheesegg/huevo", "Haz el huevo al micro", "Échalo en el recipiente de plástico con una pizca de sal, tápalo y ponlo 30 segundos."),
+            Preparar(4, "croissant-cheesegg/huevo", "Haz el huevo al micro", "Échalo en el recipiente de plástico con una pizca de sal, tápalo y ponlo 30 segundos a potencia 100 %."),
             Elaborar(1, "croissant-cheesegg/montar", "Aguacate y huevo", "Reparte 1 tarrina de aguacate en círculo por encima de los dos y pon el huevo en el centro."),
             Elaborar(2, "croissant-cheesegg/alinar", "Salsa Bombay, tajín y sésamo", "La salsa, encima del huevo. Después, el tajín y el sésamo negro."),
             Elaborar(3, "croissant-cheesegg/emplatar", "Pásalo al plato negro", "Sin nada más.")
