@@ -14,6 +14,32 @@ function flor(cx,cy,R,ky=1,hueco=0){
   return `M${P(0)} ${rep(PETALOS,i=>`A${a} ${a*ky} 0 0 1 ${P(i+1)} `)}Z${h?` M${cx+h} ${cy} A${h} ${h*ky} 0 1 0 ${cx-h} ${cy} A${h} ${h*ky} 0 1 0 ${cx+h} ${cy}Z`:''}`;
 }
 
+// Medio bizcocho con forma de flor. cy: su cara de arriba; h: lo que tiene de alto
+const CORTEZA=[100,58,34], MIGA=[132,80,48];
+function pieza3d(cx,cy,R,ky,h,cara=rgb(CORTEZA),lado=rgb(HECHO),surco='#2E1609'){
+  const n=Math.ceil(h/6),y=i=>cy+h*i/Math.max(1,n),m=Math.PI/PETALOS,r0=R/(Math.cos(m)+Math.sin(m)),cp=e=>rep(n+1,i=>`<path d="${flor(cx,y(n-i),R,ky,HUECO)}" ${e}/>`);
+  const surcos=h>8?`<path d="${rep(PETALOS,i=>{const a=(2*i+1)*m;return Math.sin(a)>.1?`M${cx+r0*Math.cos(a)} ${cy+r0*Math.sin(a)*ky+5} v${h-6} `:''})}" stroke="${surco}" stroke-width="5" stroke-linecap="round"/>`:'';
+  return `${cp(`fill="none" stroke="${K}" stroke-width="13" stroke-linejoin="round"`)}${cp(`fill="${lado}" fill-rule="evenodd"`)}${surcos}<path d="${flor(cx,cy,R,ky,HUECO)}" fill="${cara}" fill-rule="evenodd" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>${h>1?`<ellipse cx="${cx}" cy="${cy}" rx="${R*HUECO}" ry="${R*HUECO*ky}" fill="#1E0E06" opacity="${Math.min(1,h/20)}"/>`:''}`;
+}
+// La mitad de arriba: cada gajo sube en arco hacia el centro, como un gorro, y el centro sigue hueco.
+// cy: su base; H: lo que sube; p: de 0 (abombada) a 1 (vuelta del revés, con la cara del corte a la vista)
+const LABIO=.46, SUBE=1-LABIO, CRESTA=[122,74,44];
+const punto=(cx,cy,R,ky,H,th,a)=>{const r=R*(LABIO+SUBE*Math.cos(th)**.85);return [cx+r*Math.cos(a),cy-H*Math.sin(th)+r*Math.sin(a)*ky]};
+const seVe=(R,ky,H,th,a)=>Math.cos(th)*Math.sin(a)*Math.sqrt(1-ky*ky)/(SUBE*R)+Math.sin(th)*ky/H>.0004;
+// Colores: abajo, cresta, brillo, surco, borde del hueco, fondo del hueco y grosor de la línea de fuera
+const PASTEL=[HECHO,CRESTA,'#94603C','#2E1609','#43230F','#1E0E06',13], METAL=[[150,142,134],[226,221,214],'#fff','#6E665E','#8C8379','#4A443E',24];
+function cupula(cx,cy,R,ky,H,p=0,[bajo,alta,brillo,surco,boca1,boca2,linea1]=PASTEL){
+  const N=12,m=Math.PI/PETALOS,h=H*(1-p),va=Math.max(0,1-p*2.5),q=tramo(p,.35,.65);
+  const capa=(i,e)=>{const th=i/N*Math.PI/2,r=mez(LABIO+SUBE*Math.cos(th)**.85,1,p);return `<path d="${flor(cx,cy-h*Math.sin(th),R*r,ky,HUECO/r)}" ${e}/>`};
+  const linea=(a,k,t0,t1)=>{let d='',ab=0;for(let i=0;i<=12;i++){const th=mez(t0,t1,i/12)*Math.PI/2;if(seVe(R,ky,H,th,a)){const [x,y]=punto(cx,cy,R*k,ky,h,th,a);d+=`${ab?'L':'M'}${x.toFixed(1)} ${y.toFixed(1)} `;ab=1}else ab=0}return d};
+  const boca=`cx="${cx}" rx="${R*HUECO}" ry="${R*HUECO*ky}"`;
+  return `${rep(N+1,i=>capa(i,`fill="none" stroke="${K}" stroke-width="${linea1}" stroke-linejoin="round"`))}${rep(N+1,i=>capa(i,`fill="${color(bajo.map((v,j)=>mez(v,alta[j],i/N)),MIGA,q)}" fill-rule="evenodd"`))}
+  ${va>0?`<g opacity="${va}" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${rep(PETALOS,i=>linea(2*i*m,.97,.2,.72))}" stroke="${brillo}" stroke-width="${R*.06}"/><path d="${rep(PETALOS,i=>linea((2*i+1)*m,.87,.03,1))}" stroke="${surco}" stroke-width="${linea1*.4}"/></g>
+  <ellipse ${boca} cy="${cy-h}" fill="${boca1}" stroke="${K}" stroke-width="6" opacity="${va}"/><clipPath id="bo${Math.round(cx)}"><ellipse ${boca} cy="${cy-h}"/></clipPath><ellipse ${boca} cy="${cy-h+R*.09}" fill="${boca2}" clip-path="url(#bo${Math.round(cx)})" opacity="${va}"/>`:''}
+  ${q>0?capa(0,`fill="none" stroke="${K}" stroke-width="5" opacity="${q}"`):''}`;
+}
+const MOLDE_FLOR=`<g transform="translate(0 26) scale(.3)">${cupula(0,0,172,.42,120,0,METAL)}</g>`;
+
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
 const IC={
  chocolate:TABLETA,
@@ -31,7 +57,7 @@ const IC={
  glas:TARTA.glas,
  bol:PIEZAS.bol,
  batidora:TARTA.batidora,
- molde:`<path d="${flor(0,0,56)}" fill="#E5DFD7" ${st}/><path d="${flor(0,0,43)}" fill="#B9B1A8"/><circle r="15" fill="#E5DFD7" ${st}/>`,
+ molde:MOLDE_FLOR,
  pincel:TARTA.pincel,
  micro:MICRO,
  vasito:`<path d="M-34 -42 H34 L28 46 H-28Z" fill="#fff" ${st}/><path d="M-31 0 H31 L28 44 H-28Z" fill="${rgb(ALMIBAR)}"/><path d="M-34 -42 H34 L28 46 H-28Z" fill="none" ${st}/>`,
@@ -46,28 +72,6 @@ const IC={
  cuchilloMesa:SERVICIO.cuchillo
 };
 const ic=pieza(IC);
-// Medio bizcocho con forma de flor. cy: su cara de arriba; h: lo que tiene de alto
-const CORTEZA=[100,58,34], MIGA=[132,80,48];
-function pieza3d(cx,cy,R,ky,h,cara=rgb(CORTEZA)){
-  const n=Math.ceil(h/6),y=i=>cy+h*i/Math.max(1,n),m=Math.PI/PETALOS,r0=R/(Math.cos(m)+Math.sin(m)),cp=e=>rep(n+1,i=>`<path d="${flor(cx,y(n-i),R,ky,HUECO)}" ${e}/>`);
-  const surcos=h>8?`<path d="${rep(PETALOS,i=>{const a=(2*i+1)*m;return Math.sin(a)>.1?`M${cx+r0*Math.cos(a)} ${cy+r0*Math.sin(a)*ky+5} v${h-6} `:''})}" stroke="#2E1609" stroke-width="5" stroke-linecap="round"/>`:'';
-  return `${cp(`fill="none" stroke="${K}" stroke-width="13" stroke-linejoin="round"`)}${cp(`fill="${rgb(HECHO)}" fill-rule="evenodd"`)}${surcos}<path d="${flor(cx,cy,R,ky,HUECO)}" fill="${cara}" fill-rule="evenodd" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>${h>1?`<ellipse cx="${cx}" cy="${cy}" rx="${R*HUECO}" ry="${R*HUECO*ky}" fill="#1E0E06" opacity="${Math.min(1,h/20)}"/>`:''}`;
-}
-// La mitad de arriba: cada gajo sube en arco hacia el centro, como un gorro, y el centro sigue hueco.
-// cy: su base; H: lo que sube; p: de 0 (abombada) a 1 (vuelta del revés, con la cara del corte a la vista)
-const LABIO=.46, SUBE=1-LABIO, CRESTA=[122,74,44];
-const punto=(cx,cy,R,ky,H,th,a)=>{const r=R*(LABIO+SUBE*Math.cos(th)**.85);return [cx+r*Math.cos(a),cy-H*Math.sin(th)+r*Math.sin(a)*ky]};
-const seVe=(R,ky,H,th,a)=>Math.cos(th)*Math.sin(a)*Math.sqrt(1-ky*ky)/(SUBE*R)+Math.sin(th)*ky/H>.0004;
-function cupula(cx,cy,R,ky,H,p=0){
-  const N=12,m=Math.PI/PETALOS,h=H*(1-p),va=Math.max(0,1-p*2.5),q=tramo(p,.35,.65);
-  const capa=(i,e)=>{const th=i/N*Math.PI/2,r=mez(LABIO+SUBE*Math.cos(th)**.85,1,p);return `<path d="${flor(cx,cy-h*Math.sin(th),R*r,ky,HUECO/r)}" ${e}/>`};
-  const linea=(a,k,t0,t1)=>{let d='',ab=0;for(let i=0;i<=12;i++){const th=mez(t0,t1,i/12)*Math.PI/2;if(seVe(R,ky,H,th,a)){const [x,y]=punto(cx,cy,R*k,ky,h,th,a);d+=`${ab?'L':'M'}${x.toFixed(1)} ${y.toFixed(1)} `;ab=1}else ab=0}return d};
-  const boca=`cx="${cx}" rx="${R*HUECO}" ry="${R*HUECO*ky}"`;
-  return `${rep(N+1,i=>capa(i,`fill="none" stroke="${K}" stroke-width="13" stroke-linejoin="round"`))}${rep(N+1,i=>capa(i,`fill="${color(HECHO.map((v,j)=>mez(v,CRESTA[j],i/N)),MIGA,q)}" fill-rule="evenodd"`))}
-  ${va>0?`<g opacity="${va}" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${rep(PETALOS,i=>linea(2*i*m,.97,.2,.72))}" stroke="#94603C" stroke-width="${R*.06}"/><path d="${rep(PETALOS,i=>linea((2*i+1)*m,.87,.03,1))}" stroke="#2E1609" stroke-width="5"/></g>
-  <ellipse ${boca} cy="${cy-h}" fill="#43230F" stroke="${K}" stroke-width="6" opacity="${va}"/><clipPath id="bo${Math.round(cx)}"><ellipse ${boca} cy="${cy-h}"/></clipPath><ellipse ${boca} cy="${cy-h+R*.09}" fill="#1E0E06" clip-path="url(#bo${Math.round(cx)})" opacity="${va}"/>`:''}
-  ${q>0?capa(0,`fill="none" stroke="${K}" stroke-width="5" opacity="${q}"`):''}`;
-}
 // Vuelta alrededor del hueco, para pintar la cara poco a poco (p de 0 a 1)
 const vuelta=(cx,cy,r,p)=>rep(41,i=>{const a=(p*i/40*363-90)*Math.PI/180;return `${i?'L':'M'}${cx+r*Math.cos(a)} ${cy+r*Math.sin(a)} `});
 
@@ -77,13 +81,17 @@ function engrasar(t,s){
   const cx=290,cy=288,k=lin(t,.05,.42),h=lin(t,.52,.84),va=tramo(t,.42,.49),so=tramo(t,.46,.52)*(1-tramo(t,.84,.9)),a=(k*360-90)*Math.PI/180,px=cx+92*Math.cos(a),py=cy+92*Math.sin(a),mu=Math.sin(s*3)*80;
   return `<path d="${flor(cx,cy,158)}" fill="#D8D2CA" stroke="${K}" stroke-width="9" stroke-linejoin="round"/><path d="${flor(cx,cy,138)}" fill="#A79E94" stroke="${K}" stroke-width="5"/><clipPath id="fl"><path d="${flor(cx,cy,136)}"/></clipPath>
   <g clip-path="url(#fl)">${k>0?`<path d="${vuelta(cx,cy,90,k)}" fill="none" stroke="#FFD84F" stroke-width="112" stroke-linejoin="round"/>`:''}${rep(Math.round(h*110),i=>{const q=i*2.4,d=46+88*Math.sqrt((i*.755)%1);return `<circle cx="${cx+d*Math.cos(q)}" cy="${cy+d*Math.sin(q)}" r="${4+i%4*1.5}" fill="#fff"/>`})}</g>
+  <path d="${rep(PETALOS,i=>{const a=(2*i+1)*Math.PI/PETALOS;return `M${cx+56*Math.cos(a)} ${cy+56*Math.sin(a)} L${cx+112*Math.cos(a)} ${cy+112*Math.sin(a)} `})}" stroke="#5E564E" stroke-width="6" stroke-linecap="round" opacity=".55"/><circle cx="${cx}" cy="${cy}" r="58" fill="none" stroke="#5E564E" stroke-width="4" opacity=".35"/>
   <circle cx="${cx}" cy="${cy}" r="40" fill="#D8D2CA" stroke="${K}" stroke-width="8"/><circle cx="${cx}" cy="${cy}" r="20" fill="#8C8379"/>
   ${h>0&&h<1?rep(30,i=>{const v=(s*1.5+i*.137)%1;return `<circle cx="${cx+mu+((i*37)%110)-55}" cy="${mez(130,330,v)}" r="${3+i%3}" fill="#fff" stroke="#b9a58c" stroke-width="1.2"/>`}):''}
   ${va<1?`<g opacity="${1-va}" transform="translate(${px} ${py-va*90}) scale(2.1) rotate(8) translate(30 -46)">${IC.pincel}</g>`:''}${so>0?`<g opacity="${so}" transform="translate(${cx+14+mu+Math.sin(s*15)*11} 84) scale(1.7)">${IC.colador}</g>`:''}
   ${ic('mantequilla',650,390,1.35,0,1-va*.65)}${ic('harina',650,262,1.25,0,mez(.35,1,va))}${sello(650,128,lin(t,.9,.96))}`;
 }
+// En el horno: la masa sube por encima del molde hasta coger la forma de gorro
+const mezcla=(a,b,k)=>a.map((v,i)=>mez(v,b[i],k));
+const enHorno=k=>`${pieza3d(260,322,128,.28,30,'#A79E94','#B9B1A8','#6E665E')}${cupula(260,324,119,.28,mez(8,70,tramo(k,.05,.75)),0,[mezcla(NEGRA,HECHO,k),mezcla(NEGRA,CRESTA,k),...PASTEL.slice(2)])}`;
 // Tubo del molde, en medio de la masa
-const tubo=`<path d="M284 330 Q300 318 316 330 L328 452 H272Z" fill="#D8D2CA" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>`;
+const tubo=`<path d="M284 330 Q300 318 316 330 L328 452 H272Z" fill="#D8D2CA" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><path d="M170 340 L182 434 M222 340 L228 434 M378 340 L372 434 M430 340 L418 434" stroke="${K}" stroke-width="5" stroke-linecap="round" opacity=".28"/>`;
 const huevos=batir([{k:'huevo',num:3,q:'3',n:'huevos',alto:26,c:[252,226,140]},{k:'polvo',q:'220 g',n:'azúcar',alto:32,c:[253,232,165]}],{c:HUEVO,sube:62,doble:1});
 const aceite=batir([{k:'chorro',q:'180 ml',n:'aceite',alto:14,c:[249,220,118]},{k:'chorro',d:YOGUR,col:'#fff',gr:26,q:'1',n:'yogur natural',alto:12,c:[252,230,160]}],{base:{n:322,c:HUEVO},c:AMARILLA,sube:0});
 const harina=batir([{k:'polvo',d:IC.harina,pc:'#FFF8EC',q:'130 g',n:'harina',alto:14,c:[250,228,160]},{k:'polvo',d:IC.levadura,q:'15 g',n:'levadura',alto:2,c:[250,228,160]},{k:'polvo',d:IC.sal,q:'1 pizca',n:'sal',alto:1,c:[250,228,160]},{k:'polvo',d:TABLETA,pc:'#5A2E18',q:'80 g',n:'chocolate',alto:7,c:[196,150,96]}],{base:{n:310,c:AMARILLA},c:NEGRA,sube:0,mano:1});
@@ -139,7 +147,7 @@ export const pasos={
  huevos:{f:conPausa(huevos),seg:9,quieto:.92,a:'Caen al bol tres huevos y 220 gramos de azúcar. Se baten hasta que doblan su volumen.'},
  aceite:{f:conPausa(aceite),seg:8,quieto:.85,a:'Se añaden 180 mililitros de aceite y un yogur natural, y se sigue batiendo.'},
  harina:{f:conPausa(harina,1.06),seg:12,quieto:.7,a:'Caen 130 gramos de harina, 15 de levadura, una pizca de sal y 80 de chocolate. Primero se remueve con la batidora apagada y después se enciende.'},
- hornear:{f:alHorno({min:38,masa:NEGRA,hecho:HECHO,base:tubo,flor:1}),seg:9,quieto:.72,a:'La masa llena el molde y se hornea a 180 grados durante 38 minutos.'},
+ hornear:{f:alHorno({min:38,masa:NEGRA,hecho:HECHO,base:tubo,enHorno}),seg:9,quieto:.72,a:'La masa llena el molde y se hornea a 180 grados durante 38 minutos.'},
  almibar:{f:conPausa(almibar),seg:11,quieto:.45,a:'En un vaso se juntan 50 mililitros de brandy, 50 de agua y 50 gramos de azúcar, y se calienta un minuto y medio en el microondas, hasta que hierve y salen burbujas.'},
  mojar:{f:conPausa(mojar),seg:10,quieto:.98,a:'Un cuchillo abre por la mitad el bizcocho, que tiene forma de flor con un hueco en medio, y un pincel moja con el almíbar las dos caras de dentro.'},
  dulce:{f:conPausa(dulce),seg:10,quieto:.5,a:'El dulce de leche se calienta tapado en el microondas 30 segundos, se remueve y se calienta otros 30. Quema mucho.'},
