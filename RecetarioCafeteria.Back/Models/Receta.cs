@@ -8,8 +8,9 @@ public record Receta
     // Solo la elaboración es mano de obra: en el horno y en la espera (enfriar, reposar) no hay nadie trabajando
     public int MinutosElaboracion { get; set; }
     public int MinutosHorneado { get; set; }
+    // Se guarda aparte: no suma en el total
     public int MinutosEspera { get; set; }
-    public int TiempoMinutos => MinutosElaboracion + MinutosHorneado + MinutosEspera;
+    public int TiempoMinutos => MinutosElaboracion + MinutosHorneado;
     public int Raciones { get; set; } = 4;
     // Solo en algunas recetas se dejan cambiar las raciones al consultarla
     public bool RacionesModificables { get; set; }

@@ -43,17 +43,17 @@ public class TiemposTest
         Tiempos.Desglose(new Receta { MinutosElaboracion = 65, MinutosHorneado = 25 })!.Replace('\u00A0', ' ')
             .Should().Be("Elaboración 1 h 5 min · Horneado 25 min");
         Tiempos.Desglose(new Receta { MinutosElaboracion = 40, MinutosHorneado = 40, MinutosEspera = 120 })!.Replace('\u00A0', ' ')
-            .Should().Be("Elaboración 40 min · Horneado 40 min · Espera 2 h");
+            .Should().Be("Elaboración 40 min · Horneado 40 min · Espera aparte 2 h");
     }
 
     // Confirmados por la cafetería: con ellos se calcula la mano de obra del escandallo
-    [TestCase("Carrot cake", 60, 90, 60)]
-    [TestCase("Lemon pie", 65, 25, 0)]
-    [TestCase("Cheesecake", 40, 40, 120)]
-    [TestCase("Negro borracho", 42, 38, 120)]
-    [TestCase("Cookie bizcocho", 32, 48, 120)]
-    [TestCase("Juan de limón", 42, 48, 120)]
-    [TestCase("Banana bread", 32, 48, 10)]
+    [TestCase("Carrot cake", 20, 90, 60)]
+    [TestCase("Lemon pie", 35, 25, 0)]
+    [TestCase("Cheesecake", 20, 40, 120)]
+    [TestCase("Negro borracho", 12, 38, 120)]
+    [TestCase("Cookie bizcocho", 12, 48, 120)]
+    [TestCase("Juan de limón", 12, 48, 120)]
+    [TestCase("Banana bread", 22, 48, 10)]
     [TestCase("Cinnamon roll", 105, 15, 1710)]
     [TestCase("Tostada de aguacate", 5, 0, 0)]
     [TestCase("Tostada de pesto rosso", 5, 0, 0)]
@@ -87,7 +87,7 @@ public class TiemposTest
         var receta = RecetasAnimadas.Todas().Single(r => r.Titulo == titulo);
 
         (receta.MinutosElaboracion, receta.MinutosHorneado, receta.MinutosEspera).Should().Be((elaboracion, horneado, espera));
-        receta.TiempoMinutos.Should().Be(elaboracion + horneado + espera);
+        receta.TiempoMinutos.Should().Be(elaboracion + horneado, "la espera no suma");
     }
 
     [Test]
@@ -115,7 +115,7 @@ public class TiemposTest
         var antigua = recetas.Single(r => r.Id == propia.Id);
         (antigua.MinutosElaboracion, antigua.MinutosHorneado, antigua.MinutosEspera, antigua.NotaFinal).Should().Be((77, 0, 0, "Intacta"));
         var carrot = recetas.Single(r => r.Titulo == "Carrot de la casa");
-        (carrot.MinutosElaboracion, carrot.MinutosHorneado, carrot.MinutosEspera).Should().Be((60, 90, 60));
+        (carrot.MinutosElaboracion, carrot.MinutosHorneado, carrot.MinutosEspera).Should().Be((20, 90, 60));
         var esperado = RecetasAnimadas.Todas().Single(r => r.Titulo == "Cinnamon roll");
         recetas.Single(r => r.Titulo == "Cinnamon roll").Pasos.Select(p => (p.Descripcion, p.Consejo))
             .Should().BeEquivalentTo(esperado.Pasos.Select(p => (p.Descripcion, p.Consejo)));

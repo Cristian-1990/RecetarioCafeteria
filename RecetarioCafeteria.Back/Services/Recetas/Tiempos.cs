@@ -23,7 +23,7 @@ public static class Tiempos
         if (receta.MinutosHorneado > 0)
             partes.Add($"Horneado {Texto(receta.MinutosHorneado)}");
         if (receta.MinutosEspera > 0)
-            partes.Add($"Espera {Texto(receta.MinutosEspera)}");
+            partes.Add($"Espera aparte {Texto(receta.MinutosEspera)}");
         // Espacios que no se parten: en el móvil, cada tiempo baja de línea entero
         return string.Join(" · ", partes.Select(p => p.Replace(' ', '\u00A0')));
     }

@@ -50,9 +50,9 @@ else
                              HelperText="Solo el rato de trabajo"/>
             <MudNumericField T="int" @bind-Value="_minutosHorneado" Label="Horneado (minutos)" Variant="Variant.Outlined" Min="0" Immediate="true"/>
             <MudNumericField T="int" @bind-Value="_minutosEspera" Label="Espera (minutos)" Variant="Variant.Outlined" Min="0" Immediate="true"
-                             HelperText="Enfriar, reposar o descongelar"/>
+                             HelperText="Enfriar o reposar. No suma en el total"/>
         </div>
-        <MudText Typo="Typo.subtitle1" Class="mb-4">Tiempo total: @Tiempos.Texto(_minutosElaboracion + _minutosHorneado + _minutosEspera)</MudText>
+        <MudText Typo="Typo.subtitle1" Class="mb-4">Tiempo total: @Tiempos.Texto(_minutosElaboracion + _minutosHorneado)</MudText>
 
         <MudNumericField T="int" @bind-Value="_raciones" Label="Raciones" Variant="Variant.Outlined" Min="0" Class="mb-4"/>
         <MudSwitch T="bool" @bind-Value="_racionesModificables" Color="Color.Primary" Class="mb-4" Style="min-height: 44px"

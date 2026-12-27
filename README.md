@@ -121,7 +121,7 @@ En una base vacía se cargan solas. Para meterlas en una base que ya tiene recet
 
 Es de solo lectura y no pide PIN, igual que consultar recetas en la web. CafeStock enlaza los ingredientes por su nombre: si cambias uno, allí habrá que enlazarlo otra vez.
 
-Los tiempos son de la receta entera. Para la mano de obra cuenta solo `minutosElaboracion`: en el horno y en la espera (enfriar, reposar) nadie está trabajando.
+Los tiempos son de la receta entera. El total es elaboración más horneado; la espera va aparte. Para la mano de obra cuenta solo `minutosElaboracion`: en el horno y en la espera (enfriar, reposar) nadie está trabajando.
 
 ## Copias de seguridad
 
