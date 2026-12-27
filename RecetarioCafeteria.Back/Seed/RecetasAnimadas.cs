@@ -8,7 +8,8 @@ namespace RecetarioCafeteria.Back.Seed;
 /// </summary>
 public static class RecetasAnimadas
 {
-    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), TostadaDePestoRosso(), TostadaDeHummus(), TostadaDeCacahuete(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake(), NegroBorracho(), CookieBizcocho()];
+    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), TostadaDePestoRosso(), TostadaDeHummus(), TostadaDeCacahuete(), RellenoDeJamonConTomate(), RellenoDeYorkYQueso(),
+        RellenoDePavoYQueso(), RellenoDeSalmonYQueso(), RellenoCaprese(), RellenoDeAtunConMayonesa(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake(), NegroBorracho(), CookieBizcocho()];
 
     private static Receta IceMatcha() => new()
     {
@@ -159,6 +160,189 @@ public static class RecetasAnimadas
             Elaborar(1, "tostada-cacahuete/untar", "Unta la crema de cacahuete", "60 g entre las dos, con el cuchillo de punta redonda."),
             Elaborar(2, "tostada-cacahuete/cubrir", "Plátano, leche condensada y amapola", "5 rodajas en cada una, 20 g de leche condensada en hilo fino y 2 g de semillas de amapola."),
             Elaborar(3, "tostada-cacahuete/emplatar", "Pásalas al plato negro", "Una junto a la otra y un poco giradas.")
+        ]
+    };
+
+    private static Receta RellenoDeJamonConTomate() => new()
+    {
+        Titulo = "Relleno de jamón con tomate",
+        FotoUrl = "/images/relleno-jamon-tomate.webp",
+        Categoria = CategoriaReceta.Salados,
+        // Por confirmar
+        TiempoMinutos = 5,
+        Raciones = 1,
+        // Por confirmar en las etiquetas del pan, el jamón y las patatas
+        Alergenos = [Alergeno.Gluten],
+        Ingredientes =
+        [
+            new() { Nombre = "Mollete", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Tomate rallado (por confirmar)", Cantidad = 40, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Toque de sal", Cantidad = 1, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Lonchas de jamón", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Aceite (por confirmar)", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Patatas fritas de bolsa (por confirmar)", Cantidad = 30, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios = ["Cuchillo de sierra", "Tostador", "Cuchara", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"],
+        Pasos =
+        [
+            Preparar(1, "relleno-jamon-tomate/abrir", "Abre el mollete por la mitad", "Con el cuchillo de sierra."),
+            Preparar(2, "relleno-jamon-tomate/tostar", "Tuesta el pan y échale aceite", "En el tostador, hasta que esté dorado. Después, un chorro de aceite en las dos caras interiores."),
+            Elaborar(1, "relleno-jamon-tomate/tomate", "Tomate y un toque de sal", "Extiéndelo en la base con la cuchara y échale la sal por encima."),
+            Elaborar(2, "relleno-jamon-tomate/poner", "Pon el jamón", "2 lonchas, encima del tomate."),
+            Elaborar(3, "relleno-jamon-tomate/servir", "Ciérralo y sírvelo", "Encima del mantel de periódico. A un lado, las patatas; al otro, la servilleta y el cuchillo.")
+        ]
+    };
+
+    private static Receta RellenoDeYorkYQueso() => new()
+    {
+        Titulo = "Relleno de york y queso",
+        FotoUrl = "/images/relleno-york-queso.webp",
+        Categoria = CategoriaReceta.Salados,
+        // Por confirmar
+        TiempoMinutos = 5,
+        Raciones = 1,
+        // Por confirmar en las etiquetas
+        Alergenos = [Alergeno.Gluten, Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Mollete", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Tomate rallado (por confirmar)", Cantidad = 40, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Toque de sal", Cantidad = 1, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Lonchas de jamón york", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Loncha de queso", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Aceite (por confirmar)", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Patatas fritas de bolsa (por confirmar)", Cantidad = 30, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios = ["Cuchillo de sierra", "Tostador", "Cuchara", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"],
+        Pasos =
+        [
+            Preparar(1, "relleno-york-queso/abrir", "Abre el mollete por la mitad", "Con el cuchillo de sierra."),
+            Preparar(2, "relleno-york-queso/tostar", "Tuesta el pan y échale aceite", "En el tostador, hasta que esté dorado. Después, un chorro de aceite en las dos caras interiores."),
+            Elaborar(1, "relleno-york-queso/tomate", "Tomate y un toque de sal", "Extiéndelo en la base con la cuchara y échale la sal por encima."),
+            Elaborar(2, "relleno-york-queso/poner", "Jamón york y queso", "2 lonchas de york y, encima, 1 de queso."),
+            Elaborar(3, "relleno-york-queso/fundir", "Otra vez al tostador, 30 segundos", "Hasta que el queso esté fundido y elástico."),
+            Elaborar(4, "relleno-york-queso/servir", "Ciérralo y sírvelo", "Encima del mantel de periódico. A un lado, las patatas; al otro, la servilleta y el cuchillo.")
+        ]
+    };
+
+    private static Receta RellenoDePavoYQueso() => new()
+    {
+        Titulo = "Relleno de pavo y queso crema",
+        FotoUrl = "/images/relleno-pavo-queso.webp",
+        Categoria = CategoriaReceta.Salados,
+        // Por confirmar
+        TiempoMinutos = 5,
+        Raciones = 1,
+        // Por confirmar en las etiquetas
+        Alergenos = [Alergeno.Gluten, Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Mollete", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Queso de untar (por confirmar)", Cantidad = 40, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Toque de sal", Cantidad = 1, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Lonchas de pavo", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Aceite (por confirmar)", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Patatas fritas de bolsa (por confirmar)", Cantidad = 30, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios = ["Cuchillo de sierra", "Tostador", "Cuchillo de punta redonda", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"],
+        Pasos =
+        [
+            Preparar(1, "relleno-pavo-queso/abrir", "Abre el mollete por la mitad", "Con el cuchillo de sierra."),
+            Preparar(2, "relleno-pavo-queso/tostar", "Tuesta el pan y échale aceite", "En el tostador, hasta que esté dorado. Después, un chorro de aceite en las dos caras interiores."),
+            Elaborar(1, "relleno-pavo-queso/untar", "Queso de untar y un toque de sal", "Extiéndelo en la base con el cuchillo de punta redonda y échale la sal por encima."),
+            Elaborar(2, "relleno-pavo-queso/poner", "Pon el pavo", "2 lonchas, encima del queso."),
+            Elaborar(3, "relleno-pavo-queso/servir", "Ciérralo y sírvelo", "Encima del mantel de periódico. A un lado, las patatas; al otro, la servilleta y el cuchillo.")
+        ]
+    };
+
+    private static Receta RellenoDeSalmonYQueso() => new()
+    {
+        Titulo = "Relleno de salmón y queso crema",
+        FotoUrl = "/images/relleno-salmon-queso.webp",
+        Categoria = CategoriaReceta.Salados,
+        // Por confirmar
+        TiempoMinutos = 5,
+        Raciones = 1,
+        // Por confirmar en las etiquetas
+        Alergenos = [Alergeno.Gluten, Alergeno.Lacteos, Alergeno.Pescado],
+        Ingredientes =
+        [
+            new() { Nombre = "Mollete", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Queso de untar (por confirmar)", Cantidad = 40, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Toque de sal", Cantidad = 1, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Paquete de salmón ahumado al vacío", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Aceite (por confirmar)", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Patatas fritas de bolsa (por confirmar)", Cantidad = 30, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios = ["Cuchillo de sierra", "Tostador", "Cuchillo de punta redonda", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"],
+        Pasos =
+        [
+            Preparar(1, "relleno-salmon-queso/abrir", "Abre el mollete por la mitad", "Con el cuchillo de sierra."),
+            Preparar(2, "relleno-salmon-queso/tostar", "Tuesta el pan y échale aceite", "En el tostador, hasta que esté dorado. Después, un chorro de aceite en las dos caras interiores."),
+            Elaborar(1, "relleno-salmon-queso/untar", "Queso de untar y un toque de sal", "Extiéndelo en la base con el cuchillo de punta redonda y échale la sal por encima."),
+            Elaborar(2, "relleno-salmon-queso/poner", "Pon el salmón", "1 paquete de salmón ahumado, encima del queso."),
+            Elaborar(3, "relleno-salmon-queso/servir", "Ciérralo y sírvelo", "Encima del mantel de periódico. A un lado, las patatas; al otro, la servilleta y el cuchillo.")
+        ]
+    };
+
+    private static Receta RellenoCaprese() => new()
+    {
+        Titulo = "Relleno caprese",
+        FotoUrl = "/images/relleno-caprese.webp",
+        Categoria = CategoriaReceta.Salados,
+        // Por confirmar
+        TiempoMinutos = 5,
+        Raciones = 1,
+        // El pesto lleva parmesano y anacardo. Por confirmar en las etiquetas, también los sulfitos
+        Alergenos = [Alergeno.Gluten, Alergeno.Lacteos, Alergeno.FrutosDeCascara, Alergeno.Sulfitos],
+        Ingredientes =
+        [
+            new() { Nombre = "Mollete", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Aceite (por confirmar)", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Lonchas de queso", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Rodajas de tomate", Cantidad = 5, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Rúcula (por confirmar)", Cantidad = 10, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Pesto rosso (por confirmar)", Cantidad = 15, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Patatas fritas de bolsa (por confirmar)", Cantidad = 30, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios = ["Cuchillo de sierra", "Tostador", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"],
+        Pasos =
+        [
+            Preparar(1, "relleno-caprese/abrir", "Abre el mollete por la mitad", "Con el cuchillo de sierra."),
+            Preparar(2, "relleno-caprese/tostar", "Tuesta el pan y échale aceite", "En el tostador, hasta que esté dorado. Después, un chorro de aceite en las dos caras interiores."),
+            Elaborar(1, "relleno-caprese/queso", "Una loncha de queso en cada mitad", "En la cara interior del pan, en la base y en la tapa."),
+            Elaborar(2, "relleno-caprese/fundir", "Otra vez al tostador, 30 segundos", "Hasta que el queso esté fundido y elástico."),
+            Elaborar(3, "relleno-caprese/rellenar", "Tomate, rúcula y pesto rosso", "En la base: 5 rodajas de tomate, la rúcula y un chorro de pesto rosso."),
+            Elaborar(4, "relleno-caprese/servir", "Ciérralo y sírvelo", "Encima del mantel de periódico. A un lado, las patatas; al otro, la servilleta y el cuchillo.")
+        ]
+    };
+
+    private static Receta RellenoDeAtunConMayonesa() => new()
+    {
+        Titulo = "Relleno de atún con mayonesa",
+        FotoUrl = "/images/relleno-atun-mayonesa.webp",
+        Categoria = CategoriaReceta.Salados,
+        // Por confirmar
+        TiempoMinutos = 5,
+        Raciones = 1,
+        // La mayonesa puede llevar mostaza. Por confirmar en las etiquetas
+        Alergenos = [Alergeno.Gluten, Alergeno.Pescado, Alergeno.Huevos],
+        Ingredientes =
+        [
+            new() { Nombre = "Mollete", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Lata de atún", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Cucharada colmada de mayonesa", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Aceite (por confirmar)", Cantidad = 15, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Patatas fritas de bolsa (por confirmar)", Cantidad = 30, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios = ["Cuchillo de sierra", "Tostador", "Bol", "Cuchara", "Cuchillo de punta redonda", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"],
+        Pasos =
+        [
+            Preparar(1, "relleno-atun-mayonesa/abrir", "Abre el mollete por la mitad", "Con el cuchillo de sierra."),
+            Preparar(2, "relleno-atun-mayonesa/tostar", "Tuesta el pan y échale aceite", "En el tostador, hasta que esté dorado. Después, un chorro de aceite en las dos caras interiores."),
+            Preparar(3, "relleno-atun-mayonesa/mezclar", "Mezcla el atún y la mayonesa", "1 lata de atún, 1 cucharada bien colmada de mayonesa y una pizca de aceite."),
+            Elaborar(1, "relleno-atun-mayonesa/untar", "Unta la mitad de la mezcla", "En la base del mollete. La otra mitad queda para otro mollete."),
+            Elaborar(2, "relleno-atun-mayonesa/servir", "Ciérralo y sírvelo", "Encima del mantel de periódico. A un lado, las patatas; al otro, la servilleta y el cuchillo.")
         ]
     };
 

@@ -1,9 +1,7 @@
-import { lin, tramo, mez, rep, K, st, pieza, txt, sello } from './comun.js';
-import { TOSTADA, ZIGZAG, TAJIN, conSalYLima, frasco, lluvia, mesa, pareja, plato, abrir, tostar, untar } from './tostada.js';
+import { lin, tramo, mez, K, pieza, txt, sello } from './comun.js';
+import { TOSTADA, biberon, ZIGZAG, TAJIN, conSalYLima, frasco, lluvia, mesa, pareja, plato, abrir, tostar, untar } from './tostada.js';
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
-// Biberón de cocina. (0,0) es la punta de la boquilla
-const biberon=`<path d="M-5 0 L-15 -48 H15 L5 0Z" fill="#fff" ${st}/><path d="M-36 -64 H36 V-172 Q36 -186 22 -186 H-22 Q-36 -186 -36 -172Z" fill="#D9662B" ${st}/>${rep(34,i=>`<circle cx="${-28+(i*23)%56}" cy="${-174+(i*37)%102}" r="${3.5+i%3}" fill="${['#3F8A34','#FFF0C2','#8E1F16','#F2B33D','#5FAE45'][i%5]}"/>`)}<path d="M-40 -66 H40 V-48 H-40Z" fill="#fff" ${st}/><path d="M-22 -164 V-92" stroke="#fff" opacity=".55" stroke-width="7" stroke-linecap="round"/>`;
 const IC={
  pan:TOSTADA.pan,
  aguacate:TOSTADA.aguacate,

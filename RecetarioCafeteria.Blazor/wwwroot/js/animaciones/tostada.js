@@ -10,6 +10,10 @@ export const miga=(x,y,r=0,e=1)=>`<path transform="translate(${x} ${y}) rotate($
 export const tarrina=(x,y,e=1,llena=1,tapa=0,dy=0,g=0)=>`<g transform="translate(${x} ${y}) scale(${e})"><path d="M-44 -16 L-35 34 Q0 46 35 34 L44 -16Z" fill="#fff" ${st}/><ellipse cy="-16" rx="44" ry="15" fill="#fff" ${st}/><ellipse cy="-14" rx="37" ry="11" fill="#E6DFCC"/>${llena>0?`<ellipse cy="${-15+(1-llena)*2}" rx="${37*Math.sqrt(llena)}" ry="${11*Math.sqrt(llena)}" fill="#A9C75C" stroke="#7E9C3A" stroke-width="2"/><path d="M-18 -15 Q-6 -22 4 -15 T22 -16" transform="scale(${Math.sqrt(llena)})" fill="none" stroke="#C7DD86" stroke-width="4" stroke-linecap="round"/>`:''}<text y="25" font-size="21" text-anchor="middle" fill="${K}">30 g</text>${tapa>0?`<g opacity="${tapa}" transform="translate(${g*.3} ${-dy}) rotate(${g} 0 -18)"><path d="M-47 -20 V-14 A47 16 0 0 0 47 -14 V-20Z" fill="#111" ${st}/><ellipse cy="-20" rx="47" ry="16" fill="#4A4A4A" ${st}/></g>`:''}</g>`;
 // Frasco de especias con su etiqueta
 export const frasco=(etiqueta,color,letra=21)=>`<path d="M-28 -28 H28 L32 -14 V44 Q32 54 22 54 H-22 Q-32 54 -32 44 V-14Z" fill="${color}" ${st}/><path d="M-26 -54 H26 V-28 H-26Z" fill="#A32D2D" ${st}/><path d="M-32 -4 H32 V30 H-32Z" fill="#fff" ${st}/><text y="20" font-size="${letra}" text-anchor="middle" fill="${K}">${etiqueta}</text>`;
+// Hoja de rúcula
+export const hoja=(x,y,r=0,e=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})"><path d="M0 -28 C8 -26 11 -17 6 -12 C16 -13 18 -3 8 -1 C17 3 14 13 4 11 L2 26 H-2 L-4 11 C-14 13 -17 3 -8 -1 C-18 -3 -16 -13 -6 -12 C-11 -17 -8 -26 0 -28Z" fill="#4E9A3B" stroke="#1C4517" stroke-width="3.5" stroke-linejoin="round"/><path d="M0 -20 V20" stroke="#A6D487" stroke-width="2.5" stroke-linecap="round"/></g>`;
+// Biberón de cocina. (0,0) es la punta de la boquilla
+export const biberon=`<path d="M-5 0 L-15 -48 H15 L5 0Z" fill="#fff" ${st}/><path d="M-36 -64 H36 V-172 Q36 -186 22 -186 H-22 Q-36 -186 -36 -172Z" fill="#D9662B" ${st}/>${rep(34,i=>`<circle cx="${-28+(i*23)%56}" cy="${-174+(i*37)%102}" r="${3.5+i%3}" fill="${['#3F8A34','#FFF0C2','#8E1F16','#F2B33D','#5FAE45'][i%5]}"/>`)}<path d="M-40 -66 H40 V-48 H-40Z" fill="#fff" ${st}/><path d="M-22 -164 V-92" stroke="#fff" opacity=".55" stroke-width="7" stroke-linecap="round"/>`;
 export const TOSTADA={
  pan:`<g transform="translate(5 -22) scale(.41)">${rebanada()}</g><g transform="translate(-5 18) scale(.41)">${rebanada()}</g>`,
  aguacate:tarrina(-27,-22,.8)+tarrina(29,-20,.8)+tarrina(0,28,.86),
@@ -31,7 +35,7 @@ export const ZIGZAG=[...Array(17)].map((_,i)=>[-96+i*12,i%2?30:-30]);
 // Pesto rosso: aceite rojizo con trocitos de albahaca, queso, piñón y pimiento. k va de 0 a 1
 const TROZOS=['#3F8A34','#FFF0C2','#8E1F16','#F2B33D','#5FAE45','#E9672F'];
 const enZigzag=u=>{const f=Math.min(15.999,u*16),i=Math.floor(f),v=f-i;return [mez(ZIGZAG[i][0],ZIGZAG[i+1][0],v),mez(ZIGZAG[i][1],ZIGZAG[i+1][1],v)]};
-const hiloPesto=k=>[['#8E3A12',6],['#D9662B',4]].map(([c,w])=>`<path d="M${ZIGZAG.map(q=>q.join(' ')).join(' L')}" pathLength="100" stroke-dasharray="${k*100} 200" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')
+export const hiloPesto=k=>[['#8E3A12',6],['#D9662B',4]].map(([c,w])=>`<path d="M${ZIGZAG.map(q=>q.join(' ')).join(' L')}" pathLength="100" stroke-dasharray="${k*100} 200" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')
   +rep(110,i=>{const u=(i+.5)/110;if(u>k)return '';const [x,y]=enZigzag(u);return `<circle cx="${x+(i*7%5-2)*.9}" cy="${y}" r="${1.5+i%3*.4}" fill="${TROZOS[i%6]}"/>`});
 // Tajín: polvo fino, con los granitos muy pequeños
 export const TAJIN=['#C8401A','#E8702A','#A92F14','#F4A04A'];
@@ -69,17 +73,19 @@ export function abrir(t,s){
   +txt(690,300,'x 3',84,'middle')+sello(690,392,lin(t,.84,.92));
 }
 // Tostador de tipo salamandra: la parte de arriba baja con las resistencias encendidas y tuesta el pan que está en la rejilla
-export function tostar(t,s){
+// pan: lo que hay en la rejilla (colores de miga y corteza, y cuánto se ha tostado). lado: lo que se ve a la derecha
+export const tostarCon=(pan,lado)=>(t,s)=>{
   const cx=300,baja=tramo(t,.06,.2)*(1-tramo(t,.72,.84)),q=tramo(t,.22,.7),h=mez(0,58,baja),on=baja>.5,c=color([250,232,196],[226,170,92],q),b=color([190,130,70],[140,80,30],q);
   const fuego=on?color([240,80,20],[255,140,60],.5+.5*Math.sin(s*6)):'#7A6A62';
   return `<rect x="${cx-226}" y="70" width="42" height="330" fill="#B9C0C4" stroke="${K}" stroke-width="8"/><rect x="${cx+184}" y="70" width="42" height="330" fill="#B9C0C4" stroke="${K}" stroke-width="8"/><rect x="${cx-184}" y="110" width="368" height="276" fill="#EEF1F2" stroke="${K}" stroke-width="8"/>
   <path d="M${cx-180} ${196+h} H${cx+180} V340 H${cx-180}Z" fill="#FF8A3C" opacity="${on?.22+.06*Math.sin(s*6):0}"/>
   <path d="M${cx-180} 348 H${cx+180}" stroke="${K}" stroke-width="7"/>${rep(12,i=>`<path d="M${cx-165+i*30} 348 V360" stroke="${K}" stroke-width="5"/>`)}
-  <g transform="translate(${cx-90} 328) scale(.64 .4)">${rebanada(c,b)}</g><g transform="translate(${cx+90} 328) scale(.64 .4)">${rebanada(c,b)}</g>
+  <g transform="translate(${cx-90} 328) scale(.64 .4)">${pan(0,c,b,q,s)}</g><g transform="translate(${cx+90} 328) scale(.64 .4)">${pan(1,c,b,q,s)}</g>
   <path d="M${cx-240} 390 H${cx+240} V436 H${cx-240}Z" fill="#D5DADD" stroke="${K}" stroke-width="8" stroke-linejoin="round"/><path d="M${cx-206} 440 V448 M${cx+206} 440 V448" stroke="${K}" stroke-width="18" stroke-linecap="round"/>
   <g transform="translate(0 ${h})"><path d="M${cx-150} 192 H${cx+150}" stroke="${fuego}" stroke-width="16" stroke-linecap="round"/><path d="M${cx-240} 76 Q${cx-240} 60 ${cx-224} 60 H${cx+224} Q${cx+240} 60 ${cx+240} 76 V180 H${cx-240}Z" fill="#D5DADD" stroke="${K}" stroke-width="8" stroke-linejoin="round"/><path d="M${cx-210} 84 H${cx+60}" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M${cx-90} 146 H${cx+90}" stroke="${K}" stroke-width="17" stroke-linecap="round"/><circle cx="${cx-184}" cy="138" r="17" fill="#111"/><circle cx="${cx+184}" cy="138" r="17" fill="${on?'#E2452A':'#111'}"/></g>
-  ${ic('pan',664,196,1.5)}${txt(664,322,'x 2',62,'middle')}${sello(664,396,lin(t,.88,.95))}`;
-}
+  ${lado(t,s)}${sello(664,396,lin(t,.88,.95))}`;
+};
+export const tostar=tostarCon((i,c,b)=>rebanada(c,b),()=>ic('pan',664,196,1.5)+txt(664,322,'x 2',62,'middle'));
 // Se unta la crema elegida. lado(gasto,t): lo que se ve a la derecha
 export const untarCon=(tono,lado)=>(t,s)=>{
   const a=lin(t,.08,.4),b=lin(t,.48,.8),una=t<.45,k=una?a:b,o=tramo(t,.02,.08)*(1-tramo(t,.82,.88)),gasto=(a+b)*1.5;
