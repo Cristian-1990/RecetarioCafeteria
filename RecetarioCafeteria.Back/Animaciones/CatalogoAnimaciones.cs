@@ -422,10 +422,8 @@ public static class CatalogoAnimaciones
             [
                 ("engrasar", "Preparar el molde rectangular"),
                 ("limones", "Rallar, exprimir y guardar en frío"),
-                ("huevos", "Batir huevos y azúcar"),
-                ("aceite", "Añadir aceite y leche condensada"),
-                ("harina", "Añadir la harina y la amapola"),
-                ("limon", "Añadir el zumo y la ralladura"),
+                ("huevos", "Batir huevos, azúcar, aceite y leche condensada"),
+                ("harina", "Añadir la harina, la amapola y el limón"),
                 ("hornear", "Llenar el molde y hornear"),
                 ("glaseado", "Hacer el glaseado"),
                 ("cubrir", "Cubrir y decorar con amapola"),
