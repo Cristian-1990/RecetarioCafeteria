@@ -110,8 +110,7 @@ function alinar(t,s){
 // Plato blanco y gris claro
 const plato=(cx,cy)=>`<ellipse cx="${cx+8}" cy="${cy+12}" rx="236" ry="236" fill="var(--animacion-sombra)"/><circle cx="${cx}" cy="${cy}" r="233" fill="#fff" stroke="${K}" stroke-width="7"/><circle cx="${cx}" cy="${cy}" r="212" fill="#D9DDDF"/><circle cx="${cx}" cy="${cy}" r="180" fill="#F7F8F8" stroke="#BFC5C8" stroke-width="4"/><path d="M${cx-196} ${cy-62} A206 206 0 0 1 ${cx-66} ${cy-195}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>`;
 // Brotes sueltos alrededor de la tostada, como caídos a mano: x, y, giro, tamaño, hojas, color y curva del tallo. k va de 0 a 1
-const SUELTOS=[[-128,-118,-38,.95,3,VERDE,6],[-96,-150,64,.72,2,MORADO,-7],[-30,-168,12,.88,2,CLARO,8],[-6,-128,-96,.7,3,VERDE,-5],[74,-172,-24,.8,3,MORADO,6],[112,-128,48,1,2,VERDE,-8],[152,-104,130,.68,3,CLARO,5],
- [188,-62,20,.72,2,VERDE,7],[196,52,-70,.8,3,VERDE,-6],[146,112,165,.92,2,MORADO,6],[98,150,-142,.74,3,CLARO,-7],[52,118,82,.7,2,VERDE,5],[20,176,-160,.95,3,VERDE,8],[-52,142,118,.8,2,CLARO,-6],[-88,172,-58,.7,3,MORADO,6],[-138,122,-118,.98,2,VERDE,-8],[-186,82,36,.74,3,VERDE,6],[-198,-58,-14,.78,2,MORADO,-5]];
+const SUELTOS=[[-128,-118,-38,.95,3,VERDE,6],[-30,-168,12,.88,2,CLARO,8],[112,-128,48,1,2,VERDE,-8],[196,52,-70,.8,3,VERDE,-6],[146,112,165,.92,2,MORADO,6],[20,176,-160,.95,3,VERDE,8],[-88,172,-58,.7,3,MORADO,6],[-138,122,-118,.98,2,VERDE,-8],[-198,-58,-14,.78,2,MORADO,-5]];
 const corona=k=>SUELTOS.map(([x,y,r,e,...b],i)=>{const u=Math.min(1,Math.max(0,(k*SUELTOS.length-(i*7)%SUELTOS.length)));return u>0?brote(x,y,r+(1-u)*60,e*mez(1.8,1,u*u),...b):''}).join('');
 // Primero el aceite en el plato, luego la tostada encima y los brotes alrededor
 const enPlato=u=>{const a=u*Math.PI*5,r=mez(20,150,u);return [Math.cos(a)*r,Math.sin(a)*r*.86]};
