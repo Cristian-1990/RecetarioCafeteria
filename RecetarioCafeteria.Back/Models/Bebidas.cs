@@ -9,7 +9,7 @@ public enum TemperaturaBebida
 }
 
 /// <summary>
-/// Las bebidas se reparten en dos categorías: con café (Cafe) y sin café (Bebidas).
+/// En los menús hay una sola categoría de bebidas, con dos dentro: con café (Cafe) y sin café (Bebidas).
 /// Los nombres guardados en la base de datos no cambian; solo cambia lo que se lee en pantalla.
 /// </summary>
 public static class Bebidas
@@ -30,6 +30,13 @@ public static class Bebidas
     };
 
     public static bool EsBebida(this CategoriaReceta categoria) => categoria is CategoriaReceta.Bebidas or CategoriaReceta.Cafe;
+
+    /// <summary>La categoría del menú principal en la que está: las bebidas con café están dentro de Bebidas.</summary>
+    public static CategoriaReceta Principal(this CategoriaReceta categoria) =>
+        categoria.EsBebida() ? CategoriaReceta.Bebidas : categoria;
+
+    public static string NombrePrincipal(this CategoriaReceta categoria) =>
+        categoria.EsBebida() ? "Bebidas" : categoria.Nombre();
 
     public static TemperaturaBebida Temperatura(this Receta receta) =>
         CatalogoAnimaciones.Normalizar(receta.Titulo).Split(' ').Any(PalabrasFrias.Contains)

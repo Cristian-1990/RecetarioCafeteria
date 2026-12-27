@@ -1,4 +1,5 @@
 using FluentAssertions;
+using RecetarioCafeteria.Back.Animaciones;
 using RecetarioCafeteria.Back.Models;
 using RecetarioCafeteria.Back.Seed;
 
@@ -23,6 +24,21 @@ public class BebidasTest
         recetas.Should().HaveCount(7);
         recetas.SelectMany(r => r.Ingredientes).Should().NotContain(i => i.Nombre.Contains("espresso") || i.Nombre.Contains("Café"));
     }
+
+    [TestCase(CategoriaReceta.Cafe, CategoriaReceta.Bebidas, "Bebidas")]
+    [TestCase(CategoriaReceta.Bebidas, CategoriaReceta.Bebidas, "Bebidas")]
+    [TestCase(CategoriaReceta.Reposteria, CategoriaReceta.Reposteria, "Repostería")]
+    [TestCase(CategoriaReceta.Salados, CategoriaReceta.Salados, "Salados")]
+    public void Principal_LasDosDeBebidasVanJuntas(CategoriaReceta categoria, CategoriaReceta principal, string nombre)
+    {
+        categoria.Principal().Should().Be(principal);
+        categoria.NombrePrincipal().Should().Be(nombre);
+    }
+
+    [TestCase(CategoriaReceta.Cafe, "Bebidas con café")]
+    [TestCase(CategoriaReceta.Bebidas, "Bebidas sin café")]
+    public void BebidaEscritaAMano_EntraEnSuGrupo(CategoriaReceta categoria, string grupo) =>
+        GruposRecetas.Todos.Single(g => g.Contiene(new Receta { Titulo = "Manchado", Categoria = categoria })).Titulo.Should().Be(grupo);
 
     [Test]
     public void BebidasAnimadas_SonTodasFrias() =>

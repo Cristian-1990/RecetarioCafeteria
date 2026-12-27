@@ -5,9 +5,9 @@ namespace RecetarioCafeteria.Back.Animaciones;
 /// <summary>Recetas que se ven juntas dentro de una categoría, con la foto de portada del grupo.</summary>
 public sealed record GrupoRecetas(string Titulo, CategoriaReceta Categoria, string Portada, string Prefijo, string[] Claves)
 {
-    /// <summary>Se sabe por los dibujos de sus pasos ("clave/paso"), así que no hace falta guardar nada en la base de datos.</summary>
+    /// <summary>Sin claves entra toda la categoría. Con claves, se sabe por los dibujos de sus pasos ("clave/paso"), así que no hace falta guardar nada en la base de datos.</summary>
     public bool Contiene(Receta receta) =>
-        receta.Categoria == Categoria && receta.Pasos.Any(p => p.Animacion is { } a && Claves.Contains(a.Split('/')[0]));
+        receta.Categoria == Categoria && (Claves.Length == 0 || receta.Pasos.Any(p => p.Animacion is { } a && Claves.Contains(a.Split('/')[0])));
 
     /// <summary>El título sin lo que ya dice el grupo: "Tostada de aguacate" queda en "Aguacate".</summary>
     public string NombreCorto(Receta receta)
@@ -24,6 +24,8 @@ public static class GruposRecetas
 {
     public static readonly IReadOnlyList<GrupoRecetas> Todos =
     [
+        new("Bebidas con café", CategoriaReceta.Cafe, "/images/ice-latte.webp", "", []),
+        new("Bebidas sin café", CategoriaReceta.Bebidas, "/images/smoothie.webp", "", []),
         new("Rellenos", CategoriaReceta.Salados, "/images/relleno-jamon-tomate.webp", "Relleno",
             ["relleno-jamon-tomate", "relleno-york-queso", "relleno-pavo-queso", "relleno-salmon-queso", "relleno-caprese", "relleno-atun-mayonesa"]),
         new("Tostadas especiales", CategoriaReceta.Salados, "/images/tostada-aguacate.webp", "Tostada",
