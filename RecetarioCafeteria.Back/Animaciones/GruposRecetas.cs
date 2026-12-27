@@ -17,6 +17,6 @@ public static class GruposRecetas
         new("Rellenos", CategoriaReceta.Salados, "/images/relleno-jamon-tomate.webp",
             ["relleno-jamon-tomate", "relleno-york-queso", "relleno-pavo-queso", "relleno-salmon-queso", "relleno-caprese", "relleno-atun-mayonesa"]),
         new("Tostadas especiales", CategoriaReceta.Salados, "/images/tostada-aguacate.webp",
-            ["tostada-aguacate", "tostada-hummus", "tostada-cacahuete"])
+            ["tostada-aguacate", "tostada-pesto-rosso", "tostada-hummus", "tostada-cacahuete"])
     ];
 }

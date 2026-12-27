@@ -17,9 +17,9 @@ public class GruposRecetasTest
             .And.BeEquivalentTo(RecetasAnimadas.Todas().Where(r => r.Titulo.StartsWith("Relleno")).Select(r => r.Titulo));
 
     [Test]
-    public void TostadasEspeciales_TieneAguacateHummusYCacahuete() =>
-        TitulosDe("Tostadas especiales").Should().HaveCount(3)
-            .And.Contain(t => t.Contains("aguacate")).And.Contain(t => t.Contains("hummus")).And.Contain(t => t.Contains("cacahuete"));
+    public void TostadasEspeciales_TieneLasCuatroTostadas() =>
+        TitulosDe("Tostadas especiales").Should().HaveCount(4)
+            .And.Contain(t => t.Contains("aguacate")).And.Contain(t => t.Contains("pesto rosso")).And.Contain(t => t.Contains("hummus")).And.Contain(t => t.Contains("cacahuete"));
 
     [Test]
     public void RecetaSinDibujos_NoEntraEnNingunGrupo()
