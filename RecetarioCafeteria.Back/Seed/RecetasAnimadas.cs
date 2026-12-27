@@ -975,7 +975,6 @@ public static class RecetasAnimadas
         FotoUrl = "/images/juan-limon.webp",
         // Por confirmar: es la suma aproximada de los pasos
         TiempoMinutos = 90,
-        // Por confirmar: las mismas que el cookie bizcocho, que usa el mismo molde
         Raciones = 10,
         // Por confirmar en las etiquetas
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
@@ -990,11 +989,11 @@ public static class RecetasAnimadas
             new() { Nombre = "Cucharadas de amapola", Cantidad = 3, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Levadura", Cantidad = 15, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Pizca de sal", Cantidad = 1, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Mantequilla para el molde (por confirmar)", Cantidad = 10, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Mantequilla para el molde", Cantidad = 10, Unidad = UnidadMedida.Gramos },
             // Cobertura: sale abajo, en su propia sección
             new() { Nombre = "Azúcar glas", Cantidad = 300, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Zumo de limón", Cantidad = 60, Unidad = UnidadMedida.Mililitros },
-            new() { Nombre = "Amapola para decorar (por confirmar)", Cantidad = 5, Unidad = UnidadMedida.Gramos }
+            new() { Nombre = "Amapola para decorar", Cantidad = 5, Unidad = UnidadMedida.Gramos }
         ],
         Utensilios =
         [
@@ -1014,7 +1013,7 @@ public static class RecetasAnimadas
             Elaborar(7, "juan-limon/cubrir", "Cúbrelo y decóralo", "Con el bizcocho ya frío, echa el glaseado por encima. Para acabar, semillas de amapola."),
             Elaborar(8, "juan-limon/servir", "Sirve la rebanada", "Bandeja, servilleta, tenedor y cuchillo.")
         ],
-        NotaFinal = "Salen 10 raciones (por confirmar)."
+        NotaFinal = "Salen 10 raciones."
     };
 
     private static Receta CookieBizcocho() => new()
