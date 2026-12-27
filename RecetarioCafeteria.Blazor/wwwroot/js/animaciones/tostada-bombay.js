@@ -11,11 +11,11 @@ const huevo=`<path d="M-45 2 C-47 -24 -26 -41 0 -41 C27 -42 47 -23 45 2 C46 26 2
 // Lámina de aguacate: verde por fuera y amarilla por dentro
 const lamina=`<path d="M-3 -42 C13 -36 17 -12 14 8 C12 27 5 40 -4 43 C-9 28 -7 12 -7 0 C-7 -14 -8 -30 -3 -42Z" fill="#5E8F2F" stroke="${K}" stroke-width="4" stroke-linejoin="round"/><path d="M-1 -34 C8 -28 10 -10 8 7 C7 21 2 32 -2 35 C-4 24 -3 10 -3 0 C-3 -12 -4 -25 -1 -34Z" fill="#DDE68E"/>`;
 const enTumbo=(x,y,r,e=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e*.8} ${e})">${lamina}</g>`;
-// Brotes: tallos finos con dos hojitas, unos verdes y otros morados
-const brote=(x,y,r,e=1,c='#5FAE45')=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})"><path d="M0 26 Q3 8 0 -6" fill="none" stroke="#1C4517" stroke-width="6" stroke-linecap="round"/><path d="M0 26 Q3 8 0 -6" fill="none" stroke="#CFE6B0" stroke-width="2.8" stroke-linecap="round"/><path d="M0 -6 C-4 -20 -19 -21 -21 -12 C-20 -3 -9 -1 0 -6Z M0 -6 C4 -20 19 -21 21 -12 C20 -3 9 -1 0 -6Z" fill="${c}" stroke="#1C2F17" stroke-width="3" stroke-linejoin="round"/></g>`;
-const VERDE='#5FAE45', MORADO='#8C4A86';
-const RAMO=[[-17,6,-42,.95,VERDE],[17,6,40,.95,VERDE],[-9,-3,-16,1,MORADO],[10,-2,18,1,VERDE],[0,8,2,.9,MORADO]];
-const ramo=(n=5)=>RAMO.slice(0,n).map(b=>brote(...b)).join('');
+// Brote suelto: tallo fino, algo torcido, con dos o tres hojitas (h), verde o morado
+const VERDE='#5FAE45', CLARO='#8CC63F', MORADO='#8C4A86';
+const HOJA='M0 0 C-9 -5 -10 -17 0 -23 C10 -17 9 -5 0 0Z';
+const brote=(x,y,r,e=1,h=2,c=VERDE,t=6)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})">${[['#1C4517',6],['#CFE6B0',2.8]].map(([col,w])=>`<path d="M${t} 30 Q${-t} 14 0 0" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`).join('')}${(h>2?[[-68,.92],[62,1],[-4,1.08]]:[[-52,1.05],[48,.94]]).map(([g,k])=>`<path transform="rotate(${g}) scale(${k})" d="${HOJA}" fill="${c}" stroke="#1C2F17" stroke-width="3" stroke-linejoin="round"/><path transform="rotate(${g}) scale(${k})" d="M0 -4 V-14" stroke="#fff" opacity=".45" stroke-width="2" stroke-linecap="round"/>`).join('')}</g>`;
+const ramo=()=>brote(-17,2,-30,.85,2,MORADO)+brote(18,4,28,.85,3,VERDE,-5)+brote(0,-6,-4,1,3,CLARO)+brote(4,16,14,.75,2,VERDE);
 // Biberón de la salsa. (0,0) es la punta de la boquilla
 const biberonSalsa=`<path d="M-5 0 L-15 -48 H15 L5 0Z" fill="#fff" ${st}/><path d="M-36 -64 H36 V-162 Q36 -176 22 -176 H-22 Q-36 -176 -36 -162Z" fill="${SALSA[0]}" ${st}/><path d="M-40 -66 H40 V-48 H-40Z" fill="#fff" ${st}/><path d="M-22 -154 V-92" stroke="#fff" opacity=".8" stroke-width="7" stroke-linecap="round"/>`;
 // Recipiente redondo de plástico, de lado. dentro: lo que se ve a través; tapa: altura de la tapa, o nada
@@ -109,8 +109,10 @@ function alinar(t,s){
 }
 // Plato blanco y gris claro
 const plato=(cx,cy)=>`<ellipse cx="${cx+8}" cy="${cy+12}" rx="236" ry="236" fill="var(--animacion-sombra)"/><circle cx="${cx}" cy="${cy}" r="233" fill="#fff" stroke="${K}" stroke-width="7"/><circle cx="${cx}" cy="${cy}" r="212" fill="#D9DDDF"/><circle cx="${cx}" cy="${cy}" r="180" fill="#F7F8F8" stroke="#BFC5C8" stroke-width="4"/><path d="M${cx-196} ${cy-62} A206 206 0 0 1 ${cx-66} ${cy-195}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>`;
-// Brotes alrededor del plato, en el borde. k va de 0 a 1
-const corona=k=>rep(10,i=>{const u=Math.min(1,Math.max(0,k*10-i)),a=i*36+18,r=a*Math.PI/180;return u>0?`<g transform="translate(${Math.cos(r)*194} ${Math.sin(r)*194}) rotate(${a+90}) scale(${mez(1.5,.82,u*u)})">${ramo()}</g>`:''});
+// Brotes sueltos alrededor de la tostada, como caídos a mano: x, y, giro, tamaño, hojas, color y curva del tallo. k va de 0 a 1
+const SUELTOS=[[-128,-118,-38,.95,3,VERDE,6],[-96,-150,64,.72,2,MORADO,-7],[-30,-168,12,.88,2,CLARO,8],[-6,-128,-96,.7,3,VERDE,-5],[74,-172,-24,.8,3,MORADO,6],[112,-128,48,1,2,VERDE,-8],[152,-104,130,.68,3,CLARO,5],
+ [188,-62,20,.72,2,VERDE,7],[196,52,-70,.8,3,VERDE,-6],[146,112,165,.92,2,MORADO,6],[98,150,-142,.74,3,CLARO,-7],[52,118,82,.7,2,VERDE,5],[20,176,-160,.95,3,VERDE,8],[-52,142,118,.8,2,CLARO,-6],[-88,172,-58,.7,3,MORADO,6],[-138,122,-118,.98,2,VERDE,-8],[-186,82,36,.74,3,VERDE,6],[-198,-58,-14,.78,2,MORADO,-5]];
+const corona=k=>SUELTOS.map(([x,y,r,e,...b],i)=>{const u=Math.min(1,Math.max(0,(k*SUELTOS.length-(i*7)%SUELTOS.length)));return u>0?brote(x,y,r+(1-u)*60,e*mez(1.8,1,u*u),...b):''}).join('');
 // Primero el aceite en el plato, luego la tostada encima y los brotes alrededor
 const enPlato=u=>{const a=u*Math.PI*5,r=mez(20,150,u);return [Math.cos(a)*r,Math.sin(a)*r*.86]};
 function emplatar(t){
