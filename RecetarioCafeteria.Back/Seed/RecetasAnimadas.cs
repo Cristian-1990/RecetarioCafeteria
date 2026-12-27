@@ -16,7 +16,7 @@ public static class RecetasAnimadas
         Titulo = "Ice matcha",
         Categoria = CategoriaReceta.Bebidas,
         FotoUrl = "/images/ice-matcha.webp",
-        TiempoMinutos = 3,
+        MinutosElaboracion = 3,
         Raciones = 1,
         Alergenos = [Alergeno.Lacteos],
         Ingredientes =
@@ -43,7 +43,7 @@ public static class RecetasAnimadas
         Titulo = "Tostada de aguacate",
         FotoUrl = "/images/tostada-aguacate.webp",
         Categoria = CategoriaReceta.Salados,
-        TiempoMinutos = 10,
+        MinutosElaboracion = 5,
         Raciones = 1,
         Alergenos = [Alergeno.Gluten, Alergeno.Lacteos, Alergeno.Sesamo],
         Ingredientes =
@@ -76,7 +76,7 @@ public static class RecetasAnimadas
         Titulo = "Tostada de pesto rosso",
         FotoUrl = "/images/tostada-pesto-rosso.webp",
         Categoria = CategoriaReceta.Salados,
-        TiempoMinutos = 10,
+        MinutosElaboracion = 5,
         Raciones = 1,
         // El pesto lleva parmesano y anacardo. Los sulfitos, por la crema de aceto y el tomate seco, están por confirmar en la etiqueta
         Alergenos = [Alergeno.Gluten, Alergeno.Lacteos, Alergeno.FrutosDeCascara, Alergeno.Sesamo, Alergeno.Sulfitos],
@@ -109,7 +109,7 @@ public static class RecetasAnimadas
         Titulo = "Tostada de hummus",
         FotoUrl = "/images/tostada-hummus.webp",
         Categoria = CategoriaReceta.Salados,
-        TiempoMinutos = 10,
+        MinutosElaboracion = 5,
         Raciones = 1,
         // El sésamo, por el tahini del hummus: por confirmar en la etiqueta
         Alergenos = [Alergeno.Gluten, Alergeno.Lacteos, Alergeno.Sesamo],
@@ -141,7 +141,7 @@ public static class RecetasAnimadas
         Titulo = "Tostada de crema de cacahuete",
         FotoUrl = "/images/tostada-cacahuete.webp",
         Categoria = CategoriaReceta.Salados,
-        TiempoMinutos = 10,
+        MinutosElaboracion = 5,
         Raciones = 1,
         Alergenos = [Alergeno.Gluten, Alergeno.Lacteos, Alergeno.Cacahuetes],
         Ingredientes =
@@ -168,7 +168,7 @@ public static class RecetasAnimadas
         Titulo = "Tostada Bombay",
         FotoUrl = "/images/tostada-bombay.webp",
         Categoria = CategoriaReceta.Salados,
-        TiempoMinutos = 10,
+        MinutosElaboracion = 8,
         Raciones = 1,
         // La mostaza, por la salsa y los brotes, está por confirmar en la etiqueta
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos, Alergeno.Mostaza, Alergeno.Sesamo],
@@ -207,8 +207,7 @@ public static class RecetasAnimadas
         Titulo = "Relleno de jamón con tomate",
         FotoUrl = "/images/relleno-jamon-tomate.webp",
         Categoria = CategoriaReceta.Salados,
-        // Por confirmar
-        TiempoMinutos = 5,
+        MinutosElaboracion = 5,
         Raciones = 1,
         // Por confirmar en las etiquetas del pan, el jamón y las patatas
         Alergenos = [Alergeno.Gluten],
@@ -237,8 +236,7 @@ public static class RecetasAnimadas
         Titulo = "Relleno de york y queso",
         FotoUrl = "/images/relleno-york-queso.webp",
         Categoria = CategoriaReceta.Salados,
-        // Por confirmar
-        TiempoMinutos = 5,
+        MinutosElaboracion = 5,
         Raciones = 1,
         // Por confirmar en las etiquetas
         Alergenos = [Alergeno.Gluten, Alergeno.Lacteos],
@@ -269,8 +267,7 @@ public static class RecetasAnimadas
         Titulo = "Relleno de pavo y queso crema",
         FotoUrl = "/images/relleno-pavo-queso.webp",
         Categoria = CategoriaReceta.Salados,
-        // Por confirmar
-        TiempoMinutos = 5,
+        MinutosElaboracion = 5,
         Raciones = 1,
         // Por confirmar en las etiquetas
         Alergenos = [Alergeno.Gluten, Alergeno.Lacteos],
@@ -299,8 +296,7 @@ public static class RecetasAnimadas
         Titulo = "Relleno de salmón y queso crema",
         FotoUrl = "/images/relleno-salmon-queso.webp",
         Categoria = CategoriaReceta.Salados,
-        // Por confirmar
-        TiempoMinutos = 5,
+        MinutosElaboracion = 5,
         Raciones = 1,
         // Por confirmar en las etiquetas
         Alergenos = [Alergeno.Gluten, Alergeno.Lacteos, Alergeno.Pescado],
@@ -329,8 +325,7 @@ public static class RecetasAnimadas
         Titulo = "Relleno caprese",
         FotoUrl = "/images/relleno-caprese.webp",
         Categoria = CategoriaReceta.Salados,
-        // Por confirmar
-        TiempoMinutos = 5,
+        MinutosElaboracion = 5,
         Raciones = 1,
         // El pesto lleva parmesano y anacardo. Por confirmar en las etiquetas, también los sulfitos
         Alergenos = [Alergeno.Gluten, Alergeno.Lacteos, Alergeno.FrutosDeCascara, Alergeno.Sulfitos],
@@ -361,8 +356,7 @@ public static class RecetasAnimadas
         Titulo = "Relleno de atún con mayonesa",
         FotoUrl = "/images/relleno-atun-mayonesa.webp",
         Categoria = CategoriaReceta.Salados,
-        // Por confirmar
-        TiempoMinutos = 5,
+        MinutosElaboracion = 5,
         Raciones = 1,
         // La mayonesa puede llevar mostaza. Por confirmar en las etiquetas
         Alergenos = [Alergeno.Gluten, Alergeno.Pescado, Alergeno.Huevos],
@@ -390,8 +384,7 @@ public static class RecetasAnimadas
         Titulo = "Croissant mixto",
         FotoUrl = "/images/croissant-mixto.webp",
         Categoria = CategoriaReceta.Salados,
-        // Por confirmar
-        TiempoMinutos = 5,
+        MinutosElaboracion = 5,
         Raciones = 1,
         // Por confirmar en las etiquetas. El huevo, por el brillo del croissant
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
@@ -418,8 +411,7 @@ public static class RecetasAnimadas
         Titulo = "Croissant a la plancha",
         FotoUrl = "/images/croissant-plancha.webp",
         Categoria = CategoriaReceta.Salados,
-        // Por confirmar
-        TiempoMinutos = 5,
+        MinutosElaboracion = 5,
         Raciones = 1,
         // Por confirmar en las etiquetas. El huevo, por el brillo del croissant
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
@@ -443,8 +435,7 @@ public static class RecetasAnimadas
         Titulo = "Cheesegg",
         FotoUrl = "/images/croissant-cheesegg.webp",
         Categoria = CategoriaReceta.Salados,
-        // Por confirmar
-        TiempoMinutos = 10,
+        MinutosElaboracion = 10,
         Raciones = 1,
         // Por confirmar en las etiquetas. El huevo, por el brillo del croissant
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos, Alergeno.Mostaza, Alergeno.Sesamo],
@@ -476,7 +467,9 @@ public static class RecetasAnimadas
     {
         Titulo = "Carrot cake",
         Categoria = CategoriaReceta.Reposteria,
-        TiempoMinutos = 210,
+        MinutosElaboracion = 60,
+        MinutosHorneado = 90,
+        MinutosEspera = 60,
         Raciones = 12,
         FotoUrl = "/images/carrot-cake.webp",
         // Sulfitos por precaución: falta mirar la etiqueta de las pasas
@@ -533,8 +526,8 @@ public static class RecetasAnimadas
     {
         Titulo = "Lemon pie",
         Categoria = CategoriaReceta.Reposteria,
-        // Por confirmar: es la suma aproximada de los pasos
-        TiempoMinutos = 90,
+        MinutosElaboracion = 65,
+        MinutosHorneado = 25,
         Raciones = 18,
         // Los textos de los pasos no llevan cantidades: no cambiarían con las raciones
         RacionesModificables = true,
@@ -576,8 +569,7 @@ public static class RecetasAnimadas
         Titulo = "Milkshake",
         Categoria = CategoriaReceta.Bebidas,
         FotoUrl = "/images/milkshake.webp",
-        // Por confirmar
-        TiempoMinutos = 5,
+        MinutosElaboracion = 4,
         Raciones = 1,
         // Falta mirar las etiquetas del helado y del sirope de chocolate, por si llevan algo más
         Alergenos = [Alergeno.Lacteos],
@@ -606,7 +598,7 @@ public static class RecetasAnimadas
         Titulo = "Smoothie",
         Categoria = CategoriaReceta.Bebidas,
         FotoUrl = "/images/smoothie.webp",
-        TiempoMinutos = 2,
+        MinutosElaboracion = 2,
         Raciones = 1,
         // Sin alérgenos a propósito: hay que mirar las etiquetas del zumo y de la bolsa de fruta.
         // Mientras tanto, la app avisa de que no están especificados.
@@ -628,7 +620,7 @@ public static class RecetasAnimadas
         Titulo = "Ice capuchino",
         Categoria = CategoriaReceta.Cafe,
         FotoUrl = "/images/ice-capuchino.webp",
-        TiempoMinutos = 3,
+        MinutosElaboracion = 3,
         Raciones = 1,
         // Falta mirar las etiquetas del sirope y del cacao, por si llevan algo más
         Alergenos = [Alergeno.Lacteos],
@@ -655,8 +647,7 @@ public static class RecetasAnimadas
         Titulo = "Frappe latte",
         Categoria = CategoriaReceta.Cafe,
         FotoUrl = "/images/frappe-latte.webp",
-        // Por confirmar
-        TiempoMinutos = 3,
+        MinutosElaboracion = 3,
         Raciones = 1,
         Alergenos = [Alergeno.Lacteos],
         Ingredientes =
@@ -679,8 +670,7 @@ public static class RecetasAnimadas
         Titulo = "Chai latte frío",
         Categoria = CategoriaReceta.Bebidas,
         FotoUrl = "/images/chai-latte-frio.webp",
-        // Por confirmar
-        TiempoMinutos = 3,
+        MinutosElaboracion = 3,
         Raciones = 1,
         // Falta mirar la etiqueta del sirope de chai, por si lleva algo más
         Alergenos = [Alergeno.Lacteos],
@@ -707,7 +697,7 @@ public static class RecetasAnimadas
         Titulo = "Ice latte",
         Categoria = CategoriaReceta.Cafe,
         FotoUrl = "/images/ice-latte.webp",
-        TiempoMinutos = 3,
+        MinutosElaboracion = 2,
         Raciones = 1,
         Alergenos = [Alergeno.Lacteos],
         Ingredientes =
@@ -730,7 +720,7 @@ public static class RecetasAnimadas
         Titulo = "Ice choco",
         Categoria = CategoriaReceta.Bebidas,
         FotoUrl = "/images/ice-choco.webp",
-        TiempoMinutos = 3,
+        MinutosElaboracion = 2,
         Raciones = 1,
         // Falta mirar la etiqueta del chocolate: suele llevar soja y trazas de frutos secos
         Alergenos = [Alergeno.Lacteos],
@@ -757,8 +747,7 @@ public static class RecetasAnimadas
         Titulo = "Colacao frío",
         Categoria = CategoriaReceta.Bebidas,
         FotoUrl = "/images/colacao-frio.webp",
-        // Por confirmar
-        TiempoMinutos = 3,
+        MinutosElaboracion = 3,
         Raciones = 1,
         // El Colacao original lleva harina de trigo y malta de cebada. Falta mirar la etiqueta del que se use
         Alergenos = [Alergeno.Gluten, Alergeno.Lacteos],
@@ -781,8 +770,7 @@ public static class RecetasAnimadas
         Titulo = "Matchashake",
         Categoria = CategoriaReceta.Bebidas,
         FotoUrl = "/images/matchashake.webp",
-        // Por confirmar
-        TiempoMinutos = 3,
+        MinutosElaboracion = 3,
         Raciones = 1,
         // Falta mirar las etiquetas del helado y del sirope de matcha, por si llevan algo más
         Alergenos = [Alergeno.Lacteos],
@@ -805,8 +793,7 @@ public static class RecetasAnimadas
         Titulo = "Ice caramel latte",
         Categoria = CategoriaReceta.Cafe,
         FotoUrl = "/images/ice-caramel-latte.webp",
-        // Por confirmar
-        TiempoMinutos = 3,
+        MinutosElaboracion = 2,
         Raciones = 1,
         // Falta mirar la etiqueta del sirope, por si lleva algo más
         Alergenos = [Alergeno.Lacteos],
@@ -830,8 +817,7 @@ public static class RecetasAnimadas
         Titulo = "Espresso tonic",
         Categoria = CategoriaReceta.Cafe,
         FotoUrl = "/images/espresso-tonic.webp",
-        // Por confirmar
-        TiempoMinutos = 3,
+        MinutosElaboracion = 3,
         Raciones = 1,
         // Sin alérgenos a la vista. Falta mirar la etiqueta de la tónica: sale como "Sin especificar"
         Alergenos = [],
@@ -855,8 +841,7 @@ public static class RecetasAnimadas
         Titulo = "Shakerato",
         Categoria = CategoriaReceta.Cafe,
         FotoUrl = "/images/shakerato.webp",
-        // Por confirmar
-        TiempoMinutos = 3,
+        MinutosElaboracion = 3,
         Raciones = 1,
         // Sin alérgenos a la vista. Falta mirar la etiqueta del cacao: sale como "Sin especificar"
         Alergenos = [],
@@ -880,8 +865,9 @@ public static class RecetasAnimadas
         Titulo = "Cheesecake",
         Categoria = CategoriaReceta.Reposteria,
         FotoUrl = "/images/cheesecake.webp",
-        // Por confirmar: es la suma aproximada de los pasos, con las 2 horas de enfriado
-        TiempoMinutos = 200,
+        MinutosElaboracion = 40,
+        MinutosHorneado = 40,
+        MinutosEspera = 120,
         Raciones = 12,
         // Falta mirar las etiquetas de las galletas y del dulce de leche, por si llevan algo más
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
@@ -923,8 +909,9 @@ public static class RecetasAnimadas
         Titulo = "Negro borracho",
         Categoria = CategoriaReceta.Reposteria,
         FotoUrl = "/images/negro-borracho.webp",
-        // Por confirmar: es la suma aproximada de los pasos
-        TiempoMinutos = 80,
+        MinutosElaboracion = 42,
+        MinutosHorneado = 38,
+        MinutosEspera = 120,
         Raciones = 12,
         // Falta mirar las etiquetas del chocolate y del dulce de leche, por si llevan algo más
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
@@ -973,8 +960,10 @@ public static class RecetasAnimadas
         Titulo = "Cinnamon roll",
         Categoria = CategoriaReceta.Reposteria,
         FotoUrl = "/images/cinnamon-roll.webp",
-        // Solo el trabajo, sin contar los reposos, la nevera ni el congelador
-        TiempoMinutos = 120,
+        MinutosElaboracion = 105,
+        MinutosHorneado = 15,
+        // 2 h subiendo, 24 h en la nevera, 2 h atemperando y 30 min descongelando
+        MinutosEspera = 1710,
         Raciones = 16,
         // Por confirmar en las etiquetas
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
@@ -1021,7 +1010,7 @@ public static class RecetasAnimadas
             Elaborar(4, "cinnamon-roll/rellenar", "Pon el relleno", "150 g de mantequilla en pomada y 40 ml de sirope de chai. Tamiza 220 g de panela y 30 g de canela. Encima, la manzana."),
             Elaborar(5, "cinnamon-roll/enrollar", "Enrolla y corta", "Como un canelón. Mínimo 16 trozos."),
             Elaborar(6, "cinnamon-roll/congelar", "Pinta con huevo y congela", "En 2 bandejas metálicas con papel de horno. Tapa con film. Se quedan congelados y se usan poco a poco."),
-            Elaborar(7, "cinnamon-roll/hornear", "Al horno 17 minutos", "Saca solo 1 o 2 al día, según se pidan. Descongélalos unos minutos y al horno, a 180 °C."),
+            Elaborar(7, "cinnamon-roll/hornear", "Al horno 15 minutos", "Saca solo 1 o 2 al día, según se pidan. Descongélalos media hora antes y al horno, a 180 °C."),
             Elaborar(8, "cinnamon-roll/crema", "Bate la crema", "150 g de queso de untar, 90 g de azúcar blanco y 20 ml de sirope de galleta."),
             Elaborar(9, "cinnamon-roll/servir", "Decora y sirve", "La crema en forma de rejilla y un toque de canela.")
         ],
@@ -1033,8 +1022,9 @@ public static class RecetasAnimadas
         Titulo = "Banana bread",
         Categoria = CategoriaReceta.Reposteria,
         FotoUrl = "/images/banana-bread.webp",
-        // Suma aproximada de los pasos, el lino se remoja mientras tanto
-        TiempoMinutos = 90,
+        MinutosElaboracion = 32,
+        MinutosHorneado = 48,
+        MinutosEspera = 10,
         Raciones = 8,
         // Por confirmar en las etiquetas
         Alergenos = [Alergeno.Gluten, Alergeno.FrutosDeCascara, Alergeno.Lacteos],
@@ -1081,8 +1071,9 @@ public static class RecetasAnimadas
         Titulo = "Juan de limón",
         Categoria = CategoriaReceta.Reposteria,
         FotoUrl = "/images/juan-limon.webp",
-        // Por confirmar: es la suma aproximada de los pasos
-        TiempoMinutos = 90,
+        MinutosElaboracion = 42,
+        MinutosHorneado = 48,
+        MinutosEspera = 120,
         Raciones = 10,
         // Por confirmar en las etiquetas
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
@@ -1127,8 +1118,9 @@ public static class RecetasAnimadas
         Titulo = "Cookie bizcocho",
         Categoria = CategoriaReceta.Reposteria,
         FotoUrl = "/images/cookie-bizcocho.webp",
-        // Por confirmar: es la suma aproximada de los pasos
-        TiempoMinutos = 80,
+        MinutosElaboracion = 32,
+        MinutosHorneado = 48,
+        MinutosEspera = 120,
         Raciones = 10,
         // Falta mirar la etiqueta del chocolate, por si lleva algo más
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],

@@ -5,7 +5,11 @@ public record Receta
     public int Id { get; set; }
     public string Titulo { get; set; } = string.Empty;
     public CategoriaReceta Categoria { get; set; }
-    public int TiempoMinutos { get; set; }
+    // Solo la elaboración es mano de obra: en el horno y en la espera (enfriar, reposar) no hay nadie trabajando
+    public int MinutosElaboracion { get; set; }
+    public int MinutosHorneado { get; set; }
+    public int MinutosEspera { get; set; }
+    public int TiempoMinutos => MinutosElaboracion + MinutosHorneado + MinutosEspera;
     public int Raciones { get; set; } = 4;
     // Solo en algunas recetas se dejan cambiar las raciones al consultarla
     public bool RacionesModificables { get; set; }

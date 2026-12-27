@@ -32,7 +32,7 @@ public class PresentacionEfRepositoryTest
     {
         Titulo = "Carrot cake",
         Categoria = CategoriaReceta.Reposteria,
-        TiempoMinutos = 60,
+        MinutosElaboracion = 60,
         Pasos =
         [
             new Paso { Orden = 1, Descripcion = "Mezclar", Fase = FasePaso.Preparacion },

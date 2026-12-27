@@ -1,0 +1,136 @@
+using FluentAssertions;
+using Microsoft.Data.Sqlite;
+using RecetarioCafeteria.Back.Entity;
+using RecetarioCafeteria.Back.Models;
+using RecetarioCafeteria.Back.Repositories.Recetas.EfCore;
+using RecetarioCafeteria.Back.Seed;
+using RecetarioCafeteria.Back.Services.Recetas;
+
+namespace RecetarioCafeteria.Test.Services;
+
+[TestFixture]
+public class TiemposTest
+{
+    private string _dbPath;
+    private string _connectionString;
+
+    [SetUp]
+    public void Setup()
+    {
+        _dbPath = Path.Combine(Path.GetTempPath(), $"recetario_test_{Guid.NewGuid()}.db");
+        _connectionString = $"Data Source={_dbPath}";
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        SqliteConnection.ClearAllPools();
+        if (File.Exists(_dbPath))
+            File.Delete(_dbPath);
+    }
+
+    [TestCase(0, "0 min")]
+    [TestCase(45, "45 min")]
+    [TestCase(120, "2 h")]
+    [TestCase(210, "3 h 30 min")]
+    [TestCase(1830, "30 h 30 min")]
+    public void Texto_PasaAHoras(int minutos, string esperado) => Tiempos.Texto(minutos).Should().Be(esperado);
+
+    [Test]
+    public void Desglose_SoloSiHayHorneadoOEspera()
+    {
+        Tiempos.Desglose(new Receta { MinutosElaboracion = 5 }).Should().BeNull();
+        Tiempos.Desglose(new Receta { MinutosElaboracion = 65, MinutosHorneado = 25 })!.Replace('\u00A0', ' ')
+            .Should().Be("Elaboración 1 h 5 min · Horneado 25 min");
+        Tiempos.Desglose(new Receta { MinutosElaboracion = 40, MinutosHorneado = 40, MinutosEspera = 120 })!.Replace('\u00A0', ' ')
+            .Should().Be("Elaboración 40 min · Horneado 40 min · Espera 2 h");
+    }
+
+    // Confirmados por la cafetería: con ellos se calcula la mano de obra del escandallo
+    [TestCase("Carrot cake", 60, 90, 60)]
+    [TestCase("Lemon pie", 65, 25, 0)]
+    [TestCase("Cheesecake", 40, 40, 120)]
+    [TestCase("Negro borracho", 42, 38, 120)]
+    [TestCase("Cookie bizcocho", 32, 48, 120)]
+    [TestCase("Juan de limón", 42, 48, 120)]
+    [TestCase("Banana bread", 32, 48, 10)]
+    [TestCase("Cinnamon roll", 105, 15, 1710)]
+    [TestCase("Tostada de aguacate", 5, 0, 0)]
+    [TestCase("Tostada de pesto rosso", 5, 0, 0)]
+    [TestCase("Tostada de hummus", 5, 0, 0)]
+    [TestCase("Tostada de crema de cacahuete", 5, 0, 0)]
+    [TestCase("Tostada Bombay", 8, 0, 0)]
+    [TestCase("Cheesegg", 10, 0, 0)]
+    [TestCase("Milkshake", 4, 0, 0)]
+    [TestCase("Ice matcha", 3, 0, 0)]
+    [TestCase("Ice capuchino", 3, 0, 0)]
+    [TestCase("Ice choco", 2, 0, 0)]
+    [TestCase("Ice latte", 2, 0, 0)]
+    [TestCase("Ice caramel latte", 2, 0, 0)]
+    [TestCase("Smoothie", 2, 0, 0)]
+    [TestCase("Chai latte frío", 3, 0, 0)]
+    [TestCase("Colacao frío", 3, 0, 0)]
+    [TestCase("Matchashake", 3, 0, 0)]
+    [TestCase("Frappe latte", 3, 0, 0)]
+    [TestCase("Espresso tonic", 3, 0, 0)]
+    [TestCase("Shakerato", 3, 0, 0)]
+    [TestCase("Relleno de jamón con tomate", 5, 0, 0)]
+    [TestCase("Relleno de york y queso", 5, 0, 0)]
+    [TestCase("Relleno de pavo y queso crema", 5, 0, 0)]
+    [TestCase("Relleno de salmón y queso crema", 5, 0, 0)]
+    [TestCase("Relleno caprese", 5, 0, 0)]
+    [TestCase("Relleno de atún con mayonesa", 5, 0, 0)]
+    [TestCase("Croissant mixto", 5, 0, 0)]
+    [TestCase("Croissant a la plancha", 5, 0, 0)]
+    public void RecetasAnimadas_TienenLosTiemposConfirmados(string titulo, int elaboracion, int horneado, int espera)
+    {
+        var receta = RecetasAnimadas.Todas().Single(r => r.Titulo == titulo);
+
+        (receta.MinutosElaboracion, receta.MinutosHorneado, receta.MinutosEspera).Should().Be((elaboracion, horneado, espera));
+        receta.TiempoMinutos.Should().Be(elaboracion + horneado + espera);
+    }
+
+    [Test]
+    public async Task BaseDeDatosAntigua_SeparaLosTiemposUnaSolaVez()
+    {
+        // Una base de antes: solo con el total, el cinnamon roll con sus textos viejos y una receta propia
+        await using (var contexto = new AppDbContext(_connectionString))
+            await RecetaSeeder.SeedAsync(contexto);
+        var repositorio = new RecetaEfRepository(_connectionString);
+        var propia = (await repositorio.CreateAsync(new Receta { Titulo = "Propia", NotaFinal = "Intacta" })).Value;
+        await EjecutarAsync("""
+            ALTER TABLE Recetas DROP COLUMN MinutosElaboracion;
+            ALTER TABLE Recetas DROP COLUMN MinutosHorneado;
+            ALTER TABLE Recetas DROP COLUMN MinutosEspera;
+            UPDATE Recetas SET TiempoMinutos = 77;
+            UPDATE Recetas SET Titulo = 'Carrot de la casa' WHERE Titulo = 'Carrot cake';
+            UPDATE Pasos SET Descripcion = 'Al horno 17 minutos',
+                Consejo = 'Saca solo 1 o 2 al día, según se pidan. Descongélalos unos minutos y al horno, a 180 °C.'
+                WHERE Animacion = 'cinnamon-roll/hornear';
+            """);
+
+        var recetas = (await new RecetaEfRepository(_connectionString).GetAllAsync()).ToList();
+
+        recetas.Should().HaveCount(RecetasAnimadas.Todas().Count + 1);
+        var antigua = recetas.Single(r => r.Id == propia.Id);
+        (antigua.MinutosElaboracion, antigua.MinutosHorneado, antigua.MinutosEspera, antigua.NotaFinal).Should().Be((77, 0, 0, "Intacta"));
+        var carrot = recetas.Single(r => r.Titulo == "Carrot de la casa");
+        (carrot.MinutosElaboracion, carrot.MinutosHorneado, carrot.MinutosEspera).Should().Be((60, 90, 60));
+        var esperado = RecetasAnimadas.Todas().Single(r => r.Titulo == "Cinnamon roll");
+        recetas.Single(r => r.Titulo == "Cinnamon roll").Pasos.Select(p => (p.Descripcion, p.Consejo))
+            .Should().BeEquivalentTo(esperado.Pasos.Select(p => (p.Descripcion, p.Consejo)));
+
+        // Lo que se edite después no se pisa en el siguiente arranque
+        await repositorio.UpdateAsync(carrot.Id, carrot with { MinutosElaboracion = 50 });
+        (await new RecetaEfRepository(_connectionString).GetByIdAsync(carrot.Id)).Value.MinutosElaboracion.Should().Be(50);
+    }
+
+    private async Task EjecutarAsync(string sql)
+    {
+        await using var conexion = new SqliteConnection(_connectionString);
+        await conexion.OpenAsync();
+        var comando = conexion.CreateCommand();
+        comando.CommandText = sql;
+        await comando.ExecuteNonQueryAsync();
+    }
+}
