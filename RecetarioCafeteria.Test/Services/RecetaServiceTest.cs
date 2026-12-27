@@ -167,6 +167,19 @@ public class RecetaServiceTest
     }
 
     [Test]
+    public async Task Listados_SalenPorOrdenAlfabetico()
+    {
+        string[] desordenados = ["Smoothie", "té verde", "Ñoquis", "Nata", "Éclair", "carrot cake", "Espresso tonic", "Ocumare"];
+        string[] ordenados = ["carrot cake", "Éclair", "Espresso tonic", "Nata", "Ñoquis", "Ocumare", "Smoothie", "té verde"];
+        var recetas = desordenados.Select(t => RecetaValida() with { Titulo = t }).ToList();
+        _repositoryMock.Setup(r => r.GetAllAsync()).ReturnsAsync(recetas);
+        _repositoryMock.Setup(r => r.GetByCategoriaAsync(CategoriaReceta.Cafe)).ReturnsAsync(recetas);
+
+        (await _service.GetAllAsync()).Select(r => r.Titulo).Should().Equal(ordenados);
+        (await _service.GetByCategoriaAsync(CategoriaReceta.Cafe)).Select(r => r.Titulo).Should().Equal(ordenados);
+    }
+
+    [Test]
     public async Task GetByCategoriaAsync_DelegaEnRepositorio()
     {
         // Arrange

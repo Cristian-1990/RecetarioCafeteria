@@ -1,0 +1,23 @@
+@* Desplegable del formulario para elegir la animación de un paso. *@
+@using RecetarioCafeteria.Back.Animaciones
+
+<MudSelect T="string" Value="@(Clave ?? string.Empty)" ValueChanged="CambiarAsync" ToStringFunc="Nombre"
+           Label="Animación (opcional)" Variant="Variant.Outlined" Class="mt-1">
+    <MudSelectItem T="string" Value="@string.Empty">@SinAnimacion</MudSelectItem>
+    @foreach (var animacion in CatalogoAnimaciones.Todas)
+    {
+        <MudSelectItem T="string" Value="@animacion.Clave">@animacion.Nombre</MudSelectItem>
+    }
+</MudSelect>
+
+@code {
+    private const string SinAnimacion = "Sin animación";
+
+    [Parameter, EditorRequired] public string? Clave { get; set; }
+    [Parameter] public EventCallback<string?> ClaveChanged { get; set; }
+
+    private static string Nombre(string? clave) =>
+        string.IsNullOrEmpty(clave) ? SinAnimacion : CatalogoAnimaciones.Nombre(clave) ?? $"No existe: {clave}";
+
+    private Task CambiarAsync(string? clave) => ClaveChanged.InvokeAsync(string.IsNullOrEmpty(clave) ? null : clave);
+}

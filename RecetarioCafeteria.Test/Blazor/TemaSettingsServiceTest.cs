@@ -34,14 +34,17 @@ public class TemaSettingsServiceTest
     [TestCase("")]
     [TestCase("tema-que-ya-no-existe")]
     [TestCase("CAFETAL")]
-    public async Task InitializeAsync_TemaGuardadoQueNoExiste_PoneCafe(string? guardado)
+    public async Task InitializeAsync_TemaGuardadoQueNoExiste_PoneBlancoYNegro(string? guardado)
     {
-        var servicio = new TemaSettingsService(new NavegadorFalso(guardado));
+        var navegador = new NavegadorFalso(guardado);
+        var servicio = new TemaSettingsService(navegador);
 
         await servicio.InitializeAsync();
 
-        servicio.Actual.Should().Be(TemaRecetario.IdCafe);
-        servicio.Tema.Mud.Should().BeSameAs(TemaRecetario.Tema);
+        servicio.Actual.Should().Be(TemaRecetario.IdBlancoNegro);
+        servicio.Tema.Mud.Should().BeSameAs(TemaRecetario.TemaBlancoNegro);
+        // Sin nada guardado, el tema ya viene puesto en la etiqueta html
+        navegador.DataTema.Should().Be(string.IsNullOrEmpty(guardado) ? null : TemaRecetario.IdBlancoNegro);
     }
 
     [Test]
@@ -73,35 +76,35 @@ public class TemaSettingsServiceTest
     }
 
     [Test]
-    public async Task SetAsync_IdDesconocido_GuardaCafe()
+    public async Task SetAsync_IdDesconocido_GuardaBlancoYNegro()
     {
-        var navegador = new NavegadorFalso(TemaRecetario.IdBlancoNegro);
+        var navegador = new NavegadorFalso(TemaRecetario.IdCafetal);
         var servicio = new TemaSettingsService(navegador);
 
         await servicio.SetAsync("<script>");
 
-        servicio.Actual.Should().Be(TemaRecetario.IdCafe);
-        navegador.Guardado.Should().Be(TemaRecetario.IdCafe);
+        servicio.Actual.Should().Be(TemaRecetario.IdBlancoNegro);
+        navegador.Guardado.Should().Be(TemaRecetario.IdBlancoNegro);
     }
 
     [Test]
-    public void Todos_IdsUnicosYCafePrimero()
+    public void Todos_IdsUnicosYBlancoYNegroPrimero()
     {
-        TemaRecetario.Todos[0].Id.Should().Be(TemaRecetario.IdCafe);
+        TemaRecetario.Todos[0].Id.Should().Be(TemaRecetario.IdBlancoNegro);
         TemaRecetario.Todos.Select(t => t.Id).Should().OnlyHaveUniqueItems();
         TemaRecetario.Todos.Should().AllSatisfy(t => t.Muestra.Should().HaveCount(3));
     }
 
     /// <summary>
-    /// Café son las variables de <c>:root</c>; cada uno de los demás necesita su bloque <c>:root[data-tema="..."]</c>
-    /// en app.css. Sin él, el tema se podría elegir pero se vería igual que Café.
+    /// Cada tema necesita su bloque <c>:root[data-tema="..."]</c> en app.css. Las variables de Café están en
+    /// <c>:root</c>, pero también necesita el suyo para los colores de MudBlazor.
     /// </summary>
     [Test]
     public void AppCss_TieneUnBloquePorCadaTema()
     {
         var css = File.ReadAllText(RutaAppCss());
 
-        foreach (var tema in TemaRecetario.Todos.Skip(1))
+        foreach (var tema in TemaRecetario.Todos)
             css.Should().MatchRegex($@":root\[data-tema=""{Regex.Escape(tema.Id)}""\]\s*\{{", $"el tema {tema.Nombre} necesita sus variables");
     }
 
@@ -113,11 +116,11 @@ public class TemaSettingsServiceTest
     public void AppCss_LosColoresDeMudBlazorCopiadosCoincidenConLaPaleta()
     {
         var css = File.ReadAllText(RutaAppCss());
-        var comprobados = 0;
 
-        foreach (var tema in TemaRecetario.Todos.Skip(1))
+        foreach (var tema in TemaRecetario.Todos)
         {
             var bloque = Regex.Match(css, $@":root\[data-tema=""{Regex.Escape(tema.Id)}""\]\s*\{{(?<cuerpo>[^}}]*)\}}").Groups["cuerpo"].Value;
+            var comprobados = 0;
             object paleta = tema.Oscuro ? tema.Mud.PaletteDark : tema.Mud.PaletteLight;
 
             foreach (Match m in Regex.Matches(bloque, @"--mud-palette-(?<nombre>[a-z-]+):\s*(?<valor>[^;]+);"))
@@ -132,9 +135,9 @@ public class TemaSettingsServiceTest
                     $"--mud-palette-{m.Groups["nombre"].Value} del tema {tema.Nombre} tiene que ser igual que en TemaRecetario");
                 comprobados++;
             }
-        }
 
-        comprobados.Should().BePositive();
+            comprobados.Should().BePositive($"el tema {tema.Nombre} tiene que llevar copiados los colores de MudBlazor");
+        }
     }
 
     /// <summary>

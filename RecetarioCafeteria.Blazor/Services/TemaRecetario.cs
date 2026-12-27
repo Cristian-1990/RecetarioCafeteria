@@ -132,16 +132,16 @@ public static class TemaRecetario
         }
     };
 
-    /// <summary>Los temas del selector, en el orden en que se muestran. El primero es el de por defecto.</summary>
+    /// <summary>Los temas del selector, en el orden en que se muestran. El primero es el de por defecto, el mismo que lleva la etiqueta html de App.razor.</summary>
     public static readonly IReadOnlyList<TemaVisual> Todos =
     [
-        new(IdCafe, "Café", Tema, false, ["#F5EFE6", "#3E2723", "#A8481F"]),
         new(IdBlancoNegro, "Blanco y negro", TemaBlancoNegro, false, ["#FFFFFF", "#111111", "#E0BC4F"]),
+        new(IdCafe, "Café", Tema, false, ["#F5EFE6", "#3E2723", "#A8481F"]),
         new(IdCafetal, "Cafetal", TemaCafetal, false, ["#E4EEDC", "#17452F", "#B01638"]),
         new(IdNoche, "Barra de noche", TemaNoche, true, ["#10252B", "#6B2430", "#F4B860"]),
     ];
 
-    /// <summary>El tema con ese id; si no existe (valor viejo, vacío o manipulado), el Café.</summary>
+    /// <summary>El tema con ese id; si no existe (valor viejo, vacío o manipulado), el de por defecto.</summary>
     public static TemaVisual Buscar(string? id) => Todos.FirstOrDefault(t => t.Id == id) ?? Todos[0];
 
     public static MudTheme Por(string? id) => Buscar(id).Mud;

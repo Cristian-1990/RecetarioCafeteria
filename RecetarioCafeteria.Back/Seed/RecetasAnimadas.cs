@@ -1,0 +1,707 @@
+using RecetarioCafeteria.Back.Models;
+
+namespace RecetarioCafeteria.Back.Seed;
+
+/// <summary>
+/// Recetas con una animación por paso. Lo que lleva "por confirmar" en el texto es un dato provisional: se
+/// corrige editando la receta en la app.
+/// </summary>
+public static class RecetasAnimadas
+{
+    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), TostadaDePestoRosso(), TostadaDeHummus(), TostadaDeCacahuete(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake(), NegroBorracho(), CookieBizcocho()];
+
+    private static Receta IceMatcha() => new()
+    {
+        Titulo = "Ice matcha",
+        Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/ice-matcha.webp",
+        TiempoMinutos = 3,
+        Raciones = 1,
+        Alergenos = [Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Hielos", Cantidad = 4, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Matcha ceremonial", Cantidad = 1.2m, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Agua caliente", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Leche, hasta 4/5 del vaso", Cantidad = 240, Unidad = UnidadMedida.Mililitros }
+        ],
+        Utensilios =
+        [
+            "Vaso XL alargado de 400 ml", "Bol para batir", "Colador fino",
+            "Batidor de bambú (por confirmar)", "Báscula digital", "Pajita"
+        ],
+        Pasos =
+        [
+            Preparar(1, "ice-matcha/batir", "Bate el matcha en el bol", "1,2 g colado y 20 ml de agua caliente. Bate rápido con el bambú hasta tener una crema fina."),
+            Elaborar(1, "ice-matcha/servir", "Monta el vaso y listo", "4 hielos hasta el ras, leche hasta cuatro quintos, el matcha encima y la pajita.")
+        ]
+    };
+
+    private static Receta TostadaDeAguacate() => new()
+    {
+        Titulo = "Tostada de aguacate",
+        FotoUrl = "/images/tostada-aguacate.webp",
+        Categoria = CategoriaReceta.Salados,
+        TiempoMinutos = 10,
+        Raciones = 1,
+        Alergenos = [Alergeno.Gluten, Alergeno.Lacteos, Alergeno.Sesamo],
+        Ingredientes =
+        [
+            new() { Nombre = "Rebanadas de pan de masa madre", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Tarrinas de aguacate", Cantidad = 3, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Rodajas de tomate cherry", Cantidad = 8, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Queso feta", Cantidad = 30, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Sésamo negro", Cantidad = 2, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Sal del Himalaya, una pizca (opcional)", Cantidad = 1, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Lima (opcional)", Cantidad = 0.33m, Unidad = UnidadMedida.Unidades }
+        ],
+        Utensilios =
+        [
+            "Cuchillo para el tomate", "Tostador", "Cuchillo de punta redonda", "Plato negro"
+        ],
+        Pasos =
+        [
+            Preparar(1, "tostada-aguacate/abrir", "Abre 3 tarrinas de aguacate", "Ya viene hecho. Son 30 g cada una, 90 g en total."),
+            Preparar(2, "tostada-aguacate/cortar", "Corta 8 rodajas de cherry", "Lava antes los tomates. Son 4 rodajas para cada tostada."),
+            Preparar(3, "tostada-aguacate/tostar", "Tuesta las dos rebanadas", "En el tostador, hasta que el pan esté dorado y crujiente."),
+            Elaborar(1, "tostada-aguacate/untar", "Unta la crema de aguacate", "Con el cuchillo de punta redonda. Tarrina y media en cada tostada."),
+            Elaborar(2, "tostada-aguacate/cubrir", "Pon el tomate, el queso y el sésamo", "4 rodajas de tomate en cada una, el queso feta desmigado y el sésamo negro por encima."),
+            Elaborar(3, "tostada-aguacate/emplatar", "Pásalas al plato negro", "Al lado, un tarro pequeño de sal del Himalaya y un tercio de lima. Son opcionales.")
+        ]
+    };
+
+    private static Receta TostadaDePestoRosso() => new()
+    {
+        Titulo = "Tostada de pesto rosso",
+        FotoUrl = "/images/tostada-pesto-rosso.webp",
+        Categoria = CategoriaReceta.Salados,
+        TiempoMinutos = 10,
+        Raciones = 1,
+        // El pesto lleva parmesano y anacardo. Los sulfitos, por la crema de aceto y el tomate seco, están por confirmar en la etiqueta
+        Alergenos = [Alergeno.Gluten, Alergeno.Lacteos, Alergeno.FrutosDeCascara, Alergeno.Sesamo, Alergeno.Sulfitos],
+        Ingredientes =
+        [
+            new() { Nombre = "Rebanadas de pan de masa madre", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Tarrinas de aguacate", Cantidad = 3, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Pesto rosso", Cantidad = 30, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Tajín", Cantidad = 2, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Sésamo negro", Cantidad = 2, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Tarro pequeño de sal del Himalaya", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Trozo de lima", Cantidad = 1, Unidad = UnidadMedida.Unidades }
+        ],
+        Utensilios =
+        [
+            "Tostador", "Cuchillo de punta redonda", "Plato negro"
+        ],
+        Pasos =
+        [
+            Preparar(1, "tostada-pesto-rosso/abrir", "Abre 3 tarrinas de aguacate", "Ya viene hecho. Son 30 g cada una, 90 g en total."),
+            Preparar(2, "tostada-pesto-rosso/tostar", "Tuesta las dos rebanadas", "En el tostador, hasta que el pan esté dorado y crujiente."),
+            Elaborar(1, "tostada-pesto-rosso/untar", "Unta el aguacate y pon el pesto", "Tarrina y media de aguacate en cada una y 30 g de pesto en zigzag entre las dos."),
+            Elaborar(2, "tostada-pesto-rosso/espolvorear", "Tajín y sésamo negro", "Primero 2 g de tajín entre las dos y después el sésamo."),
+            Elaborar(3, "tostada-pesto-rosso/emplatar", "Pásalas al plato negro", "Al lado, un tarro pequeño de sal del Himalaya y un trozo de lima.")
+        ]
+    };
+
+    private static Receta TostadaDeHummus() => new()
+    {
+        Titulo = "Tostada de hummus",
+        FotoUrl = "/images/tostada-hummus.webp",
+        Categoria = CategoriaReceta.Salados,
+        TiempoMinutos = 10,
+        Raciones = 1,
+        // El sésamo, por el tahini del hummus: por confirmar en la etiqueta
+        Alergenos = [Alergeno.Gluten, Alergeno.Lacteos, Alergeno.Sesamo],
+        Ingredientes =
+        [
+            new() { Nombre = "Rebanadas de pan de masa madre", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Hummus", Cantidad = 90, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Arándanos", Cantidad = 10, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Queso feta", Cantidad = 30, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Rúcula", Cantidad = 10, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Pimentón", Cantidad = 1, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Aceite", Cantidad = 5, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Tarro pequeño de sal del Himalaya", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Trozo de lima", Cantidad = 1, Unidad = UnidadMedida.Unidades }
+        ],
+        Utensilios = ["Tostador", "Cuchillo de punta redonda", "Plato negro"],
+        Pasos =
+        [
+            Preparar(1, "tostada-hummus/tostar", "Tuesta las dos rebanadas", "En el tostador, hasta que el pan esté dorado y crujiente."),
+            Elaborar(1, "tostada-hummus/untar", "Unta el hummus", "90 g entre las dos, con el cuchillo de punta redonda."),
+            Elaborar(2, "tostada-hummus/cubrir", "Arándanos, queso feta y rúcula", "5 arándanos en cada tostada, 30 g de queso feta desmigado y 10 g de rúcula por encima."),
+            Elaborar(3, "tostada-hummus/alinar", "Pimentón y aceite", "1 g de pimentón y después un hilo fino de aceite, 5 ml entre las dos."),
+            Elaborar(4, "tostada-hummus/emplatar", "Pásalas al plato negro", "Al lado, un tarro pequeño de sal del Himalaya y un trozo de lima.")
+        ]
+    };
+
+    private static Receta TostadaDeCacahuete() => new()
+    {
+        Titulo = "Tostada de crema de cacahuete",
+        FotoUrl = "/images/tostada-cacahuete.webp",
+        Categoria = CategoriaReceta.Salados,
+        TiempoMinutos = 10,
+        Raciones = 1,
+        Alergenos = [Alergeno.Gluten, Alergeno.Lacteos, Alergeno.Cacahuetes],
+        Ingredientes =
+        [
+            new() { Nombre = "Rebanadas de pan de masa madre", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Crema de cacahuete", Cantidad = 60, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Rodajas de plátano", Cantidad = 10, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Leche condensada", Cantidad = 20, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Semillas de amapola", Cantidad = 2, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios = ["Cuchillo para el plátano", "Tostador", "Cuchillo de punta redonda", "Plato negro"],
+        Pasos =
+        [
+            Preparar(1, "tostada-cacahuete/cortar", "Corta el plátano en rodajas", "10 rodajas, 5 para cada tostada."),
+            Preparar(2, "tostada-cacahuete/tostar", "Tuesta las dos rebanadas", "En el tostador, hasta que el pan esté dorado y crujiente."),
+            Elaborar(1, "tostada-cacahuete/untar", "Unta la crema de cacahuete", "60 g entre las dos, con el cuchillo de punta redonda."),
+            Elaborar(2, "tostada-cacahuete/cubrir", "Plátano, leche condensada y amapola", "5 rodajas en cada una, 20 g de leche condensada en hilo fino y 2 g de semillas de amapola."),
+            Elaborar(3, "tostada-cacahuete/emplatar", "Pásalas al plato negro", "Una junto a la otra y un poco giradas.")
+        ]
+    };
+
+    private static Receta CarrotCake() => new()
+    {
+        Titulo = "Carrot cake",
+        Categoria = CategoriaReceta.Reposteria,
+        TiempoMinutos = 210,
+        Raciones = 12,
+        FotoUrl = "/images/carrot-cake.webp",
+        // Sulfitos por precaución: falta mirar la etiqueta de las pasas
+        Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos, Alergeno.FrutosDeCascara, Alergeno.Sulfitos],
+        Ingredientes =
+        [
+            new() { Nombre = "Zanahoria", Cantidad = 500, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Harina", Cantidad = 300, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Azúcar", Cantidad = 465, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Huevos", Cantidad = 4, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Aceite de girasol", Cantidad = 180, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Vainilla líquida", Cantidad = 15, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Piel de naranja, masa", Cantidad = 0.5m, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Levadura", Cantidad = 15, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Canela", Cantidad = 13, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Sal", Cantidad = 3, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Pasas (sulfitos por confirmar)", Cantidad = 20, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Nueces para la masa", Cantidad = 25, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Queso de untar", Cantidad = 300, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Azúcar para la crema", Cantidad = 100, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Piel de naranja, crema", Cantidad = 0.5m, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Nueces para decorar", Cantidad = 12, Unidad = UnidadMedida.Unidades }
+        ],
+        Utensilios =
+        [
+            "Báscula digital", "Bol grande", "Batidora de varillas", "Espátula", "Rallador eléctrico", "Rallador de mano",
+            "Colador fino", "Molde redondo de 22 cm (por confirmar)", "Pincel", "Guantes de horno", "Palillo largo", "Cuchillo de sierra",
+            "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Tenedor"
+        ],
+        Pasos =
+        [
+            Preparar(1, "carrot-cake/encender", "Enciende el horno a 180 °C", "Calor arriba y abajo. Hazlo lo primero, para que esté caliente cuando acabes la masa. Temperatura por confirmar."),
+            Preparar(2, "carrot-cake/engrasar", "Prepara el molde", "Úntalo con mantequilla y después espolvorea harina por encima. Así la tarta no se pega."),
+            Preparar(3, "carrot-cake/rallar", "Ralla la zanahoria", "Ya pelada, en el rallador eléctrico. Empújala con el empujador, nunca con los dedos."),
+            Preparar(4, "carrot-cake/llenar-vaso", "Prepara el vaso de aceite", "Aceite, vainilla y la ralladura de media naranja. La vainilla se va al fondo: es normal."),
+            Elaborar(1, "carrot-cake/batir-masa", "Bate los huevos y el azúcar", "Solo eso, sin el aceite. Sigue hasta que la mezcla doble su volumen."),
+            Elaborar(2, "carrot-cake/echar-vaso", "Echa el vaso en la mezcla", "Cuando haya doblado su volumen. Poco a poco, y vuelve a batir."),
+            Elaborar(3, "carrot-cake/tamizar", "Cuela la harina y mezcla a mano", "Con un sobre de levadura (15 g), canela y sal. Mueve tú la batidora, siempre apagada, para que no salte el polvo."),
+            Elaborar(4, "carrot-cake/zanahoria", "Añade la zanahoria", "Cuando ya no veas harina suelta. Enciende la batidora y mezcla hasta repartirla."),
+            Elaborar(5, "carrot-cake/frutos", "Lo último: pasas y nueces", "Un poco más de batidora para repartirlas y la masa está lista."),
+            Elaborar(6, "carrot-cake/llenar", "Echa la masa en el molde", "Llénalo solo hasta dos tercios: la masa sube en el horno."),
+            Elaborar(7, "carrot-cake/hornear", "Hornea 90 minutos", "No abras la puerta durante la primera hora o se hundirá."),
+            Elaborar(8, "carrot-cake/pinchar", "Pincha el centro con un palillo", "Usa los guantes: el molde quema. Si sale con masa, hornea 10 minutos más y repite."),
+            Elaborar(9, "carrot-cake/enfriar", "Desmolda y deja enfriar 1 hora", "Espera 10 minutos antes de quitar el molde. Si está caliente, la crema se derrite. Tiempo por confirmar."),
+            Elaborar(10, "carrot-cake/batir-crema", "Bate la crema", "Con el bol ya limpio: queso, azúcar y la ralladura de la otra media naranja. Para cuando esté lisa: si te pasas, se queda líquida. Cantidades por confirmar."),
+            Elaborar(11, "carrot-cake/cortar", "Corta la tarta en dos capas", "Cuchillo de sierra, en horizontal y despacio, como si serraras."),
+            Elaborar(12, "carrot-cake/montar", "Rellena, cubre y decora", "Crema, la otra capa, más crema y las 12 nueces en círculo, por el borde."),
+            Elaborar(13, "carrot-cake/servir", "Sirve la porción", "En la bandeja de madera, con el mantel de papel, la servilleta y el tenedor.")
+        ],
+        NotaFinal = "Salen 12 raciones (por confirmar)."
+    };
+
+    private static Receta LemonPie() => new()
+    {
+        Titulo = "Lemon pie",
+        Categoria = CategoriaReceta.Reposteria,
+        // Por confirmar: es la suma aproximada de los pasos
+        TiempoMinutos = 90,
+        Raciones = 18,
+        // Los textos de los pasos no llevan cantidades: no cambiarían con las raciones
+        RacionesModificables = true,
+        FotoUrl = "/images/lemon-pie.webp",
+        // Falta mirar la etiqueta de las tartaletas, por si llevan algo más
+        Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Tartaletas", Cantidad = 18, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Leche condensada", Cantidad = 1000, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Huevos", Cantidad = 10, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Azúcar blanco", Cantidad = 450, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Limones, piel y zumo", Cantidad = 4, Unidad = UnidadMedida.Unidades }
+        ],
+        Utensilios =
+        [
+            "Báscula digital", "Rallador", "Exprimidor", "Dos boles", "Batidora de varillas", "Jarra",
+            "Mangas pasteleras", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Tenedor", "Cuchillo de mesa"
+        ],
+        Pasos =
+        [
+            Preparar(1, "lemon-pie/hornear-bases", "Hornea las tartaletas vacías", "A 180 °C durante 17 minutos."),
+            Preparar(2, "lemon-pie/limones", "Ralla y exprime los limones", "Primero la piel y después el zumo. Resérvalos."),
+            Preparar(3, "lemon-pie/separar", "Separa las claras y las yemas", "Un bol para cada una. Deja las claras a temperatura ambiente, donde no se contaminen con otros alimentos."),
+            Elaborar(1, "lemon-pie/batir-yemas", "Bate las yemas con la leche condensada", "Hasta que quede todo mezclado."),
+            Elaborar(2, "lemon-pie/echar-limon", "Añade el zumo y la ralladura", "Cuando la crema ya esté mezclada. Vuelve a batir."),
+            Elaborar(3, "lemon-pie/repartir", "Reparte la crema en las tartaletas", "La misma cantidad en cada una."),
+            Elaborar(4, "lemon-pie/montar-claras", "Bate las claras 45 segundos", "Hasta que parezcan espuma de afeitar."),
+            Elaborar(5, "lemon-pie/echar-azucar", "Echa el azúcar en forma de lluvia", "Poco a poco y sin parar de batir. Tarda entre 20 y 30 minutos: está listo cuando queda espeso."),
+            Elaborar(6, "lemon-pie/voltear", "Dale la vuelta al bol", "Si el merengue se queda pegado, está listo. Si se mueve, sigue batiendo."),
+            Elaborar(7, "lemon-pie/decorar", "Decora con la manga pastelera", "Llena las mangas de merengue y cubre cada tartaleta."),
+            Elaborar(8, "lemon-pie/dorar", "Hornea todo a 160 °C", "Cuando la punta esté un poco dorada, el merengue está listo."),
+            Elaborar(9, "lemon-pie/servir", "Sirve la tartaleta", "Bandeja, servilleta, tenedor y cuchillo.")
+        ]
+    };
+
+    private static Receta Milkshake() => new()
+    {
+        Titulo = "Milkshake",
+        Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/milkshake.webp",
+        // Por confirmar
+        TiempoMinutos = 5,
+        Raciones = 1,
+        // Falta mirar las etiquetas del helado y del sirope de chocolate, por si llevan algo más
+        Alergenos = [Alergeno.Lacteos],
+        // Las cantidades de sirope de chocolate, nata y cacao son aproximadas: van a ojo y no se enseñan
+        Ingredientes =
+        [
+            new() { Nombre = "Bloque de helado de nata", Cantidad = 0.125m, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Sirope de vainilla", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Sirope de chocolate", Cantidad = 15, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Nata en spray", Cantidad = 20, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Cacao en polvo", Cantidad = 1, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios = ["Batidor de hélices", "Vaso del batidor", "Vasito medidor de ml", "Vaso XL frío de 400 ml", "Pajita", "Cuchara larga"],
+        Pasos =
+        [
+            Preparar(1, "milkshake/helado", "Echa el helado y el sirope", "1/8 del bloque de helado y 20 ml de sirope de vainilla."),
+            Elaborar(1, "milkshake/batir", "Bate un minuto", "Mientras se bate, prepara el vaso de servir."),
+            Elaborar(2, "milkshake/llenar", "Pinta el vaso y llénalo", "Chocolate en un vaso frío de 400 ml. Después, el batido hasta la línea."),
+            Elaborar(3, "milkshake/nata", "Añade la nata y el cacao", "Primero la nata en spray y después el cacao espolvoreado."),
+            Elaborar(4, "milkshake/servir", "Pajita, cuchara larga y listo", "¡A servir!")
+        ]
+    };
+
+    private static Receta Smoothie() => new()
+    {
+        Titulo = "Smoothie",
+        Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/smoothie.webp",
+        TiempoMinutos = 2,
+        Raciones = 1,
+        // Sin alérgenos a propósito: hay que mirar las etiquetas del zumo y de la bolsa de fruta.
+        // Mientras tanto, la app avisa de que no están especificados.
+        Ingredientes =
+        [
+            new() { Nombre = "Zumo de fruta", Cantidad = 350, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Bolsa de fruta de fresa y plátano", Cantidad = 1, Unidad = UnidadMedida.Unidades }
+        ],
+        Utensilios = ["Blendtec", "Jarra de la Blendtec", "Vaso muy frío", "Pajita"],
+        Pasos =
+        [
+            Preparar(1, "smoothie/batir", "Echa todo y bate a potencia 5", "350 ml de zumo y una bolsa de fruta. Cierra la cúpula: tarda 45 segundos."),
+            Elaborar(1, "smoothie/servir", "Sirve en un vaso muy frío", "Tiene que quedar espeso. Pajita y listo.")
+        ]
+    };
+
+    private static Receta IceCapuchino() => new()
+    {
+        Titulo = "Ice capuchino",
+        Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/ice-capuchino.webp",
+        TiempoMinutos = 3,
+        Raciones = 1,
+        // Falta mirar las etiquetas del sirope y del cacao, por si llevan algo más
+        Alergenos = [Alergeno.Lacteos],
+        // Los 20 ml de sirope son los de la jarra: el de pintar la copa y el cacao van a ojo
+        Ingredientes =
+        [
+            new() { Nombre = "Hielos", Cantidad = 7, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Cucharadas de azúcar blanco", Cantidad = 3, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Sirope de chocolate", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Café", Cantidad = 30, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Leche", Cantidad = 250, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Cacao en polvo", Cantidad = 1, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios = ["Blendtec", "Jarra de la Blendtec", "Vasito medidor de ml", "Cuchara", "Copa de balón", "Pajita"],
+        Pasos =
+        [
+            Preparar(1, "ice-capuchino/batir", "Echa todo y bate 45 segundos", "7 hielos, 3 cucharadas de azúcar, 20 ml de sirope de chocolate, 30 ml de café y 250 ml de leche. Potencia 4."),
+            Elaborar(1, "ice-capuchino/servir", "Pinta la copa, llena y decora", "Copa de balón con sirope de chocolate, granizado espeso, cacao y pajita.")
+        ]
+    };
+
+    private static Receta FrappeLatte() => new()
+    {
+        Titulo = "Frappe latte",
+        Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/frappe-latte.webp",
+        // Por confirmar
+        TiempoMinutos = 3,
+        Raciones = 1,
+        Alergenos = [Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Doble espresso", Cantidad = 30, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Leche", Cantidad = 80, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Hielos", Cantidad = 5, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Cucharadas de azúcar moreno", Cantidad = 3, Unidad = UnidadMedida.Unidades }
+        ],
+        Utensilios = ["Blendtec", "Jarra de la Blendtec", "Vaso para mezclar", "Vasito medidor de ml", "Cuchara", "Vaso grande frío", "Pajita"],
+        Pasos =
+        [
+            Preparar(1, "frappe-latte/batir", "Junta todo y bate a potencia 4", "En un vaso, el doble espresso y 80 ml de leche. En la jarra, 5 hielos y 3 cucharadas de azúcar moreno."),
+            Elaborar(1, "frappe-latte/servir", "Sirve en vaso grande frío", "Con pajita y nada más.")
+        ]
+    };
+
+    private static Receta ChaiLatteFrio() => new()
+    {
+        Titulo = "Chai latte frío",
+        Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/chai-latte-frio.webp",
+        // Por confirmar
+        TiempoMinutos = 3,
+        Raciones = 1,
+        // Falta mirar la etiqueta del sirope de chai, por si lleva algo más
+        Alergenos = [Alergeno.Lacteos],
+        // Las cantidades de sirope y canela son aproximadas y no se enseñan. Los ml de sirope están por confirmar
+        Ingredientes =
+        [
+            new() { Nombre = "Hielos", Cantidad = 9, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Cucharadas de azúcar blanco", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Sirope de chai", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Leche", Cantidad = 250, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Canela en polvo", Cantidad = 1, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios = ["Blendtec", "Jarra de la Blendtec", "Cuchara", "Copa de balón", "Pajita"],
+        Pasos =
+        [
+            Preparar(1, "chai-latte-frio/batir", "Echa todo y bate a potencia 4", "9 hielos, 2 cucharadas de azúcar, sirope de chai y 250 ml de leche."),
+            Elaborar(1, "chai-latte-frio/servir", "Llena la copa y decora", "Granizado espeso en copa de balón, con canela y pajita.")
+        ]
+    };
+
+    // Igual que el ice matcha, con un doble espresso en lugar del matcha
+    private static Receta IceLatte() => new()
+    {
+        Titulo = "Ice latte",
+        Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/ice-latte.webp",
+        TiempoMinutos = 3,
+        Raciones = 1,
+        Alergenos = [Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Hielos", Cantidad = 4, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Leche, hasta 4/5 del vaso", Cantidad = 240, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Doble espresso", Cantidad = 30, Unidad = UnidadMedida.Mililitros }
+        ],
+        Utensilios = ["Vaso XL alargado de 400 ml", "Vasito medidor", "Pajita"],
+        Pasos =
+        [
+            Preparar(1, "ice-latte/hielos", "Hielos y leche al vaso", "4 hielos hasta el ras y leche hasta cuatro quintos."),
+            Elaborar(1, "ice-latte/servir", "Doble espresso, pajita y listo", "Viértelo despacio, para que se vea la capa de café sobre la leche.")
+        ]
+    };
+
+    // Igual que el ice matcha, con chocolate rallado y fundido en lugar del matcha
+    private static Receta IceChoco() => new()
+    {
+        Titulo = "Ice choco",
+        Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/ice-choco.webp",
+        TiempoMinutos = 3,
+        Raciones = 1,
+        // Falta mirar la etiqueta del chocolate: suele llevar soja y trazas de frutos secos
+        Alergenos = [Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Hielos", Cantidad = 4, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Chocolate rallado", Cantidad = 30, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Agua caliente", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Leche, hasta 4/5 del vaso", Cantidad = 240, Unidad = UnidadMedida.Mililitros }
+        ],
+        Utensilios =
+        [
+            "Vaso XL alargado de 400 ml", "Bol para batir", "Batidor de bambú", "Báscula digital", "Pajita"
+        ],
+        Pasos =
+        [
+            Preparar(1, "ice-choco/fundir", "Funde el chocolate en el bol", "30 g rallado y 20 ml de agua caliente. Remueve con el bambú hasta que quede liso."),
+            Elaborar(1, "ice-choco/servir", "Monta el vaso y listo", "4 hielos hasta el ras, leche hasta cuatro quintos, el chocolate encima y la pajita.")
+        ]
+    };
+
+    private static Receta ColacaoFrio() => new()
+    {
+        Titulo = "Colacao frío",
+        Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/colacao-frio.webp",
+        // Por confirmar
+        TiempoMinutos = 3,
+        Raciones = 1,
+        // El Colacao original lleva harina de trigo y malta de cebada. Falta mirar la etiqueta del que se use
+        Alergenos = [Alergeno.Gluten, Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Leche", Cantidad = 300, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Cucharadas de Colacao", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Punta de azúcar blanco", Cantidad = 1, Unidad = UnidadMedida.Unidades }
+        ],
+        Utensilios = ["Blendtec", "Jarra de la Blendtec", "Cuchara", "Vaso frío", "Pajita"],
+        Pasos =
+        [
+            Preparar(1, "colacao-frio/batir", "Echa todo y bate a potencia 2", "300 ml de leche, 2 cucharadas de Colacao y una punta de azúcar blanco."),
+            Elaborar(1, "colacao-frio/servir", "Sirve en vaso frío", "Con pajita y nada más.")
+        ]
+    };
+
+    private static Receta Matchashake() => new()
+    {
+        Titulo = "Matchashake",
+        Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/matchashake.webp",
+        // Por confirmar
+        TiempoMinutos = 3,
+        Raciones = 1,
+        // Falta mirar las etiquetas del helado y del sirope de matcha, por si llevan algo más
+        Alergenos = [Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Trozo de helado de nata", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Sirope de matcha", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Leche", Cantidad = 250, Unidad = UnidadMedida.Mililitros }
+        ],
+        Utensilios = ["Blendtec", "Jarra de la Blendtec", "Vasito medidor de ml", "Vaso frío", "Pajita"],
+        Pasos =
+        [
+            Preparar(1, "matchashake/batir", "Echa todo y bate a potencia 4", "Un trozo de helado de nata, 20 ml de sirope de matcha y 250 ml de leche."),
+            Elaborar(1, "matchashake/servir", "Sirve en vaso frío", "Con pajita y nada más.")
+        ]
+    };
+
+    private static Receta IceCaramelLatte() => new()
+    {
+        Titulo = "Ice caramel latte",
+        Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/ice-caramel-latte.webp",
+        // Por confirmar
+        TiempoMinutos = 3,
+        Raciones = 1,
+        // Falta mirar la etiqueta del sirope, por si lleva algo más
+        Alergenos = [Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Hielos", Cantidad = 4, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Leche, hasta 4/5 del vaso", Cantidad = 240, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Sirope salted caramel", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Doble espresso", Cantidad = 30, Unidad = UnidadMedida.Mililitros }
+        ],
+        Utensilios = ["Vaso para mezclar", "Vasito medidor de ml", "Cuchara", "Vaso XL alargado de 400 ml", "Pajita"],
+        Pasos =
+        [
+            Preparar(1, "ice-caramel-latte/mezclar", "Mezcla la leche y el caramelo", "La leche con 20 ml de sirope salted caramel. Remueve bien."),
+            Elaborar(1, "ice-caramel-latte/servir", "Monta el vaso y listo", "4 hielos hasta el ras, la mezcla hasta cuatro quintos, el doble espresso encima y la pajita.")
+        ]
+    };
+
+    private static Receta EspressoTonic() => new()
+    {
+        Titulo = "Espresso tonic",
+        Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/espresso-tonic.webp",
+        // Por confirmar
+        TiempoMinutos = 3,
+        Raciones = 1,
+        // Sin alérgenos a la vista. Falta mirar la etiqueta de la tónica: sale como "Sin especificar"
+        Alergenos = [],
+        Ingredientes =
+        [
+            new() { Nombre = "Hielos", Cantidad = 4, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Tónica, hasta 4/5 del vaso", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Rodaja de naranja", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Doble espresso", Cantidad = 30, Unidad = UnidadMedida.Mililitros }
+        ],
+        Utensilios = ["Vaso frío", "Vasito medidor de ml", "Pajita"],
+        Pasos =
+        [
+            Preparar(1, "espresso-tonic/llenar", "Hielos, tónica y naranja", "4 hielos hasta el ras, una tónica hasta cuatro quintos y una rodaja de naranja."),
+            Elaborar(1, "espresso-tonic/servir", "Doble espresso, pajita y listo", "Viértelo despacio, para que se vaya fundiendo con la tónica.")
+        ]
+    };
+
+    private static Receta Shakerato() => new()
+    {
+        Titulo = "Shakerato",
+        Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/shakerato.webp",
+        // Por confirmar
+        TiempoMinutos = 3,
+        Raciones = 1,
+        // Sin alérgenos a la vista. Falta mirar la etiqueta del cacao: sale como "Sin especificar"
+        Alergenos = [],
+        Ingredientes =
+        [
+            new() { Nombre = "Hielos", Cantidad = 4, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Cucharadas de azúcar blanco", Cantidad = 1.5m, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Doble espresso", Cantidad = 30, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Cacao en polvo", Cantidad = 1, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios = ["Blendtec", "Jarra de la Blendtec", "Vasito medidor de ml", "Cuchara", "Vaso de whisky muy frío", "Pajita"],
+        Pasos =
+        [
+            Preparar(1, "shakerato/batir", "Echa todo y bate", "4 hielos, una cucharada y media de azúcar blanco y el doble espresso. Hasta que quede granizado."),
+            Elaborar(1, "shakerato/servir", "Llena el vaso y decora", "Granizado de café oscuro en vaso de whisky muy frío, con cacao y pajita.")
+        ]
+    };
+
+    private static Receta Cheesecake() => new()
+    {
+        Titulo = "Cheesecake",
+        Categoria = CategoriaReceta.Reposteria,
+        FotoUrl = "/images/cheesecake.webp",
+        // Por confirmar: es la suma aproximada de los pasos, con las 2 horas de enfriado
+        TiempoMinutos = 200,
+        Raciones = 12,
+        // Falta mirar las etiquetas de las galletas y del dulce de leche, por si llevan algo más
+        Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Galletas digestive", Cantidad = 200, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Mantequilla", Cantidad = 75, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Queso crema tipo Philadelphia", Cantidad = 600, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Vainilla líquida", Cantidad = 30, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Leche condensada", Cantidad = 100, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Nata líquida", Cantidad = 400, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Huevos", Cantidad = 3, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Dulce de leche", Cantidad = 300, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios =
+        [
+            "Trituradora", "Molde redondo bajo", "Papel de horno", "Bol grande", "Varillas de mano", "Espátula",
+            "Báscula digital", "Guantes de horno", "Microondas", "Cuchara", "Bandeja ovalada de madera", "Mantel de papel de periódico",
+            "Servilleta", "Tenedor"
+        ],
+        Pasos =
+        [
+            Preparar(1, "cheesecake/encender", "Enciende el horno a 180 °C", "Saca el queso y los huevos de la nevera: todo tiene que estar a temperatura ambiente."),
+            Preparar(2, "cheesecake/triturar", "Tritura las galletas", "Un paquete completo, 200 g. Pulsa el botón hasta que parezcan polvo."),
+            Preparar(3, "cheesecake/base", "Haz la base en el molde", "Papel en el fondo. Galleta y 75 g de mantequilla hasta que sea una pasta. La pared no llega a la mitad y la esquina va a 90°, sin montañas."),
+            Preparar(4, "cheesecake/congelar", "Mete el molde en el congelador", "Mientras haces la crema."),
+            Elaborar(1, "cheesecake/crema", "Mezcla la crema y después los huevos", "Con las varillas de mano: queso, vainilla, leche condensada y nata. Cuando esté mezclado, añade los 3 huevos y bate."),
+            Elaborar(2, "cheesecake/hornear", "Al molde y al horno 40 minutos", "A 180 °C."),
+            Elaborar(3, "cheesecake/enfriar", "Deja enfriar la tarta 2 horas", "A temperatura ambiente, dentro del molde y antes de echar el dulce de leche."),
+            Elaborar(4, "cheesecake/dulce", "Calienta el dulce de leche", "30 segundos, remueve y otros 30, hasta que se pueda extender. Siempre tapado: quema mucho."),
+            Elaborar(5, "cheesecake/cubrir", "Extiéndelo por encima", "Los 300 g de dulce de leche sobre toda la tarta, sin sacarla del molde."),
+            Elaborar(6, "cheesecake/servir", "Sirve la porción", "Bandeja, servilleta y tenedor.")
+        ],
+        NotaFinal = "Salen 12 raciones (por confirmar)."
+    };
+
+    private static Receta NegroBorracho() => new()
+    {
+        Titulo = "Negro borracho",
+        Categoria = CategoriaReceta.Reposteria,
+        FotoUrl = "/images/negro-borracho.webp",
+        // Por confirmar: es la suma aproximada de los pasos
+        TiempoMinutos = 80,
+        Raciones = 12,
+        // Falta mirar las etiquetas del chocolate y del dulce de leche, por si llevan algo más
+        Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Chocolate 70 %", Cantidad = 80, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Harina", Cantidad = 130, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Levadura", Cantidad = 15, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Pizca de sal", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Aceite", Cantidad = 180, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Yogur natural", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Huevos", Cantidad = 3, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Azúcar", Cantidad = 220, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Mantequilla para el molde", Cantidad = 10, Unidad = UnidadMedida.Gramos },
+            // Relleno, almíbar y decoración: salen abajo, en su propia sección
+            new() { Nombre = "Dulce de leche", Cantidad = 200, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Brandy", Cantidad = 50, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Agua", Cantidad = 50, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Azúcar para el almíbar", Cantidad = 50, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Azúcar glas para decorar", Cantidad = 10, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios =
+        [
+            "Bol grande", "Batidora de varillas", "Molde en forma de flor", "Pincel", "Colador fino", "Vaso para el almíbar",
+            "Microondas", "Cuchillo de sierra", "Espátula", "Báscula digital", "Bandeja ovalada de madera", "Mantel de papel de periódico",
+            "Servilleta", "Tenedor", "Cuchillo de mesa"
+        ],
+        Pasos =
+        [
+            Preparar(1, "negro-borracho/engrasar", "Enciende el horno y prepara el molde", "Horno a 180 °C. Unta el molde de flor con mantequilla y espolvorea harina."),
+            Elaborar(1, "negro-borracho/huevos", "Bate los huevos y el azúcar", "3 huevos y 220 g de azúcar, hasta que doblen su volumen."),
+            Elaborar(2, "negro-borracho/aceite", "Añade el aceite y el yogur", "180 ml de aceite y un yogur natural. Sigue batiendo."),
+            Elaborar(3, "negro-borracho/harina", "Añade la harina y lo demás", "130 g de harina, 15 g de levadura, 80 g de chocolate y sal. Remueve con la batidora apagada; cuando se integre, enciéndela."),
+            Elaborar(4, "negro-borracho/hornear", "Al molde y al horno 38 minutos", "A 180 °C."),
+            Elaborar(5, "negro-borracho/almibar", "Haz el almíbar en el microondas", "50 ml de brandy, 50 ml de agua y 50 g de azúcar. 1 minuto y medio, hasta que hierva y salgan burbujas."),
+            Elaborar(6, "negro-borracho/mojar", "Ábrelo por la mitad y mójalo", "Unta el almíbar por las dos caras de dentro."),
+            Elaborar(7, "negro-borracho/dulce", "Calienta el dulce de leche", "30 segundos, remueve y otros 30, hasta que se pueda extender. Siempre tapado: quema mucho."),
+            Elaborar(8, "negro-borracho/montar", "Rellena, tapa y decora", "Dulce de leche dentro y azúcar glas por encima."),
+            Elaborar(9, "negro-borracho/servir", "Sirve la porción", "Bandeja, servilleta, tenedor y cuchillo.")
+        ],
+        NotaFinal = "Lleva alcohol: avisa al cliente."
+    };
+
+    private static Receta CookieBizcocho() => new()
+    {
+        Titulo = "Cookie bizcocho",
+        Categoria = CategoriaReceta.Reposteria,
+        FotoUrl = "/images/cookie-bizcocho.webp",
+        // Por confirmar: es la suma aproximada de los pasos
+        TiempoMinutos = 80,
+        Raciones = 12,
+        // Falta mirar la etiqueta del chocolate, por si lleva algo más
+        Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Harina", Cantidad = 230, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Levadura", Cantidad = 15, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Pizca de sal", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Aceite", Cantidad = 180, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Vainilla líquida", Cantidad = 15, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Yogur", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Azúcar", Cantidad = 220, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Huevos", Cantidad = 3, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Tableta de chocolate", Cantidad = 300, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios =
+        [
+            "Bol grande", "Batidora de varillas", "Molde rectangular alargado", "Pincel", "Cuchillo", "Báscula digital",
+            "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Tenedor", "Cuchillo de mesa"
+        ],
+        Pasos =
+        [
+            Preparar(1, "cookie-bizcocho/engrasar", "Enciende el horno y prepara el molde", "Horno a 180 °C. Unta el molde alargado con mantequilla y espolvorea harina."),
+            Preparar(2, "cookie-bizcocho/cortar", "Corta el chocolate", "La tableta de 300 g, en cuadraditos."),
+            Elaborar(1, "cookie-bizcocho/huevos", "Bate los huevos y el azúcar", "3 huevos y 220 g de azúcar, hasta que doblen su volumen."),
+            Elaborar(2, "cookie-bizcocho/aceite", "Añade el aceite, la vainilla y el yogur", "180 ml de aceite con 15 ml de vainilla. Bate y añade el yogur."),
+            Elaborar(3, "cookie-bizcocho/harina", "Añade la harina, la levadura y la sal", "230 g de harina, 15 g de levadura (un sobre) y sal. Mezcla con la batidora apagada y después enciéndela."),
+            Elaborar(4, "cookie-bizcocho/chocolate", "Mezcla el chocolate", "Los cuadraditos, repartidos por toda la masa."),
+            Elaborar(5, "cookie-bizcocho/hornear", "Al molde y al horno 48 minutos", "A 180 °C."),
+            Elaborar(6, "cookie-bizcocho/servir", "Sirve la rebanada", "Bandeja, servilleta, tenedor y cuchillo.")
+        ],
+        NotaFinal = "Salen 12 raciones (por confirmar)."
+    };
+
+    private static Paso Preparar(int orden, string animacion, string titulo, string apoyo) =>
+        new() { Orden = orden, Fase = FasePaso.Preparacion, Animacion = animacion, Descripcion = titulo, Consejo = apoyo };
+
+    private static Paso Elaborar(int orden, string animacion, string titulo, string apoyo) =>
+        new() { Orden = orden, Fase = FasePaso.Elaboracion, Animacion = animacion, Descripcion = titulo, Consejo = apoyo };
+}

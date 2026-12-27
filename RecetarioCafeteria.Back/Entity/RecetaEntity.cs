@@ -9,6 +9,8 @@ public class RecetaEntity
     public CategoriaReceta Categoria { get; set; }
     public int TiempoMinutos { get; set; }
     public int Raciones { get; set; } = 4;
+    // Solo en algunas recetas se dejan cambiar las raciones al consultarla
+    public bool RacionesModificables { get; set; }
     public string FotoUrl { get; set; } = string.Empty;
     public List<IngredienteEntity> Ingredientes { get; set; } = [];
     public List<PasoEntity> Pasos { get; set; } = [];
