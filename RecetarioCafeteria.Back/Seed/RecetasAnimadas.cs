@@ -9,7 +9,7 @@ namespace RecetarioCafeteria.Back.Seed;
 public static class RecetasAnimadas
 {
     public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), TostadaDePestoRosso(), TostadaDeHummus(), TostadaDeCacahuete(), TostadaBombay(), RellenoDeJamonConTomate(), RellenoDeYorkYQueso(),
-        RellenoDePavoYQueso(), RellenoDeSalmonYQueso(), RellenoCaprese(), RellenoDeAtunConMayonesa(), CroissantMixto(), CroissantALaPlancha(), Cheesegg(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake(), NegroBorracho(), CookieBizcocho(), JuanDeLimon()];
+        RellenoDePavoYQueso(), RellenoDeSalmonYQueso(), RellenoCaprese(), RellenoDeAtunConMayonesa(), CroissantMixto(), CroissantALaPlancha(), Cheesegg(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake(), NegroBorracho(), CookieBizcocho(), JuanDeLimon(), BananaBread()];
 
     private static Receta IceMatcha() => new()
     {
@@ -966,6 +966,57 @@ public static class RecetasAnimadas
             Elaborar(9, "negro-borracho/servir", "Sirve la porción", "Bandeja, servilleta, tenedor y cuchillo.")
         ],
         NotaFinal = "Lleva alcohol: avisa al cliente."
+    };
+
+    private static Receta BananaBread() => new()
+    {
+        Titulo = "Banana bread",
+        Categoria = CategoriaReceta.Reposteria,
+        FotoUrl = "/images/banana-bread.webp",
+        // Por confirmar: es la suma aproximada de los pasos, sin contar el remojo del lino
+        TiempoMinutos = 80,
+        // Por confirmar: las mismas que los otros bizcochos de molde alargado
+        Raciones = 10,
+        // Por confirmar en las etiquetas
+        Alergenos = [Alergeno.Gluten, Alergeno.FrutosDeCascara, Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Plátanos muy maduros", Cantidad = 4, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Azúcar moreno", Cantidad = 220, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Semillas de lino (por confirmar)", Cantidad = 30, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Aceite", Cantidad = 180, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Vainilla", Cantidad = 30, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Harina (por confirmar)", Cantidad = 220, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Canela", Cantidad = 30, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Cucharada de amapola", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Cucharada de copos de avena", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Levadura (por confirmar)", Cantidad = 15, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Pizca de sal", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Nueces partidas", Cantidad = 5, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Mantequilla para el molde (por confirmar)", Cantidad = 10, Unidad = UnidadMedida.Gramos },
+            // Para decorar: sale abajo, en su propia sección
+            new() { Nombre = "Amapola para decorar (por confirmar)", Cantidad = 5, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Nueces para decorar, muy picadas (por confirmar)", Cantidad = 30, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios =
+        [
+            "Báscula digital", "Dos boles", "Tenedor", "Colador", "Batidora de varillas", "Varillas de mano", "Molde rectangular alargado", "Pincel",
+            "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"
+        ],
+        Pasos =
+        [
+            Preparar(1, "banana-bread/engrasar", "Enciende el horno y prepara el molde", "Horno a 180 °C. Unta el molde rectangular con mantequilla y espolvorea harina."),
+            Preparar(2, "banana-bread/remojo", "Pon el lino en remojo", "Cantidad y tiempo por confirmar."),
+            Elaborar(1, "banana-bread/platanos", "Pisa los plátanos", "4 plátanos muy maduros, casi negros: dan dulzor. Añade 220 g de azúcar moreno."),
+            Elaborar(2, "banana-bread/semillas", "Escurre el lino y bate", "Échalo al bol sin el agua."),
+            Elaborar(3, "banana-bread/aceite", "Añade el aceite y la vainilla", "180 ml de aceite y 30 ml de vainilla."),
+            Elaborar(4, "banana-bread/harina", "Añade la harina y la canela", "Harina, 30 g de canela, 1 cucharada de amapola, 1 de copos de avena, levadura y sal."),
+            Elaborar(5, "banana-bread/nueces", "Añade las nueces y remueve", "5 nueces partidas."),
+            Elaborar(6, "banana-bread/molde", "Llena el molde y decora", "A lo largo: una mitad con semillas de amapola y la otra con nueces muy picadas."),
+            Elaborar(7, "banana-bread/hornear", "Al horno 48 minutos", "A 180 °C."),
+            Elaborar(8, "banana-bread/servir", "Sirve la rebanada", "Bandeja, servilleta, tenedor y cuchillo.")
+        ],
+        NotaFinal = "Salen 10 raciones (por confirmar)."
     };
 
     private static Receta JuanDeLimon() => new()

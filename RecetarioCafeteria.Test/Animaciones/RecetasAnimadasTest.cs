@@ -261,6 +261,7 @@ public class RecetasAnimadasTest
     [TestCase("negro-borracho", true)]
     [TestCase("cookie-bizcocho", true)]
     [TestCase("juan-limon", true)]
+    [TestCase("banana-bread", true)]
     public void Comida_SeSirveEnLaBandejaDeMadera(string receta, bool cuchillo)
     {
         var comida = RecetasAnimadas.Todas().Single(r => r.Pasos[^1].Animacion == $"{receta}/servir");
@@ -275,6 +276,7 @@ public class RecetasAnimadasTest
     [TestCase("carrot-cake", "Crema y decoración")]
     [TestCase("negro-borracho", "Relleno y decoración")]
     [TestCase("juan-limon", "Cobertura")]
+    [TestCase("banana-bread", "Para decorar")]
     [TestCase("cheesecake", null)]
     public void TituloAparte_SoloLoTienenLasRecetasConIngredientesAparte(string receta, string? titulo) =>
         CatalogoAnimaciones.TituloAparte(receta).Should().Be(titulo);
@@ -491,6 +493,21 @@ public class RecetasAnimadasTest
     [TestCase("juan-limon", "Azúcar glas", "glas", true)]
     [TestCase("juan-limon", "Zumo de limón", "zumo", true)]
     [TestCase("juan-limon", "Amapola para decorar", "amapola", true)]
+    [TestCase("banana-bread", "Plátanos muy maduros", "platanos", false)]
+    [TestCase("banana-bread", "Azúcar moreno", "moreno", false)]
+    [TestCase("banana-bread", "Semillas de lino", "lino", false)]
+    [TestCase("banana-bread", "Aceite", "aceite", false)]
+    [TestCase("banana-bread", "Vainilla", "vainilla", false)]
+    [TestCase("banana-bread", "Harina", "harina", false)]
+    [TestCase("banana-bread", "Canela", "canela", false)]
+    [TestCase("banana-bread", "Cucharada de amapola", "amapola", false)]
+    [TestCase("banana-bread", "Cucharada de copos de avena", "avena", false)]
+    [TestCase("banana-bread", "Levadura", "levadura", false)]
+    [TestCase("banana-bread", "Pizca de sal", "sal", false)]
+    [TestCase("banana-bread", "Nueces partidas", "nueces", false)]
+    [TestCase("banana-bread", "Mantequilla para el molde", "mantequilla", false)]
+    [TestCase("banana-bread", "Amapola para decorar", "amapola", true)]
+    [TestCase("banana-bread", "Nueces para decorar, muy picadas", "nueces", true)]
     public void Tartas_CadaIngredienteTieneSuDibujo(string receta, string nombre, string dibujo, bool aparte)
     {
         CatalogoAnimaciones.DibujoIngrediente(receta, nombre).Should().Be($"{receta}/{dibujo}");

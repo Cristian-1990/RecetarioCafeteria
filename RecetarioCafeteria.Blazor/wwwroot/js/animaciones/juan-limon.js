@@ -9,7 +9,7 @@ const HUEVO=[250,226,142], AMARILLA=[250,226,132], MASA=[250,230,146], HECHO=[22
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
 const vasoZumo=`<path d="M-34 -40 H34 L27 48 H-27Z" fill="#fff" ${st}/><path d="M-31 -8 H31 L26 45 H-26Z" fill="${ZUMO}"/><path d="M-34 -40 H34 L27 48 H-27Z" fill="none" ${st}/><path d="M-22 6 L-19 32" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`;
-const cuencoCon=(monton,adorno='')=>`${monton}<path d="M-50 0 H50 C48 34 26 46 0 46 C-26 46 -48 34 -50 0Z" fill="#fff" ${st}/>${adorno}`;
+export const cuencoCon=(monton,adorno='')=>`${monton}<path d="M-50 0 H50 C48 34 26 46 0 46 C-26 46 -48 34 -50 0Z" fill="#fff" ${st}/>${adorno}`;
 const flor=`<g transform="translate(0 22)">${[0,90,180,270].map(a=>`<path transform="rotate(${a})" d="M0 0 C-12 -5 -11 -18 0 -18 C11 -18 12 -5 0 0Z" fill="#DB4630" stroke="${K}" stroke-width="2.5"/>`).join('')}<circle r="4.5" fill="${SEMILLA}"/></g>`;
 const ralladura=cuencoCon(`<path d="M-44 2 Q-30 -26 -12 -28 Q0 -40 14 -28 Q32 -24 44 2Z" fill="#FFC23D" ${st}/><path d="M-22 -10 h10 M0 -20 h10 M14 -8 h10 M-6 -6 h8" stroke="#C98F1C" stroke-width="4" stroke-linecap="round"/>`);
 const IC={
@@ -39,10 +39,10 @@ const IC={
  cuchilloMesa:SERVICIO.cuchillo
 };
 const ic=pieza(IC);
-const semilla=(x,y,r=0,e=1)=>`<ellipse transform="translate(${x} ${y}) rotate(${r})" rx="${4.6*e}" ry="${3.4*e}" fill="${SEMILLA}"/>`;
+export const semilla=(x,y,r=0,e=1)=>`<ellipse transform="translate(${x} ${y}) rotate(${r})" rx="${4.6*e}" ry="${3.4*e}" fill="${SEMILLA}"/>`;
 
 // Número entre 0 y 1 que parece al azar, pero sale siempre igual: así las semillas caen sueltas, sin hacer filas
-const azar=i=>{const v=Math.sin(i*12.9898+4.1)*43758.5453;return v-Math.floor(v)};
+export const azar=i=>{const v=Math.sin(i*12.9898+4.1)*43758.5453;return v-Math.floor(v)};
 
 /* ================= Los pasos ================= */
 // El zumo y la ralladura esperan en la nevera

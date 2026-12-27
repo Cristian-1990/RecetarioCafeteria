@@ -450,6 +450,39 @@ public static class CatalogoAnimaciones
         {
             TituloAparte = "Cobertura"
         },
+        new("banana-bread", "Banana bread",
+            Pasos:
+            [
+                ("engrasar", "Preparar el molde rectangular"),
+                ("remojo", "Poner el lino en remojo"),
+                ("platanos", "Pisar los plátanos y añadir el azúcar"),
+                ("semillas", "Escurrir el lino y batir"),
+                ("aceite", "Añadir aceite y vainilla"),
+                ("harina", "Añadir la harina, la canela y las semillas"),
+                ("nueces", "Añadir las nueces y remover"),
+                ("molde", "Llenar el molde y decorar"),
+                ("hornear", "Hornear"),
+                ("servir", "Servir una rebanada")
+            ],
+            Ingredientes:
+            [
+                new("amapola", "amapola para decorar") { Aparte = true }, new("nueces", "nueces para decorar") { Aparte = true },
+                new("platanos", "platano"), new("moreno", "azucar moreno"), new("lino", "lino"),
+                new("aceite", "aceite"), new("vainilla", "vainilla"), new("harina", "harina"), new("canela", "canela"),
+                new("amapola", "amapola"), new("avena", "avena"), new("levadura", "levadura"), new("sal", "sal"),
+                new("nueces", "nueces"), new("mantequilla", "mantequilla")
+            ],
+            Utensilios:
+            [
+                new("cuchilloMesa", "cuchillo de mesa"),
+                new("bol", "bol"), new("batidora", "batidora"), new("varillas", "varilla"), new("molde", "molde"),
+                new("pincel", "pincel"), new("colador", "colador"), new("bascula", "bascula"),
+                new("bandeja", "bandeja"), new("mantel", "mantel"),
+                new("servilleta", "servilleta"), new("tenedor", "tenedor")
+            ])
+        {
+            TituloAparte = "Para decorar"
+        },
         new("milkshake", "Milkshake",
             Pasos:
             [
