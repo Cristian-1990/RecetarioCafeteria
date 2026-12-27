@@ -1020,8 +1020,8 @@ public static class RecetasAnimadas
             Elaborar(3, "cinnamon-roll/estirar", "Quita el aire y estira la masa", "Aplástala con la palma. Con el rodillo, haz un rectángulo: si queda muy fina, se quiebra."),
             Elaborar(4, "cinnamon-roll/rellenar", "Pon el relleno", "150 g de mantequilla en pomada y 40 ml de sirope de chai. Tamiza 220 g de panela y 30 g de canela. Encima, la manzana."),
             Elaborar(5, "cinnamon-roll/enrollar", "Enrolla y corta", "Como un canelón. Mínimo 16 trozos."),
-            Elaborar(6, "cinnamon-roll/congelar", "Pinta con huevo y congela", "En 2 bandejas metálicas con papel de horno. Tapa con film y al congelador."),
-            Elaborar(7, "cinnamon-roll/hornear", "Al horno 17 minutos", "A 180 °C. Cuánto se descongelan antes, por confirmar."),
+            Elaborar(6, "cinnamon-roll/congelar", "Pinta con huevo y congela", "En 2 bandejas metálicas con papel de horno. Tapa con film. Se quedan congelados y se usan poco a poco."),
+            Elaborar(7, "cinnamon-roll/hornear", "Al horno 17 minutos", "Saca solo 1 o 2 al día, según se pidan. Descongélalos unos minutos y al horno, a 180 °C."),
             Elaborar(8, "cinnamon-roll/crema", "Bate la crema", "150 g de queso de untar, 90 g de azúcar blanco y 20 ml de sirope de galleta."),
             Elaborar(9, "cinnamon-roll/servir", "Decora y sirve", "La crema en forma de rejilla y un toque de canela.")
         ],

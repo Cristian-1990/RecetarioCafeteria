@@ -493,7 +493,7 @@ public static class CatalogoAnimaciones
                 ("rellenar", "Poner el relleno"),
                 ("enrollar", "Enrollar y cortar"),
                 ("congelar", "Pintar, filmar y congelar"),
-                ("hornear", "Hornear"),
+                ("hornear", "Descongelar y hornear"),
                 ("crema", "Batir la crema"),
                 ("servir", "Decorar y servir")
             ],

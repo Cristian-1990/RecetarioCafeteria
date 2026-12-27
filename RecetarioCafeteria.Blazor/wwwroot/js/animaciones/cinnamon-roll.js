@@ -168,8 +168,16 @@ function congelar(t,s){
   ${[['2 bandejas con papel de horno',0,.33],['Pintar con huevo',.35,.59],['Tapar con film',.61,.76],['Al congelador',.78,2]].map(([q,i,j])=>txt(400,100,q,42,'middle',K,tramo(t,i,i+.03)*(1-tramo(t,j-.03,j)))).join('')}${copoFrio(400,282,1.05,c)}${sello(720,84,lin(t,.9,.96))}`;
 }
 const lateral=(x,h,a)=>`<path d="M${x-40} 372 V${352-a} Q${x-38} ${326-a} ${x} ${324-a} Q${x+38} ${326-a} ${x+40} ${352-a} V372Z" fill="${color(MASA,DORADA,h)}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="M${x-24} ${342-a} Q${x} ${332-a} ${x+24} ${342-a} M${x-12} ${354-a} Q${x} ${349-a} ${x+12} ${354-a}" fill="none" stroke="${CANELA}" stroke-width="6" stroke-linecap="round"/>`;
-const hornear=conPausa((t,s)=>{const k=lin(t,.1,.86),a=mez(0,24,tramo(k,.05,.7));
-  return `${horno(60,1,`<path d="M90 390 H430" stroke="${K}" stroke-width="7"/>${[134,218,302,386].map(x=>lateral(x,k,a)).join('')}<path d="M92 370 H428 L420 384 H100Z" fill="#AEB6BB" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>`,180,230)}${reloj(640,240,k,Math.round(17*k),'min')}${sello(728,372,lin(t,.92,.97))}`});
+const cocer=conPausa((t,s)=>{const k=lin(t,.1,.86),a=mez(0,24,tramo(k,.05,.7));
+  return `${horno(60,1,`<path d="M90 390 H430" stroke="${K}" stroke-width="7"/>${[190,330].map(x=>lateral(x,k,a)).join('')}<path d="M92 370 H428 L420 384 H100Z" fill="#AEB6BB" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>`,180,230)}${reloj(640,240,k,Math.round(17*k),'min')}${sello(728,372,lin(t,.92,.97))}`});
+// Se sacan uno o dos al día: unos minutos fuera y al horno
+function descongelar(t){
+  const k=lin(t,.22,.8),a=tramo(t,0,.14);
+  return `<g opacity="${a}">${[180,400].map(x=>rollo(x,300,92,0,.8)+`<circle cx="${x}" cy="300" r="92" fill="#BFE3F2" opacity="${.62*(1-k)}"/>`).join('')}<path d="M70 402 H510 L494 432 H86Z" fill="#AEB6BB" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>${copoFrio(290,130,.95,1-k)}</g>
+  ${rep(6,i=>{const v=lin(k,.2+i*.1,.5+i*.1);return v<=0||v>=1?'':`<path transform="translate(${130+i*66} ${mez(376,428,v)})" d="M0 -10 Q8 2 0 7 Q-8 2 0 -10Z" fill="#7CC3E0" stroke="${K}" stroke-width="2"/>`})}
+  ${txt(646,170,'1 o 2',56,'middle')}${txt(646,212,'al día',34,'middle')}${txt(646,306,'Descongelar',34,'middle',K,tramo(t,.16,.24))}${txt(646,346,'unos minutos',30,'middle',K,tramo(t,.16,.24))}`;
+}
+const hornear=(t,s)=>t<.36?descongelar(t/.36):cocer((t-.36)/.64,s);
 const crema=batir([{k:'pieza',i:'queso',q:'150 g',n:'queso de untar',alto:44,c:[255,252,244]},{k:'polvo',q:'90 g',n:'azúcar blanco',alto:16,c:[255,253,246]},{k:'chorro',d:IC.galleta,col:'#C98B49',gr:12,q:'20 ml',n:'sirope galleta',alto:8,c:[252,240,216]}],{c:[255,248,230],sube:10});
 
 // Rejilla de crema sobre el rollo: dos tandas de líneas cruzadas
@@ -202,8 +210,8 @@ export const pasos={
  estirar:{f:estirar,seg:10,quieto:.99,a:'En la mesa con harina, la palma de la mano aplasta la masa para quitarle el aire. Después el rodillo la estira en forma de rectángulo.'},
  rellenar:{f:rellenar,seg:13,quieto:.99,a:'Sobre la masa se extienden con una brocha 150 gramos de mantequilla en pomada y 40 mililitros de sirope de chai. Se tamizan 220 gramos de panela con 30 de canela y se reparte la manzana rallada.'},
  enrollar:{f:enrollar,seg:11,quieto:.99,a:'La masa se enrolla como un canelón y un cuchillo la corta en 16 trozos.'},
- congelar:{f:congelar,seg:11,quieto:.98,a:'Los 16 rollos se reparten en dos bandejas metálicas con papel de horno, se pintan con huevo, se tapan con film y van al congelador.'},
- hornear:{f:hornear,seg:7,quieto:.88,a:'Los rollos suben y se doran en el horno a 180 grados durante 17 minutos.'},
+ congelar:{f:congelar,seg:11,quieto:.98,a:'Los 16 rollos se reparten en dos bandejas metálicas con papel de horno, se pintan con huevo, se tapan con film y van al congelador, donde se guardan para irlos usando.'},
+ hornear:{f:hornear,seg:11,quieto:.93,a:'Uno o dos rollos salen del congelador y se descongelan unos minutos. Después suben y se doran en el horno a 180 grados durante 17 minutos.'},
  crema:{f:conPausa(crema),seg:9,quieto:.88,a:'Se baten 150 gramos de queso de untar, 90 de azúcar blanco y 20 mililitros de sirope de galleta.'},
  servir:{f:servir,seg:15,quieto:.985,a:'Sobre el rollo se dibuja una rejilla de crema y cae un toque de canela. Se sirve en la bandeja ovalada de madera con mantel de papel de periódico, servilleta, tenedor y cuchillo.'}
 };
