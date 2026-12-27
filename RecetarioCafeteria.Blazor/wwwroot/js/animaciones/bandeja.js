@@ -20,13 +20,15 @@ export const SERVICIO={
 };
 // Una cara de una porción cortada, de a hasta b. y0 e y1: de qué altura a qué altura, de 0 (arriba) a 1 (abajo)
 export const cara=(a,b,y0,y1,c,alto=92)=>`<path d="M${a[0]} ${a[1]+y0*alto} L${b[0]} ${b[1]+y0*alto} V${b[1]+y1*alto} L${a[0]} ${a[1]+y1*alto}Z" fill="${c}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>`;
+// Algo que cae entre los momentos i y f: cuánto ha bajado y cuánto se ve
+export const caida=(t,i,f)=>{const v=lin(t,i,f);return [v*v,Math.min(1,v*5)]};
+// Lo que va tumbado en la bandeja se aplasta y se inclina un poco
+export const tumbado=(x,y,v,o,d,e=1,g=0)=>o<=0?'':`<g opacity="${o}" transform="translate(${x} ${mez(y-300,y,v)}) matrix(1 0 -.3 .56 0 0) rotate(${g}) scale(${e})">${d}</g>`;
 // Bandeja, papel, plato, servilleta y cubiertos, uno detrás de otro. plato: el dibujo, con (0,0) donde se apoya.
 // cuch: lleva también cuchillo
 export const servirEn=(plato,cuch)=>(t,s)=>{
-  const cx=340,cy=352,a=tramo(t,.02,.14),cae=(i,f)=>{const v=lin(t,i,f);return [v*v,Math.min(1,v*5)]};
+  const cx=340,cy=352,a=tramo(t,.02,.14),cae=(i,f)=>caida(t,i,f);
   const [p,op]=cae(.17,.28),[c,oc]=cae(.33,.46),[n,on]=cae(.54,.64),[f,of]=cae(.68,.78),[q,oq]=cae(.74,.84);
-  // Lo que va tumbado en la bandeja se aplasta y se inclina un poco
-  const tumbado=(x,y,v,o,d,e=1,g=0)=>o<=0?'':`<g opacity="${o}" transform="translate(${x} ${mez(y-300,y,v)}) matrix(1 0 -.3 .56 0 0) rotate(${g}) scale(${e})">${d}</g>`;
   return `<g transform="translate(${mez(-420,cx,a)} ${cy})">${bandeja(310,82)}</g>${tumbado(cx-50,cy-2,p,op,periodico,1.12)}
   ${oc>0?`<g opacity="${oc}"><ellipse cx="${cx-62}" cy="${cy+10}" rx="${mez(60,122,c)}" ry="17" fill="#3A3632" opacity="${.22*c}"/><g transform="translate(${cx-62} ${mez(-40,cy+4,c)})">${plato}</g></g>`:''}
   ${tumbado(cx+200,cy+2,n,on,cuch?`<g transform="scale(1.25 1)">${servilleta}</g>`:servilleta,1.08)}${cuch?tumbado(cx+174,cy+2,f,of,tenedor,.92,4)+tumbado(cx+230,cy+2,q,oq,cuchillo,.92,4):tumbado(cx+200,cy+2,f,of,tenedor,1.12,4)}${sello(706,150,lin(t,cuch?.88:.84,cuch?.95:.91))}`;
