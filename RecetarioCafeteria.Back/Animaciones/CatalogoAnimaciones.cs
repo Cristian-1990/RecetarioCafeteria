@@ -68,7 +68,7 @@ public static class CatalogoAnimaciones
             ],
             Utensilios:
             [
-                new("salamandra", "salamandra"),
+                new("tostador", "tostador"),
                 new("untador", "punta redonda"), new("cuchillo", "cuchillo"), new("plato", "plato"), new("cuenco", "recipiente", "cuenco")
             ]),
         new("tostada-pesto-rosso", "Tostada de pesto rosso",
@@ -76,8 +76,7 @@ public static class CatalogoAnimaciones
             [
                 ("abrir", "Abrir las tarrinas de aguacate"),
                 ("tostar", "Tostar el pan"),
-                ("untar", "Untar el aguacate"),
-                ("pesto", "Poner el pesto en zigzag"),
+                ("untar", "Untar el aguacate y poner el pesto"),
                 ("espolvorear", "Espolvorear tajín y sésamo"),
                 ("emplatar", "Pasar al plato con la sal y la lima")
             ],
@@ -88,8 +87,8 @@ public static class CatalogoAnimaciones
             ],
             Utensilios:
             [
-                new("salamandra", "salamandra"), new("untador", "punta redonda"), new("biberon", "biberon"),
-                new("plato", "plato"), new("tarro", "tarro")
+                new("tostador", "tostador"), new("untador", "punta redonda"),
+                new("plato", "plato")
             ]),
         new("carrot-cake", "Carrot cake",
             Pasos:

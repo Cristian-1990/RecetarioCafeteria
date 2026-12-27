@@ -57,13 +57,13 @@ public static class RecetasAnimadas
         ],
         Utensilios =
         [
-            "Cuchillo para el tomate", "Salamandra", "Cuchillo de punta redonda", "Plato negro", "Recipiente para sal y lima"
+            "Cuchillo para el tomate", "Tostador", "Cuchillo de punta redonda", "Plato negro", "Recipiente para sal y lima"
         ],
         Pasos =
         [
             Preparar(1, "tostada-aguacate/abrir", "Abre 3 tarrinas de aguacate", "Ya viene hecho. Son 30 g cada una, 90 g en total."),
             Preparar(2, "tostada-aguacate/cortar", "Corta 8 rodajas de cherry", "Lava antes los tomates. Son 4 rodajas para cada tostada."),
-            Preparar(3, "tostada-aguacate/tostar", "Tuesta las dos rebanadas", "En la salamandra, hasta que el pan esté dorado y crujiente."),
+            Preparar(3, "tostada-aguacate/tostar", "Tuesta las dos rebanadas", "En el tostador, hasta que el pan esté dorado y crujiente."),
             Elaborar(1, "tostada-aguacate/untar", "Unta la crema de aguacate", "Con el cuchillo de punta redonda. Tarrina y media en cada tostada."),
             Elaborar(2, "tostada-aguacate/tomates", "Pon 4 rodajas en cada una", "En fila a lo largo del pan, para que haya tomate en cada bocado."),
             Elaborar(3, "tostada-aguacate/feta", "Desmiga el queso feta", "Con los dedos limpios o con guantes, por encima de las dos."),
@@ -94,16 +94,15 @@ public static class RecetasAnimadas
         ],
         Utensilios =
         [
-            "Salamandra", "Cuchillo de punta redonda", "Biberón para el pesto", "Plato negro", "Tarro pequeño para la sal"
+            "Tostador", "Cuchillo de punta redonda", "Plato negro"
         ],
         Pasos =
         [
             Preparar(1, "tostada-pesto-rosso/abrir", "Abre 3 tarrinas de aguacate", "Ya viene hecho. Son 30 g cada una, 90 g en total."),
-            Preparar(2, "tostada-pesto-rosso/tostar", "Tuesta las dos rebanadas", "En la salamandra, hasta que el pan esté dorado y crujiente."),
-            Elaborar(1, "tostada-pesto-rosso/untar", "Unta la crema de aguacate", "Con el cuchillo de punta redonda. Tarrina y media en cada tostada."),
-            Elaborar(2, "tostada-pesto-rosso/pesto", "Pon el pesto en zigzag", "30 g entre las dos, con el biberón. Alérgenos por confirmar en la etiqueta."),
-            Elaborar(3, "tostada-pesto-rosso/espolvorear", "Tajín y sésamo negro", "Primero 2 g de tajín entre las dos y después el sésamo."),
-            Elaborar(4, "tostada-pesto-rosso/emplatar", "Pásalas al plato negro", "Al lado, un tarro pequeño de sal del Himalaya y un trozo de lima.")
+            Preparar(2, "tostada-pesto-rosso/tostar", "Tuesta las dos rebanadas", "En el tostador, hasta que el pan esté dorado y crujiente."),
+            Elaborar(1, "tostada-pesto-rosso/untar", "Unta el aguacate y pon el pesto", "Tarrina y media de aguacate en cada una y 30 g de pesto en zigzag entre las dos. Alérgenos del pesto por confirmar."),
+            Elaborar(2, "tostada-pesto-rosso/espolvorear", "Tajín y sésamo negro", "Primero 2 g de tajín entre las dos y después el sésamo."),
+            Elaborar(3, "tostada-pesto-rosso/emplatar", "Pásalas al plato negro", "Al lado, un tarro pequeño de sal del Himalaya y un trozo de lima.")
         ]
     };
 

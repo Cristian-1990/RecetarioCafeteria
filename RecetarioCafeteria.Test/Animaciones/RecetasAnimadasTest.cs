@@ -190,9 +190,9 @@ public class RecetasAnimadasTest
     {
         var tostada = RecetasAnimadas.Todas().Single(r => r.FotoUrl == $"/images/{clave}.webp");
 
-        tostada.Utensilios.Should().Contain(["Salamandra", "Cuchillo de punta redonda", "Plato negro"]);
+        tostada.Utensilios.Should().Contain(["Tostador", "Cuchillo de punta redonda", "Plato negro"]);
         tostada.Utensilios.Should().NotContain(u => u.Contains("Bandeja") || u.Contains("Tabla") || u.Contains("Servilleta") || u.Contains("Mantel") || u.Contains("Tenedor"));
-        CatalogoAnimaciones.DibujoUtensilio(clave, "Salamandra").Should().Be($"{clave}/salamandra");
+        CatalogoAnimaciones.DibujoUtensilio(clave, "Tostador").Should().Be($"{clave}/tostador");
         CatalogoAnimaciones.DibujoUtensilio(clave, "Cuchillo de punta redonda").Should().Be($"{clave}/untador");
     }
 

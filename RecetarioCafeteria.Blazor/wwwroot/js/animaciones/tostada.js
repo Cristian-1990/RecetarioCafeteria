@@ -14,7 +14,7 @@ export const TOSTADA={
  sesamo:`<path d="M-50 0 H50 C48 34 26 46 0 46 C-26 46 -48 34 -50 0Z" fill="#fff" ${st}/><path d="M-44 0 Q-26 -26 0 -26 Q26 -26 44 0Z" fill="#111" ${st}/>${rep(10,i=>`<ellipse transform="translate(${-30+(i*23)%62} ${-6-(i*7)%13}) rotate(${i*40})" rx="5" ry="2.6" fill="#666"/>`)}${[[-26,-42],[0,-50],[24,-40]].map(([x,y],i)=>`<ellipse transform="translate(${x} ${y}) rotate(${i*50})" rx="7" ry="4" fill="#111"/>`).join('')}`,
  sal:`<path d="M-50 4 H50 C48 36 26 46 0 46 C-26 46 -48 36 -50 4Z" fill="#111" ${st}/><path d="M-44 4 L-30 -18 L-14 -10 L-2 -32 L14 -12 L30 -20 L44 4Z" fill="#F4B1A6" ${st}/><path d="M-20 -4 L-10 -2 M6 -14 L10 0" stroke="#fff" stroke-width="4" stroke-linecap="round"/>${[[-28,-40],[8,-48],[32,-38]].map(([x,y],i)=>`<rect x="-6" y="-6" width="12" height="12" transform="translate(${x} ${y}) rotate(${i*30+15})" fill="#F4B1A6" stroke="${K}" stroke-width="3"/>`).join('')}`,
  lima:gajo(0,2,0,1.1),
- salamandra:`<path d="M-44 -30 H-32 V34 H-44Z M32 -30 H44 V34 H32Z" fill="#B9C0C4" ${st} stroke-width="5"/><path d="M-32 -10 H32 V30 H-32Z" fill="#FFE2C4"/><path d="M-28 -7 H28" stroke="#F0501A" stroke-width="7" stroke-linecap="round"/><path d="M-34 24 H34" ${st} stroke-width="5"/><g transform="translate(-16 16) scale(.115 .1)">${rebanada()}</g><g transform="translate(16 16) scale(.115 .1)">${rebanada()}</g><path d="M-54 -50 H54 V-14 H-54Z M-54 32 H54 V50 H-54Z" fill="#D5DADD" ${st}/><path d="M-20 -30 H20" ${st} stroke-width="7"/><circle cx="-40" cy="-32" r="5" fill="#111"/><circle cx="40" cy="-32" r="5" fill="#E2452A"/>`,
+ tostador:`<path d="M-44 -30 H-32 V34 H-44Z M32 -30 H44 V34 H32Z" fill="#B9C0C4" ${st} stroke-width="5"/><path d="M-32 -10 H32 V30 H-32Z" fill="#FFE2C4"/><path d="M-28 -7 H28" stroke="#F0501A" stroke-width="7" stroke-linecap="round"/><path d="M-34 24 H34" ${st} stroke-width="5"/><g transform="translate(-16 16) scale(.115 .1)">${rebanada()}</g><g transform="translate(16 16) scale(.115 .1)">${rebanada()}</g><path d="M-54 -50 H54 V-14 H-54Z M-54 32 H54 V50 H-54Z" fill="#D5DADD" ${st}/><path d="M-20 -30 H20" ${st} stroke-width="7"/><circle cx="-40" cy="-32" r="5" fill="#111"/><circle cx="40" cy="-32" r="5" fill="#E2452A"/>`,
  untador:`<g transform="rotate(35)"><path d="M-13 8 V-38 Q-13 -58 1 -58 Q14 -58 14 -38 V8Z" fill="#E5DFD7" ${st}/><path d="M-5 -36 Q-5 -48 1 -50" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M-10 8 H11 V48 Q11 58 0 58 Q-10 58 -10 48Z" fill="#111" ${st}/></g>`,
  plato:`<circle r="54" fill="#111" ${st}/><circle r="37" fill="none" stroke="#666" stroke-width="3"/><path d="M-44 -12 A46 46 0 0 1 -14 -44" fill="none" stroke="#999" stroke-width="4" stroke-linecap="round"/>`
 };
@@ -52,7 +52,7 @@ export function abrir(t,s){
   return [150,326,502].map((x,i)=>{const a=lin(t,.12+i*.2,.34+i*.2),q=a*a*(3-2*a);return tarrina(x,372,1.9,1,1-lin(a,.7,1),q*92,q*50)}).join('')
   +txt(690,300,'x 3',84,'middle')+sello(690,392,lin(t,.84,.92));
 }
-// Salamandra: la parte de arriba baja con las resistencias encendidas y tuesta el pan que está en la rejilla
+// Tostador de tipo salamandra: la parte de arriba baja con las resistencias encendidas y tuesta el pan que está en la rejilla
 export function tostar(t,s){
   const cx=300,baja=tramo(t,.06,.2)*(1-tramo(t,.72,.84)),q=tramo(t,.22,.7),h=mez(0,58,baja),on=baja>.5,c=color([250,232,196],[226,170,92],q),b=color([190,130,70],[140,80,30],q);
   const fuego=on?color([240,80,20],[255,140,60],.5+.5*Math.sin(s*6)):'#7A6A62';
@@ -71,3 +71,8 @@ export function untar(t,s){
 }
 export const enPlato=(cx,cy,a,b,A,B=A)=>tosta(mez(-240,cx,a),cy-76,1.28,mez(-30,-5,a),'pa',A)+tosta(mez(1010,cx,b),cy+76,1.28,mez(30,-5,b),'pb',B);
 export const plato=(cx,cy)=>`<ellipse cx="${cx+8}" cy="${cy+12}" rx="236" ry="236" fill="var(--animacion-sombra)"/><circle cx="${cx}" cy="${cy}" r="236" fill="#111"/><circle cx="${cx}" cy="${cy}" r="196" fill="#1E1E1E" stroke="#444" stroke-width="4"/><path d="M${cx-206} ${cy-60} A216 216 0 0 1 ${cx-70} ${cy-203}" fill="none" stroke="#666" stroke-width="8" stroke-linecap="round"/>`;
+// Tarro pequeño de sal del Himalaya, visto desde arriba
+export const tarro=(x,y,o=1)=>`<g opacity="${o}" transform="translate(${x} ${y})"><circle r="44" fill="#fff" stroke="${K}" stroke-width="7"/><circle r="33" fill="#F4B1A6" stroke="#C96A5C" stroke-width="3"/>${rep(16,i=>{const q=Math.sqrt((i+.5)/16)*27;return `<rect x="-5" y="-5" width="10" height="10" transform="translate(${Math.cos(i*2.4)*q} ${Math.sin(i*2.4)*q}) rotate(${i*33})" fill="#FBD0C8" stroke="#C96A5C" stroke-width="2"/>`})}</g>`;
+// Lo que va en el plato negro: las dos tostadas (a y b), el tarro de sal (c) y la lima (d)
+export const montado=(lista,cx,cy,a=1,b=1,c=1,d=1)=>tosta(mez(-260,cx-44,a),cy-68,1.12,mez(-30,-5,a),'pa',lista)+tosta(mez(-260,cx-44,b),cy+72,1.12,mez(30,-5,b),'pb',lista)
+  +(c>0?tarro(cx+158,mez(-80,cy-52,c)):'')+(d>0?gajo(cx+158,mez(640,cy+50,d),mez(160,-12,d),.92):'');

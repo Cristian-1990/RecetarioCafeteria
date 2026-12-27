@@ -12,7 +12,7 @@ const IC={
  lima:TOSTADA.lima,
  cuenco:`<circle r="52" fill="#fff" ${st}/><circle r="38" fill="#F4F1EA" stroke="#C9C0A8" stroke-width="3"/><path d="M-42 -10 A43 43 0 0 1 -12 -41" fill="none" stroke="#C9C0A8" stroke-width="4" stroke-linecap="round"/>`,
  cuchillo:`<g transform="rotate(-35)"><path d="M-58 -10 H16 V12 H-30 Q-50 8 -58 -10Z" fill="#E5DFD7" ${st}/><path d="M16 -11 H54 Q60 0 54 13 H16Z" fill="#111" ${st}/></g>`,
- salamandra:TOSTADA.salamandra,
+ tostador:TOSTADA.tostador,
  untador:TOSTADA.untador,
  plato:TOSTADA.plato
 };
@@ -67,7 +67,7 @@ export const dibujos=IC;
 export const pasos={
  abrir:{f:abrir,seg:7,quieto:.95,a:'Se abren las tapas de tres tarrinas redondas de crema de aguacate.'},
  cortar:{f:cortar,seg:9,quieto:.96,a:'Un cuchillo corta tomates cherry en ocho rodajas.'},
- tostar:{f:tostar,seg:8,quieto:.95,a:'Dos rebanadas se tuestan en la salamandra, con el calor por arriba, hasta que están doradas.'},
+ tostar:{f:tostar,seg:8,quieto:.95,a:'Dos rebanadas se tuestan en el tostador, con el calor por arriba, hasta que están doradas.'},
  untar:{f:untar,seg:9,quieto:.96,a:'Un cuchillo de punta redonda extiende la crema de aguacate en las dos tostadas.'},
  tomates:{f:tomates,seg:9,quieto:.96,a:'Caen cuatro rodajas de tomate cherry sobre cada tostada.'},
  feta:{f:feta,seg:7,quieto:.96,a:'Caen migas de queso feta sobre las tostadas.'},
