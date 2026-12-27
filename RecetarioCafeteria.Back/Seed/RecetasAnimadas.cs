@@ -9,7 +9,7 @@ namespace RecetarioCafeteria.Back.Seed;
 public static class RecetasAnimadas
 {
     public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), TostadaDePestoRosso(), TostadaDeHummus(), TostadaDeCacahuete(), TostadaBombay(), RellenoDeJamonConTomate(), RellenoDeYorkYQueso(),
-        RellenoDePavoYQueso(), RellenoDeSalmonYQueso(), RellenoCaprese(), RellenoDeAtunConMayonesa(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake(), NegroBorracho(), CookieBizcocho()];
+        RellenoDePavoYQueso(), RellenoDeSalmonYQueso(), RellenoCaprese(), RellenoDeAtunConMayonesa(), CroissantMixto(), CroissantALaPlancha(), Cheesegg(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake(), NegroBorracho(), CookieBizcocho()];
 
     private static Receta IceMatcha() => new()
     {
@@ -382,6 +382,93 @@ public static class RecetasAnimadas
             Preparar(3, "relleno-atun-mayonesa/mezclar", "Mezcla el atún y la mayonesa", "1 lata de atún, 1 cucharada bien colmada de mayonesa y una pizca de aceite."),
             Elaborar(1, "relleno-atun-mayonesa/untar", "Unta la mitad de la mezcla", "En la base del mollete. La otra mitad queda para otro mollete."),
             Elaborar(2, "relleno-atun-mayonesa/servir", "Ciérralo y sírvelo", "Encima del mantel de periódico. A un lado, las patatas; al otro, la servilleta y el cuchillo.")
+        ]
+    };
+
+    private static Receta CroissantMixto() => new()
+    {
+        Titulo = "Croissant mixto",
+        FotoUrl = "/images/croissant-mixto.webp",
+        Categoria = CategoriaReceta.Salados,
+        // Por confirmar
+        TiempoMinutos = 5,
+        Raciones = 1,
+        // Por confirmar en las etiquetas. El huevo, por el brillo del croissant
+        Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Croissant", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Lonchas de jamón york", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Loncha de queso", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Patatas fritas de bolsa", Cantidad = 30, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios = ["Cuchillo de sierra", "Tostador", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"],
+        Pasos =
+        [
+            Preparar(1, "croissant-mixto/abrir", "Abre el croissant por la mitad", "Con el cuchillo de sierra."),
+            Preparar(2, "croissant-mixto/tostar", "Tuesta las dos mitades", "En el tostador, hasta que estén doradas."),
+            Elaborar(1, "croissant-mixto/poner", "Jamón york y queso", "2 lonchas de york y, encima, 1 de queso."),
+            Elaborar(2, "croissant-mixto/calentar", "Caliéntalo un poco", "Otra vez al tostador, hasta que el queso se ablande."),
+            Elaborar(3, "croissant-mixto/servir", "Ciérralo y sírvelo", "Encima del mantel de periódico. A un lado, las patatas; al otro, la servilleta y el cuchillo.")
+        ]
+    };
+
+    private static Receta CroissantALaPlancha() => new()
+    {
+        Titulo = "Croissant a la plancha",
+        FotoUrl = "/images/croissant-plancha.webp",
+        Categoria = CategoriaReceta.Salados,
+        // Por confirmar
+        TiempoMinutos = 5,
+        Raciones = 1,
+        // Por confirmar en las etiquetas. El huevo, por el brillo del croissant
+        Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Croissant", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Mantequilla individual", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Mermelada de melocotón", Cantidad = 1, Unidad = UnidadMedida.Unidades }
+        ],
+        Utensilios = ["Cuchillo de sierra", "Plancha", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"],
+        Pasos =
+        [
+            Preparar(1, "croissant-plancha/abrir", "Abre el croissant por la mitad", "Con el cuchillo de sierra."),
+            Elaborar(1, "croissant-plancha/dorar", "Dóralo en la plancha", "Hasta que esté tostado y doradito."),
+            Elaborar(2, "croissant-plancha/servir", "Con mantequilla y mermelada", "Encima del mantel de periódico. A un lado, 1 mantequilla individual y 1 mermelada de melocotón; al otro, la servilleta y el cuchillo.")
+        ]
+    };
+
+    private static Receta Cheesegg() => new()
+    {
+        Titulo = "Cheesegg",
+        FotoUrl = "/images/croissant-cheesegg.webp",
+        Categoria = CategoriaReceta.Salados,
+        // Por confirmar
+        TiempoMinutos = 10,
+        Raciones = 1,
+        // Por confirmar en las etiquetas. El huevo, por el brillo del croissant
+        Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos, Alergeno.Mostaza, Alergeno.Sesamo],
+        Ingredientes =
+        [
+            new() { Nombre = "Croissants", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Lonchas de queso", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Huevo", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Pizca de sal", Cantidad = 1, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Tarrina de aguacate", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Salsa Bombay (por confirmar)", Cantidad = 15, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Tajín (por confirmar)", Cantidad = 1, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Sésamo negro (por confirmar)", Cantidad = 1, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios = ["Grill", "Cuchillo de sierra", "Recipiente de plástico con tapa", "Microondas", "Cuchillo de punta redonda", "Plato negro"],
+        Pasos =
+        [
+            Preparar(1, "croissant-cheesegg/abrir", "Calienta el grill y abre 2 croissants", "El grill, a temperatura máxima. Los croissants, por la mitad."),
+            Preparar(2, "croissant-cheesegg/queso", "Pon el queso", "1 loncha dentro de cada croissant."),
+            Preparar(3, "croissant-cheesegg/grill", "1 minuto en el grill", "A temperatura máxima, aplastados y juntos, hasta que se unan formando un círculo."),
+            Preparar(4, "croissant-cheesegg/huevo", "Haz el huevo al micro", "Échalo en el recipiente de plástico con una pizca de sal, tápalo y ponlo 30 segundos."),
+            Elaborar(1, "croissant-cheesegg/montar", "Aguacate y huevo", "Reparte 1 tarrina de aguacate en círculo por encima de los dos y pon el huevo en el centro."),
+            Elaborar(2, "croissant-cheesegg/alinar", "Salsa Bombay, tajín y sésamo", "La salsa, encima del huevo. Después, el tajín y el sésamo negro."),
+            Elaborar(3, "croissant-cheesegg/emplatar", "Pásalo al plato negro", "Sin nada más.")
         ]
     };
 

@@ -184,6 +184,18 @@ public class RecetasAnimadasTest
         CatalogoAnimaciones.VaAparte("carrot-cake", nombre).Should().Be(aparte);
     }
 
+    [TestCase("croissant-mixto", true)]
+    [TestCase("croissant-plancha", true)]
+    [TestCase("croissant-cheesegg", false)]
+    public void Croissant_SeSirveEnBandejaMenosElCheeseggQueVaEnPlatoNegro(string clave, bool bandeja)
+    {
+        var croissant = RecetasAnimadas.Todas().Single(r => r.FotoUrl == $"/images/{clave}.webp");
+
+        croissant.Utensilios.Contains("Bandeja ovalada de madera").Should().Be(bandeja);
+        croissant.Utensilios.Contains("Plato negro").Should().Be(!bandeja);
+        croissant.Ingredientes.Any(i => i.Nombre.StartsWith("Patatas")).Should().Be(clave == "croissant-mixto");
+    }
+
     [Test]
     public void TostadaBombay_LlevaUnaRebanadaYPlatoClaro()
     {
@@ -411,6 +423,20 @@ public class RecetasAnimadasTest
     [TestCase("tostada-bombay", "Sésamo negro", "sesamo", false)]
     [TestCase("tostada-bombay", "Brotes de micromezclum", "brotes", false)]
     [TestCase("tostada-bombay", "Aceite", "aceite", false)]
+    [TestCase("croissant-mixto", "Croissant", "croissant", false)]
+    [TestCase("croissant-mixto", "Lonchas de jamón york", "york", false)]
+    [TestCase("croissant-mixto", "Loncha de queso", "queso", false)]
+    [TestCase("croissant-mixto", "Patatas fritas de bolsa", "patatas", false)]
+    [TestCase("croissant-plancha", "Mantequilla individual", "mantequilla", false)]
+    [TestCase("croissant-plancha", "Mermelada de melocotón", "mermelada", false)]
+    [TestCase("croissant-cheesegg", "Croissants", "croissant", false)]
+    [TestCase("croissant-cheesegg", "Lonchas de queso", "queso", false)]
+    [TestCase("croissant-cheesegg", "Tarrina de aguacate", "aguacate", false)]
+    [TestCase("croissant-cheesegg", "Huevo", "huevo", false)]
+    [TestCase("croissant-cheesegg", "Pizca de sal", "sal", false)]
+    [TestCase("croissant-cheesegg", "Salsa Bombay", "salsa", false)]
+    [TestCase("croissant-cheesegg", "Tajín", "tajin", false)]
+    [TestCase("croissant-cheesegg", "Sésamo negro", "sesamo", false)]
     [TestCase("relleno-jamon-tomate", "Mollete", "mollete", false)]
     [TestCase("relleno-jamon-tomate", "Tomate rallado", "tomate", false)]
     [TestCase("relleno-jamon-tomate", "Lonchas de jamón", "jamon", false)]

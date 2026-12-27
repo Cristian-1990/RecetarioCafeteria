@@ -218,6 +218,47 @@ public static class CatalogoAnimaciones
             ],
             Ingredientes: [new("mollete", "mollete"), new("atun", "atun"), new("mayonesa", "mayonesa"), new("aceite", "aceite"), new("patatas", "patatas")],
             Utensilios: [new("cuchilloMesa", "cuchillo de mesa"), new("sierra", "cuchillo de sierra"), new("tostador", "tostador"), new("bandeja", "bandeja"), new("mantel", "mantel"), new("servilleta", "servilleta"), new("cuchara", "cuchara"), new("untador", "punta redonda"), new("bol", "bol")]),
+        new("croissant-mixto", "Croissant mixto",
+            Pasos:
+            [
+                ("abrir", "Abrir el croissant"),
+                ("tostar", "Tostar el croissant"),
+                ("poner", "Poner el york y el queso"),
+                ("calentar", "Calentar un poco en el tostador"),
+                ("servir", "Servir en la bandeja con patatas")
+            ],
+            Ingredientes: [new("croissant", "croissant", "croissants"), new("york", "york"), new("queso", "queso"), new("patatas", "patatas")],
+            Utensilios: [new("cuchilloMesa", "cuchillo de mesa"), new("sierra", "cuchillo de sierra"), new("bandeja", "bandeja"), new("mantel", "mantel"), new("servilleta", "servilleta"), new("tostador", "tostador")]),
+        new("croissant-plancha", "Croissant a la plancha",
+            Pasos:
+            [
+                ("abrir", "Abrir el croissant"),
+                ("dorar", "Dorar en la plancha"),
+                ("servir", "Servir con la mantequilla y la mermelada")
+            ],
+            Ingredientes: [new("croissant", "croissant", "croissants"), new("mantequilla", "mantequilla"), new("mermelada", "mermelada")],
+            Utensilios: [new("cuchilloMesa", "cuchillo de mesa"), new("sierra", "cuchillo de sierra"), new("bandeja", "bandeja"), new("mantel", "mantel"), new("servilleta", "servilleta"), new("plancha", "plancha")]),
+        new("croissant-cheesegg", "Cheesegg",
+            Pasos:
+            [
+                ("abrir", "Calentar el grill y abrir los croissants"),
+                ("queso", "Poner el queso"),
+                ("grill", "Aplastar en el grill"),
+                ("huevo", "Hacer el huevo en el microondas"),
+                ("montar", "Repartir el aguacate y poner el huevo"),
+                ("alinar", "Echar la salsa Bombay, el tajín y el sésamo"),
+                ("emplatar", "Pasar al plato negro")
+            ],
+            Ingredientes:
+            [
+                new("croissant", "croissant", "croissants"), new("queso", "queso"), new("aguacate", "aguacate"), new("huevo", "huevo"), new("sal", "sal"),
+                new("salsa", "salsa"), new("tajin", "tajin"), new("sesamo", "sesamo")
+            ],
+            Utensilios:
+            [
+                new("grill", "grill"), new("sierra", "cuchillo de sierra"), new("recipiente", "recipiente"), new("microondas", "microondas"),
+                new("untador", "punta redonda"), new("plato", "plato")
+            ]),
         new("carrot-cake", "Carrot cake",
             Pasos:
             [
