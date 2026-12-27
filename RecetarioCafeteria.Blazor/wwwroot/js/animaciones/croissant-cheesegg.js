@@ -3,7 +3,7 @@ import { reloj } from './reposteria.js';
 import { TOSTADA, TAJIN, mesa, plato, tarrina, columna } from './tostada.js';
 import { RELLENO } from './relleno.js';
 import { dibujos as BOMBAY, huevo, biberonSalsa, enSalsa, salsa, hacerHuevo } from './tostada-bombay.js';
-import { CROISSANT, LUNA, deLado, entero, mitad, abrirCon } from './croissant.js';
+import { CROISSANT, LUNA, entero, mitad, abrirCon } from './croissant.js';
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
 const IC={
@@ -44,36 +44,35 @@ const cheesegg=(x,y,e,{aguacate=0,h=0,s=0,tajin=0,sesamo=0}={})=>`<g transform="
 const abrir=abrirCon(()=>ic('grill',694,104,1.05)+txt(694,196,'Al máximo',30,'middle')+txt(694,286,'x 2',62,'middle'),386);
 // Media loncha: la mitad de un cuadrado de queso. Mide 48 x 96
 const media=`<path d="M-24 -48 H24 V48 H-24Z" fill="#FAD45C" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><path d="M-10 -34 V4 M10 -14 V32" stroke="#FFEFB0" stroke-width="6" stroke-linecap="round"/>`;
-// Cada loncha cuadrada se corta por la mitad; las dos mitades siguen la curva del croissant
+// El queso ya puesto: tapa toda la miga, con la forma del croissant. m: -1, la mitad izquierda; 1, la derecha
+const cubre=m=>`<clipPath id="cq${m}"><rect x="${m<0?-140:0}" y="-90" width="140" height="190"/></clipPath><g clip-path="url(#cq${m})"><path transform="translate(0 -3) scale(.9 .84)" d="${LUNA}" fill="#FAD45C" stroke="#C98F1C" stroke-width="5" stroke-linejoin="round"/></g><path d="${m<0?'M-94 14 Q-86 -20 -58 -36 M-40 -44 Q-28 -49 -14 -50':'M22 -50 Q50 -46 70 -26 M82 -10 Q90 2 94 18'}" fill="none" stroke="#FFEFB0" stroke-width="7" stroke-linecap="round"/>`;
+const CORTE='<path d="M0 -65 V14" stroke="#C98F1C" stroke-width="4" stroke-linecap="round"/>';
+// Cada loncha cuadrada se corta por la mitad; cada mitad tapa medio croissant
 function ponerQueso(t){
   const o=tramo(t,.02,.07)*(1-tramo(t,.3,.36)),k=lin(t,.08,.28),sep=tramo(t,.3,.36);
-  const uno=(x,i)=>`<g transform="translate(${x} 292) scale(1.02)">${mitad('',0)}${[-1,1].map((m,j)=>{const u=tramo(t,.42+i*.2+j*.1,.54+i*.2+j*.1);
-    return `<g transform="translate(${mez(m*(24+sep*8),m*50,u)} ${mez(-172,-20,u)}) rotate(${m*52*u}) scale(${mez(1,.86,u)})">${media}</g>`}).join('')}</g>`;
+  const uno=(x,i)=>{const U=[0,1].map(j=>tramo(t,.4+i*.22+j*.11,.52+i*.22+j*.11));
+    return `<g transform="translate(${x} 292) scale(1.02)">${mitad('',0)}${[-1,1].map((m,j)=>{const u=U[j],v=lin(u,.7,1);
+      return `${v>0?`<g opacity="${v}">${cubre(m)}</g>`:''}${v<1?`<g opacity="${1-v}" transform="translate(${mez(m*(24+sep*8),m*62,u)} ${mez(-172,-16,u)}) rotate(${m*40*u}) scale(${mez(1,1.15,u)})">${media}</g>`:''}`}).join('')}${U[1]>=1?CORTE:''}</g>`};
   return `${mesa}${uno(180,0)}${uno(450,1)}${o>0?[180,450].map(x=>`<path d="M${x} 58 V176" stroke="${K}" stroke-width="4" stroke-dasharray="9 8" opacity="${o}"/><g opacity="${o}" transform="translate(${x} ${mez(66,168,k)}) rotate(-35) translate(0 -4)"><path d="M-6 6 L6 6 L44 -58 Q30 -66 24 -54Z" fill="#E5DFD7" stroke="${K}" stroke-width="5" stroke-linejoin="round"/></g>`).join(''):''}
   ${ic('queso',702,130,1.25)}${txt(702,236,'2 medias',32,'middle')}${txt(702,274,'en cada',32,'middle')}${txt(702,312,'croissant',32,'middle')}${sello(702,408,lin(t,.9,.96))}`;
 }
-// Desde arriba: los croissants entran enfrentados en la plancha del grill, hasta que se tocan las puntas
-function enfrentar(t,s){
-  const cx=292,cy=262,u=tramo(t,.1,.55),v=tramo(t,.6,.72),e=.98,p=.5+.5*Math.sin(s*6);
-  return `${mesa}<rect x="28" y="92" width="528" height="340" rx="22" fill="#D5DADD" stroke="${K}" stroke-width="8"/><rect x="52" y="116" width="480" height="292" rx="12" fill="#4A4F52" stroke="${K}" stroke-width="7"/>${rep(14,i=>`<path d="M${84+i*32} 132 V392" stroke="#5F666A" stroke-width="7" stroke-linecap="round"/>`)}
-  ${[-1,1].map(m=>`<g transform="translate(${cx+m*mez(150,79*e,u)} ${cy}) rotate(${m*90}) scale(${e})">${entero}</g>`).join('')}
-  ${v>0?[-1,1].map(m=>`<circle cx="${cx}" cy="${cy+m*104*e}" r="${mez(56,38+p*4,v)}" fill="none" stroke="${K}" stroke-width="13" opacity="${v}"/><circle cx="${cx}" cy="${cy+m*104*e}" r="${mez(56,38+p*4,v)}" fill="none" stroke="#fff" stroke-width="6" opacity="${v}"/>`).join(''):''}
-  ${ic('croissant',680,150,1.2,-90)}${txt(680,262,'Enfrentados',28,'middle')}${txt(680,306,'Punta con',30,'middle')}${txt(680,342,'punta',30,'middle')}${sello(680,416,lin(t,.8,.9))}`;
+// Grill visto desde arriba: entran enfrentados hasta que se tocan las puntas, la tapa se cierra encima y, al minuto,
+// se abre con los dos unidos en un círculo
+const rayas=rep(14,i=>`<path d="M${84+i*32} 132 V392" stroke="#5F666A" stroke-width="7" stroke-linecap="round"/>`);
+const plancha=`<rect x="28" y="92" width="528" height="340" rx="22" fill="#D5DADD" stroke="${K}" stroke-width="8"/><rect x="52" y="116" width="480" height="292" rx="12" fill="#4A4F52" stroke="${K}" stroke-width="7"/>${rayas}`;
+function grill(t,s){
+  const cx=292,cy=262,e=.98,u=tramo(t,.04,.2),v=tramo(t,.22,.28)*(1-tramo(t,.38,.41)),p=.5+.5*Math.sin(s*6);
+  const c=tramo(t,.4,.49)*(1-tramo(t,.81,.9)),k=lin(t,.5,.79),on=k>0&&k<1,g=mez(-.2,1,c),d=tramo(t,.4,.45),hecho=t>.65;
+  const tapa=g<=0?`<rect x="28" width="528" height="340" rx="22" fill="#D5DADD" stroke="${K}" stroke-width="8"/><rect x="52" y="24" width="480" height="292" rx="12" fill="#4A4F52" stroke="${K}" stroke-width="7"/>`
+    :`<rect x="28" width="528" height="340" rx="22" fill="#D5DADD" stroke="${K}" stroke-width="8"/><rect x="66" y="40" width="452" height="204" rx="16" fill="#C3CACE" stroke="${K}" stroke-width="6"/><path d="M90 66 H250" stroke="#fff" stroke-width="10" stroke-linecap="round"/><rect x="${cx-74}" y="108" width="148" height="66" rx="10" fill="#111"/>${txt(cx,155,'MÁX',42,'middle','#F2D98B')}<path d="M${cx-130} 292 H${cx+130}" stroke="${K}" stroke-width="34" stroke-linecap="round"/><path d="M${cx-122} 286 H${cx+60}" stroke="#5F666A" stroke-width="7" stroke-linecap="round"/><circle cx="500" cy="292" r="13" fill="${on?'#E2452A':'#7A6A62'}" stroke="${K}" stroke-width="5"/>`;
+  return `${mesa}${on?`<rect x="16" y="80" width="552" height="364" rx="30" fill="#FF8A3C" opacity="${.3+.2*p}"/>`:''}${plancha}
+  ${hecho?`<g transform="translate(${cx} ${cy}) scale(${e}) rotate(90)">${circulo}</g>`:[-1,1].map(m=>`<g transform="translate(${cx+m*mez(150,79*e,u)} ${cy}) rotate(${m*90}) scale(${e})">${entero}</g>`).join('')}
+  ${v>0?[-1,1].map(m=>`<circle cx="${cx}" cy="${cy+m*104*e}" r="${38+p*4}" fill="none" stroke="${K}" stroke-width="13" opacity="${v}"/><circle cx="${cx}" cy="${cy+m*104*e}" r="${38+p*4}" fill="none" stroke="#fff" stroke-width="6" opacity="${v}"/>`).join(''):''}
+  <g transform="translate(0 92) scale(1 ${Math.abs(g)<.02?.02:g})">${tapa}</g>
+  ${on?rep(4,i=>{const w=(s*.5+i*.27)%1;return `<path d="M${112+i*120} ${84-w*30} q-12 -14 0 -28 t0 -28" fill="none" stroke="#A3956A" stroke-width="8" stroke-linecap="round" opacity="${.7*Math.sin(w*Math.PI)}"/>`}):''}
+  ${d<1?`<g opacity="${1-d}">${ic('croissant',680,160,1.2,-90)}${txt(680,276,'Enfrentados',28,'middle')}${txt(680,324,'Punta con',30,'middle')}${txt(680,362,'punta',30,'middle')}</g>`:''}
+  ${d>0?`<g opacity="${d}" transform="translate(680 214) scale(.88)">${reloj(0,0,k,Math.round(60*k),'seg')}</g>`:''}${sello(680,392,lin(t,.92,.97))}`;
 }
-// Grill de contacto: la plancha de arriba baja y aplasta los dos croissants, que se funden entre ellos
-function aplastar(t,s){
-  const cx=292,b=tramo(t,.08,.2)*(1-tramo(t,.8,.88)),a=tramo(t,.14,.26),k=lin(t,.22,.78),on=k>0&&k<1,alto=mez(1,.5,a),x=mez(102,80,a),y=354,top=mez(120,y-136*.8*.5,b);
-  const luz=.5+.5*Math.sin(s*6);
-  return `<path d="M${cx-226} 130 V390 M${cx+226} 130 V390" stroke="${K}" stroke-width="34"/><path d="M${cx-226} 134 V390 M${cx+226} 134 V390" stroke="#B9C0C4" stroke-width="19"/>
-  ${on?`<rect x="${cx-200}" y="${top}" width="400" height="${y-top}" fill="#FF8A3C" opacity="${.25+.12*luz}"/>`:''}
-  ${[-1,1].map(m=>`<g transform="translate(${cx+m*x} ${y}) scale(.8 ${.8*alto})">${deLado(`<path d="M-124 -44 Q-118 ${-22+a*10} -96 -30 Q-70 ${-18+a*10} -40 -30 T20 -30 T76 -30 Q112 ${-18+a*8} 124 -44Z" fill="#FFC43A" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>`)}</g>`).join('')}
-  ${a>0?`<path opacity="${lin(t,.4,.6)}" d="M${cx-34} ${y-26} Q${cx-16} ${y-38} ${cx} ${y-32} T${cx+34} ${y-26} Q${cx+28} ${y-4} ${cx+10} ${y-8} T${cx-18} ${y-2} Q${cx-34} ${y-8} ${cx-34} ${y-26}Z" fill="#FFC43A" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>`:''}
-  <path d="M${cx-214} ${y} H${cx+214} V${y+20} H${cx-214}Z" fill="#4A4F52" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><path d="M${cx-250} ${y+20} H${cx+250} V${y+82} H${cx-250}Z" fill="#D5DADD" stroke="${K}" stroke-width="8" stroke-linejoin="round"/><path d="M${cx-206} 440 V448 M${cx+206} 440 V448" stroke="${K}" stroke-width="18" stroke-linecap="round"/>
-  <rect x="${cx-58}" y="${y+32}" width="116" height="38" rx="6" fill="#111"/>${txt(cx,y+61,'MÁX',28,'middle','#F2D98B')}<circle cx="${cx-150}" cy="${y+51}" r="13" fill="#111"/><circle cx="${cx+150}" cy="${y+51}" r="13" fill="${on?'#E2452A':'#7A6A62'}"/>
-  <g transform="translate(0 ${top})"><path d="M${cx-214} -20 H${cx+214} V0 H${cx-214}Z" fill="${on?'#8A3A1C':'#4A4F52'}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><path d="M${cx-250} -78 Q${cx-250} -92 ${cx-236} -92 H${cx+236} Q${cx+250} -92 ${cx+250} -78 V-20 H${cx-250}Z" fill="#D5DADD" stroke="${K}" stroke-width="8" stroke-linejoin="round"/><path d="M${cx-90} -56 H${cx+90}" stroke="${K}" stroke-width="20" stroke-linecap="round"/><path d="M${cx-226} -76 H${cx-120}" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g>
-  <g transform="translate(676 214) scale(.92)">${reloj(0,0,k,Math.round(60*k),'seg')}</g>${sello(676,392,lin(t,.9,.96))}`;
-}
-const grill=(t,s)=>t<.4?enfrentar(t/.4,s):aplastar((t-.4)/.6,s);
 // La crema de aguacate se reparte en redondo y el huevo va encima
 function montar(t,s){
   const k=lin(t,.08,.56),h=lin(t,.66,.8),o=tramo(t,.02,.07)*(1-tramo(t,.57,.63)),e=1.6,[x,y]=enEspiral(k),X=300,Y=262;
@@ -94,8 +93,8 @@ export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
 export const pasos={
  abrir:{f:abrir,seg:4,quieto:.96,a:'Se calienta el grill al máximo y un cuchillo de sierra abre los dos croissants por la mitad.'},
- queso:{f:ponerQueso,seg:6,quieto:.98,a:'Las lonchas cuadradas de queso se cortan por la mitad y en cada croissant van dos medias lonchas, siguiendo su forma.'},
- grill:{f:grill,seg:9,quieto:.37,a:'Los dos croissants se ponen enfrentados en el grill, con las puntas tocándose, y pasan 1 minuto aplastados. El queso se funde y se unen.'},
+ queso:{f:ponerQueso,seg:6,quieto:.98,a:'Las lonchas cuadradas de queso se cortan por la mitad y en cada croissant van dos medias lonchas, que tapan toda la miga.'},
+ grill:{f:grill,seg:10,quieto:.34,a:'Los dos croissants se ponen enfrentados en el grill, con las puntas tocándose. La tapa se cierra encima 1 minuto y, al abrirla, el queso se ha fundido y están unidos en un círculo.'},
  huevo:{f:hacerHuevo,seg:9,quieto:.99,a:'Se casca un huevo en un recipiente de plástico, se le echa una pizca de sal, se tapa y pasa 30 segundos en el microondas a potencia 100 %.'},
  montar:{f:montar,seg:6,quieto:.98,a:'La crema de aguacate se reparte en redondo sobre los dos croissants unidos y el huevo va encima.'},
  alinar:{f:alinar,seg:8,quieto:.99,a:'Cae la salsa Bombay sobre el huevo, después el tajín y el sésamo negro.'},

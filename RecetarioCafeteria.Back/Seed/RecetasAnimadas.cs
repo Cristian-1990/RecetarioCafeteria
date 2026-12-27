@@ -463,8 +463,8 @@ public static class RecetasAnimadas
         Pasos =
         [
             Preparar(1, "croissant-cheesegg/abrir", "Calienta el grill y abre 2 croissants", "El grill, a temperatura máxima. Los croissants, por la mitad."),
-            Preparar(2, "croissant-cheesegg/queso", "Corta el queso y ponlo", "Corta cada loncha por la mitad. Van 2 medias lonchas en cada croissant, siguiendo su forma."),
-            Preparar(3, "croissant-cheesegg/grill", "Enfrentados, 1 minuto en el grill", "Las puntas de uno tienen que tocar las del otro. A temperatura máxima, hasta que se unan en un círculo."),
+            Preparar(2, "croissant-cheesegg/queso", "Corta el queso y ponlo", "Corta cada loncha por la mitad. Van 2 medias lonchas en cada croissant, siguiendo su forma, hasta cubrir todo el interior."),
+            Preparar(3, "croissant-cheesegg/grill", "Enfrentados, 1 minuto en el grill", "Las puntas de uno tienen que tocar las del otro. Cierra el grill a temperatura máxima, hasta que se unan en un círculo."),
             Preparar(4, "croissant-cheesegg/huevo", "Haz el huevo al micro", "Échalo en el recipiente de plástico con una pizca de sal, tápalo y ponlo 30 segundos a potencia 100 %."),
             Elaborar(1, "croissant-cheesegg/montar", "Aguacate y huevo", "Reparte 1 tarrina de aguacate en círculo por encima de los dos y pon el huevo en el centro."),
             Elaborar(2, "croissant-cheesegg/alinar", "Salsa Bombay, tajín y sésamo", "La salsa, encima del huevo. Después, el tajín y el sésamo negro."),
