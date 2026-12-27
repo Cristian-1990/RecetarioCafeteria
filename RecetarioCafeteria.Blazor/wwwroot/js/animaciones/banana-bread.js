@@ -55,7 +55,7 @@ function remojo(t,s){
   return `${bolGrande(290,a>0?nivel:null,'#BFE3F2',rep(Math.round(g*60),i=>lino(180+azar(i)*220,436-azar(i+70)*34,azar(i+9)*180,1.25)),'b1')}
   ${cae?`<path d="M290 0 V${nivel+6}" stroke="${K}" stroke-width="30"/><path d="M290 0 V${nivel+8}" stroke="#BFE3F2" stroke-width="20"/>`:''}
   ${g>0&&g<1?rep(18,i=>{const v=(s*1.3+i*.137)%1;return lino(268+((i*29)%46),mez(140,420,v),i*50+v*200,1.25)}):''}${o>0?`<g opacity="${o}" transform="translate(364 98) rotate(-100) scale(1.6)">${IC.lino}</g>`:''}
-  ${txt(478,104,'Agua',58,'start',K,tramo(t,.04,.08)*(1-tramo(t,.36,.4)))}${txt(478,104,'Lino',58,'start',K,tramo(t,.4,.46))}${txt(478,150,'en remojo',38,'start',K,tramo(t,.4,.46))}${sello(610,330,lin(t,.9,.96))}`;
+  ${txt(478,104,'Agua',58,'start',K,tramo(t,.04,.08)*(1-tramo(t,.36,.4)))}${txt(478,104,'30 g',58,'start',K,tramo(t,.4,.46))}${txt(478,150,'lino en remojo',36,'start',K,tramo(t,.4,.46))}${sello(610,330,lin(t,.9,.96))}`;
 }
 // Los plátanos caen pelados, el tenedor los aplasta y cae el azúcar moreno
 const CAEN=[[226,404,-8],[350,406,12],[262,356,6],[338,350,-14]];
@@ -84,7 +84,7 @@ function escurrir(t,s){
 }
 const semillas=(t,s)=>t<.36?escurrir(t/.36,s):batirLino(Math.min(1,(t-.36)/.6),s);
 const aceite=con(batir([{k:'chorro',q:'180 ml',n:'aceite',alto:14,c:ACEITADA},{k:'chorro',d:IC.vainilla,col:'#6b4420',gr:12,q:'30 ml',n:'vainilla',alto:4,c:ACEITADA}],{base:{n:366,c:MORENO},c:ACEITADA,sube:0,trozo:deLino(),desde:-9}));
-const harina=con(batir([{k:'polvo',d:IC.harina,pc:'#FFF8EC',q:'Harina',n:'',alto:16,c:[222,184,128]},{k:'polvo',d:IC.canela,pc:'#A65A2A',q:'30 g',n:'canela',alto:4,c:[192,134,82]},{k:'polvo',d:IC.amapola,pc:'#2B2F3A',q:'1',n:'cda. amapola',alto:2,c:[192,134,82]},{k:'polvo',d:IC.avena,pc:AVENA,q:'1',n:'cda. avena',alto:3,c:[192,134,82]},{k:'polvo',d:IC.levadura,q:'Levadura',n:'',alto:2,c:[192,134,82]},{k:'polvo',d:IC.sal,q:'Sal',n:'',alto:1,c:[192,134,82]}],{base:{n:348,c:ACEITADA},c:MASA,sube:0,trozo:mezclada(),desde:-9}));
+const harina=con(batir([{k:'polvo',d:IC.harina,pc:'#FFF8EC',q:'220 g',n:'harina',alto:16,c:[222,184,128]},{k:'polvo',d:IC.canela,pc:'#A65A2A',q:'30 g',n:'canela',alto:4,c:[192,134,82]},{k:'polvo',d:IC.amapola,pc:'#2B2F3A',q:'1',n:'cda. amapola',alto:2,c:[192,134,82]},{k:'polvo',d:IC.avena,pc:AVENA,q:'1',n:'cda. avena',alto:3,c:[192,134,82]},{k:'polvo',d:IC.levadura,q:'15 g',n:'levadura',alto:2,c:[192,134,82]},{k:'polvo',d:IC.sal,q:'Sal',n:'',alto:1,c:[192,134,82]}],{base:{n:348,c:ACEITADA},c:MASA,sube:0,trozo:mezclada(),desde:-9}));
 const caeNuez=(x,y,r)=>y<319?media(x,y,r,1):mezclada([.2,.5])(x,y,r);
 const nueces=con(batir([{k:'lluvia',q:'5 nueces',n:'partidas',alto:8,c:MASA}],{base:{n:320,c:MASA},c:MASA,sube:0,varillas:1,trozo:caeNuez,desde:-9}));
 
@@ -118,11 +118,11 @@ export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
 export const pasos={
  engrasar:{f:conPausa(engrasar),seg:7,quieto:.72,a:'Un pincel unta un molde rectangular y alargado con mantequilla y después se espolvorea harina.'},
- remojo:{f:conPausa(remojo),seg:7,quieto:.88,a:'Cae agua en un bol y después semillas de lino, que se quedan en remojo.'},
+ remojo:{f:conPausa(remojo),seg:7,quieto:.88,a:'Cae agua en un bol y después 30 gramos de semillas de lino, que se quedan en remojo.'},
  platanos:{f:conPausa(platanos),seg:10,quieto:.9,a:'Caen al bol cuatro plátanos pelados y muy maduros. Un tenedor los aplasta y se añaden 220 gramos de azúcar moreno.'},
  semillas:{f:semillas,seg:9,quieto:.98,a:'Las semillas de lino se escurren en un colador, se echan al bol y se bate.'},
  aceite:{f:conPausa(aceite),seg:8,quieto:.88,a:'Se añaden 180 mililitros de aceite y 30 mililitros de vainilla, y se bate.'},
- harina:{f:conPausa(harina),seg:13,quieto:.88,a:'Caen la harina, 30 gramos de canela, una cucharada de semillas de amapola, una de copos de avena, la levadura y la sal, y se bate.'},
+ harina:{f:conPausa(harina),seg:13,quieto:.88,a:'Caen 220 gramos de harina, 30 gramos de canela, una cucharada de semillas de amapola, una de copos de avena, 15 gramos de levadura y sal, y se bate.'},
  nueces:{f:conPausa(nueces),seg:6.5,quieto:.88,a:'Caen cinco nueces partidas y se remueve a mano.'},
  molde:{f:molde,seg:11,quieto:.98,a:'La masa llena el molde. Por encima, a lo largo, se cubre una mitad con semillas de amapola y la otra con nueces muy picadas.'},
  hornear:{f:hornear,seg:6,quieto:.6,a:'El bizcocho se hornea a 180 grados durante 48 minutos.'},
