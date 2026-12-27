@@ -26,8 +26,8 @@ public static class GruposRecetas
     [
         new("Bebidas con café", CategoriaReceta.Cafe, "/images/ice-latte.webp", "", []),
         new("Bebidas sin café", CategoriaReceta.Bebidas, "/images/smoothie.webp", "", []),
-        new("Bizcochos", CategoriaReceta.Reposteria, "/images/juan-limon.webp", "Bizcocho", ["banana-bread", "cookie-bizcocho", "juan-limon"]),
-        new("Tartas", CategoriaReceta.Reposteria, "/images/carrot-cake.webp", "Tarta", ["carrot-cake", "cheesecake", "negro-borracho"]),
+        new("Bizcochos", CategoriaReceta.Reposteria, "/images/juan-limon.webp", "Bizcocho", ["banana-bread", "cookie-bizcocho", "juan-limon", "negro-borracho"]),
+        new("Tartas", CategoriaReceta.Reposteria, "/images/carrot-cake.webp", "Tarta", ["carrot-cake", "cheesecake"]),
         new("Rellenos", CategoriaReceta.Salados, "/images/relleno-jamon-tomate.webp", "Relleno",
             ["relleno-jamon-tomate", "relleno-york-queso", "relleno-pavo-queso", "relleno-salmon-queso", "relleno-caprese", "relleno-atun-mayonesa"]),
         new("Tostadas especiales", CategoriaReceta.Salados, "/images/tostada-aguacate.webp", "Tostada",

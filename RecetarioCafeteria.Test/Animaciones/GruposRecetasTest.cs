@@ -35,12 +35,12 @@ public class GruposRecetasTest
         TitulosDe("Croissants").Should().BeEquivalentTo("Croissant mixto", "Croissant a la plancha", "Cheesegg");
 
     [Test]
-    public void Bizcochos_TieneLosTres() =>
-        TitulosDe("Bizcochos").Should().BeEquivalentTo("Banana bread", "Cookie bizcocho", "Juan de limón");
+    public void Bizcochos_TieneLosCuatro() =>
+        TitulosDe("Bizcochos").Should().BeEquivalentTo("Banana bread", "Cookie bizcocho", "Juan de limón", "Negro borracho");
 
     [Test]
-    public void Tartas_TieneLasTres() =>
-        TitulosDe("Tartas").Should().BeEquivalentTo("Carrot cake", "Cheesecake", "Negro borracho");
+    public void Tartas_TieneLasDos() =>
+        TitulosDe("Tartas").Should().BeEquivalentTo("Carrot cake", "Cheesecake");
 
     [Test]
     public void Reposteria_LemonPieYCinnamonRollVanSueltos() =>
