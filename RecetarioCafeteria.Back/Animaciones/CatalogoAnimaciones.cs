@@ -87,6 +87,40 @@ public static class CatalogoAnimaciones
                 new("tostador", "tostador"), new("untador", "punta redonda"),
                 new("plato", "plato")
             ]),
+        new("tostada-hummus", "Tostada de hummus",
+            Pasos:
+            [
+                ("tostar", "Tostar el pan"),
+                ("untar", "Untar el hummus"),
+                ("cubrir", "Poner la rúcula, los arándanos y el queso"),
+                ("alinar", "Echar el pimentón y el aceite"),
+                ("emplatar", "Pasar al plato con la sal y la lima")
+            ],
+            Ingredientes:
+            [
+                new("pan", "pan", "masa madre"), new("hummus", "hummus"), new("rucula", "rucula"), new("arandanos", "arandano"),
+                new("feta", "feta", "queso"), new("pimenton", "pimenton"), new("aceite", "aceite"),
+                new("sal", "sal"), new("lima", "lima")
+            ],
+            Utensilios: [new("tostador", "tostador"), new("untador", "punta redonda"), new("plato", "plato")]),
+        new("tostada-cacahuete", "Tostada de crema de cacahuete",
+            Pasos:
+            [
+                ("cortar", "Cortar el plátano"),
+                ("tostar", "Tostar el pan"),
+                ("untar", "Untar la crema de cacahuete"),
+                ("cubrir", "Poner el plátano, la leche condensada y la amapola"),
+                ("emplatar", "Pasar al plato")
+            ],
+            Ingredientes:
+            [
+                new("pan", "pan", "masa madre"), new("cacahuete", "cacahuete"), new("platano", "platano"),
+                new("condensada", "leche condensada"), new("amapola", "amapola")
+            ],
+            Utensilios:
+            [
+                new("untador", "punta redonda"), new("cuchillo", "cuchillo"), new("tostador", "tostador"), new("plato", "plato")
+            ]),
         new("carrot-cake", "Carrot cake",
             Pasos:
             [

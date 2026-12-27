@@ -186,6 +186,8 @@ public class RecetasAnimadasTest
 
     [TestCase("tostada-aguacate")]
     [TestCase("tostada-pesto-rosso")]
+    [TestCase("tostada-hummus")]
+    [TestCase("tostada-cacahuete")]
     public void Tostada_SeSirveEnSuPlatoSinBandeja(string clave)
     {
         var tostada = RecetasAnimadas.Todas().Single(r => r.FotoUrl == $"/images/{clave}.webp");
@@ -352,6 +354,16 @@ public class RecetasAnimadasTest
     [TestCase("tostada-pesto-rosso", "Sésamo negro", "sesamo", false)]
     [TestCase("tostada-pesto-rosso", "Tarro pequeño de sal del Himalaya", "sal", false)]
     [TestCase("tostada-pesto-rosso", "Trozo de lima", "lima", false)]
+    [TestCase("tostada-hummus", "Hummus (por confirmar)", "hummus", false)]
+    [TestCase("tostada-hummus", "Rúcula (por confirmar)", "rucula", false)]
+    [TestCase("tostada-hummus", "Arándanos", "arandanos", false)]
+    [TestCase("tostada-hummus", "Queso feta (por confirmar)", "feta", false)]
+    [TestCase("tostada-hummus", "Pimentón (por confirmar)", "pimenton", false)]
+    [TestCase("tostada-hummus", "Aceite (por confirmar)", "aceite", false)]
+    [TestCase("tostada-cacahuete", "Crema de cacahuete (por confirmar)", "cacahuete", false)]
+    [TestCase("tostada-cacahuete", "Rodajas de plátano (por confirmar)", "platano", false)]
+    [TestCase("tostada-cacahuete", "Leche condensada (por confirmar)", "condensada", false)]
+    [TestCase("tostada-cacahuete", "Semillas de amapola (por confirmar)", "amapola", false)]
     [TestCase("cookie-bizcocho", "Harina", "harina", false)]
     [TestCase("cookie-bizcocho", "Levadura", "levadura", false)]
     [TestCase("cookie-bizcocho", "Pizca de sal", "sal", false)]

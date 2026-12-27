@@ -8,7 +8,7 @@ namespace RecetarioCafeteria.Back.Seed;
 /// </summary>
 public static class RecetasAnimadas
 {
-    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), TostadaDePestoRosso(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake(), NegroBorracho(), CookieBizcocho()];
+    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), TostadaDePestoRosso(), TostadaDeHummus(), TostadaDeCacahuete(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake(), NegroBorracho(), CookieBizcocho()];
 
     private static Receta IceMatcha() => new()
     {
@@ -100,6 +100,67 @@ public static class RecetasAnimadas
             Elaborar(1, "tostada-pesto-rosso/untar", "Unta el aguacate y pon el pesto", "Tarrina y media de aguacate en cada una y 30 g de pesto en zigzag entre las dos."),
             Elaborar(2, "tostada-pesto-rosso/espolvorear", "Tajín y sésamo negro", "Primero 2 g de tajín entre las dos y después el sésamo."),
             Elaborar(3, "tostada-pesto-rosso/emplatar", "Pásalas al plato negro", "Al lado, un tarro pequeño de sal del Himalaya y un trozo de lima.")
+        ]
+    };
+
+    private static Receta TostadaDeHummus() => new()
+    {
+        Titulo = "Tostada de hummus",
+        FotoUrl = "/images/tostada-hummus.webp",
+        Categoria = CategoriaReceta.Salados,
+        // Por confirmar: el mismo tiempo que las otras tostadas
+        TiempoMinutos = 10,
+        Raciones = 1,
+        // El sésamo, por el tahini del hummus: por confirmar en la etiqueta
+        Alergenos = [Alergeno.Gluten, Alergeno.Lacteos, Alergeno.Sesamo],
+        Ingredientes =
+        [
+            new() { Nombre = "Rebanadas de pan de masa madre", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Hummus (por confirmar)", Cantidad = 90, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Rúcula (por confirmar)", Cantidad = 10, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Arándanos", Cantidad = 10, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Queso feta (por confirmar)", Cantidad = 30, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Pimentón (por confirmar)", Cantidad = 1, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Aceite (por confirmar)", Cantidad = 5, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Tarro pequeño de sal del Himalaya", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Trozo de lima", Cantidad = 1, Unidad = UnidadMedida.Unidades }
+        ],
+        Utensilios = ["Tostador", "Cuchillo de punta redonda", "Plato negro"],
+        Pasos =
+        [
+            Preparar(1, "tostada-hummus/tostar", "Tuesta las dos rebanadas", "En el tostador, hasta que el pan esté dorado y crujiente."),
+            Elaborar(1, "tostada-hummus/untar", "Unta el hummus", "Con el cuchillo de punta redonda, en las dos tostadas."),
+            Elaborar(2, "tostada-hummus/cubrir", "Pon la rúcula, los arándanos y el queso", "5 arándanos en cada tostada y el queso feta desmigado por encima."),
+            Elaborar(3, "tostada-hummus/alinar", "Pimentón y aceite", "Primero el pimentón y después un hilo fino de aceite."),
+            Elaborar(4, "tostada-hummus/emplatar", "Pásalas al plato negro", "Al lado, un tarro pequeño de sal del Himalaya y un trozo de lima.")
+        ]
+    };
+
+    private static Receta TostadaDeCacahuete() => new()
+    {
+        Titulo = "Tostada de crema de cacahuete",
+        FotoUrl = "/images/tostada-cacahuete.webp",
+        Categoria = CategoriaReceta.Salados,
+        // Por confirmar: el mismo tiempo que las otras tostadas
+        TiempoMinutos = 10,
+        Raciones = 1,
+        Alergenos = [Alergeno.Gluten, Alergeno.Lacteos, Alergeno.Cacahuetes],
+        Ingredientes =
+        [
+            new() { Nombre = "Rebanadas de pan de masa madre", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Crema de cacahuete (por confirmar)", Cantidad = 60, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Rodajas de plátano (por confirmar)", Cantidad = 10, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Leche condensada (por confirmar)", Cantidad = 20, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Semillas de amapola (por confirmar)", Cantidad = 2, Unidad = UnidadMedida.Gramos }
+        ],
+        Utensilios = ["Cuchillo para el plátano", "Tostador", "Cuchillo de punta redonda", "Plato negro"],
+        Pasos =
+        [
+            Preparar(1, "tostada-cacahuete/cortar", "Corta el plátano en rodajas", "5 para cada tostada (por confirmar)."),
+            Preparar(2, "tostada-cacahuete/tostar", "Tuesta las dos rebanadas", "En el tostador, hasta que el pan esté dorado y crujiente."),
+            Elaborar(1, "tostada-cacahuete/untar", "Unta la crema de cacahuete", "Con el cuchillo de punta redonda, en las dos tostadas."),
+            Elaborar(2, "tostada-cacahuete/cubrir", "Plátano, leche condensada y amapola", "Las rodajas, un hilo fino de leche condensada y las semillas de amapola por encima."),
+            Elaborar(3, "tostada-cacahuete/emplatar", "Pásalas al plato negro", "Una junto a la otra y un poco giradas.")
         ]
     };
 
