@@ -1,10 +1,9 @@
 import { lin, tramo, mez, K, st, pieza, txt, sello } from './comun.js';
 import { TARTA } from './bizcocho.js';
-import { TOSTADA, miga, frasco, polvo, hilo, enOnda, conSalYLima, lluvia, columna, mesa, pareja, tostar, untarCon } from './tostada.js';
+import { TOSTADA, hoja, miga, frasco, polvo, hilo, enOnda, conSalYLima, lluvia, columna, mesa, pareja, tostar, untarCon } from './tostada.js';
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
 const PIMENTON=['#B3261A','#D8432A','#8C1A12','#E8643C'], ORO=[['#B98516',5],['#F2C230',3]];
-const hoja=(x,y,r=0,e=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})"><path d="M0 -28 C8 -26 11 -17 6 -12 C16 -13 18 -3 8 -1 C17 3 14 13 4 11 L2 26 H-2 L-4 11 C-14 13 -17 3 -8 -1 C-18 -3 -16 -13 -6 -12 C-11 -17 -8 -26 0 -28Z" fill="#4E9A3B" stroke="#1C4517" stroke-width="3.5" stroke-linejoin="round"/><path d="M0 -20 V20" stroke="#A6D487" stroke-width="2.5" stroke-linecap="round"/></g>`;
 const arandano=(x,y,r=0,e=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})"><circle r="15" fill="#46589E" stroke="${K}" stroke-width="4"/><path d="M0 -7 L2 -2 L7 -2 L3 1.5 L5 7 L0 3.5 L-5 7 L-3 1.5 L-7 -2 L-2 -2Z" fill="#1E2852"/><path d="M-10 -4 Q-8 -10 -3 -11" fill="none" stroke="#A9B6E6" stroke-width="3" stroke-linecap="round"/></g>`;
 const IC={
  pan:TOSTADA.pan,
