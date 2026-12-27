@@ -114,7 +114,7 @@ En una base vacía se cargan solas. Para meterlas en una base que ya tiene recet
 `GET /api/recetas` devuelve todas las recetas en JSON, para que CafeStock calcule cuánto cuesta cada una:
 
 ```json
-[{ "id": 7, "titulo": "Ice matcha", "categoria": "Bebidas", "raciones": 1,
+[{ "id": 7, "titulo": "Ice matcha", "categoria": "Bebidas", "subgrupo": "Bebidas sin café", "raciones": 1,
    "ingredientes": [{ "nombre": "Leche", "cantidad": 240, "unidad": "Mililitros" }] }]
 ```
 

@@ -1,3 +1,4 @@
+using RecetarioCafeteria.Back.Animaciones;
 using RecetarioCafeteria.Back.Models;
 using RecetarioCafeteria.Back.Services.Recetas;
 using RecetarioCafeteria.Back.Validators.Common;
@@ -9,7 +10,7 @@ namespace RecetarioCafeteria.Blazor.Endpoints;
 /// Lo que CafeStock necesita de cada receta para calcular su coste (escandallo). Es un contrato
 /// entre las dos apps: quitar o renombrar un campo de aquí rompe CafeStock.
 /// </summary>
-public record RecetaApi(int Id, string Titulo, string Categoria, int Raciones, IReadOnlyList<IngredienteApi> Ingredientes);
+public record RecetaApi(int Id, string Titulo, string Categoria, string? Subgrupo, int Raciones, IReadOnlyList<IngredienteApi> Ingredientes);
 
 // Sin el Id del ingrediente: cambia cada vez que se edita la receta y no sirve para enlazar.
 public record IngredienteApi(string Nombre, decimal Cantidad, string Unidad);
@@ -40,6 +41,7 @@ public static class RecetasApi
         receta.Id,
         receta.Titulo,
         receta.Categoria.ToString(),
+        GruposRecetas.Todos.FirstOrDefault(g => g.Contiene(receta))?.Titulo,
         receta.Raciones,
         receta.Ingredientes.Select(i => new IngredienteApi(i.Nombre, i.Cantidad, i.Unidad.ToString())).ToList());
 }
