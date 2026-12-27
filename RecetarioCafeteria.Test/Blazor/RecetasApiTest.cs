@@ -8,6 +8,7 @@ using Moq;
 using RecetarioCafeteria.Back.Models;
 using RecetarioCafeteria.Back.Services.Recetas;
 using RecetarioCafeteria.Blazor.Endpoints;
+using RecetarioCafeteria.Blazor.Services;
 
 namespace RecetarioCafeteria.Test.Blazor;
 
@@ -26,10 +27,11 @@ public class RecetasApiTest
         var builder = WebApplication.CreateSlimBuilder();
         builder.WebHost.UseUrls("http://127.0.0.1:0"); // Puerto libre cualquiera
         builder.Services.AddSingleton(_servicio.Object);
+        builder.Services.AddSingleton<FotosLigeras>();
         _app = builder.Build();
         _app.MapRecetasApi();
         await _app.StartAsync();
-        _cliente = new HttpClient { BaseAddress = new Uri(_app.Urls.First()) };
+        _cliente = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { BaseAddress = new Uri(_app.Urls.First()) };
     }
 
     [TearDown]
@@ -79,6 +81,28 @@ public class RecetasApiTest
         _servicio.Setup(s => s.GetAllAsync()).ReturnsAsync([]);
 
         (await _cliente.GetStringAsync("/api/recetas")).Should().Be("[]");
+    }
+
+    [TestCase("/images/ice-latte.webp", "/images/ice-latte.webp")]
+    [TestCase("images/Limón y nata.png", "/images/Lim%C3%B3n%20y%20nata.png")]
+    public async Task Foto_LlevaALaImagenDeLaReceta(string guardada, string esperada)
+    {
+        _servicio.Setup(s => s.GetAllAsync()).ReturnsAsync([new Receta { Id = 7, FotoUrl = guardada }]);
+
+        var respuesta = await _cliente.GetAsync("/api/recetas/7/foto");
+
+        respuesta.StatusCode.Should().Be(HttpStatusCode.Redirect);
+        respuesta.Headers.Location!.OriginalString.Should().Be(esperada);
+    }
+
+    [TestCase(8, "/images/ice-latte.webp", TestName = "La receta no existe")]
+    [TestCase(7, "", TestName = "No tiene foto")]
+    [TestCase(7, "https://otra.web/foto.png", TestName = "Foto de fuera")]
+    public async Task Foto_SiNoHay_Devuelve404(int id, string guardada)
+    {
+        _servicio.Setup(s => s.GetAllAsync()).ReturnsAsync([new Receta { Id = 7, FotoUrl = guardada }]);
+
+        (await _cliente.GetAsync($"/api/recetas/{id}/foto")).StatusCode.Should().Be(HttpStatusCode.NotFound);
     }
 
     [Test]
