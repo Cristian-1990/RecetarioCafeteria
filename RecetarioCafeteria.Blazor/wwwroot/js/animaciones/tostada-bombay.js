@@ -5,9 +5,9 @@ import { RELLENO } from './relleno.js';
 import { TOSTADA, TAJIN, AZ, rebanada, frasco, tosta, mesa, columna, tostarCon } from './tostada.js';
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
-const SALSA=['#F7E58F','#C2A03A'];
+export const SALSA=['#F7E58F','#C2A03A'];
 // Huevo hecho en su recipiente redondo, visto desde arriba
-const huevo=`<path d="M-45 2 C-47 -24 -26 -41 0 -41 C27 -42 47 -23 45 2 C46 26 25 41 -1 41 C-27 41 -44 25 -45 2Z" fill="#fff" stroke="${K}" stroke-width="5"/><path d="M-36 8 Q-32 28 -8 33" fill="none" stroke="#E4DDCF" stroke-width="5" stroke-linecap="round"/><circle cx="2" cy="-1" r="19" fill="#F7A81B" stroke="#C97A08" stroke-width="3.5"/><path d="M-8 -7 Q-5 -13 1 -14" fill="none" stroke="#FFE1A0" stroke-width="4.5" stroke-linecap="round"/>`;
+export const huevo=`<path d="M-45 2 C-47 -24 -26 -41 0 -41 C27 -42 47 -23 45 2 C46 26 25 41 -1 41 C-27 41 -44 25 -45 2Z" fill="#fff" stroke="${K}" stroke-width="5"/><path d="M-36 8 Q-32 28 -8 33" fill="none" stroke="#E4DDCF" stroke-width="5" stroke-linecap="round"/><circle cx="2" cy="-1" r="19" fill="#F7A81B" stroke="#C97A08" stroke-width="3.5"/><path d="M-8 -7 Q-5 -13 1 -14" fill="none" stroke="#FFE1A0" stroke-width="4.5" stroke-linecap="round"/>`;
 // Lámina de aguacate: verde por fuera y amarilla por dentro
 const lamina=`<path d="M-3 -42 C13 -36 17 -12 14 8 C12 27 5 40 -4 43 C-9 28 -7 12 -7 0 C-7 -14 -8 -30 -3 -42Z" fill="#5E8F2F" stroke="${K}" stroke-width="4" stroke-linejoin="round"/><path d="M-1 -34 C8 -28 10 -10 8 7 C7 21 2 32 -2 35 C-4 24 -3 10 -3 0 C-3 -12 -4 -25 -1 -34Z" fill="#DDE68E"/>`;
 const enTumbo=(x,y,r,e=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e*.8} ${e})">${lamina}</g>`;
@@ -17,7 +17,7 @@ const HOJA='M0 0 C-9 -5 -10 -17 0 -23 C10 -17 9 -5 0 0Z';
 const brote=(x,y,r,e=1,h=2,c=VERDE,t=6)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})">${[['#1C4517',6],['#CFE6B0',2.8]].map(([col,w])=>`<path d="M${t} 30 Q${-t} 14 0 0" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`).join('')}${(h>2?[[-68,.92],[62,1],[-4,1.08]]:[[-52,1.05],[48,.94]]).map(([g,k])=>`<path transform="rotate(${g}) scale(${k})" d="${HOJA}" fill="${c}" stroke="#1C2F17" stroke-width="3" stroke-linejoin="round"/><path transform="rotate(${g}) scale(${k})" d="M0 -4 V-14" stroke="#fff" opacity=".45" stroke-width="2" stroke-linecap="round"/>`).join('')}</g>`;
 const ramo=()=>brote(-17,2,-30,.85,2,MORADO)+brote(18,4,28,.85,3,VERDE,-5)+brote(0,-6,-4,1,3,CLARO)+brote(4,16,14,.75,2,VERDE);
 // Biberón de la salsa. (0,0) es la punta de la boquilla
-const biberonSalsa=`<path d="M-5 0 L-15 -48 H15 L5 0Z" fill="#fff" ${st}/><path d="M-36 -64 H36 V-162 Q36 -176 22 -176 H-22 Q-36 -176 -36 -162Z" fill="${SALSA[0]}" ${st}/><path d="M-40 -66 H40 V-48 H-40Z" fill="#fff" ${st}/><path d="M-22 -154 V-92" stroke="#fff" opacity=".8" stroke-width="7" stroke-linecap="round"/>`;
+export const biberonSalsa=`<path d="M-5 0 L-15 -48 H15 L5 0Z" fill="#fff" ${st}/><path d="M-36 -64 H36 V-162 Q36 -176 22 -176 H-22 Q-36 -176 -36 -162Z" fill="${SALSA[0]}" ${st}/><path d="M-40 -66 H40 V-48 H-40Z" fill="#fff" ${st}/><path d="M-22 -154 V-92" stroke="#fff" opacity=".8" stroke-width="7" stroke-linecap="round"/>`;
 // Recipiente redondo de plástico, de lado. dentro: lo que se ve a través; tapa: altura de la tapa, o nada
 const TARRO='M-86 -46 H86 L72 46 Q70 54 60 54 H-60 Q-70 54 -72 46Z';
 const recipiente=(dentro='',tapa=null)=>`<path d="${TARRO}" fill="#fff" fill-opacity=".6"/>${dentro}<path d="${TARRO}" fill="none" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>${tapa===null?'':`<g transform="translate(0 ${-tapa})"><path d="M-94 -62 H94 V-42 H-94Z" fill="#BFDDEA" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><path d="M-20 -74 H20 V-62 H-20Z" fill="#BFDDEA" stroke="${K}" stroke-width="7" stroke-linejoin="round"/></g>`}`;
@@ -47,8 +47,8 @@ const ic=pieza(IC);
 const LAMINAS=[...Array(15)].map((_,i)=>[-95+i*13.4,i%2?2:-2,14]);
 const laminas=n=>LAMINAS.map(([x,y,r],i)=>{const u=Math.min(1,Math.max(0,n-i));return u>0?enTumbo(x,y,r,mez(1.8,1.04,u*u)):''}).join('');
 // Salsa Bombay: una cucharada cremosa solo por encima del huevo. k va de 0 a 1
-const enSalsa=u=>[2+Math.cos(u*14)*15*u,-1+Math.sin(u*14)*12*u];
-const salsa=k=>k<=0?'':`<g transform="translate(2 0) scale(${mez(.25,1,Math.sqrt(k))})"><path d="M-31 -3 C-33 -18 -18 -27 -3 -25 C10 -31 29 -22 30 -7 C36 2 30 15 21 16 C17 28 4 25 -1 21 C-10 29 -23 24 -23 14 C-31 12 -34 4 -31 -3Z" fill="${SALSA[0]}" stroke="${SALSA[1]}" stroke-width="3.5" stroke-linejoin="round"/><path d="M-19 -6 Q-13 -17 0 -16 Q15 -16 17 -5 Q16 6 3 6 Q-7 5 -6 -3" fill="none" stroke="#FFF8D2" stroke-width="5" stroke-linecap="round"/></g>`;
+export const enSalsa=u=>[2+Math.cos(u*14)*15*u,-1+Math.sin(u*14)*12*u];
+export const salsa=k=>k<=0?'':`<g transform="translate(2 0) scale(${mez(.25,1,Math.sqrt(k))})"><path d="M-31 -3 C-33 -18 -18 -27 -3 -25 C10 -31 29 -22 30 -7 C36 2 30 15 21 16 C17 28 4 25 -1 21 C-10 29 -23 24 -23 14 C-31 12 -34 4 -31 -3Z" fill="${SALSA[0]}" stroke="${SALSA[1]}" stroke-width="3.5" stroke-linejoin="round"/><path d="M-19 -6 Q-13 -17 0 -16 Q15 -16 17 -5 Q16 6 3 6 Q-7 5 -6 -3" fill="none" stroke="#FFF8D2" stroke-width="5" stroke-linecap="round"/></g>`;
 // Línea fina de tajín a lo largo de la tostada
 const enLinea=u=>[-104+208*u,Math.sin(u*Math.PI*2)*5];
 const lineaTajin=k=>rep(170,i=>{const u=((i*.618)%1);if(u>k)return '';const [x,y]=enLinea(u);return `<circle cx="${x}" cy="${y+((i*37)%13)-6}" r="${1.5+i%3*.5}" fill="${TAJIN[i%4]}"/>`});
@@ -81,7 +81,7 @@ function microondas(t,s){
   <rect x="${x+378}" y="${y+38}" width="88" height="46" rx="6" fill="#111"/>${txt(x+422,y+72,'0:30',32,'middle','#F2D98B')}<circle cx="${x+422}" cy="${y+134}" r="25" fill="#fff" stroke="${K}" stroke-width="7"/><path d="M${x+422} ${y+130} V${y+116}" stroke="${K}" stroke-width="7" stroke-linecap="round"/><rect x="${x+384}" y="${y+196}" width="76" height="52" rx="8" fill="#fff" stroke="${K}" stroke-width="7"/>
   <g transform="translate(664 214) scale(.92)">${reloj(0,0,k,Math.round(30*k),'seg')}</g>${sello(664,392,lin(t,.88,.95))}`;
 }
-const hacerHuevo=(t,s)=>t<.55?cascar(t/.55):microondas((t-.55)/.45,s);
+export const hacerHuevo=(t,s)=>t<.55?cascar(t/.55):microondas((t-.55)/.45,s);
 const tostar=tostarCon((i,c,b)=>i?'':`<g transform="translate(140.6 0) scale(1.25)">${rebanada(c,b)}</g>`,()=>ic('pan',664,190,1.7)+txt(664,316,'x 1',62,'middle'));
 // Medio aguacate boca abajo, sin piel: el cuchillo lo corta y las láminas se abren
 const ALTO=u=>98*Math.sqrt(Math.max(0,1-u*u))*(.8-.24*u), LADO=170, N=17;
