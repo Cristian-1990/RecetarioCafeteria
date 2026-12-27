@@ -116,9 +116,9 @@ public static class RecetasAnimadas
         [
             new() { Nombre = "Rebanadas de pan de masa madre", Cantidad = 2, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Hummus", Cantidad = 90, Unidad = UnidadMedida.Gramos },
-            new() { Nombre = "Rúcula", Cantidad = 10, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Arándanos", Cantidad = 10, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Queso feta", Cantidad = 30, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Rúcula", Cantidad = 10, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Pimentón", Cantidad = 1, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Aceite", Cantidad = 5, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Tarro pequeño de sal del Himalaya", Cantidad = 1, Unidad = UnidadMedida.Unidades },
@@ -129,7 +129,7 @@ public static class RecetasAnimadas
         [
             Preparar(1, "tostada-hummus/tostar", "Tuesta las dos rebanadas", "En el tostador, hasta que el pan esté dorado y crujiente."),
             Elaborar(1, "tostada-hummus/untar", "Unta el hummus", "90 g entre las dos, con el cuchillo de punta redonda."),
-            Elaborar(2, "tostada-hummus/cubrir", "Pon la rúcula, los arándanos y el queso", "10 g de rúcula, 5 arándanos en cada tostada y 30 g de queso feta desmigado."),
+            Elaborar(2, "tostada-hummus/cubrir", "Arándanos, queso feta y rúcula", "5 arándanos en cada tostada, 30 g de queso feta desmigado y 10 g de rúcula por encima."),
             Elaborar(3, "tostada-hummus/alinar", "Pimentón y aceite", "1 g de pimentón y después un hilo fino de aceite, 5 ml entre las dos."),
             Elaborar(4, "tostada-hummus/emplatar", "Pásalas al plato negro", "Al lado, un tarro pequeño de sal del Himalaya y un trozo de lima.")
         ]

@@ -92,14 +92,14 @@ public static class CatalogoAnimaciones
             [
                 ("tostar", "Tostar el pan"),
                 ("untar", "Untar el hummus"),
-                ("cubrir", "Poner la rúcula, los arándanos y el queso"),
+                ("cubrir", "Poner los arándanos, el queso y la rúcula"),
                 ("alinar", "Echar el pimentón y el aceite"),
                 ("emplatar", "Pasar al plato con la sal y la lima")
             ],
             Ingredientes:
             [
-                new("pan", "pan", "masa madre"), new("hummus", "hummus"), new("rucula", "rucula"), new("arandanos", "arandano"),
-                new("feta", "feta", "queso"), new("pimenton", "pimenton"), new("aceite", "aceite"),
+                new("pan", "pan", "masa madre"), new("hummus", "hummus"), new("arandanos", "arandano"), new("feta", "feta", "queso"),
+                new("rucula", "rucula"), new("pimenton", "pimenton"), new("aceite", "aceite"),
                 new("sal", "sal"), new("lima", "lima")
             ],
             Utensilios: [new("tostador", "tostador"), new("untador", "punta redonda"), new("plato", "plato")]),
