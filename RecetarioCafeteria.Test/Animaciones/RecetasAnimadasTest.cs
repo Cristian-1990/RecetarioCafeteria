@@ -192,9 +192,17 @@ public class RecetasAnimadasTest
         var croissant = RecetasAnimadas.Todas().Single(r => r.FotoUrl == $"/images/{clave}.webp");
 
         croissant.Utensilios.Contains("Bandeja ovalada de madera").Should().Be(bandeja);
+        croissant.Utensilios.Contains("Tenedor").Should().Be(bandeja);
+        croissant.Utensilios.Contains("Salamandra").Should().Be(bandeja);
         croissant.Utensilios.Contains("Plato negro").Should().Be(!bandeja);
         croissant.Ingredientes.Any(i => i.Nombre.StartsWith("Patatas")).Should().Be(clave == "croissant-mixto");
     }
+
+    [TestCase("tostada-bombay")]
+    [TestCase("croissant-cheesegg")]
+    public void HuevoAlMicro_DiceLaPotencia(string clave) =>
+        RecetasAnimadas.Todas().SelectMany(r => r.Pasos).Single(p => p.Animacion == $"{clave}/huevo")
+            .Consejo.Should().Contain("100 %");
 
     [Test]
     public void TostadaBombay_LlevaUnaRebanadaYPlatoClaro()
@@ -427,8 +435,8 @@ public class RecetasAnimadasTest
     [TestCase("croissant-mixto", "Lonchas de jamón york", "york", false)]
     [TestCase("croissant-mixto", "Loncha de queso", "queso", false)]
     [TestCase("croissant-mixto", "Patatas fritas de bolsa", "patatas", false)]
-    [TestCase("croissant-plancha", "Mantequilla individual", "mantequilla", false)]
-    [TestCase("croissant-plancha", "Mermelada de melocotón", "mermelada", false)]
+    [TestCase("croissant-plancha", "Tarrina de mantequilla", "mantequilla", false)]
+    [TestCase("croissant-plancha", "Tarrina de mermelada de melocotón", "mermelada", false)]
     [TestCase("croissant-cheesegg", "Croissants", "croissant", false)]
     [TestCase("croissant-cheesegg", "Lonchas de queso", "queso", false)]
     [TestCase("croissant-cheesegg", "Tarrina de aguacate", "aguacate", false)]

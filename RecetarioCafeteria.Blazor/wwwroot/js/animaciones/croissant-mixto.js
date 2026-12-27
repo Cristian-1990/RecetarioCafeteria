@@ -1,5 +1,6 @@
 import { lin, pieza, txt, sello } from './comun.js';
 import { columna, tostarCon } from './tostada.js';
+import { SERVICIO } from './bandeja.js';
 import { RELLENO, lonchas, fiambre, queso, asoma, servirRelleno } from './relleno.js';
 import { CROISSANT, deLado, mitad, abrirCon, dosMitades } from './croissant.js';
 
@@ -11,10 +12,11 @@ const IC={
  queso:RELLENO.queso,
  patatas:RELLENO.patatas,
  sierra:RELLENO.sierra,
- tostador:RELLENO.tostador,
+ salamandra:RELLENO.tostador,
  bandeja:RELLENO.bandeja,
  mantel:RELLENO.mantel,
  servilleta:RELLENO.servilleta,
+ tenedor:SERVICIO.tenedor,
  cuchilloMesa:RELLENO.cuchilloMesa
 };
 const ic=pieza(IC);
@@ -28,15 +30,15 @@ const loncha=q=>`<g transform="scale(.72 .6)">${queso(q)}</g>`;
 const poner=(t,s)=>{const k=lin(t,.08,.78)*3;return `${dosMitades(jamon(k)+lonchas(loncha(0),k-2,[[0,-24,0]]))}${txt(185,396,'Base',34,'middle')}${txt(455,396,'Tapa',34,'middle')}
   ${columna(ic,[['york','2 lonchas',.02],['queso','1 loncha',.5]],t,160)}${sello(704,408,lin(t,.87,.95))}`};
 const calentar=tostarCon((i,c,b,q)=>plano(mitad(i?'':jamon(2)+`<g transform="translate(0 -24)">${loncha(q)}</g>`)),()=>ic('queso',664,186,1.3)+txt(664,300,'Un poco',38,'middle'));
-const servir=servirRelleno(asoma('#FFC43A','#F4AEA6','#FFC43A'),deLado);
+const servir=servirRelleno(asoma('#FFC43A','#F4AEA6','#FFC43A'),deLado,undefined,true);
 
 /* ================= Lo que usa la app ================= */
 export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
 export const pasos={
  abrir:{f:abrirCon(),seg:4,quieto:.96,a:'Un cuchillo de sierra corta el croissant por la mitad y se levanta la tapa.'},
- tostar:{f:tostar,seg:4,quieto:.95,a:'Las dos mitades del croissant se tuestan en el tostador.'},
+ tostar:{f:tostar,seg:4,quieto:.95,a:'Las dos mitades del croissant se tuestan en la salamandra.'},
  poner:{f:poner,seg:5,quieto:.99,a:'Caen dos lonchas de jamón york y una de queso sobre la base del croissant.'},
- calentar:{f:calentar,seg:4,quieto:.95,a:'El croissant vuelve un poco al tostador para que se caliente y el queso se ablande.'},
- servir:{f:servir,seg:7,quieto:.98,a:'En la bandeja ovalada de madera se pone un mantel de papel de periódico con el croissant encima, que se cierra con su tapa. A un lado van las patatas fritas de bolsa y al otro una servilleta y un cuchillo.'}
+ calentar:{f:calentar,seg:4,quieto:.95,a:'El croissant vuelve un poco a la salamandra para que se caliente y el queso se ablande.'},
+ servir:{f:servir,seg:7,quieto:.98,a:'En la bandeja ovalada de madera se pone un mantel de papel de periódico con el croissant encima, que se cierra con su tapa. A un lado van las patatas fritas de bolsa y al otro una servilleta con tenedor y cuchillo.'}
 };

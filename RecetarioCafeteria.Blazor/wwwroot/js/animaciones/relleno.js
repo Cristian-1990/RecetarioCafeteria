@@ -3,7 +3,7 @@ import { lin, tramo, mez, color, rep, K, st, CUCHARA, sello, txt } from './comun
 import { TARTA } from './bizcocho.js';
 import { reloj } from './reposteria.js';
 import { TOSTADA, mesa, columna, tostarCon } from './tostada.js';
-import { SERVICIO, bandeja, periodico, servilleta, cuchillo, caida, tumbado } from './bandeja.js';
+import { SERVICIO, bandeja, periodico, servilleta, tenedor, cuchillo, caida, tumbado } from './bandeja.js';
 
 /* ================= El mollete ================= */
 // Visto desde arriba, abierto: la miga de una mitad. Mide unos 250 x 220
@@ -95,11 +95,12 @@ export const poner=(fondo,capa,ic,filas)=>(t,s)=>`${mesa}${abiertos(fondo+capa(l
 // Lo que asoma entre los panes, visto de lado: la crema de abajo, los pliegues de la loncha y su borde
 export const asoma=(abajo,col,borde)=>`<path d="M-112 -40 H112" stroke="${abajo}" stroke-width="10" stroke-linecap="round"/><path d="M-118 -44 Q-116 -20 -96 -28 Q-84 -14 -66 -28 Q-48 -16 -34 -29 Q-14 -12 2 -28 Q20 -14 38 -28 Q54 -16 70 -28 Q88 -12 100 -28 Q116 -22 118 -44Z" fill="${col}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><path d="M-100 -38 Q-60 -30 -20 -38 T60 -38 T104 -39" fill="none" stroke="${borde}" stroke-width="5" stroke-linecap="round"/>`;
 // Bandeja de madera con el mantel de periódico en el centro y el mollete encima, que se cierra allí. A un lado van las
-// patatas y al otro la servilleta con el cuchillo. dentro: lo que asoma; pan: su dibujo de lado; junto: lo que va en vez de las patatas
-export const servirRelleno=(dentro,pan=deLado,junto=patatas)=>(t,s)=>{
+// patatas y al otro la servilleta con el cuchillo. dentro: lo que asoma; pan: su dibujo de lado; junto: lo que va en vez de las patatas;
+// ten: lleva también tenedor
+export const servirRelleno=(dentro,pan=deLado,junto=patatas,ten=false)=>(t,s)=>{
   const cx=340,cy=352,a=tramo(t,.02,.12),[m,om]=caida(t,.14,.24),[p,op]=caida(t,.27,.38),c=lin(t,.4,.51),k=lin(t,.54,.7),[n,on]=caida(t,.71,.79),[q,oq]=caida(t,.79,.87);
   return `<g transform="translate(${mez(-420,cx,a)} ${cy})">${bandeja(310,82)}</g>${tumbado(cx,cy+1,m,om,`<g transform="scale(.86 1.14)">${periodico}</g>`)}
   ${k>0?`<g transform="translate(${cx-212} ${cy+24}) scale(.84)">${junto(k)}</g>`:''}
   ${op>0?`<g opacity="${op}"><ellipse cx="${cx}" cy="${cy+28}" rx="${mez(50,104,p)}" ry="14" fill="#3A3632" opacity="${.28*p}"/><g transform="translate(${cx} ${mez(-40,cy+25,p)}) scale(.94)">${pan(dentro,(1-c*c)*230,0,Math.min(1,c*5))}</g></g>`:''}
-  ${tumbado(cx+212,cy+2,n,on,servilleta,.98)}${tumbado(cx+212,cy+2,q,oq,cuchillo,.96,4)}${sello(706,150,lin(t,.9,.96))}`;
+  ${tumbado(cx+212,cy+2,n,on,ten?`<g transform="scale(1.22 1)">${servilleta}</g>`:servilleta,.98)}${ten?tumbado(cx+188,cy+2,q,oq,tenedor,.88,4):''}${tumbado(cx+(ten?238:212),cy+2,q,oq,cuchillo,ten?.88:.96,4)}${sello(706,150,lin(t,.9,.96))}`;
 };

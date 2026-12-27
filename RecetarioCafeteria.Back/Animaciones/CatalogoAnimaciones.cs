@@ -224,26 +224,26 @@ public static class CatalogoAnimaciones
                 ("abrir", "Abrir el croissant"),
                 ("tostar", "Tostar el croissant"),
                 ("poner", "Poner el york y el queso"),
-                ("calentar", "Calentar un poco en el tostador"),
+                ("calentar", "Calentar un poco en la salamandra"),
                 ("servir", "Servir en la bandeja con patatas")
             ],
             Ingredientes: [new("croissant", "croissant", "croissants"), new("york", "york"), new("queso", "queso"), new("patatas", "patatas")],
-            Utensilios: [new("cuchilloMesa", "cuchillo de mesa"), new("sierra", "cuchillo de sierra"), new("bandeja", "bandeja"), new("mantel", "mantel"), new("servilleta", "servilleta"), new("tostador", "tostador")]),
+            Utensilios: [new("cuchilloMesa", "cuchillo de mesa"), new("sierra", "cuchillo de sierra"), new("bandeja", "bandeja"), new("mantel", "mantel"), new("servilleta", "servilleta"), new("tenedor", "tenedor"), new("salamandra", "salamandra")]),
         new("croissant-plancha", "Croissant a la plancha",
             Pasos:
             [
                 ("abrir", "Abrir el croissant"),
-                ("dorar", "Dorar en la plancha"),
+                ("dorar", "Dorar en la salamandra"),
                 ("servir", "Servir con la mantequilla y la mermelada")
             ],
             Ingredientes: [new("croissant", "croissant", "croissants"), new("mantequilla", "mantequilla"), new("mermelada", "mermelada")],
-            Utensilios: [new("cuchilloMesa", "cuchillo de mesa"), new("sierra", "cuchillo de sierra"), new("bandeja", "bandeja"), new("mantel", "mantel"), new("servilleta", "servilleta"), new("plancha", "plancha")]),
+            Utensilios: [new("cuchilloMesa", "cuchillo de mesa"), new("sierra", "cuchillo de sierra"), new("bandeja", "bandeja"), new("mantel", "mantel"), new("servilleta", "servilleta"), new("tenedor", "tenedor"), new("salamandra", "salamandra")]),
         new("croissant-cheesegg", "Cheesegg",
             Pasos:
             [
                 ("abrir", "Calentar el grill y abrir los croissants"),
-                ("queso", "Poner el queso"),
-                ("grill", "Aplastar en el grill"),
+                ("queso", "Cortar y poner el queso"),
+                ("grill", "Enfrentar los croissants y aplastarlos en el grill"),
                 ("huevo", "Hacer el huevo en el microondas"),
                 ("montar", "Repartir el aguacate y poner el huevo"),
                 ("alinar", "Echar la salsa Bombay, el tajín y el sésamo"),
