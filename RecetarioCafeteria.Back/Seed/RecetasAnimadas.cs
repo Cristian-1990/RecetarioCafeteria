@@ -8,7 +8,7 @@ namespace RecetarioCafeteria.Back.Seed;
 /// </summary>
 public static class RecetasAnimadas
 {
-    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), TostadaDePestoRosso(), TostadaDeHummus(), TostadaDeCacahuete(), RellenoDeJamonConTomate(), RellenoDeYorkYQueso(),
+    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), TostadaDePestoRosso(), TostadaDeHummus(), TostadaDeCacahuete(), TostadaBombay(), RellenoDeJamonConTomate(), RellenoDeYorkYQueso(),
         RellenoDePavoYQueso(), RellenoDeSalmonYQueso(), RellenoCaprese(), RellenoDeAtunConMayonesa(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake(), NegroBorracho(), CookieBizcocho()];
 
     private static Receta IceMatcha() => new()
@@ -160,6 +160,44 @@ public static class RecetasAnimadas
             Elaborar(1, "tostada-cacahuete/untar", "Unta la crema de cacahuete", "60 g entre las dos, con el cuchillo de punta redonda."),
             Elaborar(2, "tostada-cacahuete/cubrir", "Plátano, leche condensada y amapola", "5 rodajas en cada una, 20 g de leche condensada en hilo fino y 2 g de semillas de amapola."),
             Elaborar(3, "tostada-cacahuete/emplatar", "Pásalas al plato negro", "Una junto a la otra y un poco giradas.")
+        ]
+    };
+
+    private static Receta TostadaBombay() => new()
+    {
+        Titulo = "Tostada Bombay",
+        FotoUrl = "/images/tostada-bombay.webp",
+        Categoria = CategoriaReceta.Salados,
+        TiempoMinutos = 10,
+        Raciones = 1,
+        // La mostaza, por la salsa y los brotes, está por confirmar en la etiqueta
+        Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos, Alergeno.Mostaza, Alergeno.Sesamo],
+        Ingredientes =
+        [
+            new() { Nombre = "Rebanada de pan de masa madre", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Huevo", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Aguacate", Cantidad = 0.5m, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Queso crema (por confirmar)", Cantidad = 30, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Salsa Bombay (por confirmar)", Cantidad = 15, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Tajín (por confirmar)", Cantidad = 1, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Sésamo negro (por confirmar)", Cantidad = 1, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Brotes de micromezclum (por confirmar)", Cantidad = 5, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Aceite (por confirmar)", Cantidad = 5, Unidad = UnidadMedida.Mililitros }
+        ],
+        Utensilios =
+        [
+            "Recipiente de plástico con tapa", "Microondas", "Tostador", "Cuchillo para el aguacate",
+            "Cuchillo de punta redonda", "Plato blanco y gris claro"
+        ],
+        Pasos =
+        [
+            Preparar(1, "tostada-bombay/huevo", "Haz el huevo al micro", "Échalo en el recipiente de plástico, tápalo y ponlo 30 segundos."),
+            Preparar(2, "tostada-bombay/tostar", "Tuesta la rebanada", "En el tostador, hasta que el pan esté dorado y crujiente."),
+            Preparar(3, "tostada-bombay/cortar", "Corta medio aguacate", "En láminas finas."),
+            Elaborar(1, "tostada-bombay/untar", "Unta el queso crema", "30 g, con el cuchillo de punta redonda."),
+            Elaborar(2, "tostada-bombay/montar", "Pon el aguacate y el huevo", "Primero las láminas de aguacate y el huevo encima."),
+            Elaborar(3, "tostada-bombay/alinar", "Salsa Bombay, tajín y sésamo", "La salsa, solo encima del huevo. Después, una línea fina de tajín y sésamo negro."),
+            Elaborar(4, "tostada-bombay/emplatar", "Aceite, tostada y brotes", "Riega un poco de aceite en el plato, pon la tostada encima y decora con los brotes.")
         ]
     };
 

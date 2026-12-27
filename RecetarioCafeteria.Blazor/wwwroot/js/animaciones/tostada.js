@@ -46,7 +46,7 @@ export const polvo=(k,tonos,r=1.3,n=POLVO.length)=>POLVO.slice(0,n).map(([x,y],i
 export const enOnda=(ondas,u)=>[-98+196*u,28*Math.sin(u*ondas*2*Math.PI)];
 export const hilo=(ondas,k,trazos)=>k<=0?'':trazos.map(([col,w])=>`<path d="${rep(Math.ceil(k*90)+1,i=>`${i?'L':'M'}${enOnda(ondas,Math.min(k,i/90)).map(v=>v.toFixed(1)).join(' ')} `)}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
 // Cremas para untar: color, borde y brillo
-export const TONOS={aguacate:['#A9C75C','#7E9C3A','#C7DD86'],hummus:['#E6CB94','#B28C4C','#F8EACB'],cacahuete:['#C4823C','#8A5520','#E0AC68']};
+export const TONOS={quesoCrema:['#FFFDF5','#C9BE9E','#E9E0C6'],aguacate:['#A9C75C','#7E9C3A','#C7DD86'],hummus:['#E6CB94','#B28C4C','#F8EACB'],cacahuete:['#C4823C','#8A5520','#E0AC68']};
 // Tostada vista desde arriba. capas y remate: dibujos propios de una receta, debajo y encima del queso. Cada capa va de 0 a 1 (tomate, de 0 a 4 rodajas)
 export function tosta(cx,cy,e,rot,id,{crema=0,tomate=0,feta=0,sesamo=0,pesto=0,tajin=0,tono='aguacate',capas='',remate=''}={}){
   let o=rebanada();const [col,borde,brillo]=TONOS[tono];

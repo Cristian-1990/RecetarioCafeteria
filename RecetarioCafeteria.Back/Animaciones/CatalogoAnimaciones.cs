@@ -121,6 +121,27 @@ public static class CatalogoAnimaciones
             [
                 new("untador", "punta redonda"), new("cuchillo", "cuchillo"), new("tostador", "tostador"), new("plato", "plato")
             ]),
+        new("tostada-bombay", "Tostada Bombay",
+            Pasos:
+            [
+                ("huevo", "Hacer el huevo en el microondas"),
+                ("tostar", "Tostar el pan"),
+                ("cortar", "Cortar el aguacate"),
+                ("untar", "Untar el queso crema"),
+                ("montar", "Poner el aguacate y el huevo"),
+                ("alinar", "Echar la salsa Bombay, el tajín y el sésamo"),
+                ("emplatar", "Aceite en el plato, la tostada y los brotes")
+            ],
+            Ingredientes:
+            [
+                new("pan", "pan", "masa madre"), new("crema", "queso"), new("huevo", "huevo"), new("aguacate", "aguacate"),
+                new("salsa", "salsa"), new("tajin", "tajin"), new("sesamo", "sesamo"), new("brotes", "brotes"), new("aceite", "aceite")
+            ],
+            Utensilios:
+            [
+                new("recipiente", "recipiente"), new("microondas", "microondas"), new("tostador", "tostador"),
+                new("untador", "punta redonda"), new("cuchillo", "cuchillo"), new("plato", "plato")
+            ]),
         new("relleno-jamon-tomate", "Relleno de jamón con tomate",
             Pasos:
             [
