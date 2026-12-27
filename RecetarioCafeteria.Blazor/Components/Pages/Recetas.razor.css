@@ -1,0 +1,5 @@
+.titulo-grupo {
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--text-espresso, #3E2723);
+}
