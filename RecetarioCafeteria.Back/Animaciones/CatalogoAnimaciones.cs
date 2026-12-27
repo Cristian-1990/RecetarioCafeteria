@@ -473,7 +473,7 @@ public static class CatalogoAnimaciones
             Utensilios:
             [
                 new("cuchilloMesa", "cuchillo de mesa"),
-                new("bol", "bol"), new("batidora", "batidora"), new("varillas", "varilla"), new("molde", "molde"),
+                new("bol", "bol"), new("plato", "plato"), new("batidora", "batidora"), new("varillas", "varilla"), new("molde", "molde"),
                 new("pincel", "pincel"), new("colador", "colador"), new("bascula", "bascula"),
                 new("bandeja", "bandeja"), new("mantel", "mantel"),
                 new("servilleta", "servilleta"), new("tenedor", "tenedor")

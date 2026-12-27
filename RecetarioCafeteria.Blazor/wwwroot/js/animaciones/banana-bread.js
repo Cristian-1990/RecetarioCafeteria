@@ -1,5 +1,6 @@
 import { lin, tramo, mez, color, rep, K, st, pieza, txt, sello } from './comun.js';
-import { PIEZAS, bolGrande } from './reposteria.js';
+import { mesa } from './tostada.js';
+import { PIEZAS, bolGrande, reloj } from './reposteria.js';
 import { TARTA, AZ, batir, conPausa, alHorno, moldeFrente } from './bizcocho.js';
 import { SERVICIO, servirEn } from './bandeja.js';
 import { MOLDE_ALARGADO, engrasar, plano, tumbada } from './bizcocho-alargado.js';
@@ -34,6 +35,7 @@ const IC={
  nueces:CARROT.nueces,
  mantequilla:TARTA.mantequilla,
  bol:PIEZAS.bol,
+ plato:`<rect x="-50" y="-50" width="100" height="100" rx="13" fill="#fff" ${st}/><rect x="-35" y="-35" width="70" height="70" rx="8" fill="#F7F4EE" stroke="#CFC8BC" stroke-width="3"/>`,
  batidora:TARTA.batidora,
  varillas:PIEZAS.varillas,
  colador:TARTA.colador,
@@ -50,25 +52,38 @@ const ic=pieza(IC);
 const picadas=cuencoCon(`<path d="${MONTON}" fill="#C08A4E" ${st}/>${enMonton.map(p=>picada(...p,.9)).join('')}`);
 
 /* ================= Los pasos ================= */
+// Grifo: el agua sale por la boca, en (290, 96)
+const grifo=o=>o<=0?'':`<g opacity="${o}"><path d="M150 -10 V26 Q150 40 164 40 H262 Q290 40 290 68 V84" fill="none" stroke="${K}" stroke-width="44" stroke-linejoin="round"/><path d="M150 -10 V26 Q150 40 164 40 H262 Q290 40 290 68 V80" fill="none" stroke="#C9CED2" stroke-width="30" stroke-linejoin="round"/><path d="M264 88 H316" stroke="${K}" stroke-width="16" stroke-linecap="round"/><path d="M206 22 V8 M184 6 H228" stroke="${K}" stroke-width="16" stroke-linecap="round"/></g>`;
 function remojo(t,s){
-  const g=lin(t,.42,.8),a=tramo(t,.04,.36),o=tramo(t,.38,.44)*(1-tramo(t,.82,.88)),nivel=mez(440,330,a),cae=a>0&&a<1;
+  const a=tramo(t,.06,.28),g=lin(t,.38,.6),o=tramo(t,.34,.39)*(1-tramo(t,.61,.65)),w=lin(t,.68,.92),nivel=mez(440,330,a),cae=a>0&&a<1,q=tramo(t,.35,.4);
   return `${bolGrande(290,a>0?nivel:null,'#BFE3F2',rep(Math.round(g*60),i=>lino(180+azar(i)*220,436-azar(i+70)*34,azar(i+9)*180,1.25)),'b1')}
-  ${cae?`<path d="M290 0 V${nivel+6}" stroke="${K}" stroke-width="30"/><path d="M290 0 V${nivel+8}" stroke="#BFE3F2" stroke-width="20"/>`:''}
+  ${cae?`<path d="M290 96 V${nivel+6}" stroke="${K}" stroke-width="30"/><path d="M290 92 V${nivel+8}" stroke="#BFE3F2" stroke-width="20"/>`:''}${grifo(1-tramo(t,.29,.34))}
   ${g>0&&g<1?rep(18,i=>{const v=(s*1.3+i*.137)%1;return lino(268+((i*29)%46),mez(140,420,v),i*50+v*200,1.25)}):''}${o>0?`<g opacity="${o}" transform="translate(364 98) rotate(-100) scale(1.6)">${IC.lino}</g>`:''}
-  ${txt(478,104,'Agua',58,'start',K,tramo(t,.04,.08)*(1-tramo(t,.36,.4)))}${txt(478,104,'30 g',58,'start',K,tramo(t,.4,.46))}${txt(478,150,'lino en remojo',36,'start',K,tramo(t,.4,.46))}${sello(610,330,lin(t,.9,.96))}`;
+  ${txt(478,96,'Agua',54,'start',K,tramo(t,.02,.06)*(1-tramo(t,.3,.34)))}${txt(478,140,'del grifo',36,'start',K,tramo(t,.02,.06)*(1-tramo(t,.3,.34)))}${txt(478,86,'30 g',54,'start',K,q)}${txt(478,130,'lino en remojo',36,'start',K,q)}
+  ${reloj(634,312,w,Math.round(10*w),'min',tramo(t,.62,.67))}${sello(738,420,lin(t,.93,.98))}`;
 }
-// Los plátanos caen pelados, el tenedor los aplasta y cae el azúcar moreno
-const CAEN=[[226,404,-8],[350,406,12],[262,356,6],[338,350,-14]];
-const tenedor=(x,y)=>`<g transform="translate(${x} ${y}) rotate(14)">${[['#111111',1],['#D5D8DB',0]].map(([c,b])=>`<path d="M0 -70 V-250" stroke="${c}" stroke-width="${b?30:17}" stroke-linecap="round"/><path d="M-30 0 V-46 Q-30 -76 0 -76 Q30 -76 30 -46 V0 M-10 0 V-70 M10 0 V-70" fill="none" stroke="${c}" stroke-width="${b?20:9}" stroke-linecap="round"/>`).join('')}</g>`;
-function platanos(t,s){
-  const p=lin(t,.3,.58),z=lin(t,.68,.86),te=tramo(t,.27,.32)*(1-tramo(t,.58,.64)),o=tramo(t,.64,.69)*(1-tramo(t,.86,.9)),nivel=mez(mez(450,388,tramo(p,0,.8)),370,z),aplasta=Math.abs(Math.sin(p*Math.PI*5));
-  const grumos=p>0?AZ.slice(0,18).map(a=>`<ellipse cx="${290+a.x*220}" cy="${nivel+16+a.y*50}" rx="${mez(20,8,p)}" ry="${mez(12,6,p)}" fill="${PULPA}" stroke="#D2AE5C" stroke-width="2.5" opacity="${lin(p,.1,.3)*(1-z*.6)}"/>`).join(''):'';
-  return `${bolGrande(290,p>0?nivel:null,color(PURE,MORENO,z),CAEN.map(([x,y,r],i)=>{const u=lin(t,.04+i*.055,.11+i*.055);return u<=0?'':pelado(x,mez(120,y,u*u),r,1.2,1-tramo(p,.12+i*.16,.4+i*.16))}).join('')+grumos,'b1')}
-  ${CAEN.map(([x,,r],i)=>{const u=lin(t,.04+i*.055,.11+i*.055);return u>0&&u<.62?pelado(x,mez(60,340,u*u*1.6),r,1.2):''}).join('')}
-  ${te>0?`<g opacity="${te}">${tenedor(mez(232,348,(Math.sin(p*9)+1)/2),mez(340,430,aplasta))}</g>`:''}
+// Los plátanos se pisan en un plato cuadrado (visto desde arriba), se echan al bol y cae el azúcar moreno
+const CAEN=[[176,176,-8],[316,186,12],[178,316,6],[318,322,-14]];
+const TENEDOR=[['#111111',1],['#D5D8DB',0]].map(([c,b])=>`<path d="M0 -70 V-250" stroke="${c}" stroke-width="${b?30:17}" stroke-linecap="round"/><path d="M-30 0 V-46 Q-30 -76 0 -76 Q30 -76 30 -46 V0 M-10 0 V-70 M10 0 V-70" fill="none" stroke="${c}" stroke-width="${b?20:9}" stroke-linecap="round"/>`).join('');
+const PLATO=`<rect x="62" y="66" width="372" height="372" rx="34" fill="#fff" stroke="${K}" stroke-width="9"/><rect x="98" y="102" width="300" height="300" rx="22" fill="#F7F4EE" stroke="#CFC8BC" stroke-width="5"/>`;
+const PISADO='M128 170 Q150 122 214 138 Q262 118 312 140 Q372 142 368 206 Q384 252 366 300 Q366 366 300 362 Q246 384 196 362 Q128 366 130 300 Q112 236 128 170Z';
+function pisar(t,s){
+  const p=lin(t,.34,.9),te=tramo(t,.3,.35)*(1-tramo(t,.92,.98)),j=Math.min(3,Math.floor(p*8)%4),[x,y]=CAEN[[0,1,3,2][j]],baja=Math.abs(Math.sin(p*Math.PI*8));
+  return `${mesa}${PLATO}${p>0?`<g opacity="${tramo(p,.1,.7)}"><path d="${PISADO}" fill="${PULPA}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>${rep(16,i=>`<path d="M${150+azar(i)*170} ${160+azar(i+30)*170} q10 -7 22 0" fill="none" stroke="#D2AE5C" stroke-width="6" stroke-linecap="round"/>`)}</g>`:''}
+  ${CAEN.map(([a,b,r],i)=>{const u=lin(t,.03+i*.06,.1+i*.06);return u<=0?'':pelado(a,b,r,mez(2.1,1.35,u*u),Math.min(1,u*2)*(1-tramo(p,.15+i*.15,.45+i*.15)))}).join('')}
+  ${te>0?`<g opacity="${te}" transform="translate(${x+18} ${y+34-(1-baja)*26}) rotate(22) scale(1.05)">${TENEDOR}</g>`:''}
+  ${txt(478,96,'4 plátanos',46)}${txt(478,142,'muy maduros',38)}${ic('platanos',622,262,1.4)}`;
+}
+function alBol(t,s){
+  const p=lin(t,.12,.42),z=lin(t,.56,.82),o=tramo(t,.5,.55)*(1-tramo(t,.83,.88)),op=1-tramo(t,.44,.5),nivel=mez(mez(450,388,p),370,z),an=tramo(t,.02,.14)*52;
+  const grumos=p>0?AZ.slice(0,18).map(a=>`<ellipse cx="${290+a.x*220}" cy="${nivel+16+a.y*50}" rx="8" ry="6" fill="${PULPA}" stroke="#D2AE5C" stroke-width="2.5" opacity="${1-z*.6}"/>`).join(''):'';
+  return `${bolGrande(290,p>0?nivel:null,color(PURE,MORENO,z),grumos,'b1')}
+  ${p>0&&p<1?rep(9,i=>{const v=(s*1.2+i*.137)%1;return `<ellipse cx="${276+(i*37)%44}" cy="${mez(172,nivel,v)}" rx="${15+i%3*4}" ry="${11+i%3*2}" fill="${PULPA}" stroke="${K}" stroke-width="4"/>`}):''}
+  ${op>0?`<g opacity="${op}" transform="translate(400 96) rotate(${-an})"><path d="M-104 -6 Q-90 ${-6-52*(1-p)} -20 ${-6-46*(1-p)} Q60 ${-6-56*(1-p)} 100 -6Z" fill="${PULPA}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="M-138 -16 L-112 4 H112 L138 -16 L118 18 H-118Z" fill="#fff" stroke="${K}" stroke-width="7" stroke-linejoin="round"/></g>`:''}
   ${z>0&&z<1?rep(26,i=>{const v=(s*1.6+i*.137)%1;return `<circle cx="${267+(i*29)%46}" cy="${mez(130,nivel,v)}" r="${4+i%3}" fill="#B9793A" stroke="#7d4d1f" stroke-width="1.5"/>`}):''}${o>0?`<g opacity="${o}" transform="translate(364 98) rotate(-100) scale(1.6)">${IC.moreno}</g>`:''}
-  ${t<.66?`<g opacity="${1-tramo(t,.61,.65)}">${txt(478,96,'4 plátanos',46)}${txt(478,142,'muy maduros',38)}${ic('platanos',610,262,1.4)}</g>`:`${txt(478,104,'220 g',58,'start',K,tramo(t,.66,.7))}${txt(478,150,'azúcar moreno',38,'start',K,tramo(t,.66,.7))}`}${sello(610,330,lin(t,.93,.98))}`;
+  ${txt(478,104,'220 g',58,'start',K,tramo(t,.51,.56))}${txt(478,150,'azúcar moreno',38,'start',K,tramo(t,.51,.56))}${sello(610,330,lin(t,.9,.96))}`;
 }
+const platanos=(t,s)=>t<.5?pisar(t/.5,s):alBol(Math.min(1,(t-.5)/.47),s);
 // Lo que se va viendo dentro de la masa. T guarda por dónde va la escena para que cada cosa aparezca cuando cae
 let T=0;
 const con=f=>(t,s)=>{T=t;return f(t,s)};
@@ -118,8 +133,8 @@ export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
 export const pasos={
  engrasar:{f:conPausa(engrasar),seg:7,quieto:.72,a:'Un pincel unta un molde rectangular y alargado con mantequilla y después se espolvorea harina.'},
- remojo:{f:conPausa(remojo),seg:7,quieto:.88,a:'Cae agua en un bol y después 30 gramos de semillas de lino, que se quedan en remojo.'},
- platanos:{f:conPausa(platanos),seg:10,quieto:.9,a:'Caen al bol cuatro plátanos pelados y muy maduros. Un tenedor los aplasta y se añaden 220 gramos de azúcar moreno.'},
+ remojo:{f:conPausa(remojo),seg:9,quieto:.92,a:'Cae agua del grifo en un bol y después 30 gramos de semillas de lino, que se quedan en remojo unos 10 minutos.'},
+ platanos:{f:platanos,seg:12,quieto:.98,a:'Un tenedor aplasta cuatro plátanos pelados y muy maduros en un plato cuadrado. Se echan al bol y se añaden 220 gramos de azúcar moreno.'},
  semillas:{f:semillas,seg:9,quieto:.98,a:'Las semillas de lino se escurren en un colador, se echan al bol y se bate.'},
  aceite:{f:conPausa(aceite),seg:8,quieto:.88,a:'Se añaden 180 mililitros de aceite y 30 mililitros de vainilla, y se bate.'},
  harina:{f:conPausa(harina),seg:13,quieto:.88,a:'Caen 220 gramos de harina, 30 gramos de canela, una cucharada de semillas de amapola, una de copos de avena, 15 gramos de levadura y sal, y se bate.'},

@@ -973,9 +973,9 @@ public static class RecetasAnimadas
         Titulo = "Banana bread",
         Categoria = CategoriaReceta.Reposteria,
         FotoUrl = "/images/banana-bread.webp",
-        // Suma aproximada de los pasos, sin contar el remojo del lino
+        // Suma aproximada de los pasos, el lino se remoja mientras tanto
         TiempoMinutos = 80,
-        Raciones = 10,
+        Raciones = 8,
         // Por confirmar en las etiquetas
         Alergenos = [Alergeno.Gluten, Alergeno.FrutosDeCascara, Alergeno.Lacteos],
         Ingredientes =
@@ -999,14 +999,14 @@ public static class RecetasAnimadas
         ],
         Utensilios =
         [
-            "Báscula digital", "Dos boles", "Tenedor", "Colador", "Batidora de varillas", "Varillas de mano", "Molde rectangular alargado", "Pincel",
+            "Báscula digital", "Dos boles", "Plato cuadrado", "Tenedor", "Colador", "Batidora de varillas", "Varillas de mano", "Molde rectangular alargado", "Pincel",
             "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"
         ],
         Pasos =
         [
             Preparar(1, "banana-bread/engrasar", "Enciende el horno y prepara el molde", "Horno a 180 °C. Unta el molde rectangular con mantequilla y espolvorea harina."),
-            Preparar(2, "banana-bread/remojo", "Pon el lino en remojo", "30 g de semillas, cubiertas de agua. Tiempo de remojo por confirmar."),
-            Elaborar(1, "banana-bread/platanos", "Pisa los plátanos", "4 plátanos muy maduros, casi negros: dan dulzor. Añade 220 g de azúcar moreno."),
+            Preparar(2, "banana-bread/remojo", "Pon el lino en remojo", "30 g de semillas con agua del grifo. Déjalas unos 10 minutos."),
+            Elaborar(1, "banana-bread/platanos", "Pisa los plátanos", "4 muy maduros, casi negros, en un plato cuadrado. Échalos al bol con 220 g de azúcar moreno."),
             Elaborar(2, "banana-bread/semillas", "Escurre el lino y bate", "Échalo al bol sin el agua."),
             Elaborar(3, "banana-bread/aceite", "Añade el aceite y la vainilla", "180 ml de aceite y 30 ml de vainilla."),
             Elaborar(4, "banana-bread/harina", "Añade la harina y la canela", "220 g de harina, 30 g de canela, 1 cucharada de amapola, 1 de copos de avena, 15 g de levadura y sal."),
@@ -1015,7 +1015,7 @@ public static class RecetasAnimadas
             Elaborar(7, "banana-bread/hornear", "Al horno 48 minutos", "A 180 °C."),
             Elaborar(8, "banana-bread/servir", "Sirve la rebanada", "Bandeja, servilleta, tenedor y cuchillo.")
         ],
-        NotaFinal = "Salen 10 raciones."
+        NotaFinal = "Salen 8 raciones."
     };
 
     private static Receta JuanDeLimon() => new()
