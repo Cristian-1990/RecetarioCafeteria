@@ -11,6 +11,7 @@ using RecetarioCafeteria.Back.Validators.Common;
 using RecetarioCafeteria.Back.Validators.Presentaciones;
 using RecetarioCafeteria.Back.Validators.Recetas;
 using RecetarioCafeteria.Blazor.Components;
+using RecetarioCafeteria.Blazor.Endpoints;
 using RecetarioCafeteria.Blazor.Seguridad;
 using MudBlazor.Services;
 using Serilog;
@@ -98,6 +99,7 @@ try
 
     app.MapStaticAssets();
     app.MapAccesoEdicion();
+    app.MapRecetasApi();
     app.MapRazorComponents<App>()
         .AddInteractiveServerRenderMode();
 
