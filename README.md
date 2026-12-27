@@ -61,7 +61,7 @@ En vez de lanzar excepciones para errores esperables (receta no encontrada, vali
 
 ## Modelo de dominio
 
-- **Receta**: título, categoría (`Cafeteria`, `Infusiones`, `Otras`), tiempo estimado en minutos, foto y listas de ingredientes y pasos.
+- **Receta**: título, categoría (`Cafeteria`, `Infusiones`, `Otras`), tiempo en minutos separado en elaboración, horneado y espera, foto y listas de ingredientes y pasos.
 - **Ingrediente**: nombre, cantidad y unidad de medida (`Gramos`, `Mililitros`).
 - **Paso**: descripción, orden (relativo a su fase, no global) y fase a la que pertenece.
 
@@ -115,8 +115,11 @@ En una base vacía se cargan solas. Para meterlas en una base que ya tiene recet
 
 ```json
 [{ "id": 7, "titulo": "Ice matcha", "categoria": "Bebidas", "raciones": 1,
+   "minutosElaboracion": 3, "minutosHorneado": 0, "minutosEspera": 0,
    "ingredientes": [{ "nombre": "Leche", "cantidad": 240, "unidad": "Mililitros" }] }]
 ```
+
+Los tiempos son de la receta entera. Para la mano de obra cuenta solo `minutosElaboracion`: en el horno y en la espera (enfriar, reposar) nadie está trabajando.
 
 Es de solo lectura y no pide PIN, igual que consultar recetas en la web. CafeStock enlaza los ingredientes por su nombre: si cambias uno, allí habrá que enlazarlo otra vez.
 
@@ -192,5 +195,4 @@ El archivo `recetario.key` es secreto: no lo copies a las tablets ni lo subas al
 - Despliegue en Raspberry Pi para uso en producción en la cafetería.
 - Imágenes por paso de la receta (no solo una foto general).
 - Mejoras visuales de interfaz.
-- Posible división de `TiempoMinutos` en tiempo de Preparación y tiempo de Elaboración por separado.
 - Ocultar la lista de ingredientes al pulsar "Ya tengo todo listo", para dar más espacio visual a la Elaboración.
