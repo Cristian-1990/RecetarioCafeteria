@@ -1,5 +1,7 @@
 using RecetarioCafeteria.Back.Models;
 using RecetarioCafeteria.Back.Services.Recetas;
+using RecetarioCafeteria.Back.Validators.Common;
+using RecetarioCafeteria.Blazor.Services;
 
 namespace RecetarioCafeteria.Blazor.Endpoints;
 
@@ -19,6 +21,18 @@ public static class RecetasApi
     {
         app.MapGet("/api/recetas", async (IRecetaService servicio) =>
             (await servicio.GetAllAsync()).Select(AApi));
+
+        // La foto se pide por receta y no por su ruta: así CafeStock no depende de dónde se guardan.
+        app.MapGet("/api/recetas/{id:int}/foto", async (int id, IRecetaService servicio, FotosLigeras fotos) =>
+        {
+            var receta = (await servicio.GetAllAsync()).FirstOrDefault(r => r.Id == id);
+            if (receta is null || !RutaFoto.EsValida(receta.FotoUrl))
+                return Results.NotFound();
+
+            // Hay nombres con espacios y tildes: PathAndQuery los deja escritos como pide una dirección web
+            var ruta = fotos.Ruta(receta.FotoUrl).TrimStart('/');
+            return Results.LocalRedirect(new Uri($"http://localhost/{ruta}").PathAndQuery);
+        });
     }
 
     // Los enums van por nombre: el número depende del orden en que estén declarados
