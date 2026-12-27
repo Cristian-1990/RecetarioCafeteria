@@ -1007,13 +1007,11 @@ public static class RecetasAnimadas
             Preparar(1, "banana-bread/engrasar", "Enciende el horno y prepara el molde", "Horno a 180 °C. Unta el molde rectangular con mantequilla y espolvorea harina."),
             Preparar(2, "banana-bread/remojo", "Pon el lino en remojo", "30 g de semillas con agua del grifo. Déjalas unos 10 minutos."),
             Elaborar(1, "banana-bread/platanos", "Pisa los plátanos", "4 muy maduros, casi negros, en un plato cuadrado. Échalos al bol con 220 g de azúcar moreno."),
-            Elaborar(2, "banana-bread/semillas", "Escurre el lino y bate", "Échalo al bol sin el agua."),
-            Elaborar(3, "banana-bread/aceite", "Añade el aceite y la vainilla", "180 ml de aceite y 30 ml de vainilla."),
-            Elaborar(4, "banana-bread/harina", "Añade la harina y la canela", "220 g de harina, 30 g de canela, 1 cucharada de amapola, 1 de copos de avena, 15 g de levadura y sal."),
-            Elaborar(5, "banana-bread/nueces", "Añade las nueces y remueve", "5 nueces partidas."),
-            Elaborar(6, "banana-bread/molde", "Llena el molde y decora", "A lo largo: una mitad con semillas de amapola y la otra con nueces muy picadas."),
-            Elaborar(7, "banana-bread/hornear", "Al horno 48 minutos", "A 180 °C."),
-            Elaborar(8, "banana-bread/servir", "Sirve la rebanada", "Bandeja, servilleta, tenedor y cuchillo.")
+            Elaborar(2, "banana-bread/semillas", "Añade el lino y el aceite", "Escurre el lino y échalo sin el agua, con 180 ml de aceite y 30 ml de vainilla. Bate."),
+            Elaborar(3, "banana-bread/harina", "Añade la harina y las nueces", "220 g de harina, 30 g de canela, 1 cucharada de amapola, 1 de avena, 15 g de levadura y sal. Bate y remueve con 5 nueces partidas."),
+            Elaborar(4, "banana-bread/molde", "Llena el molde y decora", "A lo largo: una mitad con semillas de amapola y la otra con nueces muy picadas."),
+            Elaborar(5, "banana-bread/hornear", "Al horno 48 minutos", "A 180 °C."),
+            Elaborar(6, "banana-bread/servir", "Sirve la rebanada", "Bandeja, servilleta, tenedor y cuchillo.")
         ],
         NotaFinal = "Salen 8 raciones."
     };

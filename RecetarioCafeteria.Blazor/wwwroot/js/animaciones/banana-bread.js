@@ -88,20 +88,21 @@ const platanos=(t,s)=>t<.5?pisar(t/.5,s):alBol(Math.min(1,(t-.5)/.47),s);
 let T=0;
 const con=f=>(t,s)=>{T=t;return f(t,s)};
 const sale=(a,b,r)=>tramo(T,a+(r/180)*(b-a),a+(r/180)*(b-a)+.03);
-const deLino=(a,b)=>(x,y,r)=>{const e=a==null?1:sale(a,b,r);return e>0?lino(x,y,r,1.1*e):''};
+const deLino=(a,b)=>(x,y,r)=>{const e=sale(a,b,r);return e>0?lino(x,y,r,1.1*e):''};
 const mezclada=nue=>(x,y,r)=>r%3===0?lino(x,y,r,1.1):r%3===1?semilla(x,y,r,1.05*(nue==null?sale(.21,.26,r):1)):(nue==null?copo(x,y,r,.75*sale(.31,.35,r)):r%2?copo(x,y,r,.75):media(x,y+4,r,.55*sale(...nue,r)));
-const batirLino=con(batir([{k:'polvo',d:IC.lino,pc:LINO,q:'Lino',n:'escurrido',alto:4,c:MORENO}],{base:{n:370,c:MORENO},c:MORENO,sube:0,trozo:deLino(.2,.5),desde:-9}));
+const batirLino=con(batir([{k:'polvo',d:IC.lino,pc:LINO,q:'Lino',n:'escurrido',alto:4,c:MORENO},{k:'chorro',q:'180 ml',n:'aceite',alto:14,c:ACEITADA},{k:'chorro',d:IC.vainilla,col:'#6b4420',gr:12,q:'30 ml',n:'vainilla',alto:4,c:ACEITADA}],{base:{n:370,c:MORENO},c:ACEITADA,sube:0,trozo:deLino(.07,.15),desde:-9}));
 function escurrir(t,s){
   const k=lin(t,.12,.9);
   return `${bolGrande(290,mez(440,410,k),'#BFE3F2','','b2')}${rep(9,i=>{const v=(s*1.2+i*.137)%1,x=236+((i*41)%90);return k>=1?'':`<path transform="translate(${x} ${mez(262,410,v)})" d="M0 -10 Q8 2 0 7 Q-8 2 0 -10Z" fill="#7CC3E0" stroke="${K}" stroke-width="2"/>`})}
   <g transform="translate(${304+Math.sin(s*12)*6*(1-lin(t,.8,.9))} 160) scale(2.3)">${`<ellipse cx="-8" cy="-9" rx="40" ry="10" fill="#C98B49" ${st}/>`}${rep(34,i=>lino(-8+(azar(i)-.5)*66,-10+(azar(i+50)-.5)*11,azar(i+20)*180,.5))}<g transform="translate(0 2)">${IC.colador}</g></g>
   ${txt(500,196,'Escurrir',52)}`;
 }
-const semillas=(t,s)=>t<.36?escurrir(t/.36,s):batirLino(Math.min(1,(t-.36)/.6),s);
-const aceite=con(batir([{k:'chorro',q:'180 ml',n:'aceite',alto:14,c:ACEITADA},{k:'chorro',d:IC.vainilla,col:'#6b4420',gr:12,q:'30 ml',n:'vainilla',alto:4,c:ACEITADA}],{base:{n:366,c:MORENO},c:ACEITADA,sube:0,trozo:deLino(),desde:-9}));
-const harina=con(batir([{k:'polvo',d:IC.harina,pc:'#FFF8EC',q:'220 g',n:'harina',alto:16,c:[222,184,128]},{k:'polvo',d:IC.canela,pc:'#A65A2A',q:'30 g',n:'canela',alto:4,c:[192,134,82]},{k:'polvo',d:IC.amapola,pc:'#2B2F3A',q:'1',n:'cda. amapola',alto:2,c:[192,134,82]},{k:'polvo',d:IC.avena,pc:AVENA,q:'1',n:'cda. avena',alto:3,c:[192,134,82]},{k:'polvo',d:IC.levadura,q:'15 g',n:'levadura',alto:2,c:[192,134,82]},{k:'polvo',d:IC.sal,q:'Sal',n:'',alto:1,c:[192,134,82]}],{base:{n:348,c:ACEITADA},c:MASA,sube:0,trozo:mezclada(),desde:-9}));
+const semillas=(t,s)=>t<.27?escurrir(t/.27,s):batirLino(Math.min(1,(t-.27)/.69),s);
+const harina=con(batir([{k:'polvo',d:IC.harina,pc:'#FFF8EC',q:'220 g',n:'harina',alto:16,c:[222,184,128]},{k:'polvo',d:IC.canela,pc:'#A65A2A',q:'30 g',n:'canela',alto:4,c:[192,134,82]},{k:'polvo',d:IC.amapola,pc:'#2B2F3A',q:'1',n:'cda. amapola',alto:2,c:[192,134,82]},{k:'polvo',d:IC.avena,pc:AVENA,q:'1',n:'cda. avena',alto:3,c:[192,134,82]},{k:'polvo',d:IC.levadura,q:'15 g',n:'levadura',alto:2,c:[192,134,82]},{k:'polvo',d:IC.sal,q:'Sal',n:'',alto:1,c:[192,134,82]}],{base:{n:348,c:ACEITADA},c:MASA,sube:0,sigue:1,sinTic:1,trozo:mezclada(),desde:-9}));
 const caeNuez=(x,y,r)=>y<319?media(x,y,r,1):mezclada([.2,.5])(x,y,r);
 const nueces=con(batir([{k:'lluvia',q:'5 nueces',n:'partidas',alto:8,c:MASA}],{base:{n:320,c:MASA},c:MASA,sube:0,varillas:1,trozo:caeNuez,desde:-9}));
+// Primero lo seco, con la batidora; después las nueces, removiendo a mano
+const seco=(t,s)=>t<.64?harina(t/.64,s):nueces(Math.min(1,(t-.64)/.33),s);
 
 // La masa cae al molde y, visto desde arriba, se decora a lo largo: media tira de amapola y media de nuez picada
 const deMasa=(x,y,r)=>r%3===2?(r%2?copo(x,y,r,.75):media(x,y,r,.55)):r%3?semilla(x,y,r):lino(x,y,r,1.1);
@@ -135,10 +136,8 @@ export const pasos={
  engrasar:{f:conPausa(engrasar),seg:7,quieto:.72,a:'Un pincel unta un molde rectangular y alargado con mantequilla y después se espolvorea harina.'},
  remojo:{f:conPausa(remojo),seg:9,quieto:.92,a:'Cae agua del grifo en un bol y después 30 gramos de semillas de lino, que se quedan en remojo unos 10 minutos.'},
  platanos:{f:platanos,seg:12,quieto:.98,a:'Un tenedor aplasta cuatro plátanos pelados y muy maduros en un plato cuadrado. Se echan al bol y se añaden 220 gramos de azúcar moreno.'},
- semillas:{f:semillas,seg:9,quieto:.98,a:'Las semillas de lino se escurren en un colador, se echan al bol y se bate.'},
- aceite:{f:conPausa(aceite),seg:8,quieto:.88,a:'Se añaden 180 mililitros de aceite y 30 mililitros de vainilla, y se bate.'},
- harina:{f:conPausa(harina),seg:13,quieto:.88,a:'Caen 220 gramos de harina, 30 gramos de canela, una cucharada de semillas de amapola, una de copos de avena, 15 gramos de levadura y sal, y se bate.'},
- nueces:{f:conPausa(nueces),seg:6.5,quieto:.88,a:'Caen cinco nueces partidas y se remueve a mano.'},
+ semillas:{f:semillas,seg:12,quieto:.98,a:'Las semillas de lino se escurren en un colador y se echan al bol. Se añaden 180 mililitros de aceite y 30 mililitros de vainilla, y se bate.'},
+ harina:{f:seco,seg:15,quieto:.98,a:'Caen 220 gramos de harina, 30 gramos de canela, una cucharada de semillas de amapola, una de copos de avena, 15 gramos de levadura y sal, y se bate. Después caen cinco nueces partidas y se remueve a mano.'},
  molde:{f:molde,seg:11,quieto:.98,a:'La masa llena el molde. Por encima, a lo largo, se cubre una mitad con semillas de amapola y la otra con nueces muy picadas.'},
  hornear:{f:hornear,seg:6,quieto:.6,a:'El bizcocho se hornea a 180 grados durante 48 minutos.'},
  servir:{f:servir,seg:8,quieto:.97,a:'En la bandeja ovalada de madera se ponen un mantel de papel de periódico, una rebanada tumbada de banana bread, una servilleta, un tenedor y un cuchillo.'}

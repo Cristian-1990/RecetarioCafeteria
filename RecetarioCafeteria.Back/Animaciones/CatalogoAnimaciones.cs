@@ -454,10 +454,8 @@ public static class CatalogoAnimaciones
                 ("engrasar", "Preparar el molde rectangular"),
                 ("remojo", "Poner el lino en remojo"),
                 ("platanos", "Pisar los plátanos y añadir el azúcar"),
-                ("semillas", "Escurrir el lino y batir"),
-                ("aceite", "Añadir aceite y vainilla"),
-                ("harina", "Añadir la harina, la canela y las semillas"),
-                ("nueces", "Añadir las nueces y remover"),
+                ("semillas", "Añadir el lino, el aceite y la vainilla"),
+                ("harina", "Añadir la harina, las semillas y las nueces"),
                 ("molde", "Llenar el molde y decorar"),
                 ("hornear", "Hornear"),
                 ("servir", "Servir una rebanada")
