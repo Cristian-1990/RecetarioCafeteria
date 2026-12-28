@@ -27,6 +27,24 @@ public class PresentacionesDibujadasTest
     }
 
     [Test]
+    public void TodasLasRecetas_TienenSuPresentacion()
+    {
+        var claves = RecetasAnimadas.Todas().Select(r => PresentacionesDibujadas.De(r)?.Clave).ToList();
+
+        claves.Should().HaveCount(35).And.OnlyHaveUniqueItems().And.NotContainNulls();
+    }
+
+    [Test]
+    public void Bebidas_TodasAcabanConPajita()
+    {
+        var bebidas = RecetasAnimadas.Todas()
+            .Where(r => r.Categoria is CategoriaReceta.Cafe or CategoriaReceta.Bebidas).ToList();
+
+        bebidas.Should().HaveCount(13);
+        bebidas.Should().OnlyContain(r => PresentacionesDibujadas.De(r)!.Pasos.Last().ToLower().Contains("pajita"));
+    }
+
+    [Test]
     public void Salados_TodosTienenPresentacionYCadaUnoLaSuya()
     {
         var salados = RecetasAnimadas.Todas().Where(r => r.Categoria == CategoriaReceta.Salados).ToList();
@@ -72,7 +90,6 @@ public class PresentacionesDibujadasTest
     [Test]
     public void De_RecetaSinDibujoDePresentacion_EsNull()
     {
-        PresentacionesDibujadas.De(RecetasAnimadas.Todas().Single(r => r.Titulo == "Ice matcha")).Should().BeNull();
         PresentacionesDibujadas.De(new Receta { Titulo = "Carrot cake" }).Should().BeNull();
     }
 
