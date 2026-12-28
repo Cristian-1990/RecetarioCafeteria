@@ -1,0 +1,84 @@
+@* Final de un test o de un repaso: el V60 llega hasta donde se acertó, el sello con el nivel y lo que hay que repasar. *@
+@implements IDisposable
+
+<div class="final">
+    <div class="taza"><V60 Paso="_paso" ConHervidor="false"/></div>
+    <div class="nivel">
+        <h1 @ref="_sello" class="sello" tabindex="-1">@(Repaso ? "Repaso hecho" : Marcador.Nivel.Nombre())</h1>
+        <p>@_mensaje</p>
+    </div>
+</div>
+
+@if (!Repaso)
+{
+    <dl class="cifras">
+        <div><dt>Puntos</dt><dd>@Marcador.Puntos</dd></div>
+        <div><dt>Aciertos</dt><dd>@Marcador.Aciertos/@V60.UltimoPaso</dd></div>
+        <div><dt>Racha</dt><dd>@Marcador.MejorRacha</dd></div>
+    </dl>
+}
+
+@if (Fallos.Count > 0)
+{
+    <h2>Para repasar</h2>
+    @foreach (var pregunta in Fallos)
+    {
+        <article class="fallo">
+            <h3>@pregunta.Texto</h3>
+            <p><strong>@pregunta.Opciones[pregunta.Correcta].</strong> @pregunta.Explicacion</p>
+        </article>
+    }
+}
+
+<button class="boton" type="button" @onclick="OtraVez">@(Repaso ? "Otro repaso" : "Jugar otra vez")</button>
+<a class="boton claro" href="/formacion">Volver al menú</a>
+
+@code {
+    [Parameter, EditorRequired] public MarcadorResponse Marcador { get; set; } = null!;
+    [Parameter, EditorRequired] public bool Repaso { get; set; }
+    [Parameter, EditorRequired] public IReadOnlyList<PreguntaResponse> Fallos { get; set; } = [];
+    [Parameter] public EventCallback OtraVez { get; set; }
+
+    private readonly CancellationTokenSource _salida = new();
+    private ElementReference _sello;
+    private int _paso;
+
+    private string _mensaje => Repaso
+        ? $"{Marcador.Aciertos} de {V60.UltimoPaso} bien, sin puntos ni ranking."
+        : Marcador.Nivel switch
+        {
+            NivelMaestria.MaestroDeBarra => "Sin un fallo. Estás listo para enseñar a los nuevos.",
+            NivelMaestria.BaristaExperto => "Dominas casi todo. Muy buen nivel.",
+            NivelMaestria.Barista => "Ya te defiendes en barra. Pule los detalles de abajo.",
+            _ => "Buen comienzo. Repasa lo de abajo y vuelve a intentarlo."
+        };
+
+    // Repite la preparación, paso a paso, hasta donde llegó
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+
+        // El foco sube la página: venía de abajo, del último botón
+        await _sello.FocusAsync();
+        try
+        {
+            while (_paso < Marcador.Aciertos)
+            {
+                await Task.Delay(420, _salida.Token);
+                _paso++;
+                StateHasChanged();
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // Ha salido antes de que acabara
+        }
+    }
+
+    public void Dispose()
+    {
+        _salida.Cancel();
+        _salida.Dispose();
+    }
+}

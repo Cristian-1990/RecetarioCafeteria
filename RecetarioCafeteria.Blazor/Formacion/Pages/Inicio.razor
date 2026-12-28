@@ -9,14 +9,16 @@
 {
     <div class="portada">
         <h1>Hola, <em>@_yo.Alias</em></h1>
+        <p>@_yo.Nivel.Nombre() · Turno: @_yo.Turno.Nombre()</p>
     </div>
-    <div class="ficha">
-        <div class="etiquetas">
-            <span class="etiqueta">@_yo.Nivel.Nombre()</span>
-            <span class="etiqueta">Turno: @_yo.Turno.Nombre()</span>
-        </div>
-        <p>Ya estás dentro. El juego llega en la próxima entrega.</p>
-    </div>
+    <a class="boton modo" href="/formacion/jugar/test">
+        Test con puntos
+        <small>10 preguntas, 20 segundos cada una. El V60 avanza con cada acierto.</small>
+    </a>
+    <a class="boton claro modo" href="/formacion/jugar/repaso">
+        Repaso libre
+        <small>Sin tiempo ni puntos. Para practicar con calma.</small>
+    </a>
 }
 else if (_error is not null)
 {
@@ -25,7 +27,7 @@ else if (_error is not null)
 
 <form method="post" action="/formacion/sesion/salir">
     <AntiforgeryToken/>
-    <button class="boton claro" type="submit">Salir</button>
+    <button class="enlace" type="submit">Cerrar sesión</button>
 </form>
 
 @code {
@@ -40,8 +42,7 @@ else if (_error is not null)
         if (id is null)
             return;
 
-        await using var scope = Scopes.CreateAsyncScope();
-        var resultado = await scope.ServiceProvider.GetRequiredService<ITrabajadorService>().GetByIdAsync(id);
+        var resultado = await Scopes.ConAsync((ITrabajadorService s) => s.GetByIdAsync(id));
         if (resultado.IsSuccess)
             _yo = resultado.Value;
         else
