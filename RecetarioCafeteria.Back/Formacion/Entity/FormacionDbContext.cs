@@ -12,6 +12,12 @@ namespace RecetarioCafeteria.Back.Formacion.Entity;
 public class FormacionDbContext(DbContextOptions<FormacionDbContext> options)
     : IdentityUserContext<TrabajadorEntity>(options)
 {
+    public DbSet<CategoriaEntity> Categorias => Set<CategoriaEntity>();
+    public DbSet<PreguntaEntity> Preguntas => Set<PreguntaEntity>();
+    public DbSet<IntentoEntity> Intentos => Set<IntentoEntity>();
+    public DbSet<RespuestaEntity> Respuestas => Set<RespuestaEntity>();
+    public DbSet<ContadorPreguntaEntity> ContadoresPregunta => Set<ContadorPreguntaEntity>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -21,6 +27,43 @@ public class FormacionDbContext(DbContextOptions<FormacionDbContext> options)
             trabajador.ToTable("Trabajadores");
             trabajador.Property(t => t.Turno).HasConversion<string>().HasMaxLength(20);
             trabajador.Property(t => t.Nivel).HasConversion<string>().HasMaxLength(20);
+        });
+
+        modelBuilder.Entity<CategoriaEntity>(categoria =>
+        {
+            categoria.Property(c => c.Nombre).HasMaxLength(30);
+            categoria.HasIndex(c => c.Nombre).IsUnique();
+        });
+
+        modelBuilder.Entity<PreguntaEntity>(pregunta =>
+        {
+            pregunta.Property(p => p.Texto).HasMaxLength(300);
+            pregunta.Property(p => p.Explicacion).HasMaxLength(600);
+            pregunta.HasOne(p => p.Categoria).WithMany().HasForeignKey(p => p.CategoriaId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // Lo que es de un trabajador se borra con él
+        modelBuilder.Entity<IntentoEntity>(intento =>
+        {
+            intento.Property(i => i.Modo).HasConversion<string>().HasMaxLength(20);
+            intento.HasOne(i => i.Trabajador).WithMany().HasForeignKey(i => i.TrabajadorId).OnDelete(DeleteBehavior.Cascade);
+            intento.HasMany(i => i.Respuestas).WithOne().HasForeignKey(r => r.IntentoId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<RespuestaEntity>(respuesta =>
+        {
+            respuesta.HasIndex(r => new { r.IntentoId, r.PreguntaId }).IsUnique();
+            respuesta.HasOne<PreguntaEntity>().WithMany().HasForeignKey(r => r.PreguntaId).OnDelete(DeleteBehavior.Restrict);
+            respuesta.HasOne<CategoriaEntity>().WithMany().HasForeignKey(r => r.CategoriaId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // Los contadores no tienen ninguna relación con el trabajador: sobreviven a su baja
+        modelBuilder.Entity<ContadorPreguntaEntity>(contador =>
+        {
+            contador.HasKey(c => new { c.PreguntaId, c.Mes, c.Turno, c.Modo });
+            contador.Property(c => c.Turno).HasConversion<string>().HasMaxLength(20);
+            contador.Property(c => c.Modo).HasConversion<string>().HasMaxLength(20);
+            contador.HasOne<PreguntaEntity>().WithMany().HasForeignKey(c => c.PreguntaId).OnDelete(DeleteBehavior.Restrict);
         });
     }
 

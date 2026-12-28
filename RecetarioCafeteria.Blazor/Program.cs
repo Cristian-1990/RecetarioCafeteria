@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using RecetarioCafeteria.Back.Entity;
 using RecetarioCafeteria.Back.Formacion.Entity;
+using RecetarioCafeteria.Back.Formacion.Seed;
 using RecetarioCafeteria.Back.Infrastructure;
 using RecetarioCafeteria.Back.Models;
 using RecetarioCafeteria.Back.Repositories.Presentaciones.Base;
@@ -95,7 +96,9 @@ try
     try
     {
         await using var scope = app.Services.CreateAsyncScope();
-        await scope.ServiceProvider.GetRequiredService<FormacionDbContext>().Database.MigrateAsync();
+        var formacion = scope.ServiceProvider.GetRequiredService<FormacionDbContext>();
+        await formacion.Database.MigrateAsync();
+        await BancoInicial.SembrarAsync(formacion);
     }
     catch (Exception ex)
     {

@@ -81,6 +81,170 @@ namespace RecetarioCafeteria.Back.Formacion.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.CategoriaEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Nombre")
+                        .IsUnique();
+
+                    b.ToTable("Categorias");
+                });
+
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.ContadorPreguntaEntity", b =>
+                {
+                    b.Property<int>("PreguntaId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateOnly>("Mes")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Turno")
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Modo")
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Aciertos")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("MilisegundosTotales")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Respuestas")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("PreguntaId", "Mes", "Turno", "Modo");
+
+                    b.ToTable("ContadoresPregunta");
+                });
+
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.IntentoEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Aciertos")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("FinUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("InicioUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("MejorRacha")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateOnly>("Mes")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Modo")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Puntos")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Racha")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("TrabajadorId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TrabajadorId");
+
+                    b.ToTable("Intentos");
+                });
+
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.PreguntaEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Activa")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CategoriaId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Correcta")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Explicacion")
+                        .IsRequired()
+                        .HasMaxLength(600)
+                        .HasColumnType("TEXT");
+
+                    b.PrimitiveCollection<string>("Opciones")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Texto")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoriaId");
+
+                    b.ToTable("Preguntas");
+                });
+
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.RespuestaEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Acierto")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CategoriaId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("Elegida")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("IntentoId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Milisegundos")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("PreguntaId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoriaId");
+
+                    b.HasIndex("PreguntaId");
+
+                    b.HasIndex("IntentoId", "PreguntaId")
+                        .IsUnique();
+
+                    b.ToTable("Respuestas");
+                });
+
             modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.TrabajadorEntity", b =>
                 {
                     b.Property<string>("Id")
@@ -183,6 +347,63 @@ namespace RecetarioCafeteria.Back.Formacion.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.ContadorPreguntaEntity", b =>
+                {
+                    b.HasOne("RecetarioCafeteria.Back.Formacion.Entity.PreguntaEntity", null)
+                        .WithMany()
+                        .HasForeignKey("PreguntaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.IntentoEntity", b =>
+                {
+                    b.HasOne("RecetarioCafeteria.Back.Formacion.Entity.TrabajadorEntity", "Trabajador")
+                        .WithMany()
+                        .HasForeignKey("TrabajadorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Trabajador");
+                });
+
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.PreguntaEntity", b =>
+                {
+                    b.HasOne("RecetarioCafeteria.Back.Formacion.Entity.CategoriaEntity", "Categoria")
+                        .WithMany()
+                        .HasForeignKey("CategoriaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Categoria");
+                });
+
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.RespuestaEntity", b =>
+                {
+                    b.HasOne("RecetarioCafeteria.Back.Formacion.Entity.CategoriaEntity", null)
+                        .WithMany()
+                        .HasForeignKey("CategoriaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("RecetarioCafeteria.Back.Formacion.Entity.IntentoEntity", null)
+                        .WithMany("Respuestas")
+                        .HasForeignKey("IntentoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("RecetarioCafeteria.Back.Formacion.Entity.PreguntaEntity", null)
+                        .WithMany()
+                        .HasForeignKey("PreguntaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.IntentoEntity", b =>
+                {
+                    b.Navigation("Respuestas");
                 });
 #pragma warning restore 612, 618
         }

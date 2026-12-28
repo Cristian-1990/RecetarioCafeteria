@@ -4,8 +4,10 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using RecetarioCafeteria.Back.Formacion.Dto;
 using RecetarioCafeteria.Back.Formacion.Entity;
 using RecetarioCafeteria.Back.Formacion.Errors;
+using RecetarioCafeteria.Back.Formacion.Repositories;
 using RecetarioCafeteria.Back.Formacion.Services;
 using RecetarioCafeteria.Back.Formacion.Validators;
 using RecetarioCafeteria.Back.Seguridad;
@@ -38,6 +40,12 @@ public static class AccesoFormacion
         builder.Services.AddDbContext<FormacionDbContext>(options => options.UseSqlite(conexion));
         builder.Services.AddScoped<ITrabajadorService, TrabajadorService>();
         builder.Services.AddScoped<IValidador<string>, AliasValidador>();
+        builder.Services.AddScoped<IPreguntaRepository, PreguntaRepository>();
+        builder.Services.AddScoped<IPreguntaService, PreguntaService>();
+        builder.Services.AddScoped<IValidador<GuardarPreguntaRequest>, PreguntaValidador>();
+        builder.Services.AddScoped<IIntentoRepository, IntentoRepository>();
+        builder.Services.AddScoped<ITestService, TestService>();
+        builder.Services.AddSingleton(TimeProvider.System);
         builder.Services.AddScoped<IUserConfirmation<TrabajadorEntity>, SoloActivos>();
 
         // AddIdentityCore y no AddIdentity: este último pondría su cookie como la principal de toda la app
