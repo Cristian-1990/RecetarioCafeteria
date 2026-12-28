@@ -1,0 +1,216 @@
+@page "/formacion/trabajadores"
+@* [Authorize] a secas: se entra con el PIN de edición, como encargado *@
+@attribute [Authorize]
+@inject IServiceScopeFactory Scopes
+
+<PageTitle>Trabajadores</PageTitle>
+
+<h1>Trabajadores</h1>
+
+@if (_hecho is not null)
+{
+    <p class="aviso bueno" role="status">@_hecho</p>
+}
+
+@if (_abierto == Nuevo)
+{
+    <form class="ficha" @onsubmit="CrearAsync">
+        <h2>Añadir trabajador</h2>
+        @CamposFicha
+        @CampoContrasena
+        @Acciones("Añadir")
+    </form>
+}
+else
+{
+    <button class="boton" type="button" @onclick="AbrirNuevo">Añadir trabajador</button>
+}
+
+@if (_trabajadores is null)
+{
+    <p class="nota">Cargando…</p>
+}
+else if (_trabajadores.Count == 0)
+{
+    <p class="nota">Todavía no hay nadie. Añade al primero y dale su nombre y su contraseña para que entre.</p>
+}
+else
+{
+    @foreach (var trabajador in _trabajadores)
+    {
+        <section class="ficha" @key="trabajador.Id">
+            <h2>@trabajador.Alias</h2>
+            <div class="etiquetas">
+                <span class="etiqueta">@trabajador.Turno.Nombre()</span>
+                <span class="etiqueta">@trabajador.Nivel.Nombre()</span>
+                @if (!trabajador.Activo)
+                {
+                    <span class="etiqueta apagada">Desactivado</span>
+                }
+                @if (trabajador.Bloqueado)
+                {
+                    <span class="etiqueta mala">Bloqueado por intentos</span>
+                }
+            </div>
+
+            @if (_abierto == trabajador.Id && _cambiandoContrasena)
+            {
+                <form class="campo" @onsubmit="() => CambiarContrasenaAsync(trabajador)">
+                    @CampoContrasena
+                    <p class="nota">La anterior dejará de valer y se cerrará su sesión.</p>
+                    @Acciones("Cambiar")
+                </form>
+            }
+            else if (_abierto == trabajador.Id)
+            {
+                <form class="campo" @onsubmit="() => EditarAsync(trabajador)">
+                    @CamposFicha
+                    <label class="casilla"><input type="checkbox" @bind="_activo"/> Puede entrar</label>
+                    @Acciones("Guardar")
+                </form>
+            }
+            else
+            {
+                <div class="botones">
+                    <button class="boton claro" type="button" @onclick="() => AbrirEditar(trabajador)">Editar</button>
+                    <button class="boton claro" type="button" @onclick="() => AbrirContrasena(trabajador)">Contraseña</button>
+                </div>
+            }
+        </section>
+    }
+}
+
+@code {
+    private const string Nuevo = "nuevo";
+
+    private IReadOnlyList<TrabajadorResponse>? _trabajadores;
+
+    // Solo hay un formulario abierto a la vez: el de alta, o el del trabajador con este Id
+    private string? _abierto;
+    private bool _cambiandoContrasena;
+    private bool _guardando;
+    private string? _error;
+    private string? _hecho;
+
+    private string _alias = string.Empty;
+    private Turno _turno;
+    private bool _activo;
+    private string _contrasena = string.Empty;
+    private bool _verContrasena;
+
+    private RenderFragment CamposFicha => @<text>
+        <label class="campo">
+            Nombre para entrar
+            <input @bind="_alias" autocomplete="off" maxlength="30" required/>
+        </label>
+        <label class="campo">
+            Turno
+            <select @bind="_turno">
+                @foreach (var turno in Enum.GetValues<Turno>())
+                {
+                    <option value="@turno">@turno.Nombre()</option>
+                }
+            </select>
+        </label>
+    </text>;
+
+    private RenderFragment CampoContrasena => @<text>
+        <label class="campo">
+            Contraseña nueva
+            <input @bind="_contrasena" type="@(_verContrasena ? "text" : "password")" autocomplete="new-password" maxlength="100" required/>
+        </label>
+        <label class="casilla"><input type="checkbox" @bind="_verContrasena"/> Ver la contraseña</label>
+        <p class="nota">Al menos 8 caracteres, con alguna mayúscula, minúscula y número.</p>
+    </text>;
+
+    private RenderFragment Acciones(string guardar) => @<text>
+        @if (_error is not null)
+        {
+            <p class="aviso" role="alert">@_error</p>
+        }
+        <div class="botones">
+            <button class="boton claro" type="button" @onclick="Cerrar">Cancelar</button>
+            <button class="boton" type="submit" disabled="@_guardando">@guardar</button>
+        </div>
+    </text>;
+
+    protected override Task OnInitializedAsync() => CargarAsync();
+
+    private async Task CargarAsync() => _trabajadores = await ConServicioAsync(s => s.GetAllAsync());
+
+    private void AbrirNuevo() => Abrir(Nuevo);
+
+    private void AbrirEditar(TrabajadorResponse trabajador)
+    {
+        Abrir(trabajador.Id);
+        _alias = trabajador.Alias;
+        _turno = trabajador.Turno;
+        _activo = trabajador.Activo;
+    }
+
+    private void AbrirContrasena(TrabajadorResponse trabajador)
+    {
+        Abrir(trabajador.Id);
+        _cambiandoContrasena = true;
+    }
+
+    private void Abrir(string id)
+    {
+        Cerrar();
+        _hecho = null;
+        _abierto = id;
+    }
+
+    private void Cerrar()
+    {
+        _abierto = null;
+        _cambiandoContrasena = false;
+        _error = null;
+        _alias = string.Empty;
+        _turno = default;
+        _contrasena = string.Empty;
+        _verContrasena = false;
+    }
+
+    private Task CrearAsync() => GuardarAsync(
+        s => s.CreateAsync(new CrearTrabajadorRequest(_alias, _turno, _contrasena)),
+        t => $"{t.Alias} ya puede entrar con su contraseña.");
+
+    private Task EditarAsync(TrabajadorResponse trabajador) => GuardarAsync(
+        s => s.UpdateAsync(trabajador.Id, new EditarTrabajadorRequest(_alias, _turno, _activo)),
+        t => $"Cambios de {t.Alias} guardados.");
+
+    private Task CambiarContrasenaAsync(TrabajadorResponse trabajador) => GuardarAsync(
+        s => s.ResetPasswordAsync(trabajador.Id, _contrasena),
+        t => $"Contraseña de {t.Alias} cambiada.");
+
+    private async Task GuardarAsync(
+        Func<ITrabajadorService, Task<Result<TrabajadorResponse, DomainError>>> accion, Func<TrabajadorResponse, string> mensaje)
+    {
+        if (_guardando)
+            return;
+
+        _guardando = true;
+        _error = null;
+        var resultado = await ConServicioAsync(accion);
+        _guardando = false;
+
+        if (resultado.IsFailure)
+        {
+            _error = resultado.Error.Message;
+            return;
+        }
+
+        Cerrar();
+        _hecho = mensaje(resultado.Value);
+        await CargarAsync();
+    }
+
+    // Un servicio nuevo en cada operación: en Blazor Server la página puede estar horas abierta, y con el
+    // mismo se verían datos viejos y fallaría el guardado si el trabajador ha entrado mientras tanto.
+    private async Task<T> ConServicioAsync<T>(Func<ITrabajadorService, Task<T>> accion)
+    {
+        await using var scope = Scopes.CreateAsyncScope();
+        return await accion(scope.ServiceProvider.GetRequiredService<ITrabajadorService>());
+    }
+}

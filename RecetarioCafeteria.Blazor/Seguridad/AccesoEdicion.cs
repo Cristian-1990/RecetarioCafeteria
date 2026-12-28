@@ -3,6 +3,7 @@ using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RecetarioCafeteria.Back.Seguridad;
@@ -29,11 +30,15 @@ public static class AccesoEdicion
                 options.Cookie.Name = "recetario.edicion";
                 options.Cookie.SameSite = SameSiteMode.Strict;
                 options.LoginPath = "/acceso";
+                options.AccessDeniedPath = "/acceso"; // Un trabajador de la formación que intenta editar
                 options.ReturnUrlParameter = "volver";
                 options.ExpireTimeSpan = Duracion;
                 options.SlidingExpiration = false;
             });
-        builder.Services.AddAuthorization();
+        // [Authorize] a secas pide haber entrado con el PIN. No basta con "haber entrado": un trabajador de la
+        // formación también entra, con su propia cookie, y no debe poder editar recetas.
+        builder.Services.AddAuthorization(options =>
+            options.DefaultPolicy = new AuthorizationPolicyBuilder().RequireClaim(CaducidadEdicion.Claim).Build());
         builder.Services.AddCascadingAuthenticationState();
         builder.Services.AddScoped<AuthenticationStateProvider, CaducidadEdicion>();
 

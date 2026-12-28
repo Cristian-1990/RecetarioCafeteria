@@ -1,0 +1,58 @@
+@page "/formacion/entrar"
+@inject NavigationManager Navigation
+
+<PageTitle>Entrar en la formación</PageTitle>
+
+<div class="portada">
+    <h1>¿Cuánto sabes de <em>barra</em>?</h1>
+</div>
+
+@if (_aviso is not null)
+{
+    <p class="aviso" role="alert">@_aviso</p>
+}
+
+@if (_sinCifrar)
+{
+    <p class="aviso neutro">Esta conexión no va cifrada: otra persona en la misma wifi podría ver tu contraseña.</p>
+}
+
+<form class="ficha" method="post" action="/formacion/sesion/entrar">
+    <AntiforgeryToken/>
+    <input type="hidden" name="volver" value="@AccesoFormacion.Destino(Volver)"/>
+    <label class="campo">
+        Tu nombre
+        <input name="nombre" autocomplete="username" autocapitalize="words" spellcheck="false" maxlength="30" required/>
+    </label>
+    <label class="campo">
+        Contraseña
+        <input name="contrasena" type="password" autocomplete="current-password" maxlength="100" required/>
+    </label>
+    <button class="boton" type="submit">Entrar</button>
+    <p class="nota">¿No te acuerdas de la contraseña? Pide al encargado que te ponga otra.</p>
+</form>
+
+<a class="enlace" href="/formacion/trabajadores">Soy el encargado</a>
+
+@code {
+    [CascadingParameter] private Task<AuthenticationState> Estado { get; set; } = null!;
+    [SupplyParameterFromQuery] private string? Error { get; set; }
+    [SupplyParameterFromQuery] private string? Volver { get; set; }
+
+    // En el propio ordenador (localhost) la contraseña no sale a la red
+    private bool _sinCifrar => new Uri(Navigation.Uri) is { Scheme: "http", IsLoopback: false };
+
+    private string? _aviso => Error switch
+    {
+        "datos" => "El nombre o la contraseña no son correctos.",
+        "bloqueado" => $"Demasiados intentos. Espera {AccesoFormacion.Bloqueo.TotalMinutes} minutos o pide al encargado una contraseña nueva.",
+        "caducado" => "La página llevaba mucho tiempo abierta. Vuelve a entrar.",
+        _ => null
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        if ((await Estado).User.Trabajador() is not null)
+            Navigation.NavigateTo(AccesoFormacion.Destino(Volver));
+    }
+}

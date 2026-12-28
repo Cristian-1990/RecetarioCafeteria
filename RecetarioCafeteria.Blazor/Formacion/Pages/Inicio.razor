@@ -1,0 +1,50 @@
+@page "/formacion"
+@using System.Security.Claims
+@attribute [Authorize(Policy = AccesoFormacion.Politica)]
+@inject IServiceScopeFactory Scopes
+
+<PageTitle>Formación</PageTitle>
+
+@if (_yo is not null)
+{
+    <div class="portada">
+        <h1>Hola, <em>@_yo.Alias</em></h1>
+    </div>
+    <div class="ficha">
+        <div class="etiquetas">
+            <span class="etiqueta">@_yo.Nivel.Nombre()</span>
+            <span class="etiqueta">Turno: @_yo.Turno.Nombre()</span>
+        </div>
+        <p>Ya estás dentro. El juego llega en la próxima entrega.</p>
+    </div>
+}
+else if (_error is not null)
+{
+    <p class="aviso" role="alert">@_error</p>
+}
+
+<form method="post" action="/formacion/sesion/salir">
+    <AntiforgeryToken/>
+    <button class="boton claro" type="submit">Salir</button>
+</form>
+
+@code {
+    [CascadingParameter] private Task<AuthenticationState> Estado { get; set; } = null!;
+
+    private TrabajadorResponse? _yo;
+    private string? _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var id = (await Estado).User.Trabajador()?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        if (id is null)
+            return;
+
+        await using var scope = Scopes.CreateAsyncScope();
+        var resultado = await scope.ServiceProvider.GetRequiredService<ITrabajadorService>().GetByIdAsync(id);
+        if (resultado.IsSuccess)
+            _yo = resultado.Value;
+        else
+            _error = resultado.Error.Message;
+    }
+}
