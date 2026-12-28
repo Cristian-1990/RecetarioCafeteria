@@ -28,7 +28,8 @@ public static class PresentacionesDibujadas
         ["negro-borracho"] = Nueva("negro-borracho", CortarBizcocho, TenedorYCuchillo, Rebanada,
             "Un chorrito de sirope de dulce de leche por la parte de arriba"),
         ["lemon-pie"] = Nueva("lemon-pie", "Coge una tartaleta entera", TenedorYCuchillo, "La tartaleta, sobre el mantel"),
-        ["cinnamon-roll"] = Nueva("cinnamon-roll", "Pon la crema en rejilla y un toque de canela", TenedorYCuchillo, "El rollo, sobre el mantel")
+        ["cinnamon-roll"] = Nueva("cinnamon-roll", "Quita el film y calienta el rollo 30 segundos en el microondas, al máximo", TenedorYCuchillo,
+            "El rollo, sobre el mantel", "Por último, la crema en rejilla y un toque de canela")
     };
 
     public static IEnumerable<PresentacionDibujada> Todas => PorReceta.Values;

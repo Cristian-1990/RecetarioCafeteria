@@ -16,7 +16,7 @@ public class PresentacionesDibujadasTest
     [TestCase("Juan de limón", "juan-limon", "en 8", true, "tumbada")]
     [TestCase("Negro borracho", "negro-borracho", "en 8", true, "sirope de dulce de leche")]
     [TestCase("Lemon pie", "lemon-pie", "tartaleta entera", true, "tartaleta")]
-    [TestCase("Cinnamon roll", "cinnamon-roll", "canela", true, "rollo")]
+    [TestCase("Cinnamon roll", "cinnamon-roll", "30 segundos en el microondas", true, "canela")]
     public void De_CadaReceta_DiceComoSeCortaYDondeVaCadaCosa(string titulo, string clave, string primero, bool cuchillo, string ultimo)
     {
         var presentacion = PresentacionesDibujadas.De(RecetasAnimadas.Todas().Single(r => r.Titulo == titulo));
