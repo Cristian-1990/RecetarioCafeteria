@@ -65,3 +65,13 @@ export const presentar=({entero,racion,rotulo,remate,centro:[X,Y],conCuchillo,ri
   ${posar(v(.48,.53),300,400,mantel)}${posar(v(.53,.58),300,160,servilleta)}${conCuchillo?posar(v(.57,.62),395,404,tenedorJunto)+posar(v(.6,.65),453,404,cuchilloMesa):posar(v(.58,.64),425,390,cubierto)}
   ${saca>0?`<g transform="translate(${X} ${Y-16*alza}) scale(${e}) translate(${-X} ${-Y})">${racion({saca,viaje},t)}</g>`:''}${remate?remate(lin(t,.72,.8),t):''}${sello(536,74,v(.81,.85))}`;
 };
+
+/* La misma bandeja para lo que ya sale hecho: primero la mesa puesta, después la comida y al final el toque.
+   comida(cae,cierra): de 0 a 1, cuánto ha llegado y cuánto se ha cerrado. junto(k): lo que va al lado
+   conTenedor: lleva también tenedor */
+export const emplatar=({comida,junto,conTenedor})=>t=>{
+  const v=(a,b)=>tramo(t,a,b),b=v(.01,.09);
+  return `<g opacity="${Math.min(1,b*2)}" transform="translate(0 ${mez(200,0,b)})">${bandeja}</g>
+  ${posar(v(.09,.16),300,400,mantel)}${posar(v(.15,.22),300,160,servilleta)}${conTenedor?posar(v(.21,.28),395,404,tenedorJunto)+posar(v(.25,.32),453,404,cuchilloMesa):posar(v(.21,.28),430,404,`<g transform="translate(-23 0)">${cuchilloMesa}</g>`)}
+  ${comida(lin(t,.34,.44),lin(t,.5,.62))}${junto(lin(t,.66,.84))}${sello(536,74,v(.88,.92))}`;
+};

@@ -24,7 +24,8 @@ const ic=pieza(IC);
 /* ================= Los pasos ================= */
 const untar=untarBase(quesoCrema,ic,'crema','Queso','cuchillo');
 const rellenar=poner(quesoCrema(1)+sal(1),k=>lonchas(pavo,k*2),ic,[['pavo','2 lonchas',.02]]);
-const servir=servirRelleno(asoma(QUESO_CREMA[0],'#F3CFAF','#FFF3E6'));
+export const ASOMA=asoma(QUESO_CREMA[0],'#F3CFAF','#FFF3E6');
+const servir=servirRelleno(ASOMA);
 
 /* ================= Lo que usa la app ================= */
 export const dibujos=IC;

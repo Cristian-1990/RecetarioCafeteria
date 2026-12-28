@@ -46,7 +46,8 @@ function untar(t,s){
   return `${mesa}${abiertos(capa(k))}<g opacity="${o}" transform="translate(${BASE[0]+mez(-90,90,k)} ${BASE[1]+Math.sin(s*7)*46}) rotate(-20) scale(1.7) translate(-17 25)">${RELLENO.untador}</g>
   <g transform="translate(704 160) scale(.42)">${rec(BOL,0,0,0,1.25,mez(-70,14,k),MEZCLA[0],'','bolmi')}</g>${txt(704,268,'La mitad',34,'middle')}${sello(704,372,lin(t,.88,.95))}`;
 }
-const servir=servirRelleno(asoma(MEZCLA[2],MEZCLA[0],'#D9A47C'));
+export const ASOMA=asoma(MEZCLA[2],MEZCLA[0],'#D9A47C');
+const servir=servirRelleno(ASOMA);
 
 /* ================= Lo que usa la app ================= */
 export const dibujos=IC;

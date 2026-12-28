@@ -38,7 +38,7 @@ function llenar(t,s){
   return `${mesa}${abiertos(dentro(n,h,p),queso(1))}${o>0?`<g opacity="${o}" transform="translate(${x} ${y}) rotate(24) scale(.95)">${biberon}</g>`:''}
   ${columna(ic,[['tomate','5 rodajas',.02],['rucula','Rúcula',.37],['pesto','Pesto',.58]],t)}${sello(704,448,lin(t,.92,.98))}`;
 }
-const ASOMA=`${asoma('#DB4630','#5FAE45','#A6D487')}<path d="M-108 -43 H108" stroke="#FFC43A" stroke-width="7" stroke-linecap="round"/>`;
+export const ASOMA=`${asoma('#DB4630','#5FAE45','#A6D487')}<path d="M-108 -43 H108" stroke="#FFC43A" stroke-width="7" stroke-linecap="round"/>`;
 const servir=servirRelleno(ASOMA);
 
 /* ================= Lo que usa la app ================= */
