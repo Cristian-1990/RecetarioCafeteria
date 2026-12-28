@@ -52,13 +52,16 @@ else
             <div>
                 <MudText Typo="Typo.h4" Style="color:var(--text-espresso, #3E2723); margin:0;">@_receta.Titulo</MudText>
             </div>
-            <MudButton Variant="Variant.Outlined"
-                       Color="Color.Primary"
-                       StartIcon="@Icons.Material.Filled.Edit"
-                       Class="mt-3"
-                       Href="@($"/recetas/{RecetaId}/presentacion/editar")">
-                @(_presentacion is null ? "Añadir foto y pasos" : "Editar presentación")
-            </MudButton>
+            @if (_presentacion is not null)
+            {
+                <MudButton Variant="Variant.Outlined"
+                           Color="Color.Primary"
+                           StartIcon="@Icons.Material.Filled.Edit"
+                           Class="mt-3"
+                           Href="@($"/recetas/{RecetaId}/presentacion/editar")">
+                    Editar presentación
+                </MudButton>
+            }
         </div>
     </div>
 
