@@ -125,9 +125,24 @@ Es de solo lectura y no pide PIN, igual que consultar recetas en la web. CafeSto
 
 Los tiempos son de la receta entera. El total es elaboración más horneado; la espera va aparte. Para la mano de obra cuenta solo `minutosElaboracion`: en el horno y en la espera (enfriar, reposar) nadie está trabajando.
 
+## Formación
+
+El juego de formación de los trabajadores está en las carpetas `Formacion` de cada proyecto. De momento tiene la entrada y la gestión de trabajadores.
+
+- **Trabajadores:** entran en `/formacion` con su nombre y su contraseña. Tras 5 fallos seguidos, la cuenta se bloquea 15 minutos.
+- **Encargado:** entra en `/formacion/trabajadores` con el PIN de edición. Puede añadir trabajadores, editarlos, desactivarlos y cambiarles la contraseña.
+- **Permisos separados:** cada entrada tiene su propia cookie. Un trabajador no puede editar recetas.
+- **Contraseñas:** las guarda ASP.NET Core Identity como una huella (hash) que no se puede deshacer. Como con el PIN, sirve la aplicación por HTTPS para que no viajen sin cifrar.
+
+Tiene su propia base de datos, `formacion.db`, junto a la del recetario. Se puede cambiar de sitio con `ConnectionStrings__FormacionDb`. Usa migraciones, que se aplican solas al arrancar. Para crear una:
+
+```bash
+dotnet ef migrations add NombreDelCambio --project RecetarioCafeteria.Back --context FormacionDbContext --output-dir Formacion/Migrations
+```
+
 ## Copias de seguridad
 
-La app guarda una copia de la base de datos **al arrancar y una vez al día**, y conserva las 14 últimas. Se llaman `recetario-2026-12-22.db` y están en la carpeta `copias-recetario`, junto a la base de datos (en Windows, `%LOCALAPPDATA%\copias-recetario`).
+La app guarda una copia de cada base de datos **al arrancar y una vez al día**, y conserva las 14 últimas. Se llaman `recetario-2026-12-22.db` y `formacion-2026-12-22.db`, y están en la carpeta `copias-recetario`, junto a la base de datos (en Windows, `%LOCALAPPDATA%\copias-recetario`).
 
 **Para que sirvan si se rompe el equipo, tienen que estar en otro disco**, por ejemplo un USB. La carpeta se cambia con la variable de entorno `Copias__Carpeta`, por ejemplo `Copias__Carpeta=/mnt/usb/recetario`.
 
