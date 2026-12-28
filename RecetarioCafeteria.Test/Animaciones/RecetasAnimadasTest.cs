@@ -283,6 +283,17 @@ public class RecetasAnimadasTest
     public void TituloAparte_SoloLoTienenLasRecetasConIngredientesAparte(string receta, string? titulo) =>
         CatalogoAnimaciones.TituloAparte(receta).Should().Be(titulo);
 
+    [Test]
+    public void CinnamonRoll_SeCalientaSinFilmJustoAntesDeServir()
+    {
+        var receta = RecetasAnimadas.Todas().Single(r => r.Titulo == "Cinnamon roll");
+
+        receta.Pasos[^2].Animacion.Should().Be("cinnamon-roll/calentar");
+        receta.Pasos[^2].Consejo.Should().Contain("30 segundos en el microondas");
+        receta.Pasos[^1].Animacion.Should().Be("cinnamon-roll/servir");
+        CatalogoAnimaciones.DibujoUtensilio("cinnamon-roll", "Microondas").Should().Be("cinnamon-roll/micro");
+    }
+
     [TestCase("Bloque de helado de nata", "milkshake/helado", false)]
     [TestCase("Nata en spray", "milkshake/nata", false)]
     [TestCase("Sirope de chocolate", "milkshake/chocolate", false)]

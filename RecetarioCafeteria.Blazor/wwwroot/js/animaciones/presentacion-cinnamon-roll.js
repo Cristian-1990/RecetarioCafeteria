@@ -1,19 +1,9 @@
 import { lin, tramo, mez, rep, vapor } from './comun.js';
-import { rollo, rejilla, polvoCanela } from './cinnamon-roll.js';
+import { film, rejilla, polvoCanela, rolloEntero as pieza } from './cinnamon-roll.js';
 import { micro } from './microondas.js';
 import { CAJA, borde, presentar } from './bandeja-vertical.js';
 
 const R=100, CANELA='#8A4B1F', SEG=18, FINAL=[250,414,1.04];
-// El rollo. i: de 0 (visto desde arriba, como en la bandeja) a 1 (de lado, como dentro del microondas)
-const pieza=(x,y,e,i)=>{const ry=mez(1,.42,i),alto=mez(14,66,i);return `<g transform="translate(${x} ${y}) scale(${e})"><ellipse cx="${10*(1-i)}" cy="${alto+10*(1-i)}" rx="${R}" ry="${R*ry}" fill="#4A2A12" opacity=".28"/><path d="M${-R} 0 V${alto} A${R} ${R*ry} 0 0 0 ${R} ${alto} V0Z" fill="#A8642A" ${borde()}/><g transform="scale(1 ${ry})">${rollo(0,0,R,1)}</g></g>`};
-
-// El film que lo envuelve, en (0,0). k: de 0 (envuelto) a 1 (quitado); se va recogiendo de izquierda a derecha
-const film=k=>{
-  if(k>=1)return '';
-  const q=lin(k,0,.75),va=lin(k,.75,1),x=mez(-128,120,q);
-  return `<clipPath id="film-rollo"><rect x="${x}" y="-160" width="320" height="340"/></clipPath>${q<1?`<g clip-path="url(#film-rollo)"><path d="M-122 -6 Q-128 -70 -84 -98 Q-40 -132 14 -122 Q84 -122 108 -70 Q132 -30 120 28 Q116 88 62 114 Q8 138 -50 122 Q-108 104 -118 50Z" fill="#CBE8F4" fill-opacity=".62" stroke="#5F9DB8" stroke-width="5" stroke-linejoin="round"/><path d="M-92 -40 Q-60 -84 -18 -92 M-70 6 Q-40 -46 20 -58 M-52 74 Q10 58 48 6 M20 92 Q70 70 88 16 M44 -84 Q78 -66 86 -36" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".9"/></g>`:''}
-  ${k>0?`<g opacity="${1-va}" transform="translate(${x+va*110} ${-va*60}) rotate(${va*30})"><path d="M-10 ${mez(-60,-118,Math.sin(q*3.14))} q22 26 4 52 q-20 26 4 54 q20 28 0 56 l-4 34 q34 -8 32 -46 q14 -30 -4 -58 q16 -34 -4 -62 q0 -26 -28 -30Z" fill="#DDF1F9" stroke="#5F9DB8" stroke-width="5" stroke-linejoin="round"/></g>`:''}`;
-};
 // Aquí no se corta nada: primero se quita el film y después se calienta
 const MICRO=[212,322], DENTRO=[300+(MICRO[0]-260)*1.2,400+(MICRO[1]-290)*1.2,.92];
 const entero=({saca},t)=>{

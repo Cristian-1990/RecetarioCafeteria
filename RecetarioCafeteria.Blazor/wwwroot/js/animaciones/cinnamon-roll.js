@@ -1,9 +1,10 @@
-import { lin, tramo, mez, color, rep, K, st, pieza, txt, sello } from './comun.js';
+import { lin, tramo, mez, color, rep, K, st, pieza, txt, vapor, sello } from './comun.js';
 import { mesa } from './tostada.js';
 import { PIEZAS, bolGrande, horno, reloj } from './reposteria.js';
 import { TARTA, batir, conPausa } from './bizcocho.js';
 import { SERVICIO, servirEn } from './bandeja.js';
 import { cuencoCon, azar, FRIGO } from './juan-limon.js';
+import { MICRO, micro } from './microondas.js';
 
 const SECO=[255,248,232], HUMEDA=[250,232,192], MASA=[248,226,172], DORADA=[214,146,70], CREMA='#FFFDF4';
 const rgb=c=>`rgb(${c})`, POMADA='#FFE08A', CANELA='#8A4B1F', PANELA='#B9793A', MANZANA='#FBF0B8';
@@ -40,6 +41,7 @@ const IC={
  jarra:`<path d="M-34 -44 L-44 -50 M-34 -44 H30 L24 50 H-28Z" fill="#fff" ${st}/><path d="M-31 -8 H27.500 L24 50 H-28Z" fill="#FFF6E2" ${st}/><path d="M29 -28 Q56 -26 52 4 Q48 26 26 26" fill="none" ${st} stroke-width="7"/>`,
  espatula:TARTA.espatula,
  rodillo:`<g transform="rotate(-35)">${rodillo(58,15)}</g>`,
+ micro:MICRO,
  film:`<g transform="rotate(-12)"><rect x="-52" y="-22" width="104" height="34" rx="6" fill="#4A8CB5" ${st}/><path d="M-46 12 H46 V46 L36 40 L24 47 L12 40 L0 47 L-12 40 L-24 47 L-36 40 L-46 46Z" fill="#DDF0F8" fill-opacity=".85" ${st}/><text y="3" font-size="21" text-anchor="middle" fill="#fff">film</text></g>`,
  rallador:PIEZAS.rallador,
  papel:`<path d="M-44 -46 H34 L46 -34 V48 H-44Z" fill="#fff" ${st}/><path d="M34 -46 V-34 H46" fill="#E4DED3" ${st}/><path d="M-28 -18 H28 M-28 4 H28 M-28 26 H28" stroke="#C9C2B4" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/>`,
@@ -180,6 +182,23 @@ function descongelar(t){
 const hornear=(t,s)=>t<.36?descongelar(t/.36):cocer((t-.36)/.64,s);
 const crema=batir([{k:'pieza',i:'queso',q:'150 g',n:'queso de untar',alto:44,c:[255,252,244]},{k:'polvo',q:'90 g',n:'azúcar blanco',alto:16,c:[255,253,246]},{k:'chorro',d:IC.galleta,col:'#C98B49',gr:12,q:'20 ml',n:'sirope galleta',alto:8,c:[252,240,216]}],{c:[255,248,230],sube:10});
 
+// El rollo. i: de 0 (visto desde arriba, como en la bandeja) a 1 (de lado, como dentro del microondas)
+export const rolloEntero=(x,y,e,i)=>{const ry=mez(1,.42,i),alto=mez(14,66,i);return `<g transform="translate(${x} ${y}) scale(${e})"><ellipse cx="${10*(1-i)}" cy="${alto+10*(1-i)}" rx="100" ry="${100*ry}" fill="#4A2A12" opacity=".28"/><path d="M-100 0 V${alto} A100 ${100*ry} 0 0 0 100 ${alto} V0Z" fill="#A8642A" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><g transform="scale(1 ${ry})">${rollo(0,0,100,1)}</g></g>`};
+
+// El film que lo envuelve, en (0,0). k: de 0 (envuelto) a 1 (quitado); se va recogiendo de izquierda a derecha
+export const film=k=>{
+  if(k>=1)return '';
+  const q=lin(k,0,.75),va=lin(k,.75,1),x=mez(-128,120,q);
+  return `<clipPath id="film-rollo"><rect x="${x}" y="-160" width="320" height="340"/></clipPath>${q<1?`<g clip-path="url(#film-rollo)"><path d="M-122 -6 Q-128 -70 -84 -98 Q-40 -132 14 -122 Q84 -122 108 -70 Q132 -30 120 28 Q116 88 62 114 Q8 138 -50 122 Q-108 104 -118 50Z" fill="#CBE8F4" fill-opacity=".62" stroke="#5F9DB8" stroke-width="5" stroke-linejoin="round"/><path d="M-92 -40 Q-60 -84 -18 -92 M-70 6 Q-40 -46 20 -58 M-52 74 Q10 58 48 6 M20 92 Q70 70 88 16 M44 -84 Q78 -66 86 -36" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".9"/></g>`:''}
+  ${k>0?`<g opacity="${1-va}" transform="translate(${x+va*110} ${-va*60}) rotate(${va*30})"><path d="M-10 ${mez(-60,-118,Math.sin(q*3.14))} q22 26 4 52 q-20 26 4 54 q20 28 0 56 l-4 34 q34 -8 32 -46 q14 -30 -4 -58 q16 -34 -4 -62 q0 -26 -28 -30Z" fill="#DDF1F9" stroke="#5F9DB8" stroke-width="5" stroke-linejoin="round"/></g>`:''}`;
+};
+// Al servir: fuera el film y 30 segundos de microondas
+function calentar(t,s){
+  const entra=tramo(t,.38,.48),k=lin(t,.5,.84),on=k>0&&k<1?1:0,a=tramo(t,.02,.07),b=tramo(t,.46,.52);
+  return `${entra>0?`<g opacity="${entra}">${micro(on,'',Math.ceil(30*(1-k)),s)}</g>`:''}${rolloEntero(mez(270,212,entra),mez(270,324,entra),mez(1.35,.88,entra),entra)}
+  ${t<.38?`<g transform="translate(270 270) scale(1.35)">${film(lin(t,.08,.36))}</g>`:''}${vapor(212,268,tramo(t,.86,.92),s)}
+  ${txt(646,196,'Quitar',44,'middle',K,mez(.28,1,a))}${txt(646,240,'el film',36,'middle',K,mez(.28,1,a))}${txt(646,330,'30 seg',48,'middle',K,mez(.28,1,b))}${txt(646,372,'al máximo',34,'middle',K,mez(.28,1,b))}${sello(740,84,lin(t,.92,.97))}`;
+}
 // Rejilla de crema sobre el rollo: dos tandas de líneas cruzadas
 export const rejilla=(R,k,g,n=5)=>{const l=[...rep2(n,i=>[45,i]),...rep2(n,i=>[-45,i])],q=k*n*2;return [[K,g+R*.036],[CREMA,g]].map(([c,w])=>l.map(([a,i],j)=>{const u=Math.min(1,q-j);if(u<=0)return '';const y=(i-(n-1)/2)*R*2/n,x=Math.sqrt(Math.max(0,R*R*.88-y*y));return `<path transform="rotate(${a})" d="M${-x} ${y} H${mez(-x,x,u)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`}).join('')).join('')};
 export const polvoCanela=(R,k,e=1)=>rep(Math.round(k*70),i=>{const a=azar(i)*6.283,r=Math.sqrt(azar(i+70))*R*.9;return `<circle cx="${(Math.cos(a)*r).toFixed(1)}" cy="${(Math.sin(a)*r).toFixed(1)}" r="${(2+azar(i+140)*3)*e}" fill="${CANELA}"/>`});
@@ -213,5 +232,6 @@ export const pasos={
  congelar:{f:congelar,seg:11,quieto:.98,a:'Los 16 rollos se reparten en dos bandejas metálicas con papel de horno, se pintan con huevo, se tapan con film y van al congelador, donde se guardan para irlos usando.'},
  hornear:{f:hornear,seg:11,quieto:.93,a:'Uno o dos rollos salen del congelador y se descongelan unos minutos. Después suben y se doran en el horno a 180 grados durante 17 minutos.'},
  crema:{f:conPausa(crema),seg:9,quieto:.88,a:'Se baten 150 gramos de queso de untar, 90 de azúcar blanco y 20 mililitros de sirope de galleta.'},
+ calentar:{f:calentar,seg:11,quieto:.7,a:'Se quita el film que envuelve un rollo y se calienta 30 segundos en el microondas a máxima potencia.'},
  servir:{f:servir,seg:15,quieto:.985,a:'Sobre el rollo se dibuja una rejilla de crema y cae un toque de canela. Se sirve en la bandeja ovalada de madera con mantel de papel de periódico, servilleta, tenedor y cuchillo.'}
 };

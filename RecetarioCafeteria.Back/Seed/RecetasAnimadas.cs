@@ -993,7 +993,7 @@ public static class RecetasAnimadas
         Utensilios =
         [
             "Báscula digital", "Bol grande", "Jarra", "Espátula", "Rodillo", "Film transparente", "Rallador", "Papel de cocina",
-            "Brocha de silicona", "Colador", "Cuchillo", "2 bandejas metálicas con papel de horno", "Batidora de varillas", "Manga pastelera",
+            "Brocha de silicona", "Colador", "Cuchillo", "2 bandejas metálicas con papel de horno", "Batidora de varillas", "Manga pastelera", "Microondas",
             "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Tenedor", "Cuchillo de mesa"
         ],
         Pasos =
@@ -1012,7 +1012,8 @@ public static class RecetasAnimadas
             Elaborar(6, "cinnamon-roll/congelar", "Pinta con huevo y congela", "En 2 bandejas metálicas con papel de horno. Tapa con film. Se quedan congelados y se usan poco a poco."),
             Elaborar(7, "cinnamon-roll/hornear", "Al horno 15 minutos", "Saca solo 1 o 2 al día, según se pidan. Descongélalos media hora antes y al horno, a 180 °C."),
             Elaborar(8, "cinnamon-roll/crema", "Bate la crema", "150 g de queso de untar, 90 g de azúcar blanco y 20 ml de sirope de galleta."),
-            Elaborar(9, "cinnamon-roll/servir", "Decora y sirve", "La crema en forma de rejilla y un toque de canela.")
+            Elaborar(9, "cinnamon-roll/calentar", "Quita el film y caliéntalo", "30 segundos en el microondas, al máximo."),
+            Elaborar(10, "cinnamon-roll/servir", "Decora y sirve", "La crema en forma de rejilla y un toque de canela.")
         ],
         NotaFinal = "Salen 16. La masa se empieza el día antes."
     };
