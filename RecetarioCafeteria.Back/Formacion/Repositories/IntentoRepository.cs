@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using RecetarioCafeteria.Back.Formacion.Dto;
 using RecetarioCafeteria.Back.Formacion.Entity;
+using RecetarioCafeteria.Back.Formacion.Models;
 
 namespace RecetarioCafeteria.Back.Formacion.Repositories;
 
@@ -39,5 +41,35 @@ public class IntentoRepository(FormacionDbContext context) : IIntentoRepository
 
         await context.SaveChangesAsync();
         await transaccion.CommitAsync();
+    }
+
+    public async Task<IReadOnlyList<TestHecho>> GetTestsDelMesAsync(DateOnly mes) =>
+        await context.Intentos
+            .Where(i => i.Modo == ModoJuego.Test && i.Mes == mes && i.FinUtc != null && i.Trabajador.Activo)
+            .Select(i => new TestHecho(i.TrabajadorId, i.Trabajador.UserName!, i.Puntos, i.FinUtc!.Value))
+            .ToListAsync();
+
+    public async Task<IReadOnlyList<IntentoEntity>> GetTerminadosAsync(string trabajadorId) =>
+        await context.Intentos.AsNoTracking()
+            .Where(i => i.TrabajadorId == trabajadorId && i.FinUtc != null).ToListAsync();
+
+    public async Task<IReadOnlyList<FalloResponse>> GetMasFalladasAsync(string trabajadorId, int cuantas)
+    {
+        var veces = await context.Intentos
+            .Where(i => i.TrabajadorId == trabajadorId)
+            .SelectMany(i => i.Respuestas)
+            .Where(r => !r.Acierto && context.Preguntas.Any(p => p.Id == r.PreguntaId && p.Activa))
+            .GroupBy(r => r.PreguntaId)
+            .Select(g => new { PreguntaId = g.Key, Veces = g.Count() })
+            .OrderByDescending(f => f.Veces).ThenBy(f => f.PreguntaId)
+            .Take(cuantas).ToListAsync();
+
+        var ids = veces.Select(f => f.PreguntaId).ToList();
+        var preguntas = await context.Preguntas.AsNoTracking().Where(p => ids.Contains(p.Id)).ToDictionaryAsync(p => p.Id);
+        return veces.Select(f =>
+        {
+            var p = preguntas[f.PreguntaId];
+            return new FalloResponse(p.Texto, p.Opciones[p.Correcta], p.Explicacion, f.Veces);
+        }).ToList();
     }
 }

@@ -45,6 +45,7 @@ public static class AccesoFormacion
         builder.Services.AddScoped<IValidador<GuardarPreguntaRequest>, PreguntaValidador>();
         builder.Services.AddScoped<IIntentoRepository, IntentoRepository>();
         builder.Services.AddScoped<ITestService, TestService>();
+        builder.Services.AddScoped<IProgresoService, ProgresoService>();
         builder.Services.AddSingleton(TimeProvider.System);
         builder.Services.AddScoped<IUserConfirmation<TrabajadorEntity>, SoloActivos>();
 
@@ -89,6 +90,9 @@ public static class AccesoFormacion
     /// <summary>La identidad de trabajador de quien navega, o null si no ha entrado como tal.</summary>
     public static ClaimsIdentity? Trabajador(this ClaimsPrincipal usuario) => usuario.Identities
         .FirstOrDefault(i => i.IsAuthenticated && i.AuthenticationType == IdentityConstants.ApplicationScheme);
+
+    public static string? TrabajadorId(this ClaimsPrincipal usuario) =>
+        usuario.Trabajador()?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
     /// <summary>
     /// UseAuthentication solo lee la cookie principal, la del PIN. Esto suma la del trabajador. Si la base

@@ -25,13 +25,12 @@ public class TestService(IPreguntaRepository preguntas, IIntentoRepository inten
         if (elegidas.Count < PreguntasPorTest)
             return Result.Failure<PartidaResponse, DomainError>(TestErrors.FaltanPreguntas(PreguntasPorTest));
 
-        var hoy = reloj.GetLocalNow();
         var intento = new IntentoEntity
         {
             TrabajadorId = trabajadorId,
             Modo = modo,
-            Mes = new DateOnly(hoy.Year, hoy.Month, 1),
-            InicioUtc = hoy.UtcDateTime
+            Mes = reloj.MesActual(),
+            InicioUtc = reloj.GetUtcNow().UtcDateTime
         };
         try
         {
