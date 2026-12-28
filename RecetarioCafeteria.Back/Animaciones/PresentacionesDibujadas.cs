@@ -2,8 +2,11 @@ using RecetarioCafeteria.Back.Models;
 
 namespace RecetarioCafeteria.Back.Animaciones;
 
-/// <summary>Cómo se corta y se coloca una receta al servirla: el dibujo ("archivo/animación") y dónde va cada cosa.</summary>
-public sealed record PresentacionDibujada(string Clave, string[] Colocacion);
+/// <summary>
+/// Cómo se presenta una receta: el dibujo ("archivo/animación") y, como mucho, 3 líneas cortas.
+/// Lo que ya se ve en el dibujo (bandeja, mantel, servilleta y cubiertos) no se escribe.
+/// </summary>
+public sealed record PresentacionDibujada(string Clave, string[] Pasos);
 
 /// <summary>
 /// Presentaciones que tienen dibujo. Igual que en los grupos, se sabe por los dibujos de los pasos de la
@@ -11,25 +14,16 @@ public sealed record PresentacionDibujada(string Clave, string[] Colocacion);
 /// </summary>
 public static class PresentacionesDibujadas
 {
-    private const string Tenedor = "El tenedor recto a la derecha, con las puntas sobre la servilleta";
-    private const string TenedorYCuchillo = "A la derecha, el tenedor y el cuchillo, rectos";
-    private const string Porcion = "La porción, con la punta hacia abajo";
-    private const string Rebanada = "La rebanada, tumbada sobre el mantel";
-    private const string CortarTarta = "Marca una cruz recta en la tarta, divide un cuarto en 3 y saca una porción";
-    private const string CortarBizcocho = "Corta el bizcocho en 8 y saca una rebanada";
-
     private static readonly Dictionary<string, PresentacionDibujada> PorReceta = new()
     {
-        ["carrot-cake"] = Nueva("carrot-cake", CortarTarta, Tenedor, Porcion, "Media nuez encima de la porción"),
-        ["cheesecake"] = Nueva("cheesecake", CortarTarta, Tenedor, Porcion),
-        ["banana-bread"] = Nueva("banana-bread", CortarBizcocho, TenedorYCuchillo, Rebanada),
-        ["cookie-bizcocho"] = Nueva("cookie-bizcocho", CortarBizcocho, TenedorYCuchillo, Rebanada),
-        ["juan-limon"] = Nueva("juan-limon", CortarBizcocho, TenedorYCuchillo, Rebanada),
-        ["negro-borracho"] = Nueva("negro-borracho", CortarBizcocho, TenedorYCuchillo, Rebanada,
-            "Un chorrito de sirope de dulce de leche por la parte de arriba"),
-        ["lemon-pie"] = Nueva("lemon-pie", "Coge una tartaleta entera", TenedorYCuchillo, "La tartaleta, sobre el mantel"),
-        ["cinnamon-roll"] = Nueva("cinnamon-roll", "Quita el film y calienta el rollo 30 segundos en el microondas, al máximo", TenedorYCuchillo,
-            "El rollo, sobre el mantel", "Por último, la crema en rejilla y un toque de canela")
+        ["carrot-cake"] = Nueva("carrot-cake", "Marca la tarta en cruz", "Divide un cuarto en 3", "Media nuez encima"),
+        ["cheesecake"] = Nueva("cheesecake", "Marca la tarta en cruz", "Divide un cuarto en 3"),
+        ["banana-bread"] = Nueva("banana-bread", "Corta en 8 rebanadas", "Sírvela tumbada"),
+        ["cookie-bizcocho"] = Nueva("cookie-bizcocho", "Corta en 8 rebanadas", "Sírvela tumbada"),
+        ["juan-limon"] = Nueva("juan-limon", "Corta en 8 rebanadas", "Sírvela tumbada"),
+        ["negro-borracho"] = Nueva("negro-borracho", "Corta en 8 rebanadas", "Sírvela tumbada", "Sirope de dulce de leche encima"),
+        ["lemon-pie"] = Nueva("lemon-pie", "Una tartaleta entera"),
+        ["cinnamon-roll"] = Nueva("cinnamon-roll", "Quita el film", "30 segundos al micro, al máximo", "Crema y canela")
     };
 
     public static IEnumerable<PresentacionDibujada> Todas => PorReceta.Values;
@@ -41,15 +35,6 @@ public static class PresentacionesDibujadas
         .Select(clave => PorReceta.GetValueOrDefault(clave!))
         .FirstOrDefault(p => p is not null);
 
-    // Todas llevan la misma bandeja: solo cambian el primer paso, los cubiertos y la comida
-    private static PresentacionDibujada Nueva(string receta, string antes, string cubiertos, params string[] comida) =>
-        new($"presentacion-{receta}/montar",
-        [
-            antes,
-            "Bandeja de madera, en vertical",
-            "El mantel en el centro, apaisado",
-            "Arriba, la servilleta blanca en rombo",
-            cubiertos,
-            .. comida
-        ]);
+    private static PresentacionDibujada Nueva(string receta, params string[] pasos) =>
+        new($"presentacion-{receta}/montar", pasos);
 }

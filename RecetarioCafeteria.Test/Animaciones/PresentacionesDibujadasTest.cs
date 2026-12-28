@@ -9,22 +9,32 @@ namespace RecetarioCafeteria.Test.Animaciones;
 [TestFixture]
 public class PresentacionesDibujadasTest
 {
-    [TestCase("Carrot cake", "carrot-cake", "un cuarto en 3", false, "nuez")]
-    [TestCase("Cheesecake", "cheesecake", "un cuarto en 3", false, "punta hacia abajo")]
-    [TestCase("Banana bread", "banana-bread", "en 8", true, "tumbada")]
-    [TestCase("Cookie bizcocho", "cookie-bizcocho", "en 8", true, "tumbada")]
-    [TestCase("Juan de limón", "juan-limon", "en 8", true, "tumbada")]
-    [TestCase("Negro borracho", "negro-borracho", "en 8", true, "sirope de dulce de leche")]
-    [TestCase("Lemon pie", "lemon-pie", "tartaleta entera", true, "tartaleta")]
-    [TestCase("Cinnamon roll", "cinnamon-roll", "30 segundos en el microondas", true, "canela")]
-    public void De_CadaReceta_DiceComoSeCortaYDondeVaCadaCosa(string titulo, string clave, string primero, bool cuchillo, string ultimo)
+    [TestCase("Carrot cake", "carrot-cake", "en cruz", "nuez")]
+    [TestCase("Cheesecake", "cheesecake", "en cruz", "un cuarto en 3")]
+    [TestCase("Banana bread", "banana-bread", "en 8", "tumbada")]
+    [TestCase("Cookie bizcocho", "cookie-bizcocho", "en 8", "tumbada")]
+    [TestCase("Juan de limón", "juan-limon", "en 8", "tumbada")]
+    [TestCase("Negro borracho", "negro-borracho", "en 8", "dulce de leche")]
+    [TestCase("Lemon pie", "lemon-pie", "tartaleta entera", "tartaleta entera")]
+    [TestCase("Cinnamon roll", "cinnamon-roll", "film", "canela")]
+    public void De_CadaReceta_DiceLoImprescindible(string titulo, string clave, string primero, string ultimo)
     {
         var presentacion = PresentacionesDibujadas.De(RecetasAnimadas.Todas().Single(r => r.Titulo == titulo));
 
         presentacion!.Clave.Should().Be($"presentacion-{clave}/montar");
-        presentacion.Colocacion[0].Should().Contain(primero);
-        presentacion.Colocacion.Any(l => l.Contains("cuchillo")).Should().Be(cuchillo);
-        presentacion.Colocacion[^1].Should().Contain(ultimo);
+        presentacion.Pasos[0].Should().Contain(primero);
+        presentacion.Pasos[^1].Should().Contain(ultimo);
+    }
+
+    [Test]
+    public void Todas_TienenTresLineasCortasComoMucho_SinRepetirLoQueSeVe()
+    {
+        foreach (var presentacion in PresentacionesDibujadas.Todas)
+        {
+            presentacion.Pasos.Should().HaveCountLessThanOrEqualTo(3);
+            presentacion.Pasos.Should().OnlyContain(p => p.Length <= 35);
+            string.Join(' ', presentacion.Pasos).ToLowerInvariant().Should().NotContainAny("servilleta", "mantel", "bandeja", "tenedor", "cuchillo");
+        }
     }
 
     [Test]

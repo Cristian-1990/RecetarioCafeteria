@@ -1,4 +1,4 @@
-@* Dibujo de cómo queda la receta servida, con la lista de dónde va cada cosa. *@
+@* Dibujo de cómo queda la receta servida, con lo imprescindible en pocas líneas. *@
 @using RecetarioCafeteria.Back.Animaciones
 
 <section class="presentacion" aria-label="Cómo se presenta">
@@ -6,7 +6,7 @@
         <AnimacionPaso Clave="@Presentacion.Clave"/>
     </div>
     <ol class="colocacion">
-        @foreach (var linea in Presentacion.Colocacion)
+        @foreach (var linea in Presentacion.Pasos)
         {
             <li>@linea</li>
         }
