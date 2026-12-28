@@ -68,10 +68,13 @@ export const presentar=({entero,racion,rotulo,remate,centro:[X,Y],conCuchillo,ri
 
 /* La misma bandeja para lo que ya sale hecho: primero la mesa puesta, después la comida y al final el toque.
    comida(cae,cierra): de 0 a 1, cuánto ha llegado y cuánto se ha cerrado. junto(k): lo que va al lado
+   remate(k): lo último, como el palillo
    conTenedor: lleva también tenedor */
-export const emplatar=({comida,junto,conTenedor})=>t=>{
+export const emplatar=({comida,junto,remate,conTenedor})=>t=>{
   const v=(a,b)=>tramo(t,a,b),b=v(.01,.09);
   return `<g opacity="${Math.min(1,b*2)}" transform="translate(0 ${mez(200,0,b)})">${bandeja}</g>
   ${posar(v(.09,.16),300,400,mantel)}${posar(v(.15,.22),300,160,servilleta)}${conTenedor?posar(v(.21,.28),395,404,tenedorJunto)+posar(v(.25,.32),453,404,cuchilloMesa):posar(v(.21,.28),430,404,`<g transform="translate(-23 0)">${cuchilloMesa}</g>`)}
-  ${comida(lin(t,.34,.44),lin(t,.5,.62))}${junto(lin(t,.66,.84))}${sello(536,74,v(.88,.92))}`;
+  ${comida(lin(t,.34,.44),lin(t,.5,.62))}${junto(lin(t,.63,.77))}${remate?remate(lin(t,.79,.87)):''}${sello(536,74,v(.9,.94))}`;
 };
+// Servilleta blanca doblada con el tenedor y el cuchillo encima, para poner al lado de un plato. (0,0) es su centro
+export const cubiertosEnServilleta=`<g transform="translate(-424 -404)"><path d="M344 146 H516 V680 H344Z" fill="#7A431C" opacity=".25"/><path d="M336 134 H508 V670 H336Z" fill="#FFFCF6" ${borde()}/><path d="M352 150 V654 M492 150 V654" stroke="#EADFD0" stroke-width="4" stroke-linecap="round"/>${tenedorJunto}${cuchilloMesa}</g>`;
