@@ -38,7 +38,8 @@ public class PresentacionesDibujadasTest
 
     [TestCase("Tostada de hummus", "presentacion-platos/hummus", "lima")]
     [TestCase("Tostada Bombay", "presentacion-platos/bombay", "Brotes")]
-    [TestCase("Relleno caprese", "presentacion-bandejas/caprese", "Patatas")]
+    [TestCase("Relleno caprese", "presentacion-bandejas/caprese", "palillo largo")]
+    [TestCase("Croissant mixto", "presentacion-bandejas/mixto", "palillo largo")]
     [TestCase("Croissant a la plancha", "presentacion-bandejas/plancha", "mermelada")]
     public void Salados_AcabanConElToqueFinal(string titulo, string clave, string toque)
     {

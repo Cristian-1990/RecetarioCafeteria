@@ -18,6 +18,7 @@ public static class PresentacionesDibujadas
     private const string SalYLima = "Sal del Himalaya y lima al lado";
     private const string CerrarMollete = "Cierra el mollete";
     private const string Patatas = "Patatas al lado";
+    private const string Palillo = "Pincha un palillo largo";
 
     private static readonly Dictionary<string, PresentacionDibujada> PorReceta = new()
     {
@@ -36,14 +37,14 @@ public static class PresentacionesDibujadas
         ["tostada-hummus"] = EnPlato("hummus", PlatoNegro, SalYLima),
         ["tostada-cacahuete"] = EnPlato("cacahuete", PlatoNegro, "Una junto a la otra"),
         ["tostada-bombay"] = EnPlato("bombay", "Aceite en el plato blanco", "La tostada encima", "Brotes alrededor"),
-        ["croissant-cheesegg"] = EnPlato("cheesegg", "En el plato negro, sin nada más"),
-        ["relleno-jamon-tomate"] = EnBandeja("jamon", CerrarMollete, Patatas),
-        ["relleno-york-queso"] = EnBandeja("york", CerrarMollete, Patatas),
-        ["relleno-pavo-queso"] = EnBandeja("pavo", CerrarMollete, Patatas),
-        ["relleno-salmon-queso"] = EnBandeja("salmon", CerrarMollete, Patatas),
-        ["relleno-caprese"] = EnBandeja("caprese", CerrarMollete, Patatas),
-        ["relleno-atun-mayonesa"] = EnBandeja("atun", CerrarMollete, Patatas),
-        ["croissant-mixto"] = EnBandeja("mixto", "Cierra el croissant", Patatas),
+        ["croissant-cheesegg"] = EnPlato("cheesegg", PlatoNegro),
+        ["relleno-jamon-tomate"] = EnBandeja("jamon", CerrarMollete, Patatas, Palillo),
+        ["relleno-york-queso"] = EnBandeja("york", CerrarMollete, Patatas, Palillo),
+        ["relleno-pavo-queso"] = EnBandeja("pavo", CerrarMollete, Patatas, Palillo),
+        ["relleno-salmon-queso"] = EnBandeja("salmon", CerrarMollete, Patatas, Palillo),
+        ["relleno-caprese"] = EnBandeja("caprese", CerrarMollete, Patatas, Palillo),
+        ["relleno-atun-mayonesa"] = EnBandeja("atun", CerrarMollete, Patatas, Palillo),
+        ["croissant-mixto"] = EnBandeja("mixto", "Cierra el croissant", Patatas, Palillo),
         ["croissant-plancha"] = EnBandeja("plancha", "Abierto, con la miga hacia arriba", "Mantequilla y mermelada al lado")
     };
 
