@@ -548,12 +548,12 @@ public class RecetasAnimadasTest
         }
     }
 
-    [TestCase("Banana bread")]
-    [TestCase("Cookie bizcocho")]
-    [TestCase("Juan de limón")]
-    [TestCase("Negro borracho")]
-    public void Bizcochos_SalenOchoRaciones(string titulo) =>
-        RecetasAnimadas.Todas().Single(r => r.Titulo == titulo).Raciones.Should().Be(8);
+    [TestCase("Banana bread", 8)]
+    [TestCase("Cookie bizcocho", 8)]
+    [TestCase("Juan de limón", 8)]
+    [TestCase("Negro borracho", 10)]
+    public void Bizcochos_RacionesQueSalen(string titulo, int raciones) =>
+        RecetasAnimadas.Todas().Single(r => r.Titulo == titulo).Raciones.Should().Be(raciones);
 
     private static string CarpetaJs([CallerFilePath] string esteArchivo = "") =>
         Path.Combine(Path.GetDirectoryName(esteArchivo)!, "..", "..", "RecetarioCafeteria.Blazor", "wwwroot", "js", "animaciones");

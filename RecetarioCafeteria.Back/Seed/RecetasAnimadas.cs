@@ -912,7 +912,7 @@ public static class RecetasAnimadas
         MinutosElaboracion = 12,
         MinutosHorneado = 38,
         MinutosEspera = 120,
-        Raciones = 8,
+        Raciones = 10,
         // Falta mirar las etiquetas del chocolate y del dulce de leche, por si llevan algo más
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
         Ingredientes =
