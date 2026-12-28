@@ -27,6 +27,28 @@ public class PresentacionesDibujadasTest
     }
 
     [Test]
+    public void Salados_TodosTienenPresentacionYCadaUnoLaSuya()
+    {
+        var salados = RecetasAnimadas.Todas().Where(r => r.Categoria == CategoriaReceta.Salados).ToList();
+
+        var claves = salados.Select(r => PresentacionesDibujadas.De(r)?.Clave).ToList();
+
+        claves.Should().HaveCount(14).And.OnlyHaveUniqueItems().And.NotContainNulls();
+    }
+
+    [TestCase("Tostada de hummus", "presentacion-platos/hummus", "lima")]
+    [TestCase("Tostada Bombay", "presentacion-platos/bombay", "Brotes")]
+    [TestCase("Relleno caprese", "presentacion-bandejas/caprese", "Patatas")]
+    [TestCase("Croissant a la plancha", "presentacion-bandejas/plancha", "mermelada")]
+    public void Salados_AcabanConElToqueFinal(string titulo, string clave, string toque)
+    {
+        var presentacion = PresentacionesDibujadas.De(RecetasAnimadas.Todas().Single(r => r.Titulo == titulo));
+
+        presentacion!.Clave.Should().Be(clave);
+        presentacion.Pasos[^1].Should().Contain(toque);
+    }
+
+    [Test]
     public void Todas_TienenTresLineasCortasComoMucho_SinRepetirLoQueSeVe()
     {
         foreach (var presentacion in PresentacionesDibujadas.Todas)
