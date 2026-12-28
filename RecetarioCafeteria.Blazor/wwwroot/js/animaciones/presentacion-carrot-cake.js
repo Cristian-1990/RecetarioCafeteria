@@ -19,5 +19,5 @@ const carrot=tartaRedonda({
 
 /* ================= Lo que usa la app ================= */
 export const pasos={
- montar:{f:carrot({}),seg:13,quieto:.95,caja:CAJA,a:'Una carrot cake entera, vista desde arriba, se marca en 12 porciones. Un cuchillo corta una y pasa a la bandeja ovalada de madera, en vertical: el mantel de lado a lado, la servilleta blanca en rombo arriba y el tenedor recto a la derecha, con las puntas sobre la servilleta. La porción queda con la punta hacia abajo y media nuez encima.'}
+ montar:{f:carrot({}),seg:14,quieto:.95,caja:CAJA,a:'Una carrot cake entera, vista desde arriba, se marca con una cruz recta que la divide en cuartos, y uno de los cuartos se divide en 3. Un cuchillo corta una y pasa a la bandeja ovalada de madera, en vertical: el mantel de lado a lado, la servilleta blanca en rombo arriba y el tenedor recto a la derecha, con las puntas sobre la servilleta. La porción queda con la punta hacia abajo y media nuez encima.'}
 };

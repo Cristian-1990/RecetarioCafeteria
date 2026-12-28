@@ -1,5 +1,5 @@
 // Tartas redondas de las presentaciones: la tarta entera vista desde arriba y su porción en triángulo.
-import { mez, rep } from './comun.js';
+import { lin, mez, rep } from './comun.js';
 import { borde, cortar, marcas, presentar } from './bandeja-vertical.js';
 
 // La porción ya servida, con la punta hacia abajo
@@ -17,24 +17,26 @@ const punto=(a,u,w,alto)=>[mez(a[0],PUNTA[0],u),mez(a[1],PUNTA[1],u)+w*alto];
 /* capas: [y0,y1,colorIzquierda,colorDerecha]. arriba: color de encima. adorno: dibujo de encima de la porción.
    migas(punto): lo que se ve en el corte. encima: pieza que lleva cada ración, como la nuez, dibujada en (0,0) */
 export function tartaRedonda({raciones,lado,arriba,adorno,capas,migas,encima,adornoEntera}){
-  const paso=360/raciones,medio=paso/2;
+  // La ración que sale es la primera del cuarto de arriba a la derecha: uno de sus lados es la propia cruz
+  const paso=360/raciones,medio=paso/2,porCuarto=raciones/4;
+  const cruz=[[...en(0),...en(180)],[...en(270),...en(90)]],tercios=[...Array(porCuarto-1)].map((_,i)=>[CX,CY,...en((i+1)*paso)]);
   const porcion=alto=>`<path d="M${IZQ[0]+4} ${IZQ[1]+alto-8} L${PUNTA[0]+8} ${PUNTA[1]+alto+14} L${DER[0]+14} ${DER[1]+alto-4} V340Z" fill="#4A2A12" opacity=".28"/>
    ${[IZQ,DER].map((a,i)=>`${capas.map(c=>banda(a,c[0],c[1],c[2+i],alto)).join('')}${migas?migas((u,w)=>punto(a,u,w,alto)):''}<path d="M${a} L${PUNTA} v${alto} L${a[0]} ${a[1]+alto}Z" fill="none" ${borde()}/>`).join('')}
    <path d="${contorno}" fill="${arriba}" ${borde(4)}/>${adorno}`;
 
   const entero=({marca,corte,saca},t)=>{
-    const [x1,y1]=en(-medio),[x2,y2]=en(medio),lineas=[...Array(raciones)].map((_,i)=>[CX,CY,...en(medio+i*paso)]);
+    const [x1,y1]=en(0),[x2,y2]=en(paso);
     return `<ellipse cx="${CX}" cy="${CY+34}" rx="262" ry="262" fill="#CFC6BB" ${borde()}/><ellipse cx="${CX}" cy="${CY+24}" rx="262" ry="262" fill="#FBF8F2" ${borde()}/>
     <circle cx="${CX}" cy="${CY+30}" r="${R}" fill="${lado}" ${borde()}/><circle cx="${CX}" cy="${CY}" r="${R}" fill="${arriba}" ${borde()}/>${adornoEntera??''}
-    ${marcas(lineas,marca)}${saca>0?`<path d="M${CX} ${CY} L${x1} ${y1} A${R} ${R} 0 0 1 ${x2} ${y2}Z" fill="#EFE8DC" ${borde()}/>`:''}
-    ${encima?rep(raciones,i=>{if(!i&&saca>0)return '';const [x,y]=en(i*paso,157);return `<g transform="translate(${x} ${y}) scale(.44)">${encima}</g>`}):''}
+    ${marcas(cruz,lin(marca,0,.5))}${marcas(tercios,lin(marca,.6,1))}${saca>0?`<path d="M${CX} ${CY} L${x1} ${y1} A${R} ${R} 0 0 1 ${x2} ${y2}Z" fill="#EFE8DC" ${borde()}/>`:''}
+    ${encima?rep(raciones,i=>{if(!i&&saca>0)return '';const [x,y]=en(medio+i*paso,157);return `<g transform="translate(${x} ${y}) scale(.44)">${encima}</g>`}):''}
     ${saca>0?'':cortar([[x1,y1,CX,CY],[x2,y2,CX,CY]],corte,t)}`;
   };
   // En la tarta la porción es más estrecha y no se le ve el corte: se abre al salir
   const racion=({saca,viaje:k})=>{
-    const x=mez(CX,PUNTA[0],k),y=mez(CY-48*saca,PUNTA[1],k),ex=mez(2*R*Math.sin(medio*RAD)/228,1,k),ey=mez(R/254,1,k);
-    return `<g transform="translate(${x} ${y}) scale(${ex} ${ey}) translate(${-PUNTA[0]} ${-PUNTA[1]})">${porcion(ALTO*Math.max(.35*saca,k))}</g>`
-      +(encima?`<g transform="translate(${x-10*ex} ${y-186*ey}) scale(${mez(.44,1,k)})">${encima}</g>`:'');
+    const [sx,sy]=en(medio,48*saca),x=mez(sx,PUNTA[0],k),y=mez(sy,PUNTA[1],k),g=medio*(1-k),ex=mez(2*R*Math.sin(medio*RAD)/228,1,k),ey=mez(R/254,1,k);
+    return `<g transform="translate(${x} ${y}) rotate(${g})"><g transform="scale(${ex} ${ey}) translate(${-PUNTA[0]} ${-PUNTA[1]})">${porcion(ALTO*Math.max(.35*saca,k))}</g>`
+      +(encima?`<g transform="translate(${-10*ex*k} ${-186*ey}) rotate(${-g}) scale(${mez(.44,1,k)})">${encima}</g>`:'')+'</g>';
   };
-  return conf=>presentar({entero,racion,rotulo:`${raciones} porciones`,centro:[270,470],...conf});
+  return conf=>presentar({entero,racion,rotulo:t=>t<.115?'En cuartos':`Un cuarto, en ${porCuarto}`,centro:[270,470],ritmo:[[0,0],[.22,.15],[1,1]],...conf});
 }

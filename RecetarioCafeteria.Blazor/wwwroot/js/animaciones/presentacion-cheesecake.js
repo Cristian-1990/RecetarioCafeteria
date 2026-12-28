@@ -12,5 +12,5 @@ const cheesecake=tartaRedonda({
 
 /* ================= Lo que usa la app ================= */
 export const pasos={
- montar:{f:cheesecake({}),seg:13,quieto:.95,caja:CAJA,a:'Una cheesecake entera, cubierta de dulce de leche, se marca en 12 porciones. Un cuchillo corta una y pasa a la bandeja ovalada de madera, en vertical, con el mantel, la servilleta blanca en rombo arriba y el tenedor recto a la derecha. La porción queda con la punta hacia abajo.'}
+ montar:{f:cheesecake({}),seg:14,quieto:.95,caja:CAJA,a:'Una cheesecake entera, cubierta de dulce de leche, se marca con una cruz recta que la divide en cuartos, y uno de los cuartos se divide en 3. Un cuchillo corta una y pasa a la bandeja ovalada de madera, en vertical, con el mantel, la servilleta blanca en rombo arriba y el tenedor recto a la derecha. La porción queda con la punta hacia abajo.'}
 };

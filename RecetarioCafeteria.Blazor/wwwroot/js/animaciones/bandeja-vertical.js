@@ -44,21 +44,23 @@ export const cortar=(cortes,k,t)=>rep(cortes.length,i=>{
   const vai=Math.sin(t*330)*13,a=Math.atan2(Y-y,X-x),g=a*180/Math.PI-90;
   return raya+`<g transform="translate(${X+Math.cos(a)*vai} ${Y+Math.sin(a)*vai}) rotate(${g})">${DE_CORTAR}</g>`;
 });
-// Marcas de las raciones: salen una tras otra. l: [[x,y,X,Y],...]; k: de 0 a 1
-export const marcas=(l,k)=>rep(l.length,i=>k*l.length<=i?'':`<path d="M${l[i][0]} ${l[i][1]} L${l[i][2]} ${l[i][3]}" stroke="${TINTA}" stroke-width="4" stroke-dasharray="11 9"/>`);
+// Marcas de las raciones: se trazan una tras otra. l: [[x,y,X,Y],...]; k: de 0 a 1
+export const marcas=(l,k)=>rep(l.length,i=>{const [x,y,X,Y]=l[i],q=lin(k*l.length,i,i+1);return q<=0?'':`<path d="M${x} ${y} L${mez(x,X,q)} ${mez(y,Y,q)}" stroke="${TINTA}" stroke-width="4" stroke-dasharray="11 9"/>`});
 // Pasa de un dibujo a otro como quien da la vuelta a una carta. eje: 'x' de lado, 'y' de abajo arriba
 export const volcar=(k,a,b,eje)=>{const e=Math.max(.02,Math.abs(1-2*k));return `<g transform="scale(${eje==='x'?`${e} 1`:`1 ${e}`})">${k<.5?a:b}</g>`};
 
 /* La presentación entera: sale la pieza completa, se marca, se corta y la ración pasa a la bandeja.
    entero({marca,corte,saca},t): la pieza completa, sin la ración cuando saca>0
    racion({saca,viaje},t): la ración, que va de su hueco (viaje=0) a la bandeja (viaje=1)
-   rotulo: lo que se lee debajo de la pieza. remate(k,t): lo que se echa al final
-   centro: dónde queda la ración. conCuchillo: lleva también cuchillo */
-export const presentar=({entero,racion,rotulo,remate,centro:[X,Y],conCuchillo})=>t=>{
+   rotulo: lo que se lee debajo de la pieza; si cambia, una función de t. remate(k,t): lo que se echa al final
+   centro: dónde queda la ración. conCuchillo: lleva también cuchillo
+   ritmo: para dar más tiempo a una parte, [[momento del bucle, momento de la escena],...] */
+export const presentar=({entero,racion,rotulo,remate,centro:[X,Y],conCuchillo,ritmo=[[0,0],[1,1]]})=>real=>{
+  const n=Math.max(1,ritmo.findIndex(([r])=>r>=real)),[r0,e0]=ritmo[n-1],[r1,e1]=ritmo[n],t=mez(e0,e1,lin(real,r0,r1));
   const v=(a,b)=>tramo(t,a,b);
   const marca=lin(t,.05,.15),corte=lin(t,.17,.33),saca=v(.33,.38),viaje=v(.42,.53),posa=v(.65,.7),fuera=v(.38,.44),b=v(.41,.48);
   const alza=viaje*(1-posa),e=1+.09*alza;
-  return `${fuera<1?`<g opacity="${lin(t,0,.03)*(1-fuera)}" transform="translate(0 ${fuera*110})">${entero({marca,corte,saca},t)}${txt(300,780,rotulo,40,'middle',TINTA,lin(t,.05,.1))}</g>`:''}
+  return `${fuera<1?`<g opacity="${lin(t,0,.03)*(1-fuera)}" transform="translate(0 ${fuera*110})">${entero({marca,corte,saca},t)}${txt(300,780,typeof rotulo==='function'?rotulo(t):rotulo,40,'middle',TINTA,lin(t,.05,.1))}</g>`:''}
   ${b>0?`<g opacity="${Math.min(1,b*2)}" transform="translate(0 ${mez(200,0,b)})">${bandeja}</g>`:''}
   ${posar(v(.48,.53),300,400,mantel)}${posar(v(.53,.58),300,160,servilleta)}${conCuchillo?posar(v(.57,.62),395,404,tenedorJunto)+posar(v(.6,.65),453,404,cuchilloMesa):posar(v(.58,.64),425,390,cubierto)}
   ${saca>0?`<g transform="translate(${X} ${Y-16*alza}) scale(${e}) translate(${-X} ${-Y})">${racion({saca,viaje},t)}</g>`:''}${remate?remate(lin(t,.72,.8),t):''}${sello(536,74,v(.81,.85))}`;

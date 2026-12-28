@@ -9,8 +9,8 @@ namespace RecetarioCafeteria.Test.Animaciones;
 [TestFixture]
 public class PresentacionesDibujadasTest
 {
-    [TestCase("Carrot cake", "carrot-cake", "en 12", false, "nuez")]
-    [TestCase("Cheesecake", "cheesecake", "en 12", false, "punta hacia abajo")]
+    [TestCase("Carrot cake", "carrot-cake", "un cuarto en 3", false, "nuez")]
+    [TestCase("Cheesecake", "cheesecake", "un cuarto en 3", false, "punta hacia abajo")]
     [TestCase("Banana bread", "banana-bread", "en 8", true, "tumbada")]
     [TestCase("Cookie bizcocho", "cookie-bizcocho", "en 8", true, "tumbada")]
     [TestCase("Juan de limón", "juan-limon", "en 8", true, "tumbada")]

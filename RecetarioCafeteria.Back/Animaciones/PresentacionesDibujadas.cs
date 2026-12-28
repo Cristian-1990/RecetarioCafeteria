@@ -15,7 +15,7 @@ public static class PresentacionesDibujadas
     private const string TenedorYCuchillo = "A la derecha, el tenedor y el cuchillo, rectos";
     private const string Porcion = "La porción, con la punta hacia abajo";
     private const string Rebanada = "La rebanada, tumbada sobre el mantel";
-    private const string CortarTarta = "Corta la tarta en 12 y saca una porción";
+    private const string CortarTarta = "Marca una cruz recta en la tarta, divide un cuarto en 3 y saca una porción";
     private const string CortarBizcocho = "Corta el bizcocho en 8 y saca una rebanada";
 
     private static readonly Dictionary<string, PresentacionDibujada> PorReceta = new()
