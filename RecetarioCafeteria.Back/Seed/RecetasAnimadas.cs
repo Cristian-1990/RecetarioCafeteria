@@ -912,7 +912,7 @@ public static class RecetasAnimadas
         MinutosElaboracion = 12,
         MinutosHorneado = 38,
         MinutosEspera = 120,
-        Raciones = 12,
+        Raciones = 8,
         // Falta mirar las etiquetas del chocolate y del dulce de leche, por si llevan algo más
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
         Ingredientes =
@@ -1074,7 +1074,7 @@ public static class RecetasAnimadas
         MinutosElaboracion = 12,
         MinutosHorneado = 48,
         MinutosEspera = 120,
-        Raciones = 10,
+        Raciones = 8,
         // Por confirmar en las etiquetas
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
         Ingredientes =
@@ -1110,7 +1110,7 @@ public static class RecetasAnimadas
             Elaborar(5, "juan-limon/cubrir", "Cúbrelo y decóralo", "Con el bizcocho ya frío, echa el glaseado por encima. Para acabar, semillas de amapola."),
             Elaborar(6, "juan-limon/servir", "Sirve la rebanada", "Bandeja, servilleta, tenedor y cuchillo.")
         ],
-        NotaFinal = "Salen 10 raciones."
+        NotaFinal = "Salen 8 raciones."
     };
 
     private static Receta CookieBizcocho() => new()
@@ -1121,7 +1121,7 @@ public static class RecetasAnimadas
         MinutosElaboracion = 12,
         MinutosHorneado = 48,
         MinutosEspera = 120,
-        Raciones = 10,
+        Raciones = 8,
         // Falta mirar la etiqueta del chocolate, por si lleva algo más
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
         Ingredientes =
@@ -1152,7 +1152,7 @@ public static class RecetasAnimadas
             Elaborar(5, "cookie-bizcocho/hornear", "Al molde y al horno 48 minutos", "A 180 °C."),
             Elaborar(6, "cookie-bizcocho/servir", "Sirve la rebanada", "Bandeja, servilleta, tenedor y cuchillo.")
         ],
-        NotaFinal = "Salen 10 raciones."
+        NotaFinal = "Salen 8 raciones."
     };
 
     private static Paso Preparar(int orden, string animacion, string titulo, string apoyo) =>
