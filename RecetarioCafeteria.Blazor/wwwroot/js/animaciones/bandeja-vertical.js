@@ -1,6 +1,6 @@
 // La bandeja de las presentaciones: vertical y vista desde arriba, para enseñar dónde va cada cosa.
 // Todo se dibuja ya en su sitio, en una caja de 600 x 800.
-import { lin, tramo, mez, rep, sello } from './comun.js';
+import { lin, tramo, mez, rep, txt, sello } from './comun.js';
 
 export const CAJA='0 0 600 800';
 export const TINTA='#2A1A12';
@@ -26,13 +26,40 @@ const servilleta=`<path d="M300 34 L449 167 L300 302 L151 167Z" fill="#7A431C" o
 const tenedor=`<path d="M393 152 Q393 146 398 146 Q402 146 403 152 L404 222 H411 L412 152 Q412 146 416.5 146 Q421 146 421 152 V222 H429 V152 Q429 146 433.5 146 Q438 146 438 152 L439 222 H446 L447 152 Q448 146 452 146 Q457 146 457 152 L458 238 Q458 268 440 281 Q433 288 434 304 L444 604 Q444 632 425 632 Q406 632 406 604 L416 304 Q417 288 410 281 Q392 268 392 238Z"`;
 const cubierto=`<g transform="translate(9 9)" opacity=".28">${tenedor} fill="#4A2A12"/></g>${tenedor} fill="#C6C0BA" ${borde()}/><path d="M402 236 Q403 258 417 269 M424 306 L417 604" fill="none" stroke="#F4F1ED" stroke-width="6" stroke-linecap="round"/><path d="M448 240 Q447 258 437 268 M431 330 L435 602" fill="none" stroke="#98918B" stroke-width="5" stroke-linecap="round"/>`;
 
+const cuchillo=`<path d="M437 330 V204 Q440 176 456 174 Q470 206 468 330 Q467 338 463 342 L470 606 Q470 630 453 630 Q436 630 436 606 L442 342 Q437 338 437 330Z"`;
+const cuchilloMesa=`<g transform="translate(8 9)" opacity=".28">${cuchillo} fill="#4A2A12"/></g>${cuchillo} fill="#C6C0BA" ${borde()}/><path d="M446 210 V322 M448 356 L445 604" fill="none" stroke="#F4F1ED" stroke-width="6" stroke-linecap="round"/><path d="M461 356 L463 602" fill="none" stroke="#98918B" stroke-width="5" stroke-linecap="round"/>`;
+// Con cuchillo, el tenedor se aparta un poco para que quepan los dos
+const tenedorJunto=`<g transform="translate(395 404) scale(.86 .96) translate(-425 -390)">${cubierto}</g>`;
+
 // Baja hasta la bandeja: llega más grande y se queda en su sitio. v: de 0 a 1; (x,y): su centro
 const posar=(v,x,y,d)=>v<=0?'':`<g opacity="${Math.min(1,v*3)}" transform="translate(${x} ${mez(y-70,y,v)}) scale(${mez(1.18,1,v)}) translate(${-x} ${-y})">${d}</g>`;
 
-// plato y remate: dibujo y centro de lo que se sirve y de lo que lleva encima, que cae al final
-export const presentarEn=(plato,remate)=>t=>{
+// Cuchillo de cortar, con la punta en (0,0) y el mango hacia arriba
+const DE_CORTAR=`<path d="M0 0 Q-26 -40 -24 -92 V-226 H8 V-20 Q6 -4 0 0Z" fill="#D9D5D0" ${borde()}/><path d="M-1 -30 V-216" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M-26 -226 H10 V-330 Q-8 -346 -26 -330Z" fill="#3A2A22" ${borde()}/><path d="M-8 -254 h.1 M-8 -304 h.1" stroke="#D9D5D0" stroke-width="9" stroke-linecap="round"/>`;
+// El cuchillo hace cada corte, uno detrás de otro. c: [x,y,xFin,yFin]; k: de 0 a 1. El mango sale por (x,y)
+export const cortar=(cortes,k,t)=>rep(cortes.length,i=>{
+  const [x,y,X,Y]=cortes[i],q=lin(k*cortes.length,i,i+.85),vivo=k>0&&k*cortes.length>i&&k*cortes.length<i+1&&k<1;
+  const raya=q<=0?'':`<path d="M${x} ${y} L${mez(x,X,q)} ${mez(y,Y,q)}" stroke="${TINTA}" stroke-width="6" stroke-linecap="round"/>`;
+  if(!vivo)return raya;
+  const vai=Math.sin(t*330)*13,a=Math.atan2(Y-y,X-x),g=a*180/Math.PI-90;
+  return raya+`<g transform="translate(${X+Math.cos(a)*vai} ${Y+Math.sin(a)*vai}) rotate(${g})">${DE_CORTAR}</g>`;
+});
+// Marcas de las raciones: salen una tras otra. l: [[x,y,X,Y],...]; k: de 0 a 1
+export const marcas=(l,k)=>rep(l.length,i=>k*l.length<=i?'':`<path d="M${l[i][0]} ${l[i][1]} L${l[i][2]} ${l[i][3]}" stroke="${TINTA}" stroke-width="4" stroke-dasharray="11 9"/>`);
+// Pasa de un dibujo a otro como quien da la vuelta a una carta. eje: 'x' de lado, 'y' de abajo arriba
+export const volcar=(k,a,b,eje)=>{const e=Math.max(.02,Math.abs(1-2*k));return `<g transform="scale(${eje==='x'?`${e} 1`:`1 ${e}`})">${k<.5?a:b}</g>`};
+
+/* La presentación entera: sale la pieza completa, se marca, se corta y la ración pasa a la bandeja.
+   entero({marca,corte,saca},t): la pieza completa, sin la ración cuando saca>0
+   racion({saca,viaje},t): la ración, que va de su hueco (viaje=0) a la bandeja (viaje=1)
+   rotulo: lo que se lee debajo de la pieza. remate(k,t): lo que se echa al final
+   centro: dónde queda la ración. conCuchillo: lleva también cuchillo */
+export const presentar=({entero,racion,rotulo,remate,centro:[X,Y],conCuchillo})=>t=>{
   const v=(a,b)=>tramo(t,a,b);
-  return `<g opacity="${Math.min(1,v(0,.08)*2)}" transform="translate(0 ${mez(120,0,v(0,.08))})">${bandeja}</g>
-  ${posar(v(.12,.2),300,400,mantel)}${posar(v(.23,.31),300,160,servilleta)}${posar(v(.34,.43),425,390,cubierto)}
-  ${posar(v(.46,.55),plato.x,plato.y,plato.d)}${posar(v(.6,.67),remate.x,remate.y,remate.d)}${sello(536,74,lin(t,.7,.75))}`;
+  const marca=lin(t,.05,.15),corte=lin(t,.17,.33),saca=v(.33,.38),viaje=v(.42,.53),posa=v(.65,.7),fuera=v(.38,.44),b=v(.41,.48);
+  const alza=viaje*(1-posa),e=1+.09*alza;
+  return `${fuera<1?`<g opacity="${lin(t,0,.03)*(1-fuera)}" transform="translate(0 ${fuera*110})">${entero({marca,corte,saca},t)}${txt(300,780,rotulo,40,'middle',TINTA,lin(t,.05,.1))}</g>`:''}
+  ${b>0?`<g opacity="${Math.min(1,b*2)}" transform="translate(0 ${mez(200,0,b)})">${bandeja}</g>`:''}
+  ${posar(v(.48,.53),300,400,mantel)}${posar(v(.53,.58),300,160,servilleta)}${conCuchillo?posar(v(.57,.62),395,404,tenedorJunto)+posar(v(.6,.65),453,404,cuchilloMesa):posar(v(.58,.64),425,390,cubierto)}
+  ${saca>0?`<g transform="translate(${X} ${Y-16*alza}) scale(${e}) translate(${-X} ${-Y})">${racion({saca,viaje},t)}</g>`:''}${remate?remate(lin(t,.72,.8),t):''}${sello(536,74,v(.81,.85))}`;
 };
