@@ -1,6 +1,5 @@
 @page "/formacion/jugar/{Partida}"
 @using System.Diagnostics
-@using System.Security.Claims
 @using RecetarioCafeteria.Back.Formacion.Puntos
 @attribute [Authorize(Policy = AccesoFormacion.Politica)]
 @implements IDisposable
@@ -124,7 +123,7 @@ else
     {
         if (firstRender)
         {
-            _trabajadorId = (await Usuario).User.Trabajador()?.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? string.Empty;
+            _trabajadorId = (await Usuario).User.TrabajadorId() ?? string.Empty;
             await EmpezarAsync();
             StateHasChanged();
         }

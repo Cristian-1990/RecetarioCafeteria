@@ -1,0 +1,63 @@
+@page "/formacion/ranking"
+@attribute [Authorize(Policy = AccesoFormacion.Politica)]
+@inject IServiceScopeFactory Scopes
+
+<PageTitle>Ranking</PageTitle>
+
+<MenuTrabajador/>
+
+@if (_ranking is null)
+{
+    <h1>Ranking</h1>
+    <p class="nota">Cargando…</p>
+}
+else
+{
+    <h1>Ranking de @_ranking.Mes.ToString("MMMM", Espanol)</h1>
+
+    @if (_ranking.Podio.Count == 0)
+    {
+        <p class="ficha">Este mes todavía no ha jugado nadie. El podio está libre.</p>
+    }
+    else
+    {
+        <ol class="podio">
+            @foreach (var puesto in _ranking.Podio)
+            {
+                <li class="@(puesto.EsMio ? "mio" : null)">
+                    <b>@(puesto.Posicion).º</b>
+                    <span class="quien">@puesto.Alias@(puesto.EsMio ? " (tú)" : "")</span>
+                    <strong>@puesto.Puntos</strong>
+                </li>
+            }
+        </ol>
+    }
+
+    <section class="mi-puesto">
+        <div>
+            <h2>Tu posición</h2>
+            <p>@(_ranking.Mio is null ? "Haz un test con puntos y saldrás aquí." : $"{_ranking.Mio.Puntos} puntos en tu mejor test")</p>
+        </div>
+        @if (_ranking.Mio is not null)
+        {
+            <strong>@(_ranking.Mio.Posicion).º</strong>
+        }
+    </section>
+
+    <p class="nota">Cuenta tu mejor test del mes. Los demás solo ven a los tres primeros.</p>
+}
+
+@code {
+    [CascadingParameter] private Task<AuthenticationState> Estado { get; set; } = null!;
+
+    private static readonly System.Globalization.CultureInfo Espanol = System.Globalization.CultureInfo.GetCultureInfo("es-ES");
+
+    private RankingResponse? _ranking;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var id = (await Estado).User.TrabajadorId();
+        if (id is not null)
+            _ranking = await Scopes.ConAsync((IProgresoService s) => s.GetRankingAsync(id));
+    }
+}

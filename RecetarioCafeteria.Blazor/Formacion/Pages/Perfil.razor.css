@@ -1,0 +1,23 @@
+.cabecera { display: flex; align-items: center; gap: 16px; }
+.taza { flex: none; width: 96px; }
+.quien { min-width: 0; overflow-wrap: anywhere; }
+
+.nivel {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 2px 12px;
+    border-radius: 99px;
+    background: var(--oro);
+    color: var(--tinta);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.insignias { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; list-style: none; }
+
+/* Sin conseguir: borde a trazos. No se apaga el texto, que dice cómo ganarla */
+.insignias li { display: grid; align-content: start; gap: 2px; padding: 12px; border: 2px dashed var(--gris); border-radius: 14px; }
+.insignias b { font-size: 18px; font-weight: 800; }
+.insignias span { color: var(--gris); font-size: 15px; }
+.insignias .conseguida { border: 2px solid var(--tinta); background: var(--mantequilla); box-shadow: 3px 3px 0 var(--tinta); }
+.insignias .conseguida span { color: var(--tinta); font-weight: 600; }

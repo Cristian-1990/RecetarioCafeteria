@@ -1,0 +1,22 @@
+.reglas { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+
+.reglas li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    border: 2px solid var(--tinta);
+    border-radius: 12px;
+    background: var(--papel);
+}
+
+.reglas b {
+    flex: none;
+    min-width: 66px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    background: var(--mantequilla);
+    font-size: 24px;
+    font-weight: 800;
+    text-align: center;
+}

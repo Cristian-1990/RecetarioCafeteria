@@ -1,9 +1,10 @@
 @page "/formacion"
-@using System.Security.Claims
 @attribute [Authorize(Policy = AccesoFormacion.Politica)]
 @inject IServiceScopeFactory Scopes
 
 <PageTitle>Formación</PageTitle>
+
+<MenuTrabajador/>
 
 @if (_yo is not null)
 {
@@ -38,7 +39,7 @@ else if (_error is not null)
 
     protected override async Task OnInitializedAsync()
     {
-        var id = (await Estado).User.Trabajador()?.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        var id = (await Estado).User.TrabajadorId();
         if (id is null)
             return;
 

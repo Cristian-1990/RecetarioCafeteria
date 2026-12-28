@@ -1,0 +1,28 @@
+@page "/formacion/reglas"
+@using RecetarioCafeteria.Back.Formacion.Puntos
+@attribute [Authorize(Policy = AccesoFormacion.Politica)]
+
+<PageTitle>Reglas</PageTitle>
+
+<MenuTrabajador/>
+<h1>Cómo se juega</h1>
+
+<ul class="reglas">
+    <li><b>@ReglasPuntos.PorAcierto</b><span>puntos por acierto, y hasta @ReglasPuntos.MaximoPorRapidez más por responder rápido.</span></li>
+    <li><b>×2</b><span>por la racha: ×1,5 desde 3 aciertos seguidos y ×2 desde 5.</span></li>
+    <li><b>0</b><span>fallar no resta. Solo corta la racha, y siempre te explicamos la respuesta.</span></li>
+    <li><b>@ReglasPuntos.TiempoPorPregunta.TotalSeconds s</b><span>por pregunta en el test. En el repaso libre no hay tiempo ni puntos.</span></li>
+</ul>
+
+<h2>Niveles</h2>
+<dl class="lista">
+    <div><dt>Aprendiz</dt><dd>0 a 3 aciertos</dd></div>
+    <div><dt>Barista</dt><dd>4 a 6 aciertos</dd></div>
+    <div><dt>Barista experto</dt><dd>7 a 9 aciertos</dd></div>
+    <div><dt>Maestro de barra</dt><dd>10 aciertos</dd></div>
+</dl>
+<p>Tu nivel es el mejor que has sacado en un test. No baja nunca.</p>
+
+<h2>Ranking</h2>
+<p>Cuenta tu mejor test del mes, así que no hace falta jugar muchas veces. En un empate va delante quien lo consiguió antes. El día 1 empieza de cero.</p>
+<p>Todos ven a los tres primeros. Si no estás entre ellos, tu posición solo la ves tú.</p>

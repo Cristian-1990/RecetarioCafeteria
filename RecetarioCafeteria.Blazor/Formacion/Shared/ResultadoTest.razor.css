@@ -15,15 +15,6 @@
     transform: rotate(-7deg);
 }
 
-.cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; }
-.cifras div { padding: 10px 12px; border: 2px solid var(--tinta); border-radius: 14px; background: var(--papel); box-shadow: 3px 3px 0 var(--tinta); }
-.cifras dt { color: var(--gris); font-size: 13px; font-weight: 700; }
-.cifras dd { margin: 0; font-size: 26px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
-
-.fallo { padding: 12px 14px; border: 2px solid var(--tinta); border-radius: 14px; background: var(--papel); }
-.fallo h3 { margin: 0 0 4px; font-size: 17px; font-weight: 700; line-height: 1.3; }
-.fallo p { font-size: 16px; }
-
 @media (prefers-reduced-motion: no-preference) {
     .final .sello { animation: sella .5s .5s cubic-bezier(.3, 1.2, .5, 1) both; }
 }

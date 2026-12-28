@@ -31,6 +31,10 @@
 }
 
 <button class="boton" type="button" @onclick="OtraVez">@(Repaso ? "Otro repaso" : "Jugar otra vez")</button>
+@if (!Repaso)
+{
+    <a class="boton claro" href="/formacion/ranking">Ver el ranking</a>
+}
 <a class="boton claro" href="/formacion">Volver al menú</a>
 
 @code {
