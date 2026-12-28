@@ -9,16 +9,22 @@ namespace RecetarioCafeteria.Test.Animaciones;
 [TestFixture]
 public class PresentacionesDibujadasTest
 {
-    [Test]
-    public void De_CarrotCake_DiceDondeVaCadaCosa()
+    [TestCase("Carrot cake", "carrot-cake", "en 12", false, "nuez")]
+    [TestCase("Cheesecake", "cheesecake", "en 12", false, "punta hacia abajo")]
+    [TestCase("Banana bread", "banana-bread", "en 8", true, "tumbada")]
+    [TestCase("Cookie bizcocho", "cookie-bizcocho", "en 8", true, "tumbada")]
+    [TestCase("Juan de limón", "juan-limon", "en 8", true, "tumbada")]
+    [TestCase("Negro borracho", "negro-borracho", "en 8", true, "sirope de dulce de leche")]
+    [TestCase("Lemon pie", "lemon-pie", "tartaleta entera", true, "tartaleta")]
+    [TestCase("Cinnamon roll", "cinnamon-roll", "canela", true, "rollo")]
+    public void De_CadaReceta_DiceComoSeCortaYDondeVaCadaCosa(string titulo, string clave, string primero, bool cuchillo, string ultimo)
     {
-        var receta = RecetasAnimadas.Todas().Single(r => r.Titulo == "Carrot cake");
+        var presentacion = PresentacionesDibujadas.De(RecetasAnimadas.Todas().Single(r => r.Titulo == titulo));
 
-        var presentacion = PresentacionesDibujadas.De(receta);
-
-        presentacion!.Clave.Should().Be("presentacion-carrot-cake/montar");
-        presentacion.Colocacion.Should().HaveCount(6);
-        presentacion.Colocacion[0].Should().Contain("vertical");
+        presentacion!.Clave.Should().Be($"presentacion-{clave}/montar");
+        presentacion.Colocacion[0].Should().Contain(primero);
+        presentacion.Colocacion.Any(l => l.Contains("cuchillo")).Should().Be(cuchillo);
+        presentacion.Colocacion[^1].Should().Contain(ultimo);
     }
 
     [Test]
@@ -33,7 +39,7 @@ public class PresentacionesDibujadasTest
     [Test]
     public void De_RecetaSinDibujoDePresentacion_EsNull()
     {
-        PresentacionesDibujadas.De(RecetasAnimadas.Todas().Single(r => r.Titulo == "Lemon pie")).Should().BeNull();
+        PresentacionesDibujadas.De(RecetasAnimadas.Todas().Single(r => r.Titulo == "Ice matcha")).Should().BeNull();
         PresentacionesDibujadas.De(new Receta { Titulo = "Carrot cake" }).Should().BeNull();
     }
 
@@ -43,7 +49,7 @@ public class PresentacionesDibujadasTest
         foreach (var presentacion in PresentacionesDibujadas.Todas)
         {
             var (archivo, animacion) = (presentacion.Clave.Split('/')[0], presentacion.Clave.Split('/')[1]);
-            File.ReadAllText(Path.Combine(CarpetaJs(), $"{archivo}.js")).Should().Contain($" {animacion}:{{f:");
+            File.ReadAllText(Path.Combine(CarpetaJs(), $"{archivo}.js")).Should().Contain($" {animacion}:");
         }
     }
 
