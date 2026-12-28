@@ -56,7 +56,7 @@ const lineaTajin=k=>rep(170,i=>{const u=((i*.618)%1);if(u>k)return '';const [x,y
 const GRANOS=AZ.filter(a=>a.x*a.x+a.y*a.y<.3);
 const todoSesamo=k=>GRANOS.map((a,i)=>k*GRANOS.length>i?`<ellipse transform="translate(${a.x*208} ${a.y*84}) rotate(${a.r*2})" rx="4.6" ry="2.5" fill="#111"/>`:'').join('');
 // crema, salsa, tajín, y sésamo van de 0 a 1; aguacate, de 0 a 15 láminas; h: caída del huevo
-const bombay=(cx,cy,e,rot,{crema=1,aguacate=0,h=0,s=0,tajin=0,sesamo=0}={})=>tosta(cx,cy,e,rot,'bo',{tono:'quesoCrema',crema,remate:laminas(aguacate)
+export const bombay=(cx,cy,e,rot,{crema=1,aguacate=0,h=0,s=0,tajin=0,sesamo=0}={})=>tosta(cx,cy,e,rot,'bo',{tono:'quesoCrema',crema,remate:laminas(aguacate)
   +(h>0?`<g transform="translate(2 ${mez(-190,0,h*h)}) scale(${mez(1.5,1.08,h)})">${huevo}</g>`:'')+salsa(s)+(tajin>0?lineaTajin(tajin):'')+(sesamo>0?todoSesamo(sesamo):'')});
 const una=o=>bombay(322,262,1.95,-2,o);
 
@@ -108,12 +108,12 @@ function alinar(t,s){
   ${columna(ic,[['salsa','Bombay',.02],['tajin','Tajín',.4],['sesamo','Sésamo',.66]],t)}${sello(704,448,lin(t,.91,.97))}`;
 }
 // Plato blanco y gris claro
-const plato=(cx,cy)=>`<ellipse cx="${cx+8}" cy="${cy+12}" rx="236" ry="236" fill="var(--animacion-sombra)"/><circle cx="${cx}" cy="${cy}" r="233" fill="#fff" stroke="${K}" stroke-width="7"/><circle cx="${cx}" cy="${cy}" r="212" fill="#D9DDDF"/><circle cx="${cx}" cy="${cy}" r="180" fill="#F7F8F8" stroke="#BFC5C8" stroke-width="4"/><path d="M${cx-196} ${cy-62} A206 206 0 0 1 ${cx-66} ${cy-195}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>`;
+export const plato=(cx,cy)=>`<ellipse cx="${cx+8}" cy="${cy+12}" rx="236" ry="236" fill="var(--animacion-sombra)"/><circle cx="${cx}" cy="${cy}" r="233" fill="#fff" stroke="${K}" stroke-width="7"/><circle cx="${cx}" cy="${cy}" r="212" fill="#D9DDDF"/><circle cx="${cx}" cy="${cy}" r="180" fill="#F7F8F8" stroke="#BFC5C8" stroke-width="4"/><path d="M${cx-196} ${cy-62} A206 206 0 0 1 ${cx-66} ${cy-195}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>`;
 // Brotes sueltos alrededor de la tostada, como caídos a mano: x, y, giro, tamaño, hojas, color y curva del tallo. k va de 0 a 1
 const SUELTOS=[[-128,-118,-38,.95,3,VERDE,6],[-30,-168,12,.88,2,CLARO,8],[112,-128,48,1,2,VERDE,-8],[196,52,-70,.8,3,VERDE,-6],[146,112,165,.92,2,MORADO,6],[20,176,-160,.95,3,VERDE,8],[-88,172,-58,.7,3,MORADO,6],[-138,122,-118,.98,2,VERDE,-8],[-198,-58,-14,.78,2,MORADO,-5]];
-const corona=k=>SUELTOS.map(([x,y,r,e,...b],i)=>{const u=Math.min(1,Math.max(0,(k*SUELTOS.length-(i*7)%SUELTOS.length)));return u>0?brote(x,y,r+(1-u)*60,e*mez(1.8,1,u*u),...b):''}).join('');
+export const corona=k=>SUELTOS.map(([x,y,r,e,...b],i)=>{const u=Math.min(1,Math.max(0,(k*SUELTOS.length-(i*7)%SUELTOS.length)));return u>0?brote(x,y,r+(1-u)*60,e*mez(1.8,1,u*u),...b):''}).join('');
 // Primero el aceite en el plato, luego la tostada encima y los brotes alrededor
-const enPlato=u=>{const a=u*Math.PI*5,r=mez(20,150,u);return [Math.cos(a)*r,Math.sin(a)*r*.86]};
+export const enPlato=u=>{const a=u*Math.PI*5,r=mez(20,150,u);return [Math.cos(a)*r,Math.sin(a)*r*.86]};
 function emplatar(t){
   const cx=290,cy=258,k=lin(t,.06,.34),o=tramo(t,.02,.07)*(1-tramo(t,.35,.4)),p=tramo(t,.44,.62),b=lin(t,.66,.86),[x,y]=enPlato(k),v=mez(1,.3,tramo(t,.42,.6));
   return `${mesa}${plato(cx,cy)}${k>0?`<path opacity="${v}" transform="translate(${cx} ${cy})" d="${rep(Math.ceil(k*120)+1,i=>`${i?'L':'M'}${enPlato(Math.min(k,i/120)).map(n=>n.toFixed(1)).join(' ')} `)}" fill="none" stroke="#EFC64A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`:''}

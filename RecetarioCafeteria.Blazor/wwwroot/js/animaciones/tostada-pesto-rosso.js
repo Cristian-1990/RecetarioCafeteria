@@ -15,7 +15,7 @@ const IC={
  plato:TOSTADA.plato
 };
 const ic=pieza(IC);
-const LISTA={crema:1,pesto:1,tajin:1,sesamo:1};
+export const LISTA={crema:1,pesto:1,tajin:1,sesamo:1};
 
 /* ================= Los pasos ================= */
 // El biberón recorre cada tostada de lado a lado y deja el zigzag

@@ -36,7 +36,8 @@ function cubrir(t,s){
   return `${mesa}${pareja(A,B)}${lluvia(f,s,7,(x,y,r)=>miga(x,y,r,.8))}${lluvia(e,s,24,(x,y,r)=>`<ellipse transform="translate(${x} ${y}) rotate(${r})" rx="7" ry="4" fill="#111"/>`)}
   ${columna(ic,[['cherry','4 + 4',.02],['feta','Feta',.42],['sesamo','Sésamo',.67]],t)}${sello(704,448,lin(t,.91,.97))}`;
 }
-const emplatar=(t,s)=>conSalYLima({crema:1,tomate:4,feta:1,sesamo:1},tramo(t,.06,.26),tramo(t,.22,.42),tramo(t,.46,.6),tramo(t,.64,.78),lin(t,.86,.93));
+export const LISTA={crema:1,tomate:4,feta:1,sesamo:1};
+const emplatar=(t,s)=>conSalYLima(LISTA,tramo(t,.06,.26),tramo(t,.22,.42),tramo(t,.46,.6),tramo(t,.64,.78),lin(t,.86,.93));
 
 /* ================= Lo que usa la app ================= */
 export const dibujos=IC;

@@ -37,7 +37,7 @@ const enDisco=(i,n,r)=>{const q=Math.sqrt((i*.755+.1)%1)*r,a=i*2.4;return [Math.
 const polvo=k=>rep(150,i=>{if(k*150<=i)return '';const [x,y]=enDisco(i,150,94);return `<circle cx="${x}" cy="${y}" r="${1.5+i%3*.5}" fill="${TAJIN[i%4]}"/>`});
 const granos=k=>rep(40,i=>{if(k*40<=i)return '';const [x,y]=enDisco(i+7,40,96);return `<ellipse transform="translate(${x} ${y}) rotate(${i*67})" rx="4.6" ry="2.5" fill="#111"/>`});
 // aguacate, h (caída del huevo), s (salsa), tajin y sesamo van de 0 a 1
-const cheesegg=(x,y,e,{aguacate=0,h=0,s=0,tajin=0,sesamo=0}={})=>`<g transform="translate(${x} ${y}) scale(${e})"><g transform="rotate(90)">${circulo}</g>${crema(aguacate)}${h>0?`<g transform="translate(0 ${mez(-190,0,h*h)}) scale(${mez(1.6,1.2,h)})">${huevo}</g>`:''}<g transform="scale(1.1)">${salsa(s)}</g>${polvo(tajin)}${granos(sesamo)}</g>`;
+export const cheesegg=(x,y,e,{aguacate=0,h=0,s=0,tajin=0,sesamo=0}={})=>`<g transform="translate(${x} ${y}) scale(${e})"><g transform="rotate(90)">${circulo}</g>${crema(aguacate)}${h>0?`<g transform="translate(0 ${mez(-190,0,h*h)}) scale(${mez(1.6,1.2,h)})">${huevo}</g>`:''}<g transform="scale(1.1)">${salsa(s)}</g>${polvo(tajin)}${granos(sesamo)}</g>`;
 
 /* ================= Los pasos ================= */
 // Se abren los dos croissants mientras se calienta el grill
