@@ -21,7 +21,7 @@ public static class PresentacionesDibujadas
         ["banana-bread"] = Nueva("banana-bread", "Corta en 8 rebanadas", "Sírvela tumbada"),
         ["cookie-bizcocho"] = Nueva("cookie-bizcocho", "Corta en 8 rebanadas", "Sírvela tumbada"),
         ["juan-limon"] = Nueva("juan-limon", "Corta en 8 rebanadas", "Sírvela tumbada"),
-        ["negro-borracho"] = Nueva("negro-borracho", "Corta en 8 rebanadas", "Sírvela tumbada", "Sirope de dulce de leche encima"),
+        ["negro-borracho"] = Nueva("negro-borracho", "Corta en 10 rebanadas", "Sírvela tumbada", "Sirope de dulce de leche encima"),
         ["lemon-pie"] = Nueva("lemon-pie", "Una tartaleta entera"),
         ["cinnamon-roll"] = Nueva("cinnamon-roll", "Quita el film", "30 segundos al micro, al máximo", "Crema y canela")
     };

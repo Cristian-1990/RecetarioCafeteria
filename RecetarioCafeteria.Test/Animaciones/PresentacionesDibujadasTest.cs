@@ -14,7 +14,7 @@ public class PresentacionesDibujadasTest
     [TestCase("Banana bread", "banana-bread", "en 8", "tumbada")]
     [TestCase("Cookie bizcocho", "cookie-bizcocho", "en 8", "tumbada")]
     [TestCase("Juan de limón", "juan-limon", "en 8", "tumbada")]
-    [TestCase("Negro borracho", "negro-borracho", "en 8", "dulce de leche")]
+    [TestCase("Negro borracho", "negro-borracho", "en 10", "dulce de leche")]
     [TestCase("Lemon pie", "lemon-pie", "tartaleta entera", "tartaleta entera")]
     [TestCase("Cinnamon roll", "cinnamon-roll", "film", "canela")]
     public void De_CadaReceta_DiceLoImprescindible(string titulo, string clave, string primero, string ultimo)

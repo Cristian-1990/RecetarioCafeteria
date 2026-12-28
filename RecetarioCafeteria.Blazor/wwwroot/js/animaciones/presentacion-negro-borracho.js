@@ -2,7 +2,7 @@ import { lin, mez, rep } from './comun.js';
 import { CAJA, TINTA, borde, cortar, marcas, presentar, volcar } from './bandeja-vertical.js';
 import { azar } from './barra.js';
 
-const RACIONES=8, PASO=360/RACIONES, CX=300, CY=430, R=214, HUECO=58, GAJOS=16, RAD=Math.PI/180;
+const RACIONES=10, PASO=360/RACIONES, CX=300, CY=430, R=214, HUECO=58, GAJOS=16, RAD=Math.PI/180;
 const HECHO='#46261A', GAJO='#6B3C26', MIGA='#84502F', DULCE='#D9893B';
 // Punto a g grados, desde arriba; el borde hace ondas, como el molde
 const en=(g,r)=>[(Math.sin(g*RAD)*r).toFixed(1),(-Math.cos(g*RAD)*r).toFixed(1)];
@@ -40,5 +40,5 @@ const sirope=(k,t)=>{
 
 /* ================= Lo que usa la app ================= */
 export const pasos={
- montar:{f:presentar({entero,racion,remate:sirope,rotulo:'8 rebanadas',centro:[250,426],conCuchillo:true}),seg:13,quieto:.95,caja:CAJA,a:'Un negro borracho entero, con su forma de corona, se marca en 8 rebanadas. Un cuchillo corta una y pasa tumbada a la bandeja ovalada de madera, en vertical, con el mantel, la servilleta blanca en rombo arriba y, a la derecha, el tenedor y el cuchillo rectos. Al final cae un chorrito de sirope de dulce de leche por la parte de arriba.'}
+ montar:{f:presentar({entero,racion,remate:sirope,rotulo:`${RACIONES} rebanadas`,centro:[250,426],conCuchillo:true}),seg:13,quieto:.95,caja:CAJA,a:'Un negro borracho entero, con su forma de corona, se marca en 10 rebanadas. Un cuchillo corta una y pasa tumbada a la bandeja ovalada de madera, en vertical, con el mantel, la servilleta blanca en rombo arriba y, a la derecha, el tenedor y el cuchillo rectos. Al final cae un chorrito de sirope de dulce de leche por la parte de arriba.'}
 };
