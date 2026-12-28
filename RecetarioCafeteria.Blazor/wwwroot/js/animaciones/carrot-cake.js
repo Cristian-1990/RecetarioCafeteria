@@ -6,7 +6,7 @@ import { SERVICIO, cara, servirEn } from './bandeja.js';
 const CREMA='#FFF3D6';
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
-const nuez=(x,y,r=0,e=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})"><path d="M0 -21 C14 -26 28 -16 26 -2 C32 10 18 24 0 20 C-18 24 -32 10 -26 -2 C-28 -16 -14 -26 0 -21Z" fill="#C08A4E" ${st}/><path d="M0 -19 V18 M-15 -13 Q-6 -6 -14 1 Q-6 7 -13 13 M15 -13 Q6 -6 14 1 Q6 7 13 13" fill="none" stroke="#6b4420" stroke-width="3" stroke-linecap="round"/></g>`;
+export const nuez=(x,y,r=0,e=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})"><path d="M0 -21 C14 -26 28 -16 26 -2 C32 10 18 24 0 20 C-18 24 -32 10 -26 -2 C-28 -16 -14 -26 0 -21Z" fill="#C08A4E" ${st}/><path d="M0 -19 V18 M-15 -13 Q-6 -6 -14 1 Q-6 7 -13 13 M15 -13 Q6 -6 14 1 Q6 7 13 13" fill="none" stroke="#6b4420" stroke-width="3" stroke-linecap="round"/></g>`;
 const pasa=(x,y,r=0,e=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})"><path d="M-22 2 Q-24 -14 -8 -15 Q4 -20 14 -13 Q26 -8 22 4 Q20 16 4 15 Q-10 19 -22 2Z" fill="#6B3A4A" ${st}/><path d="M-12 -5 Q-4 0 2 -6 M-8 7 Q2 2 12 5" fill="none" stroke="#3d1c28" stroke-width="3" stroke-linecap="round"/></g>`;
 const IC={
  harina:TARTA.harina,
@@ -137,7 +137,7 @@ function montar(t,s){
 // Porción en triángulo: se ven el corte con sus capas, el borde de fuera y la crema de arriba
 const PT=[-128,-86], PF=[74,-66], PB=[128,-116], ALTO=92;
 const migas=(y0,n,sem)=>rep(n,i=>{const u=(i+.5)/n,x=mez(PT[0]+18,PF[0]-10,u),y=mez(PT[1],PF[1],u)+(y0+.1+((i*.618+sem)%1)*.18)*ALTO;return i%3===2?`<circle cx="${x}" cy="${y}" r="4.5" fill="${i%2?'#4d2433':'#E3B678'}"/>`:`<path transform="translate(${x} ${y}) rotate(${i*67%180})" d="M-6 0 H6" stroke="#F28B2E" stroke-width="5" stroke-linecap="round"/>`});
-const porcion=`${cara(PF,PB,0,1,'#8E5226')}${cara(PF,PB,.5,.62,'#F1DFB8')}${cara(PT,PF,0,1,'#A9652F')}${cara(PT,PF,.5,.62,CREMA)}${migas(.14,9,.1)}${migas(.64,9,.5)}
+export const porcion=`${cara(PF,PB,0,1,'#8E5226')}${cara(PF,PB,.5,.62,'#F1DFB8')}${cara(PT,PF,0,1,'#A9652F')}${cara(PT,PF,.5,.62,CREMA)}${migas(.14,9,.1)}${migas(.64,9,.5)}
   <path d="M${PT[0]} ${PT[1]} L${PB[0]} ${PB[1]} V${PB[1]+15} q-9 13 -18 9 q-8 -3 -17 11 q-10 9 -19 3 L${PF[0]} ${PF[1]+16} q-15 16 -29 1 q-13 -11 -27 2 q-18 17 -35 -3 q-14 -12 -30 1 q-17 14 -31 -5 q-13 -10 -26 0 q-14 9 -24 -14Z" fill="${CREMA}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="M${PT[0]} ${PT[1]} L${PF[0]} ${PF[1]} L${PB[0]} ${PB[1]}Z" fill="#FFFAEC" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>`;
 Object.assign(IC,{
  bandeja:SERVICIO.bandeja,
