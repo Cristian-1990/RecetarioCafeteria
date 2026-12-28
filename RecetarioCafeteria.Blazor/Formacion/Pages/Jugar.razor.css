@@ -14,7 +14,8 @@ a.enlace.salir { align-self: flex-start; }
     background: var(--crema);
 }
 
-.taza { flex: none; width: 92px; }
+.taza { flex: none; width: 104px; }
+.taza.sola { width: 136px; margin: 0 auto; }
 
 .datos {
     position: relative;
