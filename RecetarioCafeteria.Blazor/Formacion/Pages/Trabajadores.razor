@@ -5,6 +5,7 @@
 
 <PageTitle>Trabajadores</PageTitle>
 
+<MenuEncargado/>
 <h1>Trabajadores</h1>
 
 @if (_hecho is not null)
@@ -136,7 +137,7 @@ else
 
     protected override Task OnInitializedAsync() => CargarAsync();
 
-    private async Task CargarAsync() => _trabajadores = await ConServicioAsync(s => s.GetAllAsync());
+    private async Task CargarAsync() => _trabajadores = await Scopes.ConAsync((ITrabajadorService s) => s.GetAllAsync());
 
     private void AbrirNuevo() => Abrir(Nuevo);
 
@@ -192,7 +193,7 @@ else
 
         _guardando = true;
         _error = null;
-        var resultado = await ConServicioAsync(accion);
+        var resultado = await Scopes.ConAsync(accion);
         _guardando = false;
 
         if (resultado.IsFailure)
@@ -204,13 +205,5 @@ else
         Cerrar();
         _hecho = mensaje(resultado.Value);
         await CargarAsync();
-    }
-
-    // Un servicio nuevo en cada operación: en Blazor Server la página puede estar horas abierta, y con el
-    // mismo se verían datos viejos y fallaría el guardado si el trabajador ha entrado mientras tanto.
-    private async Task<T> ConServicioAsync<T>(Func<ITrabajadorService, Task<T>> accion)
-    {
-        await using var scope = Scopes.CreateAsyncScope();
-        return await accion(scope.ServiceProvider.GetRequiredService<ITrabajadorService>());
     }
 }

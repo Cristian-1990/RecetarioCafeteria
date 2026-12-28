@@ -1,0 +1,227 @@
+@page "/formacion/preguntas"
+@* [Authorize] a secas: se entra con el PIN de edición, como encargado *@
+@attribute [Authorize]
+@inject IServiceScopeFactory Scopes
+
+<PageTitle>Preguntas</PageTitle>
+
+<MenuEncargado/>
+<h1>Preguntas</h1>
+
+@if (_hecho is not null)
+{
+    <p class="aviso bueno" role="status">@_hecho</p>
+}
+
+@if (_preguntas is null)
+{
+    <p class="nota">Cargando…</p>
+}
+else
+{
+    <label class="campo">
+        Categoría
+        <select @bind="_filtro">
+            <option value="0">Todas (@_preguntas.Count)</option>
+            @foreach (var categoria in _categorias)
+            {
+                <option value="@categoria.Id">@categoria.Nombre (@_preguntas.Count(p => p.Categoria.Id == categoria.Id))</option>
+            }
+        </select>
+    </label>
+
+    @if (_formulario is Formulario.Categoria)
+    {
+        <form class="ficha" @onsubmit="GuardarCategoriaAsync">
+            <h2>@(_id is null ? "Nueva categoría" : "Cambiar el nombre")</h2>
+            <label class="campo">
+                Nombre de la categoría
+                <input @bind="_nombreCategoria" maxlength="@PreguntaService.MaximoCategoria" autocomplete="off" required/>
+            </label>
+            @Acciones
+        </form>
+    }
+    else
+    {
+        <div class="botones">
+            @if (_filtro != 0)
+            {
+                <button class="boton claro" type="button" @onclick="AbrirRenombrar">Cambiar el nombre</button>
+            }
+            <button class="boton claro" type="button" @onclick="() => Abrir(Formulario.Categoria)">Nueva categoría</button>
+        </div>
+    }
+
+    @if (_formulario is Formulario.Pregunta && _id is null)
+    {
+        @FichaPregunta
+    }
+    else
+    {
+        <button class="boton" type="button" @onclick="AbrirNueva">Añadir pregunta</button>
+    }
+
+    @foreach (var pregunta in _preguntas.Where(p => _filtro == 0 || p.Categoria.Id == _filtro))
+    {
+        if (_formulario is Formulario.Pregunta && _id == pregunta.Id)
+        {
+            @FichaPregunta
+            continue;
+        }
+
+        <section class="ficha" @key="pregunta.Id">
+            <div class="etiquetas">
+                <span class="etiqueta">@pregunta.Categoria.Nombre</span>
+                @if (!pregunta.Activa)
+                {
+                    <span class="etiqueta apagada">No sale en los tests</span>
+                }
+            </div>
+            <h2>@pregunta.Texto</h2>
+            <p>Correcta: <strong>@pregunta.Opciones[pregunta.Correcta]</strong></p>
+            <button class="boton claro" type="button" @onclick="() => AbrirEditar(pregunta)">Editar</button>
+        </section>
+    }
+}
+
+@code {
+    private enum Formulario { Ninguno, Categoria, Pregunta }
+
+    private IReadOnlyList<CategoriaResponse> _categorias = [];
+    private IReadOnlyList<PreguntaResponse>? _preguntas;
+    private int _filtro;
+
+    // Solo hay un formulario abierto a la vez. Sin _id, es para crear
+    private Formulario _formulario;
+    private int? _id;
+    private bool _guardando;
+    private string? _error;
+    private string? _hecho;
+
+    private string _nombreCategoria = string.Empty;
+    private int _categoriaId;
+    private string _texto = string.Empty;
+    private string[] _opciones = [];
+    private int _correcta;
+    private string _explicacion = string.Empty;
+    private bool _activa;
+
+    private RenderFragment FichaPregunta => @<form class="ficha" @key="@($"pregunta-{_id}")" @onsubmit="GuardarPreguntaAsync">
+        <h2>@(_id is null ? "Añadir pregunta" : "Editar pregunta")</h2>
+        <label class="campo">
+            Categoría
+            <select @bind="_categoriaId">
+                @foreach (var categoria in _categorias)
+                {
+                    <option value="@categoria.Id">@categoria.Nombre</option>
+                }
+            </select>
+        </label>
+        <label class="campo">
+            Pregunta
+            <textarea @bind="_texto" rows="3" maxlength="@PreguntaValidador.MaximoTexto" required></textarea>
+            <span class="nota">Mejor un caso de barra («sale aguado, ¿qué haces?») que un dato suelto.</span>
+        </label>
+        <fieldset class="respuestas">
+            <legend>Respuestas: marca la correcta</legend>
+            @for (var i = 0; i < _opciones.Length; i++)
+            {
+                var posicion = i;
+                <div class="casilla">
+                    <input type="radio" name="correcta" checked="@(_correcta == posicion)" @onchange="() => _correcta = posicion"
+                           aria-label="@($"La {"ABCD"[posicion]} es la correcta")"/>
+                    <input @bind="_opciones[posicion]" maxlength="@PreguntaValidador.MaximoOpcion" autocomplete="off" required
+                           aria-label="@($"Respuesta {"ABCD"[posicion]}")"/>
+                </div>
+            }
+        </fieldset>
+        <label class="campo">
+            Explicación: por qué es así
+            <textarea @bind="_explicacion" rows="4" maxlength="@PreguntaValidador.MaximoExplicacion" required></textarea>
+        </label>
+        <label class="casilla"><input type="checkbox" @bind="_activa"/> Sale en los tests</label>
+        @Acciones
+    </form>;
+
+    private RenderFragment Acciones => @<text>
+        @if (_error is not null)
+        {
+            <p class="aviso" role="alert">@_error</p>
+        }
+        <div class="botones">
+            <button class="boton claro" type="button" @onclick="Cerrar">Cancelar</button>
+            <button class="boton" type="submit" disabled="@_guardando">Guardar</button>
+        </div>
+    </text>;
+
+    protected override Task OnInitializedAsync() => CargarAsync();
+
+    private async Task CargarAsync()
+    {
+        _categorias = await Scopes.ConAsync((IPreguntaService s) => s.GetCategoriasAsync());
+        _preguntas = await Scopes.ConAsync((IPreguntaService s) => s.GetAllAsync());
+    }
+
+    private void Abrir(Formulario formulario, int? id = null)
+    {
+        _formulario = formulario;
+        _id = id;
+        _error = null;
+        _hecho = null;
+        _nombreCategoria = string.Empty;
+    }
+
+    private void Cerrar() => Abrir(Formulario.Ninguno);
+
+    private void AbrirRenombrar()
+    {
+        Abrir(Formulario.Categoria, _filtro);
+        _nombreCategoria = _categorias.First(c => c.Id == _filtro).Nombre;
+    }
+
+    private void AbrirNueva()
+    {
+        Abrir(Formulario.Pregunta);
+        _categoriaId = _filtro != 0 ? _filtro : _categorias.FirstOrDefault()?.Id ?? 0;
+        _texto = _explicacion = string.Empty;
+        _opciones = Enumerable.Repeat(string.Empty, PreguntaValidador.Opciones).ToArray();
+        _correcta = 0;
+        _activa = true;
+    }
+
+    private void AbrirEditar(PreguntaResponse pregunta)
+    {
+        Abrir(Formulario.Pregunta, pregunta.Id);
+        _categoriaId = pregunta.Categoria.Id;
+        _texto = pregunta.Texto;
+        _opciones = pregunta.Opciones.ToArray();
+        _correcta = pregunta.Correcta;
+        _explicacion = pregunta.Explicacion;
+        _activa = pregunta.Activa;
+    }
+
+    private Task GuardarCategoriaAsync() => GuardarAsync(s => s.SaveCategoriaAsync(_id, _nombreCategoria), "Categoría guardada.");
+
+    private Task GuardarPreguntaAsync() => GuardarAsync(s => s.SaveAsync(_id,
+        new GuardarPreguntaRequest(_categoriaId, _texto, _opciones, _correcta, _explicacion, _activa)), "Pregunta guardada.");
+
+    private async Task GuardarAsync<T>(Func<IPreguntaService, Task<Result<T, DomainError>>> accion, string mensaje)
+    {
+        if (_guardando)
+            return;
+
+        _guardando = true;
+        _error = null;
+        var resultado = await Scopes.ConAsync(accion);
+        _guardando = false;
+        if (resultado.IsFailure)
+        {
+            _error = resultado.Error.Message;
+            return;
+        }
+
+        Cerrar();
+        _hecho = mensaje;
+        await CargarAsync();
+    }
+}

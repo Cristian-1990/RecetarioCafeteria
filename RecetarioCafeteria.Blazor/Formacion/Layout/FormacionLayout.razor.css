@@ -7,6 +7,8 @@
     --gris: #4A4A4A;
     --bien: #2F6B1F;
     --mal: #A32D2D;
+    --bien-suave: #E4EBDC;
+    --mal-suave: #F8E2DC;
 
     max-width: 560px;
     margin: 0 auto 24px;
@@ -37,7 +39,7 @@
 .formacion ::deep h2 { font-size: 21px; }
 .formacion ::deep h1:focus { outline: none; }
 .formacion ::deep p { margin: 0; }
-.formacion ::deep .nota { color: var(--gris); font-size: 15px; }
+.formacion ::deep .nota { color: var(--gris); font-size: 15px; font-weight: 400; }
 
 .formacion ::deep .portada {
     padding: 20px 18px;
@@ -48,6 +50,7 @@
 }
 
 .formacion ::deep .portada h1 { color: var(--crema); }
+.formacion ::deep .portada p { margin-top: 6px; }
 .formacion ::deep .portada em { color: var(--oro); font-style: normal; }
 
 .formacion ::deep .ficha {
@@ -68,7 +71,8 @@
     font-weight: 700;
 }
 
-.formacion ::deep .campo :is(input, select) {
+.formacion ::deep .campo :is(input, select, textarea),
+.formacion ::deep .respuestas input:not([type=radio]) {
     width: 100%;
     min-height: 48px;
     padding: 8px 12px;
@@ -87,7 +91,10 @@
     min-height: 44px;
 }
 
-.formacion ::deep .casilla input { width: 24px; height: 24px; accent-color: var(--tinta); }
+.formacion ::deep .respuestas { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
+.formacion ::deep .respuestas legend { float: none; margin: 0 0 4px; font-size: inherit; font-weight: 700; }
+
+.formacion ::deep .casilla :is([type=checkbox], [type=radio]) { flex: none; width: 24px; height: 24px; accent-color: var(--tinta); }
 
 .formacion ::deep .boton {
     display: flex;
@@ -108,6 +115,8 @@
     transition: transform .12s ease-out, box-shadow .12s ease-out;
 }
 
+.formacion ::deep .boton.modo { flex-direction: column; align-items: flex-start; padding: 14px 18px; font-size: 20px; }
+.formacion ::deep .boton small { font-size: 15px; font-weight: 400; }
 .formacion ::deep .boton.claro { background: var(--papel); }
 .formacion ::deep .boton:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--tinta); }
 .formacion ::deep .boton:disabled { opacity: .55; cursor: default; }
@@ -121,10 +130,14 @@
     color: var(--tinta);
     font-weight: 700;
     text-decoration: underline;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
     text-underline-offset: 3px;
 }
 
-.formacion ::deep :is(.boton, .enlace, input, select):focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.formacion ::deep :is(.boton, .enlace, input, select, textarea):focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
 
 .formacion ::deep .aviso {
     padding: 12px 14px;
@@ -150,6 +163,23 @@
 
 .formacion ::deep .etiqueta.mala { background: var(--mal); color: var(--papel); }
 .formacion ::deep .etiqueta.apagada { background: var(--crema); color: var(--gris); }
+
+.formacion ::deep .pildoras { display: flex; gap: 2px; padding: 4px; border-radius: 99px; background: var(--tinta); }
+
+.formacion ::deep .pildoras a {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: 99px;
+    color: var(--crema);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.formacion ::deep .pildoras a.active { background: var(--oro); color: var(--tinta); }
+.formacion ::deep .pildoras a:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
     .formacion ::deep .boton { transition: none; }
