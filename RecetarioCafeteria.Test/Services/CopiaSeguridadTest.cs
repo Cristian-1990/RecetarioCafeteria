@@ -46,6 +46,21 @@ public class CopiaSeguridadTest
     }
 
     [Test]
+    public async Task DosBasesEnLaMismaCarpeta_NoSeBorranLasCopias()
+    {
+        await CrearRecetaAsync("Carrot Cake");
+        var formacion = new CopiaSeguridad(_conexion, prefijo: "formacion-");
+        await formacion.CopiarSiFaltaAsync(Hoy.AddDays(-1));
+
+        for (var i = 0; i <= CopiaSeguridad.CopiasGuardadas; i++)
+            await _copias.CopiarSiFaltaAsync(Hoy.AddDays(i));
+
+        var copias = Directory.GetFiles(_copias.Carpeta).Select(Path.GetFileName).ToList();
+        copias.Should().Contain("formacion-2026-12-21.db");
+        copias.Count(c => c!.StartsWith("recetario-")).Should().Be(CopiaSeguridad.CopiasGuardadas);
+    }
+
+    [Test]
     public async Task ElMismoDia_NoRepiteLaCopia()
     {
         await CrearRecetaAsync("Una");
