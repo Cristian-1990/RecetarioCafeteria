@@ -16,10 +16,10 @@ public static class PresentacionesDibujadas
         ["carrot-cake"] = new("presentacion-carrot-cake/montar",
         [
             "Bandeja de madera, en vertical",
-            "El mantel, en el centro",
-            "Arriba, la servilleta blanca cuadrada",
-            "El tenedor, con las puntas sobre la servilleta",
-            "La porción, sobre el mantel",
+            "El mantel en el centro, apaisado",
+            "Arriba, la servilleta blanca en rombo",
+            "El tenedor recto a la derecha, con las puntas sobre la servilleta",
+            "La porción, con la punta hacia abajo",
             "Media nuez encima de la porción"
         ])
     };

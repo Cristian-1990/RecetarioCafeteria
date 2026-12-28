@@ -1,30 +1,38 @@
 // La bandeja de las presentaciones: vertical y vista desde arriba, para enseñar dónde va cada cosa.
-// Todo se dibuja en una caja de 600 x 800.
-import { lin, tramo, mez, rep, K, sello } from './comun.js';
-import { tenedor } from './bandeja.js';
+// Todo se dibuja ya en su sitio, en una caja de 600 x 800.
+import { lin, tramo, mez, rep, sello } from './comun.js';
 
 export const CAJA='0 0 600 800';
+export const TINTA='#2A1A12';
+export const borde=(g=5)=>`stroke="${TINTA}" stroke-width="${g}" stroke-linejoin="round" stroke-linecap="round"`;
 
-const CX=300, MX=294, CY=400, RX=236, RY=366;
-const veta=(x,a)=>`M${x} ${-a} Q${x+9} ${-a/3} ${x-3} ${a/5} T${x+2} ${a}`;
-const bandeja=`<ellipse cy="16" rx="${RX}" ry="${RY}" fill="#CFA468" stroke="${K}" stroke-width="8"/><ellipse rx="${RX}" ry="${RY}" fill="#EBCB96" stroke="${K}" stroke-width="8"/>
- <ellipse rx="${RX-24}" ry="${RY-24}" fill="#F5DFB6" stroke="#CFA468" stroke-width="5"/>
- <path d="${veta(-184,110)} ${veta(-162,190)} ${veta(162,190)} ${veta(184,110)} ${veta(-60,318)} ${veta(60,318)}" fill="none" stroke="#D9B47A" stroke-width="4" stroke-linecap="round"/>`;
+const vetas=[[-150,190],[-118,250],[-84,290],[-48,318],[-14,326],[22,324],[58,312],[92,284],[124,240],[154,184]];
+const bandeja=`<ellipse cx="300" cy="409" rx="226" ry="369" fill="#A9602B" ${borde(6)}/><ellipse cx="300" cy="400" rx="226" ry="369" fill="#E2A05C" ${borde(6)}/>
+ <ellipse cx="300" cy="400" rx="203" ry="344" fill="#DB9450" stroke="#B87033" stroke-width="5"/><path d="M104 470 A203 344 0 0 0 496 470" fill="none" stroke="#EDB677" stroke-width="5" stroke-linecap="round"/>
+ <path d="${vetas.map(([x,a],i)=>`M${300+x} ${400-a} q${i%2?9:-9} ${a*.5} 0 ${a} t0 ${a}`).join(' ')}" fill="none" stroke="#C67F3F" stroke-width="2.5" stroke-linecap="round" opacity=".75"/>`;
 
-// Mantel de papel de periódico, en vertical. Mide 256 x 336
-const renglones=(x,y,n)=>rep(n,i=>`<path d="M${x} ${y+i*12} h${i===n-1?62:104-(i*7)%9}" stroke="#77716A" stroke-width="4"/>`);
-const mantel=`<path d="M-128 -168 H128 V168 H-128Z" fill="#FBF6E9" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><text y="-124" font-size="38" text-anchor="middle" fill="#3A3632">NOTICIAS</text><path d="M-114 -112 H114 M-114 -105 H114" stroke="#3A3632" stroke-width="3"/>${renglones(-114,-86,20)}${renglones(10,-86,20)}`;
+// Mantel: papel de periódico apaisado, casi tan ancho como la bandeja
+const renglones=(x,y,w,n)=>rep(n,i=>`<path d="M${x} ${y+i*12} h${i===n-1?w*.6:w-(i*7)%8}" stroke="#AD9C84" stroke-width="5"/>`);
+const mantel=`<path d="M96 264 H505 V552 H96Z" fill="#7A431C" opacity=".35"/><path d="M96 259 H505 V544 H96Z" fill="#EBDCC6" ${borde()}/>
+ <text x="114" y="306" font-size="36" fill="#34402F">El Diario</text><path d="M114 319 H290" stroke="#34402F" stroke-width="4"/>
+ ${renglones(114,338,62,17)}${renglones(188,338,62,17)}${renglones(262,338,62,17)}${renglones(336,280,58,21)}${renglones(452,336,42,5)}${renglones(400,496,94,4)}
+ <path d="M452 286 h32 q0 26 -16 26 q-16 0 -16 -26Z M484 291 q11 0 9 8 q-2 7 -12 6 M446 317 h44" fill="#34402F" stroke="#34402F" stroke-width="3" stroke-linecap="round"/>
+ <path d="M400 404 H494 V482 H400Z" fill="#CDBFA6"/><path d="M400 482 V448 h14 v-14 h12 v14 h14 v10 h12 v-22 l9 -12 l9 12 v12 h12 v-14 h12 V482Z" fill="#8B8468"/>`;
 
-// Servilleta blanca y cuadrada, doblada en cuatro
-const servilleta=`<path d="M-76 -76 H76 V76 H-76Z" fill="#fff" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><path d="M0 -72 V72 M-72 0 H72" stroke="#DDD8D0" stroke-width="4"/>`;
+// Servilleta blanca cuadrada, girada como un rombo
+const servilleta=`<path d="M300 34 L449 167 L300 302 L151 167Z" fill="#7A431C" opacity=".3"/><path d="M300 26 L449 159 L300 294 L151 159Z" fill="#FFFCF6" ${borde()}/><path d="M168 161 L300 280 L432 161" fill="none" stroke="#EADFD0" stroke-width="4" stroke-linejoin="round"/>`;
 
-// Lo que baja hasta la bandeja: llega más grande y se queda en su sitio. v: de 0 a 1
-const posar=(v,x,y,giro,e,d)=>v<=0?'':`<g opacity="${Math.min(1,v*3)}" transform="translate(${x} ${mez(y-70,y,v)}) rotate(${giro}) scale(${e*mez(1.18,1,v)})">${d}</g>`;
+// Tenedor recto, con las puntas arriba
+const tenedor=`<path d="M393 152 Q393 146 398 146 Q402 146 403 152 L404 222 H411 L412 152 Q412 146 416.5 146 Q421 146 421 152 V222 H429 V152 Q429 146 433.5 146 Q438 146 438 152 L439 222 H446 L447 152 Q448 146 452 146 Q457 146 457 152 L458 238 Q458 268 440 281 Q433 288 434 304 L444 604 Q444 632 425 632 Q406 632 406 604 L416 304 Q417 288 410 281 Q392 268 392 238Z"`;
+const cubierto=`<g transform="translate(9 9)" opacity=".28">${tenedor} fill="#4A2A12"/></g>${tenedor} fill="#C6C0BA" ${borde()}/><path d="M402 236 Q403 258 417 269 M424 306 L417 604" fill="none" stroke="#F4F1ED" stroke-width="6" stroke-linecap="round"/><path d="M448 240 Q447 258 437 268 M431 330 L435 602" fill="none" stroke="#98918B" stroke-width="5" stroke-linecap="round"/>`;
 
-// plato: el dibujo, con (0,0) donde se apoya. remate: lo que lleva encima, que cae al final
+// Baja hasta la bandeja: llega más grande y se queda en su sitio. v: de 0 a 1; (x,y): su centro
+const posar=(v,x,y,d)=>v<=0?'':`<g opacity="${Math.min(1,v*3)}" transform="translate(${x} ${mez(y-70,y,v)}) scale(${mez(1.18,1,v)}) translate(${-x} ${-y})">${d}</g>`;
+
+// plato y remate: dibujo y centro de lo que se sirve y de lo que lleva encima, que cae al final
 export const presentarEn=(plato,remate)=>t=>{
-  const v=(a,b)=>tramo(t,a,b), p=v(.46,.55), sombra=p<=0?'':`<ellipse cx="${MX}" cy="586" rx="112" ry="22" fill="#3A3632" opacity="${.24*p}"/>`;
-  return `<g opacity="${Math.min(1,v(0,.08)*2)}" transform="translate(${CX} ${mez(CY+120,CY,v(0,.08))})">${bandeja}</g>
-  ${posar(v(.12,.2),MX,500,0,1,mantel)}${posar(v(.23,.31),302,190,0,1,servilleta)}${posar(v(.34,.43),366,274,-24,1.42,tenedor)}
-  ${sombra}${posar(p,MX,570,0,.93,plato)}${posar(v(.6,.67),MX,570,0,.93,remate)}${sello(530,70,lin(t,.7,.75))}`;
+  const v=(a,b)=>tramo(t,a,b);
+  return `<g opacity="${Math.min(1,v(0,.08)*2)}" transform="translate(0 ${mez(120,0,v(0,.08))})">${bandeja}</g>
+  ${posar(v(.12,.2),300,400,mantel)}${posar(v(.23,.31),300,160,servilleta)}${posar(v(.34,.43),425,390,cubierto)}
+  ${posar(v(.46,.55),plato.x,plato.y,plato.d)}${posar(v(.6,.67),remate.x,remate.y,remate.d)}${sello(536,74,lin(t,.7,.75))}`;
 };
