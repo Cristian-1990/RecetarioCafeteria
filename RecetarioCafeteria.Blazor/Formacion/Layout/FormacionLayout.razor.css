@@ -15,6 +15,8 @@
     --madera-clara: #F0D3A0;
     --madera-oscura: #7A4A22;
     --azulejos: linear-gradient(#EAD9B6 2px, transparent 2px) 0 0 / 34px 34px, linear-gradient(90deg, #EAD9B6 2px, transparent 2px) 0 0 / 34px 34px, #FBF1DC;
+    /* La mesa de trabajo, con la sombra de la barra al fondo y el canto delante */
+    --mesa: linear-gradient(rgba(30, 12, 0, .55), rgba(30, 12, 0, 0) 16px), linear-gradient(to top, #3A1C0A 0 2px, #8A5328 2px 11px, #F3D3A0 11px 13px, transparent 13px), url('/images/local/madera.webp') 50% 0 / 100% 100%;
 
     max-width: 560px;
     margin: 0 auto 24px;
@@ -86,31 +88,31 @@
     transform: rotate(-4deg);
 }
 
-/* Las baldas de los ingredientes: cada uno de pie en su sitio, con el nombre en el canto de la madera.
-   La página pone --columnas y --filas; --canto es lo alto del canto, para nombres de tres líneas. */
+/* La mesa de los ingredientes, cada uno con su nombre en una etiqueta. La página pone --columnas. */
 .formacion ::deep .estante {
-    --canto: 38px;
     flex: 1;
     display: grid;
     grid-template-columns: repeat(var(--columnas), minmax(0, 1fr));
     grid-auto-rows: minmax(0, 1fr);
     min-height: 0;
+    padding: 10px 4px 16px;
     overflow: hidden;
     border: 2px solid var(--tinta);
     border-radius: 14px;
-    background: linear-gradient(to top, var(--madera-oscura) 0 4px, var(--madera-clara) 4px var(--canto), var(--madera-oscura) var(--canto) calc(var(--canto) + 2px), rgba(90, 50, 19, .22) calc(var(--canto) + 2px) calc(var(--canto) + 8px), transparent calc(var(--canto) + 8px)) 0 0 / 100% calc(100% / var(--filas)), var(--azulejos);
+    background: var(--mesa);
 }
 
-.formacion ::deep .estante > p { grid-column: 1 / -1; align-self: center; font-weight: 700; text-align: center; }
+.formacion ::deep .estante > p { grid-column: 1 / -1; place-self: center; padding: 6px 14px; border-radius: 99px; background: #FFF8E8; font-weight: 700; text-align: center; }
 
 .formacion ::deep .estante button {
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     min-width: 0;
     min-height: 44px;
-    padding: 5px 1px 4px;
+    padding: 3px 1px;
     border: 0;
     background: none;
     color: var(--tinta);
@@ -121,10 +123,10 @@
 
 .formacion ::deep .estante svg {
     flex: 1;
-    min-height: 0;
+    min-height: 34px;
     width: 100%;
     max-height: 96px;
-    margin-top: auto;
+    filter: drop-shadow(1px 5px 3px rgba(40, 18, 2, .5));
     pointer-events: none;
     transform: translateX(var(--x, 0)) rotate(var(--giro, 0deg));
     transform-origin: 50% 100%;
@@ -132,12 +134,12 @@
 }
 
 .formacion ::deep .estante svg text { font-family: 'Inter Dibujos', Helvetica, Arial, sans-serif; font-weight: 800; }
-.formacion ::deep .estante button > span { display: grid; place-items: center; height: calc(var(--canto) - 4px); font-size: 14px; font-weight: 700; line-height: 1.05; text-align: center; hyphens: auto; overflow-wrap: anywhere; }
+.formacion ::deep .estante button > span { flex: none; position: relative; min-width: min-content; max-width: 100%; margin-top: -2px; padding: 1px 6px; border-radius: 6px; background: #FFF8E8; font-size: 14px; font-weight: 700; line-height: 1.05; text-align: center; }
 .formacion ::deep .estante button:active svg { transform: translateY(-8px) scale(1.08); }
 .formacion ::deep .estante button:focus-visible { outline: 3px solid var(--tinta); outline-offset: -4px; border-radius: 10px; }
 
 @media (max-width: 480px) {
-    .formacion ::deep .estante button > span { font-size: 11px; line-height: 1; letter-spacing: -.01em; }
+    .formacion ::deep .estante button > span { padding: 1px 3px; font-size: 11px; line-height: 1; letter-spacing: -.01em; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

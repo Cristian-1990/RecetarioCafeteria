@@ -12,12 +12,13 @@ a.enlace.salir { align-self: flex-start; }
     padding: 8px;
     border: 2px solid var(--tinta);
     border-radius: 16px;
-    background: linear-gradient(to top, var(--madera) 0 26px, var(--madera-oscura) 26px 29px, transparent 29px), var(--azulejos);
+    --barra: 34px;
 }
 
+.marcador ::deep .repisa { display: none; }
 .sin-datos { justify-content: center; }
 
-.taza { flex: none; width: 104px; }
+.taza { flex: none; position: relative; width: 104px; }
 .taza.sola { width: 136px; margin: 0 auto; }
 
 .datos {
@@ -124,7 +125,8 @@ a.enlace.salir { align-self: flex-start; }
 .opcion.opcion.fallada .letra { border-color: var(--mal); background: var(--mal); color: var(--papel); }
 .apagada { opacity: .5; }
 
-.correccion { padding: 14px 16px; border: 2px solid; border-radius: 14px; }
+.correccion ::deep .leon { flex: none; align-self: flex-end; width: 84px; margin-bottom: -14px; }
+.correccion { display: flex; gap: 12px; padding: 14px 16px; border: 2px solid; border-radius: 14px; }
 .correccion h2 { margin-bottom: 4px; }
 .correccion p { color: var(--tinta); }
 .bien { border-color: var(--bien); background: var(--bien-suave); }

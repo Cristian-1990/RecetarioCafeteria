@@ -66,6 +66,7 @@ else
         </div>
 
         <div class="escena @(_partida.Comandas.Count + _partida.Tostadoras.Count > 2 ? "varias" : null)">
+            <Local Despejada="true"/>
             <div class="comandas">
                 @for (var i = 0; i < _partida.Comandas.Count; i++)
                 {
@@ -107,7 +108,17 @@ else
                                 <div class="paciencia"><i style="animation-duration:@Css(comanda.Paciencia)"></i></div>
                             </div>
                             <div class="mostrador">
-                                <div class="quien"><Cliente Numero="comanda.Numero" Espera="@Css(comanda.Paciencia)"/></div>
+                                <div class="quien">
+                                    @* El león solo puede estar en un sitio: si hay más comandas, son de otra gente *@
+                                    @if (i == 0)
+                                    {
+                                        <ClienteLeon Espera="@Css(comanda.Paciencia)"/>
+                                    }
+                                    else
+                                    {
+                                        <Cliente Numero="comanda.Numero" Espera="@Css(comanda.Paciencia)"/>
+                                    }
+                                </div>
                                 <div class="plato"><PlatoTostada Tueste="comanda.Pan" Capas="comanda.Receta.Capas.Take(comanda.Puestas).ToList()"/></div>
                             </div>
                         </section>
@@ -149,7 +160,7 @@ else
             <span @key="_partida.Aviso.Numero">@_partida.Aviso.Texto</span>
         </p>
 
-        <div class="estante" style="--columnas:@_partida.Columnas;--filas:@Math.Max(1, _partida.Estanteria.Count / _partida.Columnas)">
+        <div class="estante" style="--columnas:@_partida.Columnas">
             @if (_partida.Estanteria.Count == 0)
             {
                 <p>Preparando la siguiente comanda…</p>

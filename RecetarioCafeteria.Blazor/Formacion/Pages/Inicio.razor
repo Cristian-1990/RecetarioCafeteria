@@ -8,9 +8,12 @@
 
 @if (_yo is not null)
 {
-    <div class="portada">
-        <h1>Hola, <em>@_yo.Alias</em></h1>
-        <p>@_yo.Nivel.Nombre()</p>
+    <div class="portada con-dibujo">
+        <div>
+            <h1>Hola, <em>@_yo.Alias</em></h1>
+            <p>@_yo.Nivel.Nombre()</p>
+        </div>
+        <ClienteLeon/>
     </div>
     <a class="boton modo" href="/formacion/jugar/test">
         <span class="dibujo"><V60 Paso="7" ConHervidor="false" ConNombre="false"/></span>

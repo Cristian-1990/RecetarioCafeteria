@@ -25,6 +25,7 @@ else
     <a class="enlace salir" href="/formacion">← Salir al menú</a>
 
     <div class="marcador @(_repaso ? "sin-datos" : null)">
+        <Local Despejada="true"/>
         <div class="taza @(_repaso ? "sola" : null)"><V60 Paso="_marcador.Aciertos" ConNombre="!_repaso"/></div>
         @* En el repaso, el V60 va solo: nada que distraiga de leer *@
         @if (!_repaso)
@@ -69,8 +70,14 @@ else
         @if (_respondida)
         {
             <div class="correccion @(_marcador.Acierto ? "bien" : "mal")">
-                <h2>@_titular</h2>
-                <p>@_pregunta.Explicacion</p>
+                @if (!_repaso)
+                {
+                    <ClienteLeon Animo="@(_marcador.Acierto ? ClienteLeon.AnimoLeon.Encantado : ClienteLeon.AnimoLeon.Enfadado)"/>
+                }
+                <div>
+                    <h2>@_titular</h2>
+                    <p>@_pregunta.Explicacion</p>
+                </div>
             </div>
         }
     </div>

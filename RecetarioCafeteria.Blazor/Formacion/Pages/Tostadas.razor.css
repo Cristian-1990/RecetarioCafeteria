@@ -33,16 +33,19 @@
     .marcador .vidas { font-size: 16px; }
 }
 
-/* La barra: arriba la pared con la comanda colgada; abajo, el mostrador con el cliente, el plato y la salamandra */
-.escena { flex: none; position: relative; overflow: hidden; border: 2px solid var(--tinta); border-radius: 14px; background: linear-gradient(to top, var(--madera) 0 22px, var(--madera-oscura) 22px 25px, transparent 25px), var(--azulejos); }
+/* Arriba, la comanda colgada; abajo, sobre la barra, el cliente, el plato y la salamandra */
+.escena { --barra: 40px; flex: none; position: relative; overflow: hidden; border: 2px solid var(--tinta); border-radius: 14px; }
+.comandas, .tostadoras { position: relative; }
 .comandas { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; min-height: 218px; }
 .tostadoras { position: absolute; right: 8px; bottom: 6px; display: flex; gap: 6px; }
 
-/* Con dos comandas o dos salamandras no caben al lado: las salamandras van en fila, debajo */
+/* Con dos comandas o dos salamandras no caben al lado: las salamandras van en fila, delante de la barra */
+.escena.varias { --barra: 122px; }
+.escena.varias ::deep :is(.repisa, .servilletero) { display: none; }
 .varias .comandas { min-height: 0; }
-.varias .tostadoras { position: static; justify-content: center; gap: 24px; padding: 0 6px 5px; }
+.varias .tostadoras { right: auto; bottom: auto; position: relative; justify-content: center; gap: 24px; padding: 0 6px 5px; }
 .varias .mostrador { padding: 4px 4px 0; }
-.varias .quien { width: 46px; margin-bottom: 0; }
+.varias .quien { width: 60px; margin: 0 -4px 0 -2px; }
 .varias .comanda.libre { min-height: 120px; padding-right: 0; }
 .varias .nota-comanda { margin: 0 4px; }
 .varias .nota-comanda h2 { padding: 5px 4px 2px; font-size: 14px; }
@@ -68,7 +71,7 @@
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .mostrador { flex: 1; display: flex; align-items: flex-end; gap: 2px; min-height: 0; padding: 6px 122px 4px 6px; }
-.quien { flex: none; align-self: flex-end; width: 74px; margin-bottom: 18px; }
+.quien { flex: none; align-self: flex-end; width: 92px; margin: 0 -6px 22px -4px; }
 .plato { flex: 1; min-width: 0; }
 .plato ::deep svg { display: block; width: 100%; max-width: 190px; margin: 0 auto; }
 
@@ -99,6 +102,17 @@
 @keyframes asoma { from { transform: translateY(80%); } }
 @keyframes tiembla { 20% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 80% { transform: translateX(-3px); } }
 
+/* Sin sitio, la nota lo taparía */
+@media (max-width: 559px) {
+    .escena ::deep .local .repisa { display: none; }
+}
+
+/* Con sitio, la comanda se aparta y deja ver el estante */
+@media (min-width: 560px) {
+    .escena:not(.varias) .nota-comanda { margin-right: 200px; }
+    .quien { width: 104px; }
+}
+
 /* Móviles bajos, o con las barras del navegador a la vista: el sitio es para los ingredientes, que es lo que se toca */
 @media (max-height: 760px) {
     .juego { gap: 6px; }
@@ -108,16 +122,24 @@
     .receta li { width: 27px; height: 27px; }
     .receta li ::deep svg { width: 21px; height: 21px; }
     .mostrador { padding: 2px 108px 3px 6px; }
-    .quien { width: 58px; }
+    .escena { --barra: 30px; }
+    .quien { width: 70px; margin-bottom: 15px; }
     .plato ::deep svg { max-width: 132px; }
     .tostadora { width: 98px; }
-    .varias .tostadora { width: 78px; }
-    .varias .quien { width: 34px; }
+    .varias .tostadora { width: 68px; }
+    .escena.varias { --barra: 84px; }
+    .varias .quien { width: 46px; margin-bottom: 0; }
     .varias .nota-comanda h2 { padding: 2px 2px 0; font-size: 12.5px; }
     .varias .receta { gap: 1px; padding: 1px 1px 3px; }
     .varias .receta li { width: 23px; height: 23px; border-radius: 6px; }
     .varias .receta li ::deep svg { width: 18px; height: 18px; }
     .varias .comanda.libre { min-height: 96px; }
-    .varias ~ .estante { --canto: 28px; }
     .mensaje { min-height: 32px; }
+
+    /* Con dos comandas hay hasta 20 alimentos: se quitan los huecos vacíos y van más por fila */
+    .varias ~ .estante { grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 6px 4px 14px; }
+    .varias ~ .estante:has(button:nth-of-type(16)) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .varias ~ .estante > span { display: none; }
+    .varias ~ .estante ::deep svg { min-height: 26px; }
+    .varias ~ .estante button > span { padding: 0 2px; font-size: 10.5px; line-height: .98; letter-spacing: -.03em; }
 }
