@@ -1,5 +1,6 @@
 using RecetarioCafeteria.Back.Formacion.Dto;
 using RecetarioCafeteria.Back.Formacion.Entity;
+using RecetarioCafeteria.Back.Formacion.Puntos;
 
 namespace RecetarioCafeteria.Back.Formacion.Recetas;
 
@@ -21,12 +22,24 @@ public static class Intrusos
                 i.Motivo.Length > 0 ? i.Motivo : null));
         }
 
-        // Primero los de recetas parecidas: un mollete en un batido no engaña a nadie
-        return Candidatos(receta, todas)
-            .OrderBy(c => c.Origen.Tipo != receta.Tipo).ThenBy(_ => Random.Shared.Next())
-            .Take(Automaticos)
-            .Select(c => new IngredienteJuego(c.Ingrediente.Nombre, c.Ingrediente.Dibujo, true, $"Aquí no va. Es de «{c.Origen.Titulo}»."));
+        return AlAzar(receta, todas).Take(Automaticos);
     }
+
+    /// <summary>Los de una ronda, que cada nivel usa más: primero los del encargado y después otros al azar.</summary>
+    public static IEnumerable<IngredienteJuego> ParaRonda(
+        RecetaLeida receta, IReadOnlyList<RecetaLeida> todas, IReadOnlyList<IntrusoEntity> escritos)
+    {
+        var suyos = Para(receta, todas, escritos);
+        return suyos.Concat(AlAzar(receta, todas))
+            .DistinctBy(i => NombreIngrediente.Clave(i.Nombre))
+            .Take(ReglasIntruso.MaximoIntrusos);
+    }
+
+    // Primero los de recetas parecidas: un mollete en un batido no engaña a nadie
+    private static IEnumerable<IngredienteJuego> AlAzar(RecetaLeida receta, IReadOnlyList<RecetaLeida> todas) =>
+        Candidatos(receta, todas)
+            .OrderBy(c => c.Origen.Tipo != receta.Tipo).ThenBy(_ => Random.Shared.Next())
+            .Select(c => new IngredienteJuego(c.Ingrediente.Nombre, c.Ingrediente.Dibujo, true, $"Aquí no va. Es de «{c.Origen.Titulo}»."));
 
     /// <summary>
     /// Ingredientes de otras recetas que no se parecen a nada de lo que se nombra en esta. Se mira también el

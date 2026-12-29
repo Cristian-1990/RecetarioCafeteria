@@ -32,23 +32,26 @@
 .bocadillo.bien p { color: var(--bien); font-size: 17px; }
 
 .mesa { flex: 1; position: relative; min-height: 0; padding: 14px 8px 20px; border-top: 2px solid var(--tinta); background: var(--mesa); }
-.tablero { position: relative; height: 100%; }
+/* Una carta por alimento, todas del mismo tamaño */
+.tablero { display: grid; grid-auto-rows: minmax(0, 1fr); gap: 7px; height: 100%; }
+.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.c5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 
-.mesa button { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 14px; background: none; color: var(--tinta); font: inherit; cursor: pointer; touch-action: manipulation; }
-.mesa svg { flex: 1; min-height: 0; width: 100%; max-height: 92px; filter: drop-shadow(1px 5px 3px rgba(40, 18, 2, .5)); pointer-events: none; transform: rotate(var(--giro)); transition: transform .15s ease-out; }
+.mesa button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 44px; min-height: 44px; padding: 4px 1px; border: 2px solid var(--tinta); border-radius: 10px; background: var(--papel); color: var(--tinta); box-shadow: 2px 2px 0 var(--tinta); font: inherit; cursor: pointer; touch-action: manipulation; transition: transform .1s ease-out, box-shadow .1s ease-out; }
+.mesa svg { flex: 1; min-height: 0; width: 100%; max-height: 84px; pointer-events: none; }
 .mesa svg ::deep text { font-family: 'Inter Dibujos', Helvetica, Arial, sans-serif; font-weight: 800; }
-/* El nombre puede asomar un poco de su hueco: mejor eso que partir una palabra */
-.mesa span { flex: none; min-width: min-content; max-width: calc(100% + 14px); padding: 1px 6px; border-radius: 6px; background: #FFF8E8; font-size: 14px; font-weight: 700; line-height: 1.05; text-align: center; }
-.mesa button:active svg { transform: rotate(var(--giro)) scale(1.1); }
-.mesa button:focus-visible { outline: 3px solid var(--tinta); outline-offset: -2px; }
+.mesa span { flex: none; max-width: 100%; font-size: 14px; font-weight: 700; line-height: 1.05; text-align: center; }
+.mesa button:active { transform: translate(2px, 2px); box-shadow: none; }
+.mesa button:focus-visible { outline: 3px solid var(--papel); outline-offset: 1px; }
 
-.mesa b { position: absolute; top: 0; right: 0; padding: 0 7px; border: 2px solid var(--tinta); border-radius: 99px; background: var(--bien); color: var(--papel); font-size: 13px; line-height: 20px; white-space: nowrap; }
-.mesa .elegido { background: radial-gradient(closest-side, #FFE28A 60%, rgba(255, 226, 138, 0)); }
-.mesa .elegido svg { transform: rotate(0deg) scale(1.08); }
-.mesa .descartado { cursor: default; }
+.mesa b { position: absolute; top: 2px; right: 2px; padding: 0 6px; border-radius: 99px; background: var(--bien); color: var(--papel); font-size: 13px; line-height: 20px; white-space: nowrap; }
+.mesa .elegido { background: var(--oro); }
+.mesa .descartado { border-color: var(--mal); background: var(--mal-suave); box-shadow: none; cursor: default; }
 .mesa .descartado svg { opacity: .35; filter: grayscale(1); }
 .mesa .descartado b { background: var(--mal); }
-.mesa .pista b { background: var(--oro); color: var(--tinta); }
+.mesa .pista { border: 2px dashed var(--mal); }
+.mesa .pista b { background: var(--mal); }
 
 /* Con sitio, el estante se ve al lado del bocadillo */
 @media (min-width: 560px) {
@@ -59,13 +62,14 @@
     .marcador { gap: 4px; }
     .marcador span:not(.tiempo, .vidas) { display: grid; justify-items: center; font-size: 13px; line-height: 1; }
     .quien { width: 116px; }
-    /* Cuantos más alimentos, más pequeña la letra: con 20 en la mesa no cabe otra cosa */
-    .mesa span { padding: 1px 3px; letter-spacing: -.01em; }
-    .mesa:has(button:nth-of-type(10)) span { font-size: 13px; letter-spacing: -.02em; }
-    .mesa:has(button:nth-of-type(13)) span { padding: 1px 2px; font-size: 12px; }
-    .mesa .larga { padding-inline: 1px; font-size: 13px; letter-spacing: -.03em; }
-    .mesa:has(button:nth-of-type(10)) .larga { font-size: 12px; letter-spacing: -.03em; }
-    .mesa:has(button:nth-of-type(13)) .larga { font-size: 11px; letter-spacing: -.04em; }
+    /* Cuantas más cartas, más pequeña la letra */
+    .mesa { padding-inline: 4px; }
+    .tablero { gap: 4px; }
+    .mesa .larga { font-size: 13px; letter-spacing: -.03em; }
+    .c4 span { font-size: 13px; letter-spacing: -.02em; }
+    .c4 .larga { font-size: 12px; }
+    .c5 span { font-size: 12px; letter-spacing: -.02em; }
+    .c5 .larga { font-size: 11px; letter-spacing: -.06em; }
 }
 
 .boton { flex: none; }
@@ -91,24 +95,24 @@
     .bocadillo small { display: none; }
     .bocadillo h1 { font-size: 16px; }
     .bocadillo p { min-height: 30px; margin-top: 0; font-size: 13px; }
-    .mesa { padding: 6px 6px 15px; }
-    /* Con un nombre de tres líneas, el dibujo no se queda en nada: el nombre lo pisa un poco */
-    .mesa svg { min-height: 34px; }
-    .mesa span { position: relative; margin-top: -3px; }
+    .mesa { padding: 6px 4px 15px; }
+    .mesa button { gap: 1px; padding-block: 2px; }
 }
 
+@media (min-width: 481px) and (max-height: 760px) { .mesa span { font-size: 13px; } }
+
 @media (prefers-reduced-motion: reduce) {
-    .mesa svg { transition: none; }
+    .mesa button { transition: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
     .bocadillo { animation: habla .3s cubic-bezier(.3, 1.4, .5, 1) backwards; transform-origin: 0 50%; }
     .bocadillo.mal span { animation: tiembla .4s ease-out; }
-    .mesa button { animation: rueda .35s cubic-bezier(.3, 1.2, .5, 1) backwards; animation-delay: calc(var(--orden) * 20ms); }
+    .mesa button { animation: reparte .2s ease-out backwards; animation-delay: calc(var(--orden) * 20ms); }
     .poco b { animation: late 1s ease-in-out infinite; }
 }
 
 @keyframes habla { from { opacity: 0; transform: scale(.6); } }
-@keyframes rueda { from { opacity: 0; transform: translateY(-60px) rotate(-40deg); } }
+@keyframes reparte { from { opacity: 0; transform: translateY(8px); } }
 @keyframes tiembla { 20% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 80% { transform: translateX(-3px); } }
 @keyframes late { 50% { opacity: .55; } }

@@ -36,6 +36,12 @@
 /* Lo que ocupa todo lo que no es el juego: la barra de la app (64), los márgenes (16 y 24), el relleno (32) y el toldo (22) */
 .formacion { --fuera-del-juego: 158px; }
 
+/* En pantallas anchas pero bajas, lo mismo sin tocar los márgenes */
+@media (min-width: 481px) and (max-height: 760px) {
+    .formacion:has(.marcador) { --fuera-del-juego: 120px; padding: 8px; }
+    .formacion:has(.marcador) .toldo { display: none; }
+}
+
 /* En el móvil, mientras se juega, el toldo y los márgenes dejan su sitio a la partida */
 @media (max-width: 480px) {
     .formacion:has(.marcador) { --fuera-del-juego: 96px; gap: 8px; margin: 0 -12px; padding: 8px; }

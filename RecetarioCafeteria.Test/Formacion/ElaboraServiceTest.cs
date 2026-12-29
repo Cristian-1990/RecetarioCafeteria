@@ -4,6 +4,7 @@ using RecetarioCafeteria.Back.Formacion.Dto;
 using RecetarioCafeteria.Back.Formacion.Entity;
 using RecetarioCafeteria.Back.Formacion.Errors;
 using RecetarioCafeteria.Back.Formacion.Models;
+using RecetarioCafeteria.Back.Formacion.Puntos;
 using RecetarioCafeteria.Back.Formacion.Recetas;
 using RecetarioCafeteria.Back.Formacion.Services;
 using RecetarioCafeteria.Back.Models;
@@ -71,7 +72,7 @@ public class ElaboraServiceTest
             todas.Should().HaveCount(_app.Recetas.Count);
             foreach (var receta in todas)
             {
-                Intrusos.Candidatos(receta, todas).Count.Should().BeGreaterThanOrEqualTo(Intrusos.Automaticos, receta.Titulo);
+                Intrusos.Candidatos(receta, todas).Count.Should().BeGreaterThanOrEqualTo(ReglasIntruso.MaximoIntrusos, receta.Titulo);
                 receta.Ingredientes.Where(i => !i.Opcional && Explicaciones.De(receta, i, null) is null)
                     .Select(i => $"{receta.Titulo}: {i.Nombre}").Should().BeEmpty();
                 if (receta.Pasos.Count >= ElaboraService.MinimoPasos)
@@ -167,7 +168,7 @@ public class ElaboraServiceTest
         }
 
         [Test]
-        public async Task GetRondaAsync_UsaLosIntrusosDelEncargado()
+        public async Task GetRondaAsync_PoneDelanteLosIntrusosDelEncargado()
         {
             // Arrange
             await GuardarAsync(await FichaAsync("Tostada de aguacate"), new IntrusoDto("Plátano", "Es dulce."));
@@ -176,7 +177,8 @@ public class ElaboraServiceTest
             var ronda = await _app.ConAsync((IElaboraService s) => s.GetRondaAsync(TipoReceta.Salado));
 
             // Assert
-            ronda.Single(r => r.Titulo == "Tostada de aguacate").Despensa.Single(i => i.Intruso).Nombre.Should().Be("Plátano");
+            ronda.Single(r => r.Titulo == "Tostada de aguacate").Despensa.Where(i => i.Intruso).Select(i => i.Nombre)
+                .Should().HaveCount(ReglasIntruso.MaximoIntrusos).And.OnlyHaveUniqueItems().And.StartWith("Plátano");
         }
     }
 

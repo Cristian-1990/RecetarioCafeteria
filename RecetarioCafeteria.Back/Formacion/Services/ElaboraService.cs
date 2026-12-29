@@ -23,7 +23,11 @@ public class ElaboraService(
         var escritas = await fichas.GetAllAsync();
         var ronda = todas
             .Where(r => SePuedeJugar(r) && (categoria is null || r.Tipo == categoria))
-            .Select(r => Preparar(r, todas, escritas.GetValueOrDefault(r.Id)))
+            .Select(r =>
+            {
+                var ficha = escritas.GetValueOrDefault(r.Id);
+                return Preparar(r, ficha, Intrusos.ParaRonda(r, todas, ficha?.Intrusos ?? []));
+            })
             .ToArray();
         Random.Shared.Shuffle(ronda);
         return ronda;
@@ -36,7 +40,11 @@ public class ElaboraService(
         if (receta is null || !SePuedeJugar(receta))
             return Result.Failure<RecetaParaJugar, DomainError>(RecetaJuegoErrors.NotFound());
 
-        return Result.Success<RecetaParaJugar, DomainError>(Preparar(receta, todas, await fichas.GetAsync(recetaId)));
+        var ficha = await fichas.GetAsync(recetaId);
+        var partida = Preparar(receta, ficha, Intrusos.Para(receta, todas, ficha?.Intrusos ?? []));
+        var despensa = partida.Despensa.ToArray();
+        Random.Shared.Shuffle(despensa);
+        return Result.Success<RecetaParaJugar, DomainError>(partida with { Despensa = despensa });
     }
 
     public async Task<UnitResult<DomainError>> TerminarAsync(string trabajadorId, int recetaId, int fallos)
@@ -58,12 +66,9 @@ public class ElaboraService(
         }
     }
 
-    private static RecetaParaJugar Preparar(RecetaLeida receta, IReadOnlyList<RecetaLeida> todas, FichaRecetaEntity? ficha)
-    {
-        var despensa = Ingredientes(receta, ficha).Concat(Intrusos.Para(receta, todas, ficha?.Intrusos ?? [])).ToArray();
-        Random.Shared.Shuffle(despensa);
-        return new RecetaParaJugar(receta.Id, receta.Titulo, receta.FotoUrl, despensa, Pasos(receta, ficha), receta.Presentacion);
-    }
+    private static RecetaParaJugar Preparar(RecetaLeida receta, FichaRecetaEntity? ficha, IEnumerable<IngredienteJuego> intrusos) =>
+        new(receta.Id, receta.Titulo, receta.FotoUrl, Ingredientes(receta, ficha).Concat(intrusos).ToList(),
+            Pasos(receta, ficha), receta.Presentacion);
 
     private static bool SePuedeJugar(RecetaLeida receta) => receta.Ingredientes.Any(i => !i.Opcional);
 

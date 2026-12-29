@@ -24,9 +24,16 @@ public class PartidaIntruso
         if (recetas.Count == 0)
             throw new ArgumentException("Hace falta al menos una receta.", nameof(recetas));
         _recetas = recetas;
+        Repartir();
     }
 
     public RecetaParaJugar Receta => _recetas[_indice % _recetas.Count];
+
+    /// <summary>Las cartas de este nivel: las de la receta y las erróneas, mezcladas.</summary>
+    public IReadOnlyList<IngredienteJuego> Cartas { get; private set; } = [];
+
+    /// <summary>Sube con cada receta acertada.</summary>
+    public int Nivel => _indice + 1;
 
     /// <summary>Cambia con cada receta, aunque salga otra vez la misma.</summary>
     public int Numero => _indice;
@@ -53,7 +60,7 @@ public class PartidaIntruso
 
     /// <summary>Le falta a la receta y ya toca dar una pista.</summary>
     public bool Pista(int ingrediente) =>
-        !Acertada && Fallos >= ReglasIntruso.FallosParaPista && !Receta.Despensa[ingrediente].Intruso && !Elegido(ingrediente);
+        !Acertada && Fallos >= ReglasIntruso.FallosParaPista && !Cartas[ingrediente].Intruso && !Elegido(ingrediente);
 
     /// <summary>Pasa el tiempo. Devuelve si ha cambiado algo que se vea: el segundo o el final.</summary>
     public bool Avanzar(TimeSpan tiempo)
@@ -80,8 +87,8 @@ public class PartidaIntruso
         if (Terminada || Acertada || !HayElegidos)
             return false;
 
-        var intrusos = _elegidos.Where(i => Receta.Despensa[i].Intruso).ToList();
-        if (intrusos.Count == 0 && _elegidos.Count == Receta.Despensa.Count(i => !i.Intruso))
+        var intrusos = _elegidos.Where(i => Cartas[i].Intruso).ToList();
+        if (intrusos.Count == 0 && _elegidos.Count == Cartas.Count(i => !i.Intruso))
         {
             Acertada = true;
             Puntos += ReglasIntruso.PorReceta;
@@ -108,5 +115,15 @@ public class PartidaIntruso
         _elegidos.Clear();
         _descartados.Clear();
         _indice++;
+        Repartir();
+    }
+
+    private void Repartir()
+    {
+        var suyas = Receta.Despensa.Where(i => !i.Intruso).ToList();
+        var erroneas = Receta.Despensa.Where(i => i.Intruso).Take(ReglasIntruso.Intrusos(Nivel, suyas.Count));
+        var cartas = suyas.Concat(erroneas).ToArray();
+        Random.Shared.Shuffle(cartas);
+        Cartas = cartas;
     }
 }

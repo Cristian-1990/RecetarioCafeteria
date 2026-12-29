@@ -10,7 +10,8 @@ public interface IElaboraService
 {
     /// <summary>
     /// Todas las recetas de una categoría, en un orden al azar y listas para jugar. Con null, las de todas las
-    /// categorías mezcladas. No guarda nada.
+    /// categorías mezcladas. Las despensas van sin mezclar y con los intrusos de sobra: cada nivel coge los suyos.
+    /// No guarda nada.
     /// </summary>
     Task<IReadOnlyList<RecetaParaJugar>> GetRondaAsync(TipoReceta? categoria);
 

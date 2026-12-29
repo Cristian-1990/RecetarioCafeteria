@@ -70,7 +70,7 @@ else
     <div class="juego @(_pausada ? "pausada" : null)">
         <div class="marcador">
             <a href="/formacion/intruso" aria-label="Salir del juego">✕</a>
-            <span>Recetas <b>@_partida.Resueltas.Count</b></span>
+            <span>Nivel <b>@_partida.Nivel</b></span>
             <span>Puntos <b>@_partida.Puntos</b></span>
             <span class="tiempo @(_partida.Queda <= Apuro ? "poco" : null)" role="timer"><b>@Math.Ceiling(_partida.Queda.TotalSeconds)</b> s</span>
             <button type="button" aria-label="Pausar" disabled="@_partida.Acertada" @onclick="Pausar">
@@ -97,13 +97,13 @@ else
         }
         else
         {
-                <div @key="@($"mesa-{_partida.Numero}")" class="tablero">
-                    @for (var i = 0; i < _sitios.Count; i++)
+                <div @key="@($"mesa-{_partida.Numero}")" class="tablero c@(_columnas)">
+                    @for (var i = 0; i < _partida.Cartas.Count; i++)
                     {
                         var posicion = i;
-                        var ingrediente = _partida.Receta.Despensa[i];
+                        var ingrediente = _partida.Cartas[i];
                         <button type="button" @key="posicion" class="@Estado(posicion)" aria-pressed="@(_partida.Elegido(posicion) ? "true" : "false")"
-                                style="@Sitio(_sitios[i], i)" disabled="@_partida.Descartado(posicion)" @onclick="() => Tocar(posicion)">
+                                style="--orden:@i" disabled="@_partida.Descartado(posicion)" @onclick="() => Tocar(posicion)">
                             @if (ingrediente.Dibujo is not null)
                             {
                                 <svg data-dibujo="@ingrediente.Dibujo" viewBox="-64 -64 128 128" aria-hidden="true"></svg>
@@ -116,7 +116,7 @@ else
                                     <rect x="-26" y="4" width="52" height="28" rx="5" fill="#F6E7B4"/>
                                 </svg>
                             }
-                            <span class="@NombreEnMesa.Clase(ingrediente.Nombre)">@ingrediente.Nombre</span>
+                            <span class="@NombreEnMesa.Clase(ingrediente.Nombre)">@NombreEnMesa.Texto(ingrediente.Nombre)</span>
                             @if (_partida.Elegido(posicion))
                             {
                                 <b aria-hidden="true">✓</b>
@@ -194,7 +194,7 @@ else
     private int _dibujada = -1;
     private int _servida = -1;
 
-    private IReadOnlyList<SitioMesa> _sitios = [];
+    private int _columnas => _partida!.Cartas.Count switch { <= 9 => 3, <= 16 => 4, _ => 5 };
 
     private string _queda => (_partida!.Queda / ReglasIntruso.Duracion).ToString("0.###", CultureInfo.InvariantCulture);
 
@@ -271,7 +271,6 @@ else
         _finVisto = false;
         _dibujada = -1;
         _servida = -1;
-        Esparcir();
         _ultimo = Stopwatch.GetTimestamp();
         Avisar(Invitacion, mal: false);
     }
@@ -325,7 +324,7 @@ else
         if (_partida.Terminada)
             return;
 
-        var antes = Enumerable.Range(0, _partida.Receta.Despensa.Count).Count(_partida.Descartado);
+        var antes = Enumerable.Range(0, _partida.Cartas.Count).Count(_partida.Descartado);
         if (_partida.Probar())
         {
             Avisar($"✓ ¡Correcto! +{ReglasIntruso.PorReceta}", mal: false);
@@ -337,7 +336,7 @@ else
             return;
         }
 
-        var hayIntruso = Enumerable.Range(0, _partida.Receta.Despensa.Count).Count(_partida.Descartado) > antes;
+        var hayIntruso = Enumerable.Range(0, _partida.Cartas.Count).Count(_partida.Descartado) > antes;
         Avisar($"No es correcto: {(hayIntruso ? "había un intruso" : "falta algo")}. −{ReglasIntruso.PorFallo}", mal: true);
         await PedirAsync(_aparato, "avisar", "Mal");
     }
@@ -345,15 +344,9 @@ else
     private void Seguir()
     {
         _partida!.Seguir();
-        Esparcir();
         _ultimo = Stopwatch.GetTimestamp();
         Avisar(Invitacion, mal: false);
     }
-
-    private void Esparcir() => _sitios = MesaIngredientes.Repartir(_partida!.Receta.Despensa.Count, Random.Shared);
-
-    private static string Sitio(SitioMesa sitio, int orden) => string.Create(CultureInfo.InvariantCulture,
-        $"left:{sitio.X:0.#}%;top:{sitio.Y:0.#}%;width:{sitio.Ancho:0.#}%;height:{sitio.Alto:0.#}%;--giro:{sitio.Giro}deg;--orden:{orden}");
 
     private void Avisar(string texto, bool mal)
     {
