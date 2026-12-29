@@ -56,7 +56,6 @@
 }
 
 @media (max-width: 480px) {
-    .servidas li { font-size: 13px; }
     .marcador { gap: 4px; }
     .marcador span:not(.tiempo, .vidas) { display: grid; justify-items: center; font-size: 13px; line-height: 1; }
     .quien { width: 116px; }
@@ -75,6 +74,7 @@
 .servidas li { overflow: hidden; border: 2px solid var(--tinta); border-radius: 12px; background: var(--papel); font-size: 14px; font-weight: 700; line-height: 1.2; text-align: center; }
 .servidas img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-bottom: 2px solid var(--tinta); }
 .servidas span { display: block; padding: 6px 2px; }
+@media (max-width: 480px) { .servidas li { font-size: 13px; } }
 
 .repasar { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .repasar a { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 6px 14px; border: 2px solid var(--tinta); border-radius: 12px; background: var(--papel); color: var(--tinta); font-weight: 700; text-decoration: none; }
