@@ -1,0 +1,154 @@
+@page "/formacion/recetas/editar/{Id:int}"
+@* [Authorize] a secas: se entra con el PIN de edición, como encargado *@
+@attribute [Authorize]
+@inject IServiceScopeFactory Scopes
+@inject NavigationManager Nav
+
+<PageTitle>@(_receta?.Titulo ?? "Receta del juego")</PageTitle>
+
+<MenuEncargado/>
+
+@if (_receta is null)
+{
+    if (_error is null)
+    {
+        <p class="nota">Cargando…</p>
+    }
+    else
+    {
+        <p class="aviso" role="alert">@_error</p>
+        <a class="boton claro" href="/formacion/recetas/editar">Volver a la lista</a>
+    }
+}
+else
+{
+    <h1>@_receta.Titulo</h1>
+    <form class="partes" @onsubmit="GuardarAsync">
+        <section class="ficha">
+            <h2>¿Para qué sirve cada ingrediente?</h2>
+            @foreach (var ingrediente in _ingredientes)
+            {
+                <label class="campo" @key="ingrediente">
+                    @ingrediente.Nombre
+                    <textarea @bind="ingrediente.Texto" rows="2" maxlength="@FichaRecetaValidador.MaximoTexto"></textarea>
+                </label>
+            }
+        </section>
+
+        <section class="ficha">
+            <h2>Intrusos</h2>
+            <p class="nota">Si no escribes ninguno, la app pone 4 de otras recetas, distintos cada vez. Si escribes alguno, salen solo los tuyos.</p>
+            <datalist id="sugerencias">
+                @foreach (var sugerencia in _receta.Sugerencias)
+                {
+                    <option value="@sugerencia"></option>
+                }
+            </datalist>
+            @foreach (var intruso in _intrusos)
+            {
+                <div class="intruso" @key="intruso">
+                    <label class="campo">
+                        Intruso
+                        <input @bind="intruso.Nombre" list="sugerencias" maxlength="@FichaRecetaValidador.MaximoNombre" autocomplete="off"/>
+                    </label>
+                    <label class="campo">
+                        ¿Por qué no va?
+                        <textarea @bind="intruso.Texto" rows="2" maxlength="@FichaRecetaValidador.MaximoTexto"></textarea>
+                    </label>
+                    <button class="enlace" type="button" @onclick="() => _intrusos.Remove(intruso)">Quitar</button>
+                </div>
+            }
+            @if (_intrusos.Count < FichaRecetaValidador.MaximoIntrusos)
+            {
+                <button class="boton claro" type="button" @onclick="() => _intrusos.Add(new Fila())">Añadir intruso</button>
+            }
+        </section>
+
+        @if (_pasos.Count > 0)
+        {
+            <section class="ficha">
+                <h2>¿Por qué va cada paso ahí?</h2>
+                <p class="nota">Si dos pasos seguidos se pueden hacer en cualquier orden, desmarca «El orden importa» en los dos.</p>
+                @for (var i = 0; i < _pasos.Count; i++)
+                {
+                    var paso = _pasos[i];
+                    <div class="paso" @key="paso">
+                        <label class="campo">
+                            @(i + 1). @paso.Nombre
+                            <textarea @bind="paso.Texto" rows="2" maxlength="@FichaRecetaValidador.MaximoTexto"></textarea>
+                        </label>
+                        <label class="casilla"><input type="checkbox" @bind="paso.OrdenImporta"/> El orden importa</label>
+                    </div>
+                }
+            </section>
+        }
+        else
+        {
+            <p class="nota">Esta receta tiene muy pocos pasos: en el juego solo sale la despensa.</p>
+        }
+
+        @if (_error is not null)
+        {
+            <p class="aviso" role="alert">@_error</p>
+        }
+        <div class="botones">
+            <a class="boton claro" href="/formacion/recetas/editar">Cancelar</a>
+            <button class="boton" type="submit" disabled="@_guardando">Guardar</button>
+        </div>
+    </form>
+}
+
+@code {
+    private sealed class Fila
+    {
+        public string Clave { get; init; } = string.Empty;
+        public string Nombre { get; set; } = string.Empty;
+        public string Texto { get; set; } = string.Empty;
+        public bool OrdenImporta { get; set; } = true;
+    }
+
+    [Parameter] public int Id { get; set; }
+
+    private FichaRecetaResponse? _receta;
+    private List<Fila> _ingredientes = [];
+    private List<Fila> _pasos = [];
+    private List<Fila> _intrusos = [];
+    private bool _guardando;
+    private string? _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var resultado = await Scopes.ConAsync((IFichaRecetaService s) => s.GetByIdAsync(Id));
+        if (resultado.IsFailure)
+        {
+            _error = resultado.Error.Message;
+            return;
+        }
+
+        _receta = resultado.Value;
+        _ingredientes = _receta.Ingredientes.Select(i => new Fila { Clave = i.Clave, Nombre = i.Nombre, Texto = i.Texto }).ToList();
+        _pasos = _receta.Pasos
+            .Select(p => new Fila { Clave = p.Clave, Nombre = p.Titulo, Texto = p.Texto, OrdenImporta = p.OrdenImporta }).ToList();
+        _intrusos = _receta.Intrusos.Select(i => new Fila { Nombre = i.Nombre, Texto = i.Motivo }).ToList();
+    }
+
+    private async Task GuardarAsync()
+    {
+        if (_guardando)
+            return;
+
+        _guardando = true;
+        _error = null;
+        var resultado = await Scopes.ConAsync((IFichaRecetaService s) => s.SaveAsync(Id, new GuardarFichaRequest(
+            _ingredientes.Select(i => new ExplicacionIngredienteDto(i.Clave, i.Nombre, i.Texto)).ToList(),
+            _pasos.Select(p => new ExplicacionPasoDto(p.Clave, p.Nombre, p.Texto, p.OrdenImporta)).ToList(),
+            _intrusos.Select(i => new IntrusoDto(i.Nombre, i.Texto)).ToList())));
+        _guardando = false;
+
+        // En la lista sale ya como revisada
+        if (resultado.IsSuccess)
+            Nav.NavigateTo("/formacion/recetas/editar");
+        else
+            _error = resultado.Error.Message;
+    }
+}

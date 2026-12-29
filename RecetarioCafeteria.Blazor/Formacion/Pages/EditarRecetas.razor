@@ -1,0 +1,47 @@
+@page "/formacion/recetas/editar"
+@* [Authorize] a secas: se entra con el PIN de edición, como encargado *@
+@attribute [Authorize]
+@inject IServiceScopeFactory Scopes
+
+<PageTitle>Recetas del juego</PageTitle>
+
+<MenuEncargado/>
+<h1>Recetas del juego</h1>
+<p class="nota">Aquí escribes las explicaciones y los intrusos. Los ingredientes y los pasos se cambian en el recetario.</p>
+
+@if (_recetas is null)
+{
+    <p class="nota">Cargando…</p>
+}
+else
+{
+    <p>Revisadas: <strong>@_recetas.Count(r => r.Revisada) de @_recetas.Count</strong></p>
+    @foreach (var grupo in _recetas.GroupBy(r => r.Tipo))
+    {
+        <section class="grupo" @key="grupo.Key">
+            <h2>@grupo.Key.Nombre()</h2>
+            <div class="recetas">
+                @foreach (var receta in grupo)
+                {
+                    <a href="@($"/formacion/recetas/editar/{receta.Id}")">
+                        <strong>@receta.Titulo</strong>
+                        <span class="etiquetas">
+                            @if (!receta.ConOrden)
+                            {
+                                <span class="etiqueta apagada">Solo despensa</span>
+                            }
+                            <span class="etiqueta @(receta.Revisada ? "apagada" : null)">@(receta.Revisada ? "✓ Revisada" : "Sin revisar")</span>
+                        </span>
+                    </a>
+                }
+            </div>
+        </section>
+    }
+}
+
+@code {
+    private IReadOnlyList<RecetaResumenResponse>? _recetas;
+
+    protected override async Task OnInitializedAsync() =>
+        _recetas = await Scopes.ConAsync((IFichaRecetaService s) => s.GetAllAsync());
+}
