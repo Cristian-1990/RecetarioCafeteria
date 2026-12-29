@@ -16,10 +16,11 @@ a.enlace.salir { align-self: flex-start; }
 }
 
 .marcador ::deep .repisa { display: none; }
-.sin-datos { justify-content: center; }
 
 .taza { flex: none; position: relative; width: 104px; }
-.taza.sola { width: 136px; margin: 0 auto; }
+/* En el repaso, pequeño y en la misma fila que la salida: no quita sitio ni tapa las preguntas */
+.marcador.sin-datos { position: static; align-self: flex-end; margin-top: -60px; padding: 0; border: 0; }
+.taza.sola { width: 72px; }
 
 .datos {
     position: relative;
@@ -138,7 +139,9 @@ a.enlace.salir { align-self: flex-start; }
 @media (max-width: 480px) {
     .marcador { gap: 6px; padding: 4px; border-radius: 14px; background: var(--pizarra); }
     .marcador ::deep :is(.local, .rotulo) { display: none; }
+    .marcador.sin-datos { margin-top: -52px; background: none; }
     .taza { width: 46px; }
+    .taza.sola { width: 52px; }
     .datos { grid-template-columns: repeat(4, auto); justify-content: space-between; padding: 0 6px; border: 0; background: none; }
     .datos dd { font-size: 20px; }
     .cabecera { padding: 5px 12px; }
