@@ -4,7 +4,7 @@ using RecetarioCafeteria.Back.Formacion.Entity;
 namespace RecetarioCafeteria.Back.Formacion.Seed;
 
 /// <summary>
-/// Preguntas para empezar, en dos lotes: los ejemplos generales de barra y las 80 contrastadas con su fuente.
+/// Preguntas para empezar, en dos lotes: los ejemplos generales de barra y las 60 contrastadas.
 /// Cada lote se carga una sola vez: después manda lo que cambie el encargado en su pantalla.
 /// </summary>
 public static class BancoInicial
@@ -29,10 +29,9 @@ public static class BancoInicial
                 Categoria = Categoria(p.Categoria), Texto = p.Texto, Opciones = [.. p.Opciones], Correcta = p.Correcta, Explicacion = p.Explicacion
             }));
 
-        context.Preguntas.AddRange(PreguntasConFuente.PorCategoria.SelectMany(grupo => grupo.Value.Select(p => new PreguntaEntity
+        context.Preguntas.AddRange(PreguntasContrastadas.PorCategoria.SelectMany(grupo => grupo.Value.Select(p => new PreguntaEntity
         {
-            Categoria = Categoria(grupo.Key), Texto = p.Texto, Opciones = [.. p.Opciones], Correcta = 0,
-            Explicacion = $"{p.Explicacion} Fuente: {p.Fuente}."
+            Categoria = Categoria(grupo.Key), Texto = p.Texto, Opciones = [.. p.Opciones], Correcta = 0, Explicacion = p.Explicacion
         })));
 
         await context.SaveChangesAsync();
