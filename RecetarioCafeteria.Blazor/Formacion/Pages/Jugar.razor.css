@@ -134,8 +134,21 @@ a.enlace.salir { align-self: flex-start; }
 .mal { border-color: var(--mal); background: var(--mal-suave); }
 .mal h2 { color: var(--mal); }
 
-/* En pantallas bajas (un móvil tumbado) taparía las respuestas */
-@media (max-height: 640px) {
+/* En el móvil, todo en una fila baja: así se ven la pregunta y las cuatro respuestas sin desplazarse */
+@media (max-width: 480px) {
+    .marcador { gap: 6px; padding: 4px; border-radius: 14px; background: var(--pizarra); }
+    .marcador ::deep :is(.local, .rotulo) { display: none; }
+    .taza { width: 46px; }
+    .datos { grid-template-columns: repeat(4, auto); justify-content: space-between; padding: 0 6px; border: 0; background: none; }
+    .datos dd { font-size: 20px; }
+    .cabecera { padding: 5px 12px; }
+    .comanda h1 { scroll-margin-top: 160px; padding: 10px 12px 12px; font-size: 21px; line-height: 1.15; }
+    .opciones { gap: 8px; }
+    .opcion { min-height: 50px; padding: 6px 10px; line-height: 1.25; }
+}
+
+/* En pantallas bajas taparía la pregunta o las respuestas */
+@media (max-height: 760px) {
     .marcador { position: static; }
 }
 
