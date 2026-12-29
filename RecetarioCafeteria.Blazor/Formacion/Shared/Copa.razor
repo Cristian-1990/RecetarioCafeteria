@@ -1,0 +1,71 @@
+@* La copa de cada nivel: bronce, plata, oro y, para el Maestro de barra, diamante con los colores del arcoíris. *@
+
+<span class="copa @(_diamante ? "diamante" : null)" aria-hidden="true">
+    @if (_diamante)
+    {
+        <span class="rayos"></span>
+    }
+    <svg viewBox="0 0 120 126" stroke-linejoin="round" stroke-linecap="round">
+        <defs>
+            <linearGradient id="@_id" x1="0" y1="0" x2="1" y2="@(_diamante ? ".7" : "0")">
+                @foreach (var (color, i) in _colores.Select((c, i) => (c, i)))
+                {
+                    <stop offset="@(i * 100 / (_colores.Length - 1))%" stop-color="@color"/>
+                }
+            </linearGradient>
+            <clipPath id="@($"{_id}-vaso")"><path d="@Vaso"/></clipPath>
+        </defs>
+        <g fill="none">
+            <path d="@Asas" stroke="#111111" stroke-width="15"/>
+            <path d="@Asas" stroke="@(_colores[1])" stroke-width="7"/>
+        </g>
+        <path d="M52 74H68V92H52Z" fill="url(#@_id)" stroke="#111111" stroke-width="4"/>
+        <path d="M38 92H82L88 104H32Z" fill="url(#@_id)" stroke="#111111" stroke-width="4"/>
+        <path d="M28 104H92V120H28Z" fill="#5A3213" stroke="#111111" stroke-width="4"/>
+        <path d="@Vaso" fill="url(#@_id)" stroke="#111111" stroke-width="4"/>
+        <g clip-path="url(#@($"{_id}-vaso"))">
+            @if (_diamante)
+            {
+                <path d="M28 12L46 34L60 12L74 34L92 12M28 34H92M46 34L60 80L74 34M30 34L60 80L90 34" fill="none" stroke="#FFFFFF" stroke-opacity=".85" stroke-width="2.5"/>
+                <path d="M46 34L60 12L74 34Z" fill="#FFFFFF" fill-opacity=".55"/>
+            }
+            else
+            {
+                <path d="M38 14Q36 48 52 68" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="6"/>
+                <path d="M60 24L64.7 35.5 77 36.4 67.6 44.5 70.6 56.5 60 50 49.4 56.5 52.4 44.5 43 36.4 55.3 35.5Z" fill="#FFFFFF" fill-opacity=".9" stroke="#111111" stroke-width="2.5"/>
+            }
+            <path class="brillo" d="M-34 -10H-14L-34 100H-54Z" fill="#FFFFFF" fill-opacity=".75"/>
+        </g>
+        <path d="M26 12H94" stroke="#111111" stroke-width="10"/>
+        <path d="M27 12H93" stroke="@(_colores[0])" stroke-width="4"/>
+        @if (_diamante)
+        {
+            <g fill="#FFFFFF" stroke="#111111" stroke-width="2">
+                @foreach (var (x, y, escala) in Destellos)
+                {
+                    <g transform="translate(@x @y) scale(@escala)"><path class="destello" d="M0 -14Q2 -2 14 0Q2 2 0 14Q-2 2 -14 0Q-2 -2 0 -14Z"/></g>
+                }
+            </g>
+        }
+    </svg>
+</span>
+
+@code {
+    private const string Vaso = "M28 12H92Q93 52 76 68Q68 76 60 76Q52 76 44 68Q27 52 28 12Z";
+    private const string Asas = "M29 22H14Q10 50 40 56M91 22H106Q110 50 80 56";
+
+    private static readonly (int X, int Y, string Escala)[] Destellos = [(17, 78, "1"), (105, 72, ".8"), (92, 8, "1.1"), (30, 10, ".7")];
+
+    [Parameter, EditorRequired] public NivelMaestria Nivel { get; set; }
+
+    private bool _diamante => Nivel is NivelMaestria.MaestroDeBarra;
+    private string _id => $"copa-{Nivel}";
+
+    private string[] _colores => Nivel switch
+    {
+        NivelMaestria.Aprendiz => ["#F0B27C", "#CD7F3F", "#8F4E1D"],
+        NivelMaestria.Barista => ["#FFFFFF", "#C9D1D8", "#87929C"],
+        NivelMaestria.BaristaExperto => ["#FFF0A3", "#FFC928", "#C78A00"],
+        _ => ["#FF8FB8", "#FFD35C", "#8DF0B0", "#6FD6FF", "#C09BFF", "#FF8FE0"]
+    };
+}

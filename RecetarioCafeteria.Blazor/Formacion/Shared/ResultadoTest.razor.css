@@ -1,11 +1,11 @@
-.final { overflow: hidden; display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 20px; background: var(--tinta); color: var(--mantequilla); box-shadow: 4px 4px 0 var(--oro); }
+.final { scroll-margin-top: 90px; overflow: hidden; display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 20px; background: var(--tinta); color: var(--mantequilla); box-shadow: 4px 4px 0 var(--oro); }
 .taza { flex: none; width: 124px; }
-.nivel { min-width: 0; }
+.nivel { flex: 1; min-width: 0; text-align: center; }
+.premio { width: 112px; margin: 6px auto 12px; }
 .nivel p { margin-top: 14px; font-size: 16px; }
 
 .final .sello {
     display: inline-block;
-    scroll-margin-top: 200px;
     padding: 6px 12px;
     border: 4px double var(--oro);
     border-radius: 10px;
@@ -17,6 +17,8 @@
 
 @media (prefers-reduced-motion: no-preference) {
     .final .sello { animation: sella .5s .5s cubic-bezier(.3, 1.2, .5, 1) both; }
+    .premio { animation: gana .6s cubic-bezier(.3, 1.5, .5, 1) both; }
 }
 
+@keyframes gana { from { opacity: 0; transform: translateY(30px) scale(.4); } }
 @keyframes sella { from { opacity: 0; transform: rotate(-7deg) scale(2.2); } }

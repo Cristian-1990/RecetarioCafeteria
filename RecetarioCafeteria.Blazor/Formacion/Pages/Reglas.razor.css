@@ -20,3 +20,8 @@
     font-weight: 800;
     text-align: center;
 }
+
+.con-copa { display: flex; align-items: center; gap: 14px; }
+.con-copa > span { flex: none; width: 40px; }
+.lista div { align-items: center; }
+.lista dd { flex: none; }

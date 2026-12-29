@@ -1,9 +1,14 @@
-@* Final de un test o de un repaso: el V60 llega hasta donde se acertó, el sello con el nivel y lo que hay que repasar. *@
+@* Final de un test o de un repaso: el V60 llega hasta donde se acertó, la copa y el sello del nivel, y lo que hay que repasar. *@
 @implements IDisposable
+@inject IJSRuntime JS
 
-<div class="final">
+<div @ref="_final" class="final">
     <div class="taza"><V60 Paso="_paso" ConHervidor="false" ConNombre="!Repaso"/></div>
     <div class="nivel">
+        @if (!Repaso)
+        {
+            <div class="premio"><Copa Nivel="Marcador.Nivel"/></div>
+        }
         <h1 @ref="_sello" class="sello" tabindex="-1">@(Repaso ? "Repaso hecho" : Marcador.Nivel.Nombre())</h1>
         <p>@_mensaje</p>
     </div>
@@ -44,6 +49,7 @@
     [Parameter] public EventCallback OtraVez { get; set; }
 
     private readonly CancellationTokenSource _salida = new();
+    private ElementReference _final;
     private ElementReference _sello;
     private int _paso;
 
@@ -63,10 +69,12 @@
         if (!firstRender)
             return;
 
-        // El foco sube la página: venía de abajo, del último botón
-        await _sello.FocusAsync();
         try
         {
+            // La página venía de abajo, del último botón: se sube hasta que se vea la copa
+            await _sello.FocusAsync(preventScroll: true);
+            await using var modulo = await JS.InvokeAsync<IJSObjectReference>("import", "./js/animaciones/reproductor.js");
+            await modulo.InvokeVoidAsync("alinear", _final);
             while (_paso < Marcador.Aciertos)
             {
                 await Task.Delay(420, _salida.Token);
@@ -74,7 +82,7 @@
                 StateHasChanged();
             }
         }
-        catch (OperationCanceledException)
+        catch (Exception ex) when (ex is OperationCanceledException or JSDisconnectedException)
         {
             // Ha salido antes de que acabara
         }
