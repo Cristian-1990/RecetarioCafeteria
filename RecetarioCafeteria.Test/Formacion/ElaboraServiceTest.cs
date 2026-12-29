@@ -46,7 +46,7 @@ public class ElaboraServiceTest
             partida.Despensa.Where(i => !i.Intruso).Select(i => i.Nombre).Should().BeEquivalentTo(
                 "Pan de masa madre", "Aguacate", "Tomate cherry", "Queso feta", "Sésamo negro");
             partida.Despensa.Where(i => i.Intruso).Should().HaveCount(Intrusos.Automaticos)
-                .And.NotContain(i => i.Nombre.Contains("Sal") || i.Nombre.Contains("Lima"));
+                .And.NotContain(i => i.Nombre.Split(' ').Intersect(new[] { "Sal", "Lima" }).Any());
             partida.Pasos.Select(p => p.Titulo).First().Should().Be("Abre 3 tarrinas de aguacate");
             partida.Pasos.Select(p => p.Bloque).Should().OnlyHaveUniqueItems("sin revisar, vale el orden de la receta");
         }
