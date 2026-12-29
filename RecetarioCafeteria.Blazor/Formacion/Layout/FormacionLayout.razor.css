@@ -183,6 +183,12 @@
     text-decoration: none;
 }
 
+/* Para que quepan en un móvil estrecho, cada una ocupa lo que mide su texto */
+@media (max-width: 480px) {
+    .formacion ::deep .pildoras { gap: 0; }
+    .formacion ::deep .pildoras a { flex: 1 1 auto; font-size: 14px; }
+}
+
 .formacion ::deep .pildoras a.active { background: var(--oro); color: var(--tinta); }
 .formacion ::deep .pildoras a:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
 

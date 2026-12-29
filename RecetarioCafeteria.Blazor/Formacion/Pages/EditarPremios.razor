@@ -1,0 +1,157 @@
+@page "/formacion/premios/editar"
+@* [Authorize] a secas: se entra con el PIN de edición, como encargado *@
+@attribute [Authorize]
+@inject IServiceScopeFactory Scopes
+
+<PageTitle>Premios</PageTitle>
+
+<MenuEncargado/>
+<h1>Premios</h1>
+<p class="nota">Los trabajadores los ven en cuanto los guardas. Los entregas tú.</p>
+
+@if (_hecho is not null)
+{
+    <p class="aviso bueno" role="status">@_hecho</p>
+}
+
+@if (_modo is Modo.Escribir && _id is null)
+{
+    @Ficha
+}
+else
+{
+    <button class="boton" type="button" @onclick="() => Abrir(Modo.Escribir)">Añadir premio</button>
+}
+
+@if (_premios is null)
+{
+    <p class="nota">Cargando…</p>
+}
+else if (_premios.Count == 0)
+{
+    <p class="nota">Todavía no hay ninguno.</p>
+}
+else
+{
+    @foreach (var premio in _premios)
+    {
+        if (_modo is Modo.Escribir && _id == premio.Id)
+        {
+            @Ficha
+            continue;
+        }
+
+        <section class="ficha" @key="premio.Id">
+            <div class="etiquetas"><span class="etiqueta">@premio.Periodo.Nombre()</span></div>
+            <h2>@premio.Titulo</h2>
+            <p>@premio.Descripcion</p>
+            @if (_modo is Modo.Borrar && _id == premio.Id)
+            {
+                <p><strong>¿Borrar este premio?</strong> No se puede deshacer.</p>
+                @if (_error is not null)
+                {
+                    <p class="aviso" role="alert">@_error</p>
+                }
+                <div class="botones">
+                    <button class="boton claro" type="button" @onclick="() => Abrir(Modo.Ver)">No</button>
+                    <button class="boton" type="button" disabled="@_guardando" @onclick="BorrarAsync">Sí, borrar</button>
+                </div>
+            }
+            else
+            {
+                <div class="botones">
+                    <button class="boton claro" type="button" @onclick="() => Abrir(Modo.Borrar, premio)">Borrar</button>
+                    <button class="boton claro" type="button" @onclick="() => Abrir(Modo.Escribir, premio)">Editar</button>
+                </div>
+            }
+        </section>
+    }
+}
+
+@code {
+    private enum Modo { Ver, Escribir, Borrar }
+
+    private IReadOnlyList<PremioResponse>? _premios;
+
+    // Solo hay un premio abierto a la vez. Al escribir sin _id, es uno nuevo
+    private Modo _modo;
+    private int? _id;
+    private bool _guardando;
+    private string? _error;
+    private string? _hecho;
+
+    private string _titulo = string.Empty;
+    private string _descripcion = string.Empty;
+    private PeriodoPremio _periodo;
+
+    private RenderFragment Ficha => @<form class="ficha" @key="@($"premio-{_id}")" @onsubmit="GuardarAsync">
+        <h2>@(_id is null ? "Añadir premio" : "Editar premio")</h2>
+        <label class="campo">
+            ¿Quién lo gana?
+            <input @bind="_titulo" maxlength="@PremioValidador.MaximoTitulo" placeholder="1.º del mes" autocomplete="off" required/>
+        </label>
+        <label class="campo">
+            ¿Qué se lleva?
+            <input @bind="_descripcion" maxlength="@PremioValidador.MaximoDescripcion" placeholder="Un café de especialidad" autocomplete="off" required/>
+        </label>
+        <label class="campo">
+            ¿Cada cuánto?
+            <select @bind="_periodo">
+                @foreach (var periodo in Enum.GetValues<PeriodoPremio>())
+                {
+                    <option value="@periodo">@periodo.Nombre()</option>
+                }
+            </select>
+        </label>
+        @if (_error is not null)
+        {
+            <p class="aviso" role="alert">@_error</p>
+        }
+        <div class="botones">
+            <button class="boton claro" type="button" @onclick="() => Abrir(Modo.Ver)">Cancelar</button>
+            <button class="boton" type="submit" disabled="@_guardando">Guardar</button>
+        </div>
+    </form>;
+
+    protected override Task OnInitializedAsync() => CargarAsync();
+
+    private async Task CargarAsync() => _premios = await Scopes.ConAsync((IPremioService s) => s.GetAllAsync());
+
+    private void Abrir(Modo modo, PremioResponse? premio = null)
+    {
+        _modo = modo;
+        _id = premio?.Id;
+        _error = null;
+        _hecho = null;
+        _titulo = premio?.Titulo ?? string.Empty;
+        _descripcion = premio?.Descripcion ?? string.Empty;
+        _periodo = premio?.Periodo ?? PeriodoPremio.Mensual;
+    }
+
+    private Task GuardarAsync() => HacerAsync(
+        async s => (await s.SaveAsync(_id, new GuardarPremioRequest(_titulo, _descripcion, _periodo))).Match(_ => (string?)null, e => e.Message),
+        "Premio guardado.");
+
+    private Task BorrarAsync() => HacerAsync(
+        async s => (await s.DeleteAsync(_id!.Value)).Match(() => (string?)null, e => e.Message),
+        "Premio borrado.");
+
+    /// <param name="accion">Devuelve el mensaje de error, o null si ha ido bien.</param>
+    /// <param name="mensaje">Lo que se enseña si ha ido bien.</param>
+    private async Task HacerAsync(Func<IPremioService, Task<string?>> accion, string mensaje)
+    {
+        if (_guardando)
+            return;
+
+        _guardando = true;
+        _error = null;
+        _error = await Scopes.ConAsync(accion);
+        _guardando = false;
+        if (_error is not null)
+            return;
+
+        Abrir(Modo.Ver);
+        _hecho = mensaje;
+        await CargarAsync();
+    }
+}
