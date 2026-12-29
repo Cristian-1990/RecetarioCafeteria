@@ -131,7 +131,7 @@ El juego de formación de los trabajadores está en las carpetas `Formacion` de 
 
 - **Trabajadores:** entran en `/formacion` con su nombre y su contraseña. Tras 5 fallos seguidos, la cuenta se bloquea 15 minutos.
 - **Encargado:** entra en `/formacion/trabajadores` con el PIN de edición. Puede añadir trabajadores, editarlos, desactivarlos, cambiarles la contraseña y darlos de baja.
-- **Baja:** borra para siempre el perfil del trabajador, sus tests, sus respuestas y sus recetas completadas. Los contadores sin nombre se conservan. En las copias de seguridad anteriores sigue estando hasta que se renuevan: si recuperas una, vuelve a darlo de baja.
+- **Baja:** borra para siempre el perfil del trabajador, sus tests, sus respuestas, sus recetas completadas y sus partidas de tostadas. Los contadores sin nombre se conservan. En las copias de seguridad anteriores sigue estando hasta que se renuevan: si recuperas una, vuelve a darlo de baja.
 - **Test con puntos:** 10 preguntas al azar, 20 segundos cada una. Las reglas de los puntos están en `Formacion/Puntos/ReglasPuntos.cs`. El **repaso libre** no tiene tiempo ni puntos.
 - **Preguntas:** el encargado las cambia en `/formacion/preguntas`, y también sus categorías. Al arrancar se cargan una sola vez 83: 23 de ejemplo y 60 contrastadas, con sus fuentes en `docs/fuentes-formacion.md`. Una pregunta no se borra: se desmarca «Sale en los tests».
 - **Ranking y perfil:** el ranking cuenta el mejor test del mes de cada uno. Cada trabajador ve a los tres primeros y su propio puesto. Las insignias no se guardan: se calculan con lo jugado (`Formacion/Puntos/Insignias.cs`).
@@ -140,7 +140,7 @@ El juego de formación de los trabajadores está en las carpetas `Formacion` de 
 - **Recetas del juego:** el encargado escribe en `/formacion/recetas/editar` para qué sirve cada ingrediente, por qué va cada paso donde va, si el orden importa y qué intrusos salen. Hasta que guarda una receta, valen los textos de `Formacion/Recetas/ExplicacionesIniciales.cs` y 4 intrusos al azar de otras recetas. El recetario solo se lee, siempre a través de `ILectorRecetas`.
 - **Servicio de tostadas:** en `/formacion/tostadas` llega una comanda, se tuesta el pan y se montan los ingredientes en orden. Se acaba si el pan se quema o con 3 errores. La partida la lleva el servidor (`Formacion/Tostadas/PartidaTostadas.cs`) y se guardan las partidas terminadas. Cada tostada servida da 5 puntos, 20 al día como mucho, que se suman al mejor test del mes de quien haya hecho alguno (`Formacion/Puntos/ReglasTostadas.cs`).
 - **Tostadas del juego:** el encargado las cambia en `/formacion/tostadas/editar`, donde también ve cómo se está jugando, sin nombres. Al arrancar se cargan una sola vez las cinco de la carta (`Formacion/Seed/TostadasIniciales.cs`). Los tiempos están en la tabla de ajustes de `formacion.db`, todavía sin pantalla.
-- **Qué se guarda:** cada test, cada respuesta y cada receta completada del trabajador, y aparte unos contadores por pregunta o receta, mes y turno que no dicen quién fue.
+- **Qué se guarda:** cada test, cada respuesta, cada receta completada y cada partida de tostadas terminada del trabajador, y aparte unos contadores por pregunta, receta o tostada, mes y turno que no dicen quién fue.
 - **Permisos separados:** cada entrada tiene su propia cookie. Un trabajador no puede editar recetas.
 - **Contraseñas:** las guarda ASP.NET Core Identity como una huella (hash) que no se puede deshacer. Como con el PIN, sirve la aplicación por HTTPS para que no viajen sin cifrar.
 

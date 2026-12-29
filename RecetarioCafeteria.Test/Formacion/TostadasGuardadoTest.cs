@@ -89,6 +89,24 @@ public class TostadasGuardadoTest
     public class CasosPositivos : TostadasGuardadoTest
     {
         [Test]
+        public async Task LaBajaDeUnTrabajador_BorraSusPartidas_YConservaLosContadoresSinNombre()
+        {
+            // Arrange
+            var marcos = (await _app.CrearAsync("Marcos")).Id;
+            await TerminarAsync(_lucia, await JugadaAsync(1, conUnFallo: true));
+            await TerminarAsync(marcos, await JugadaAsync(1));
+
+            // Act
+            var baja = await _app.ConAsync((ITrabajadorService s) => s.DeleteAsync(_lucia));
+
+            // Assert
+            baja.IsSuccess.Should().BeTrue();
+            (await _app.ConAsync((FormacionDbContext c) => c.PartidasTostadas.Select(p => p.TrabajadorId).ToListAsync()))
+                .Should().Equal(marcos);
+            (await _app.ConAsync((FormacionDbContext c) => c.ContadoresTostadas.SumAsync(p => p.Partidas))).Should().Be(2);
+        }
+
+        [Test]
         public async Task TerminarAsync_GuardaElRecordYSoloCambiaSiMejora()
         {
             var buena = await JugadaAsync(3);
