@@ -176,6 +176,10 @@ else
 }
 
 @code {
+    /// <summary>Desde el inicio se llega con una categoría elegida o una búsqueda hecha.</summary>
+    [SupplyParameterFromQuery] private string? Categoria { get; set; }
+    [SupplyParameterFromQuery] private string? Buscar { get; set; }
+
     private IEnumerable<Receta> _recetas = [];
     private CategoriaReceta? _categoriaSeleccionada;
     private GrupoRecetas? _grupo;
@@ -233,6 +237,9 @@ else
 
     protected override async Task OnInitializedAsync()
     {
+        _busqueda = Buscar ?? string.Empty;
+        if (Enum.TryParse<CategoriaReceta>(Categoria, ignoreCase: true, out var categoria) && Enum.IsDefined(categoria))
+            _categoriaSeleccionada = categoria.Principal();
         await CargarAsync();
     }
 
