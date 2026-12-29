@@ -127,7 +127,7 @@ Los tiempos son de la receta entera. El total es elaboración más horneado; la 
 
 ## Formación
 
-El juego de formación de los trabajadores está en las carpetas `Formacion` de cada proyecto. De momento tiene la entrada, la gestión de trabajadores, el test, el banco de preguntas, el ranking, el perfil, los premios y «Elabora la receta».
+El juego de formación de los trabajadores está en las carpetas `Formacion` de cada proyecto. De momento tiene la entrada, la gestión de trabajadores, el test, el banco de preguntas, el ranking, el perfil, los premios, «Elabora la receta» y «Servicio de tostadas».
 
 - **Trabajadores:** entran en `/formacion` con su nombre y su contraseña. Tras 5 fallos seguidos, la cuenta se bloquea 15 minutos.
 - **Encargado:** entra en `/formacion/trabajadores` con el PIN de edición. Puede añadir trabajadores, editarlos, desactivarlos, cambiarles la contraseña y darlos de baja.
@@ -138,7 +138,8 @@ El juego de formación de los trabajadores está en las carpetas `Formacion` de 
 - **Premios:** el encargado los escribe en `/formacion/premios/editar`: quién lo gana, qué se lleva y si es de cada mes o de cada trimestre. Los trabajadores los ven en `/formacion/premios`. La app no los reparte: los entrega el encargado.
 - **Elabora la receta:** en `/formacion/recetas` el trabajador elige una receta, toca sus ingredientes entre intrusos y ordena los pasos. Con menos de 3 pasos solo se juega la despensa. No da puntos.
 - **Recetas del juego:** el encargado escribe en `/formacion/recetas/editar` para qué sirve cada ingrediente, por qué va cada paso donde va, si el orden importa y qué intrusos salen. Hasta que guarda una receta, valen los textos de `Formacion/Recetas/ExplicacionesIniciales.cs` y 4 intrusos al azar de otras recetas. El recetario solo se lee, siempre a través de `ILectorRecetas`.
-- **Servicio de tostadas** (en construcción, todavía sin pantalla): sus recetas, ingredientes y tiempos están en tablas propias de `formacion.db`. Al arrancar se cargan una sola vez las cinco tostadas de la carta (`Formacion/Seed/TostadasIniciales.cs`).
+- **Servicio de tostadas:** en `/formacion/tostadas` llega una comanda, se tuesta el pan y se montan los ingredientes en orden. Se acaba si el pan se quema o con 3 errores. La partida la lleva el servidor (`Formacion/Tostadas/PartidaTostadas.cs`) y se guardan las partidas terminadas. Cada tostada servida da 5 puntos, 20 al día como mucho, que se suman al mejor test del mes de quien haya hecho alguno (`Formacion/Puntos/ReglasTostadas.cs`).
+- **Tostadas del juego:** el encargado las cambia en `/formacion/tostadas/editar`, donde también ve cómo se está jugando, sin nombres. Al arrancar se cargan una sola vez las cinco de la carta (`Formacion/Seed/TostadasIniciales.cs`). Los tiempos están en la tabla de ajustes de `formacion.db`, todavía sin pantalla.
 - **Qué se guarda:** cada test, cada respuesta y cada receta completada del trabajador, y aparte unos contadores por pregunta o receta, mes y turno que no dicen quién fue.
 - **Permisos separados:** cada entrada tiene su propia cookie. Un trabajador no puede editar recetas.
 - **Contraseñas:** las guarda ASP.NET Core Identity como una huella (hash) que no se puede deshacer. Como con el PIN, sirve la aplicación por HTTPS para que no viajen sin cifrar.
