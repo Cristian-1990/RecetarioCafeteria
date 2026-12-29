@@ -17,6 +17,9 @@ public static partial class NombreIngrediente
             .Split(' ').Select(Raiz)
     ];
 
+    // "Sirope de chai" y "Sirope saborizante de chai" son el mismo: lo que haya escrito el encargado sigue valiendo
+    private static readonly string Saborizante = Raiz("saborizante");
+
     // Con otro nombre, es lo mismo o casi: uno no puede ser intruso del otro
     private static readonly Dictionary<string, string> Iguales = new()
     {
@@ -37,7 +40,7 @@ public static partial class NombreIngrediente
 
     /// <summary>Con lo que se reconoce un ingrediente: "Huevo para pintar" y "Huevos" dan la misma clave.</summary>
     public static string Clave(string nombre) =>
-        string.Join(' ', Trocear(Corto(nombre).Split(" en ")[0]));
+        string.Join(' ', Trocear(Corto(nombre).Split(" en ")[0]).Where(p => p != Saborizante));
 
     /// <summary>Las palabras que dicen de qué se habla, para buscar parecidos.</summary>
     public static IEnumerable<string> Palabras(string texto) =>

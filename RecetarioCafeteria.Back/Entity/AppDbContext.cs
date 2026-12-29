@@ -118,7 +118,25 @@ public class AppDbContext : DbContext
         await AñadirColumnaSiFaltaAsync("""ALTER TABLE "Pasos" ADD COLUMN "Animacion" TEXT NULL;""");
         await AñadirColumnaSiFaltaAsync("""ALTER TABLE "Recetas" ADD COLUMN "RacionesModificables" INTEGER NOT NULL DEFAULT 0;""");
         await EnsureColumnasTiemposAsync();
+        await RenombrarSiropesAsync();
     }
+
+    /// <summary>
+    /// Los siropes de dar sabor se llaman "sirope saborizante"; el de decorar vasos, solo "sirope". Pone al día
+    /// las bases que ya tenían recetas. Lo que ya está cambiado no se vuelve a tocar.
+    /// </summary>
+    private async Task RenombrarSiropesAsync() => await Database.ExecuteSqlRawAsync("""
+        UPDATE "Ingredientes"
+        SET "Nombre" = 'Sirope saborizante' || substr("Nombre", 7)
+        WHERE "Nombre" IN ('Sirope de vainilla', 'Sirope de chai', 'Sirope de matcha', 'Sirope de galleta', 'Sirope salted caramel')
+           OR ("Nombre" = 'Sirope de chocolate'
+               AND "RecetaId" IN (SELECT "RecetaId" FROM "Pasos" WHERE "Animacion" = 'ice-capuchino/batir'));
+        UPDATE "Pasos"
+        SET "Consejo" = replace("Consejo", 'sirope ', 'sirope saborizante ')
+        WHERE "Animacion" IN ('milkshake/helado', 'ice-capuchino/batir', 'chai-latte-frio/batir', 'matchashake/batir',
+                              'ice-caramel-latte/mezclar', 'cinnamon-roll/rellenar', 'cinnamon-roll/crema')
+          AND "Consejo" LIKE '%sirope %' AND "Consejo" NOT LIKE '%saborizante%';
+        """);
 
     /// <summary>
     /// Separa el tiempo en elaboración, horneado y espera en las bases que solo tenían el total.

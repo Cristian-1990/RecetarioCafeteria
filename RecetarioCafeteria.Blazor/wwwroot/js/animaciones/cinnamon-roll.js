@@ -180,7 +180,7 @@ function descongelar(t){
   ${txt(646,170,'1 o 2',56,'middle')}${txt(646,212,'al día',34,'middle')}${txt(646,306,'Descongelar',34,'middle',K,tramo(t,.16,.24))}${txt(646,346,'unos minutos',30,'middle',K,tramo(t,.16,.24))}`;
 }
 const hornear=(t,s)=>t<.36?descongelar(t/.36):cocer((t-.36)/.64,s);
-const crema=batir([{k:'pieza',i:'queso',q:'150 g',n:'queso de untar',alto:44,c:[255,252,244]},{k:'polvo',q:'90 g',n:'azúcar blanco',alto:16,c:[255,253,246]},{k:'chorro',d:IC.galleta,col:'#C98B49',gr:12,q:'20 ml',n:'sirope galleta',alto:8,c:[252,240,216]}],{c:[255,248,230],sube:10});
+const crema=batir([{k:'pieza',i:'queso',q:'150 g',n:'queso de untar',alto:44,c:[255,252,244]},{k:'polvo',q:'90 g',n:'azúcar blanco',alto:16,c:[255,253,246]},{k:'chorro',d:IC.galleta,col:'#C98B49',gr:12,q:'20 ml',n:'saborizante',alto:8,c:[252,240,216]}],{c:[255,248,230],sube:10});
 
 // El rollo. i: de 0 (visto desde arriba, como en la bandeja) a 1 (de lado, como dentro del microondas)
 export const rolloEntero=(x,y,e,i)=>{const ry=mez(1,.42,i),alto=mez(14,66,i);return `<g transform="translate(${x} ${y}) scale(${e})"><ellipse cx="${10*(1-i)}" cy="${alto+10*(1-i)}" rx="100" ry="${100*ry}" fill="#4A2A12" opacity=".28"/><path d="M-100 0 V${alto} A100 ${100*ry} 0 0 0 100 ${alto} V0Z" fill="#A8642A" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><g transform="scale(1 ${ry})">${rollo(0,0,100,1)}</g></g>`};
@@ -227,11 +227,11 @@ export const pasos={
  atemperar:{f:atemperar,seg:7,quieto:.98,a:'El bol sale de la nevera y espera dos horas fuera.'},
  manzanas:{f:manzanas,seg:9,quieto:.99,a:'Se rallan dos manzanas y se secan con papel.'},
  estirar:{f:estirar,seg:10,quieto:.99,a:'En la mesa con harina, la palma de la mano aplasta la masa para quitarle el aire. Después el rodillo la estira en forma de rectángulo.'},
- rellenar:{f:rellenar,seg:13,quieto:.99,a:'Sobre la masa se extienden con una brocha 150 gramos de mantequilla en pomada y 40 mililitros de sirope de chai. Se tamizan 220 gramos de panela con 30 de canela y se reparte la manzana rallada.'},
+ rellenar:{f:rellenar,seg:13,quieto:.99,a:'Sobre la masa se extienden con una brocha 150 gramos de mantequilla en pomada y 40 mililitros de sirope saborizante de chai. Se tamizan 220 gramos de panela con 30 de canela y se reparte la manzana rallada.'},
  enrollar:{f:enrollar,seg:11,quieto:.99,a:'La masa se enrolla como un canelón y un cuchillo la corta en 16 trozos.'},
  congelar:{f:congelar,seg:11,quieto:.98,a:'Los 16 rollos se reparten en dos bandejas metálicas con papel de horno, se pintan con huevo, se tapan con film y van al congelador, donde se guardan para irlos usando.'},
  hornear:{f:hornear,seg:11,quieto:.93,a:'Uno o dos rollos salen del congelador y se descongelan unos minutos. Después suben y se doran en el horno a 180 grados durante 17 minutos.'},
- crema:{f:conPausa(crema),seg:9,quieto:.88,a:'Se baten 150 gramos de queso de untar, 90 de azúcar blanco y 20 mililitros de sirope de galleta.'},
+ crema:{f:conPausa(crema),seg:9,quieto:.88,a:'Se baten 150 gramos de queso de untar, 90 de azúcar blanco y 20 mililitros de sirope saborizante de galleta.'},
  calentar:{f:calentar,seg:11,quieto:.7,a:'Se quita el film que envuelve un rollo y se calienta 30 segundos en el microondas a máxima potencia.'},
  servir:{f:servir,seg:15,quieto:.985,a:'Sobre el rollo se dibuja una rejilla de crema y cae un toque de canela. Se sirve en la bandeja ovalada de madera con mantel de papel de periódico, servilleta, tenedor y cuchillo.'}
 };

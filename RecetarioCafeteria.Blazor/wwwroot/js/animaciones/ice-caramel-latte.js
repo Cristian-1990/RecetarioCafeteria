@@ -3,7 +3,7 @@ import { TAZA_CAFE } from './granizado.js';
 import { vetas, echar, vasito } from './blendtec.js';
 import { VASO_ALTO, TONO_CAFE, espresso, lista, montar } from './vaso-hielo.js';
 
-// Igual que el ice latte, pero la leche lleva sirope de caramelo salado
+// Igual que el ice latte, pero la leche lleva sirope saborizante de caramelo salado
 const SIROPE=[196,122,44], LECHE=[255,253,247], MEZCLA=[246,221,178];
 const IC={
  hielo:HIELOS,
@@ -34,6 +34,6 @@ const servir=(v,s)=>montar(v,s,ic,'cafe','30 ml',espresso,TONO_CAFE,{base:`rgb($
 export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
 export const pasos={
- mezclar:{f:mezclar,seg:6,quieto:.98,a:'En un vaso se juntan la leche y 20 mililitros de sirope de caramelo salado, y una cuchara los mezcla.'},
+ mezclar:{f:mezclar,seg:6,quieto:.98,a:'En un vaso se juntan la leche y 20 mililitros de sirope saborizante de caramelo salado, y una cuchara los mezcla.'},
  servir:{f:servir,seg:7,quieto:.98,a:'Cuatro hielos grandes llenan un vaso alto hasta el ras. Encima van la leche con caramelo, hasta cuatro quintos, y el doble espresso. Al final entra una pajita.'}
 };

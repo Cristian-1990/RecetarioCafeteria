@@ -33,11 +33,11 @@ public static class ExplicacionesIniciales
             ["Agua caliente"] = "Disuelve lo que va en polvo o rallado para que no queden grumos.",
             ["Leche"] = "Es la base de la bebida y la hace cremosa.",
             ["Helado de nata"] = "Da cuerpo, frío y cremosidad.",
-            ["Sirope de vainilla"] = "Endulza y da sabor a vainilla.",
+            ["Sirope saborizante de vainilla"] = "Endulza y da sabor a vainilla.",
             ["Sirope de chocolate"] = "Endulza, da sabor a chocolate y decora.",
-            ["Sirope de chai"] = "Lleva las especias: es el sabor del chai.",
-            ["Sirope de matcha"] = "Da el sabor a matcha sin dejar grumos.",
-            ["Sirope salted caramel"] = "Endulza con un punto salado de caramelo.",
+            ["Sirope saborizante de chai"] = "Lleva las especias: es el sabor del chai.",
+            ["Sirope saborizante de matcha"] = "Da el sabor a matcha sin dejar grumos.",
+            ["Sirope saborizante salted caramel"] = "Endulza con un punto salado de caramelo.",
             ["Nata en spray"] = "Corona la bebida.",
             ["Cacao en polvo"] = "Va espolvoreado por encima, para decorar y dar aroma.",
             ["Canela en polvo"] = "Va por encima y da aroma.",
@@ -138,8 +138,8 @@ public static class ExplicacionesIniciales
             ["Plátanos muy maduros"] = "Dan dulzor y humedad. Cuanto más maduros, más sabor.",
             ["Semillas de lino"] = "En remojo sueltan un gel que une la masa, como haría el huevo.",
             ["Copos de avena"] = "Dan textura.",
-            ["Sirope de chai"] = "Da las especias del relleno.",
-            ["Sirope de galleta"] = "Da sabor a galleta a la crema.",
+            ["Sirope saborizante de chai"] = "Da las especias del relleno.",
+            ["Sirope saborizante de galleta"] = "Da sabor a galleta a la crema.",
             ["Manzanas"] = "Dan jugosidad y frescor al relleno."
         })
     };
