@@ -149,6 +149,31 @@ namespace RecetarioCafeteria.Back.Formacion.Migrations
                     b.ToTable("Categorias");
                 });
 
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.ContadorErrorTostadaEntity", b =>
+                {
+                    b.Property<int>("RecetaId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("IngredienteId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateOnly>("Mes")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Turno")
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Veces")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("RecetaId", "IngredienteId", "Mes", "Turno");
+
+                    b.HasIndex("IngredienteId");
+
+                    b.ToTable("ContadoresErrorTostada");
+                });
+
             modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.ContadorPreguntaEntity", b =>
                 {
                     b.Property<int>("PreguntaId")
@@ -200,6 +225,35 @@ namespace RecetarioCafeteria.Back.Formacion.Migrations
                     b.HasKey("RecetaId", "Mes", "Turno");
 
                     b.ToTable("ContadoresReceta");
+                });
+
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.ContadorTostadasEntity", b =>
+                {
+                    b.Property<DateOnly>("Mes")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Turno")
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("MejorRacha")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("PanesPalidos")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("PanesQuemados")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Partidas")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("PuntosTotales")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Mes", "Turno");
+
+                    b.ToTable("ContadoresTostadas");
                 });
 
             modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.ElaboracionEntity", b =>
@@ -370,6 +424,34 @@ namespace RecetarioCafeteria.Back.Formacion.Migrations
                     b.HasIndex("RecetaId");
 
                     b.ToTable("Intrusos", (string)null);
+                });
+
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.PartidaTostadasEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateOnly>("Dia")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Puntos")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Servidas")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("TrabajadorId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Dia");
+
+                    b.HasIndex("TrabajadorId");
+
+                    b.ToTable("PartidasTostadas");
                 });
 
             modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.PreguntaEntity", b =>
@@ -618,6 +700,21 @@ namespace RecetarioCafeteria.Back.Formacion.Migrations
                     b.Navigation("Ingrediente");
                 });
 
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.ContadorErrorTostadaEntity", b =>
+                {
+                    b.HasOne("RecetarioCafeteria.Back.Formacion.Entity.IngredienteTostadaEntity", null)
+                        .WithMany()
+                        .HasForeignKey("IngredienteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("RecetarioCafeteria.Back.Formacion.Entity.RecetaTostadaEntity", null)
+                        .WithMany()
+                        .HasForeignKey("RecetaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.ContadorPreguntaEntity", b =>
                 {
                     b.HasOne("RecetarioCafeteria.Back.Formacion.Entity.PreguntaEntity", null)
@@ -672,6 +769,17 @@ namespace RecetarioCafeteria.Back.Formacion.Migrations
                         .HasForeignKey("RecetaId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.PartidaTostadasEntity", b =>
+                {
+                    b.HasOne("RecetarioCafeteria.Back.Formacion.Entity.TrabajadorEntity", "Trabajador")
+                        .WithMany()
+                        .HasForeignKey("TrabajadorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Trabajador");
                 });
 
             modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.PreguntaEntity", b =>

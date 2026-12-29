@@ -8,7 +8,7 @@ namespace RecetarioCafeteria.Back.Formacion.Services;
 public interface IProgresoService
 {
     /// <summary>
-    /// Cuenta el mejor test del mes de cada uno. Solo devuelve el podio y el puesto de quien pregunta: nadie
+    /// Cuenta el mejor test del mes de cada uno, más lo que hayan sumado sus tostadas. Solo devuelve el podio y el puesto de quien pregunta: nadie
     /// puede ver en qué posición están los demás.
     /// </summary>
     Task<RankingResponse> GetRankingAsync(string trabajadorId);

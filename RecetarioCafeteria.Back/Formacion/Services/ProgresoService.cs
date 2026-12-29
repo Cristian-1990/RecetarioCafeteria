@@ -7,7 +7,8 @@ using RecetarioCafeteria.Back.Formacion.Repositories;
 
 namespace RecetarioCafeteria.Back.Formacion.Services;
 
-public class ProgresoService(IIntentoRepository intentos, ITrabajadorService trabajadores, TimeProvider reloj) : IProgresoService
+public class ProgresoService(
+    IIntentoRepository intentos, ITostadasRepository tostadas, ITrabajadorService trabajadores, TimeProvider reloj) : IProgresoService
 {
     private const int Podio = 3;
     private const int Falladas = 3;
@@ -17,15 +18,22 @@ public class ProgresoService(IIntentoRepository intentos, ITrabajadorService tra
         var mes = reloj.MesActual();
         var tests = await intentos.GetTestsDelMesAsync(mes);
 
+        // Las tostadas suman un poco, con un tope por día, y solo a quien ha hecho algún test
+        var extra = (await tostadas.GetServidasDelMesAsync(mes))
+            .GroupBy(d => d.TrabajadorId)
+            .ToDictionary(g => g.Key, g => g.Sum(d => ReglasTostadas.Ranking(d.Servidas)));
+
         // En un empate va delante quien lo consiguió antes
         var puestos = tests
             .GroupBy(t => t.TrabajadorId)
             .Select(suyos => suyos.OrderByDescending(t => t.Puntos).ThenBy(t => t.FinUtc).First())
+            .Select(t => t with { Puntos = t.Puntos + extra.GetValueOrDefault(t.TrabajadorId) })
             .OrderByDescending(t => t.Puntos).ThenBy(t => t.FinUtc)
             .Select((t, i) => new PuestoResponse(i + 1, t.Alias, t.Puntos, t.TrabajadorId == trabajadorId))
             .ToList();
 
-        return new RankingResponse(mes, puestos.Take(Podio).ToList(), puestos.FirstOrDefault(p => p.EsMio));
+        return new RankingResponse(mes, puestos.Take(Podio).ToList(), puestos.FirstOrDefault(p => p.EsMio),
+            extra.GetValueOrDefault(trabajadorId));
     }
 
     public async Task<Result<PerfilResponse, DomainError>> GetPerfilAsync(string trabajadorId)
@@ -43,6 +51,6 @@ public class ProgresoService(IIntentoRepository intentos, ITrabajadorService tra
 
         return Result.Success<PerfilResponse, DomainError>(new PerfilResponse(
             trabajador.Value, tests.Count, tests.Select(t => t.Puntos).DefaultIfEmpty().Max(), mejorRacha, masAciertos,
-            insignias, await intentos.GetMasFalladasAsync(trabajadorId, Falladas)));
+            insignias, await intentos.GetMasFalladasAsync(trabajadorId, Falladas), await tostadas.GetMejorAsync(trabajadorId)));
     }
 }

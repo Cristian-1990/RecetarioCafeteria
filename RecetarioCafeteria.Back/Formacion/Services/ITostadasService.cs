@@ -1,4 +1,7 @@
+using CSharpFunctionalExtensions;
+using RecetarioCafeteria.Back.Errors.Common;
 using RecetarioCafeteria.Back.Formacion.Dto;
+using RecetarioCafeteria.Back.Formacion.Tostadas;
 
 namespace RecetarioCafeteria.Back.Formacion.Services;
 
@@ -6,4 +9,7 @@ namespace RecetarioCafeteria.Back.Formacion.Services;
 public interface ITostadasService
 {
     Task<JuegoTostadasResponse> GetJuegoAsync();
+
+    /// <summary>Guarda una partida acabada, y sus contadores sin nombre.</summary>
+    Task<Result<FinTostadasResponse, DomainError>> TerminarAsync(string trabajadorId, PartidaTostadas partida);
 }

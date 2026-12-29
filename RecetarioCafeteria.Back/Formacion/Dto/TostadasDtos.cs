@@ -15,3 +15,20 @@ public record AjustesTostadasResponse(
 /// <param name="Ingredientes">Todos: de aquí salen también los que sobran en cada comanda.</param>
 public record JuegoTostadasResponse(
     IReadOnlyList<RecetaTostadaResponse> Recetas, IReadOnlyList<IngredienteTostadaResponse> Ingredientes, AjustesTostadasResponse Ajustes);
+
+/// <param name="Mejor">La mejor puntuación del trabajador, con esta partida ya contada.</param>
+/// <param name="EsRecord">Esta partida es la mejor que ha hecho.</param>
+/// <param name="RankingHoy">Lo que llevan sumado hoy las tostadas al ranking.</param>
+public record FinTostadasResponse(int Mejor, bool EsRecord, int RankingHoy);
+
+/// <summary>Una tostada en la pantalla del encargado.</summary>
+public record TostadaEditableResponse(int Id, string Nombre, bool Activa, string Pan, IReadOnlyList<IngredienteTostadaResponse> Capas);
+
+/// <param name="Capas">Ids de los ingredientes, en el orden en que se ponen encima del pan.</param>
+public record GuardarTostadaRequest(string Nombre, bool Activa, IReadOnlyList<int> Capas);
+
+public record ErrorTostadaResponse(string Receta, string Ingrediente, int Veces);
+
+/// <summary>Lo que se ha jugado entre todos, sin nombres y sin separar por turnos.</summary>
+public record ResumenTostadasResponse(
+    int Partidas, int PuntuacionMedia, int MejorRacha, int PanesQuemados, int PanesPalidos, IReadOnlyList<ErrorTostadaResponse> Errores);

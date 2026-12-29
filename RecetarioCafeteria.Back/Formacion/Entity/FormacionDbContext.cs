@@ -24,6 +24,9 @@ public class FormacionDbContext(DbContextOptions<FormacionDbContext> options)
     public DbSet<IngredienteTostadaEntity> IngredientesTostada => Set<IngredienteTostadaEntity>();
     public DbSet<RecetaTostadaEntity> RecetasTostada => Set<RecetaTostadaEntity>();
     public DbSet<AjustesTostadasEntity> AjustesTostadas => Set<AjustesTostadasEntity>();
+    public DbSet<PartidaTostadasEntity> PartidasTostadas => Set<PartidaTostadasEntity>();
+    public DbSet<ContadorTostadasEntity> ContadoresTostadas => Set<ContadorTostadasEntity>();
+    public DbSet<ContadorErrorTostadaEntity> ContadoresErrorTostada => Set<ContadorErrorTostadaEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -145,6 +148,26 @@ public class FormacionDbContext(DbContextOptions<FormacionDbContext> options)
         });
 
         modelBuilder.Entity<AjustesTostadasEntity>().Property(a => a.Id).ValueGeneratedNever();
+
+        modelBuilder.Entity<PartidaTostadasEntity>(partida =>
+        {
+            partida.HasIndex(p => p.Dia);
+            partida.HasOne(p => p.Trabajador).WithMany().HasForeignKey(p => p.TrabajadorId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<ContadorTostadasEntity>(contador =>
+        {
+            contador.HasKey(c => new { c.Mes, c.Turno });
+            contador.Property(c => c.Turno).HasConversion<string>().HasMaxLength(20);
+        });
+
+        modelBuilder.Entity<ContadorErrorTostadaEntity>(contador =>
+        {
+            contador.HasKey(c => new { c.RecetaId, c.IngredienteId, c.Mes, c.Turno });
+            contador.Property(c => c.Turno).HasConversion<string>().HasMaxLength(20);
+            contador.HasOne<RecetaTostadaEntity>().WithMany().HasForeignKey(c => c.RecetaId).OnDelete(DeleteBehavior.Restrict);
+            contador.HasOne<IngredienteTostadaEntity>().WithMany().HasForeignKey(c => c.IngredienteId).OnDelete(DeleteBehavior.Restrict);
+        });
     }
 
     /// <summary>Si no se indica otra, formacion.db va en la misma carpeta que la base del recetario.</summary>
