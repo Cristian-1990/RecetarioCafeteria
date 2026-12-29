@@ -153,7 +153,8 @@ a.enlace.salir { align-self: flex-start; }
 
 /* En pantallas bajas taparía la pregunta o las respuestas */
 @media (max-height: 760px) {
-    .marcador { position: static; }
+    /* Sin static: el fondo de azulejos se coloca respecto al marcador */
+    .marcador { position: relative; top: 0; }
 }
 
 @media (hover: hover) {
