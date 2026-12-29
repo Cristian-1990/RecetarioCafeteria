@@ -2,14 +2,14 @@
 .caja > .salir { align-self: flex-start; }
 .caja ol.pasos { padding-left: 38px; gap: 8px; }
 
-/* Toda la partida cabe sin desplazarse: la estantería se queda con el alto que sobra. Lo que se resta es la barra
-   de la app (64), los márgenes (16 y 24), el relleno de la formación (32) y el toldo (22). */
+/* Toda la partida cabe sin desplazarse: la estantería se queda con el alto que sobra. Lo que se
+   resta lo pone FormacionLayout. */
 .juego {
     position: relative;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    height: calc(100dvh - 158px);
+    height: calc(100dvh - var(--fuera-del-juego));
     min-height: 480px;
     max-height: 820px;
     touch-action: manipulation;
@@ -104,9 +104,10 @@
 @keyframes asoma { from { transform: translateY(80%); } }
 @keyframes tiembla { 20% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 80% { transform: translateX(-3px); } }
 
-/* Sin sitio, la nota lo taparía */
-@media (max-width: 559px) {
-    .escena ::deep .local .repisa { display: none; }
+/* En el móvil, las salamandras más pequeñas: el sitio es para los alimentos */
+@media (max-width: 480px) {
+    .escena.varias { --barra: 92px; }
+    .varias .tostadora { width: 80px; }
 }
 
 /* Con sitio, la comanda se aparta y deja ver el estante */
@@ -128,8 +129,8 @@
     .quien { width: 70px; margin-bottom: 15px; }
     .plato ::deep svg { max-width: 132px; }
     .tostadora { width: 98px; }
-    .varias .tostadora { width: 68px; }
-    .escena.varias { --barra: 84px; }
+    .varias .tostadora { width: 58px; }
+    .escena.varias { --barra: 74px; }
     .varias .quien { width: 46px; margin-bottom: 0; }
     .varias .nota-comanda h2 { padding: 2px 2px 0; font-size: 12.5px; }
     .varias .receta { gap: 1px; padding: 1px 1px 3px; }
@@ -138,10 +139,8 @@
     .varias .comanda.libre { min-height: 96px; }
     .mensaje { min-height: 46px; padding-block: 2px; }
 
-    /* Con dos comandas hay hasta 20 alimentos: se quitan los huecos vacíos y van más por fila */
+    /* Con dos comandas hay hasta 20 alimentos: se quitan los huecos vacíos */
     .varias ~ .estante { grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 6px 4px 14px; }
-    .varias ~ .estante:has(button:nth-of-type(16)) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     .varias ~ .estante > span { display: none; }
     .varias ~ .estante ::deep svg { min-height: 26px; }
-    .varias ~ .estante button > span { padding: 0 2px; font-size: 10.5px; line-height: .98; letter-spacing: -.03em; }
 }

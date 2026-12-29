@@ -175,7 +175,7 @@ else
                     <button @key="(_partida.Estanteria, ingrediente.Id)" type="button" style="@Colocar(hueco)"
                             @onclick="() => TocarAsync(p => p.TocarIngrediente(ingrediente.Id))">
                         <DibujoTostada Ingrediente="ingrediente"/>
-                        <span>@ingrediente.Nombre</span>
+                        <span class="@NombreEnMesa.Clase(ingrediente.Nombre)">@ingrediente.Nombre</span>
                     </button>
                 }
                 else

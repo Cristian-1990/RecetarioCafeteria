@@ -2,7 +2,7 @@
 .caja > .salir { align-self: flex-start; }
 
 /* Cabe entera sin desplazarse, como el juego de tostadas */
-.juego { position: relative; display: flex; flex-direction: column; gap: 8px; height: calc(100dvh - 158px); min-height: 480px; max-height: 820px; user-select: none; -webkit-user-select: none; }
+.juego { position: relative; display: flex; flex-direction: column; gap: 8px; height: calc(100dvh - var(--fuera-del-juego)); min-height: 480px; max-height: 820px; user-select: none; -webkit-user-select: none; }
 
 .marcador { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 2px solid var(--tinta); border-radius: 14px; background: var(--pizarra); color: var(--crema); font-size: 15px; font-weight: 700; white-space: nowrap; }
 .marcador b { color: var(--oro); font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; }
@@ -38,7 +38,7 @@
 .mesa svg { flex: 1; min-height: 0; width: 100%; max-height: 92px; filter: drop-shadow(1px 5px 3px rgba(40, 18, 2, .5)); pointer-events: none; transform: rotate(var(--giro)); transition: transform .15s ease-out; }
 .mesa svg ::deep text { font-family: 'Inter Dibujos', Helvetica, Arial, sans-serif; font-weight: 800; }
 /* El nombre puede asomar un poco de su hueco: mejor eso que partir una palabra */
-.mesa span { flex: none; min-width: min-content; max-width: calc(100% + 14px); padding: 1px 6px; border-radius: 6px; background: #FFF8E8; font-size: 13px; font-weight: 700; line-height: 1.05; text-align: center; }
+.mesa span { flex: none; min-width: min-content; max-width: calc(100% + 14px); padding: 1px 6px; border-radius: 6px; background: #FFF8E8; font-size: 14px; font-weight: 700; line-height: 1.05; text-align: center; }
 .mesa button:active svg { transform: rotate(var(--giro)) scale(1.1); }
 .mesa button:focus-visible { outline: 3px solid var(--tinta); outline-offset: -2px; }
 
@@ -58,7 +58,14 @@
 @media (max-width: 480px) {
     .marcador { gap: 4px; }
     .marcador span:not(.tiempo, .vidas) { display: grid; justify-items: center; font-size: 13px; line-height: 1; }
-    .mesa span { padding: 1px 4px; font-size: 11px; letter-spacing: -.01em; }
+    .quien { width: 116px; }
+    /* Cuantos más alimentos, más pequeña la letra: con 20 en la mesa no cabe otra cosa */
+    .mesa span { padding: 1px 3px; letter-spacing: -.01em; }
+    .mesa:has(button:nth-of-type(10)) span { font-size: 13px; letter-spacing: -.02em; }
+    .mesa:has(button:nth-of-type(13)) span { padding: 1px 2px; font-size: 12px; }
+    .mesa .larga { padding-inline: 1px; font-size: 13px; letter-spacing: -.03em; }
+    .mesa:has(button:nth-of-type(10)) .larga { font-size: 12px; letter-spacing: -.03em; }
+    .mesa:has(button:nth-of-type(13)) .larga { font-size: 11px; letter-spacing: -.04em; }
 }
 
 .boton { flex: none; }

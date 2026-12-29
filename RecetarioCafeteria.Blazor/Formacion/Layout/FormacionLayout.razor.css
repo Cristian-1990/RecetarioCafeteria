@@ -33,6 +33,15 @@
     line-height: 1.45;
 }
 
+/* Lo que ocupa todo lo que no es el juego: la barra de la app (64), los márgenes (16 y 24), el relleno (32) y el toldo (22) */
+.formacion { --fuera-del-juego: 158px; }
+
+/* En el móvil, mientras se juega, el toldo y los márgenes dejan su sitio a la partida */
+@media (max-width: 480px) {
+    .formacion:has(.marcador) { --fuera-del-juego: 96px; gap: 8px; margin: 0 -12px; padding: 8px; }
+    .formacion:has(.marcador) .toldo { display: none; }
+}
+
 /* El toldo del local, con sus ondas */
 .toldo {
     flex: none;
@@ -139,7 +148,13 @@
 .formacion ::deep .estante button:focus-visible { outline: 3px solid var(--tinta); outline-offset: -4px; border-radius: 10px; }
 
 @media (max-width: 480px) {
-    .formacion ::deep .estante button > span { padding: 1px 3px; font-size: 11px; line-height: 1; letter-spacing: -.01em; }
+    /* Cuantos más alimentos, más pequeña la letra: con 20 en la mesa no cabe otra cosa */
+    .formacion ::deep .estante button > span { padding: 1px 3px; line-height: 1; letter-spacing: -.02em; }
+    .formacion ::deep .estante:has(button:nth-of-type(10)) button > span { padding: 1px 2px; font-size: 13px; }
+    .formacion ::deep .estante:has(button:nth-of-type(13)) button > span { font-size: 12px; }
+    .formacion ::deep .estante button > .larga { padding-inline: 1px; font-size: 13px; letter-spacing: -.03em; }
+    .formacion ::deep .estante:has(button:nth-of-type(10)) button > .larga { padding-inline: 1px; font-size: 12px; letter-spacing: -.03em; }
+    .formacion ::deep .estante:has(button:nth-of-type(13)) button > .larga { font-size: 11px; letter-spacing: -.04em; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
