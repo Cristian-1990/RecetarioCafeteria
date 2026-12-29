@@ -16,4 +16,10 @@ public interface ITrabajadorService
 
     /// <summary>Cambia la contraseña, quita el bloqueo por intentos y cierra las sesiones abiertas.</summary>
     Task<Result<TrabajadorResponse, DomainError>> ResetPasswordAsync(string id, string nueva);
+
+    /// <summary>
+    /// Da de baja: borra el perfil y todo su historial, y no se puede deshacer. Los contadores sin nombre se
+    /// conservan. Devuelve los datos que tenía.
+    /// </summary>
+    Task<Result<TrabajadorResponse, DomainError>> DeleteAsync(string id);
 }

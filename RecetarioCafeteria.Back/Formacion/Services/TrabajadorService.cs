@@ -89,6 +89,16 @@ public class TrabajadorService(UserManager<TrabajadorEntity> userManager, IValid
         });
     }
 
+    public async Task<Result<TrabajadorResponse, DomainError>> DeleteAsync(string id)
+    {
+        var trabajador = await userManager.FindByIdAsync(id);
+        if (trabajador is null)
+            return Result.Failure<TrabajadorResponse, DomainError>(TrabajadorErrors.NotFound());
+
+        // Sus tests, respuestas y recetas se van con él: borrado en cascada, en FormacionDbContext
+        return await GuardarAsync(trabajador, () => userManager.DeleteAsync(trabajador));
+    }
+
     private static async Task<Result<TrabajadorResponse, DomainError>> GuardarAsync(
         TrabajadorEntity trabajador, Func<Task<IdentityResult>> guardar)
     {
