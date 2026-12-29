@@ -166,13 +166,12 @@ public static class CatalogoAnimaciones
             [
                 ("abrir", "Abrir el mollete"),
                 ("tostar", "Tostar el pan y echar el aceite"),
-                ("tomate", "Poner el tomate y la sal"),
                 ("poner", "Poner el york y el queso"),
                 ("fundir", "Fundir el queso en el tostador"),
                 ("servir", "Servir en la bandeja con patatas")
             ],
-            Ingredientes: [new("mollete", "mollete"), new("tomate", "tomate"), new("sal", "sal"), new("york", "york"), new("queso", "queso"), new("aceite", "aceite"), new("patatas", "patatas")],
-            Utensilios: [new("cuchilloMesa", "cuchillo de mesa"), new("sierra", "cuchillo de sierra"), new("tostador", "tostador"), new("bandeja", "bandeja"), new("mantel", "mantel"), new("servilleta", "servilleta"), new("cuchara", "cuchara")]),
+            Ingredientes: [new("mollete", "mollete"), new("york", "york"), new("queso", "queso"), new("aceite", "aceite"), new("patatas", "patatas")],
+            Utensilios: [new("cuchilloMesa", "cuchillo de mesa"), new("sierra", "cuchillo de sierra"), new("tostador", "tostador"), new("bandeja", "bandeja"), new("mantel", "mantel"), new("servilleta", "servilleta")]),
         new("relleno-pavo-queso", "Relleno de pavo y queso crema",
             Pasos:
             [

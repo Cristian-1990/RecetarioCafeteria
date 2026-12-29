@@ -243,22 +243,19 @@ public static class RecetasAnimadas
         Ingredientes =
         [
             new() { Nombre = "Mollete", Cantidad = 1, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Tomate rallado", Cantidad = 40, Unidad = UnidadMedida.Gramos },
-            new() { Nombre = "Toque de sal", Cantidad = 1, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Lonchas de jamón york", Cantidad = 2, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Loncha de queso", Cantidad = 1, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Aceite", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Patatas fritas de bolsa", Cantidad = 30, Unidad = UnidadMedida.Gramos }
         ],
-        Utensilios = ["Cuchillo de sierra", "Tostador", "Cuchara", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"],
+        Utensilios = ["Cuchillo de sierra", "Tostador", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"],
         Pasos =
         [
             Preparar(1, "relleno-york-queso/abrir", "Abre el mollete por la mitad", "Con el cuchillo de sierra."),
             Preparar(2, "relleno-york-queso/tostar", "Tuesta el pan y échale aceite", "En el tostador, hasta que esté dorado. Después, un chorro de aceite en las dos caras interiores."),
-            Elaborar(1, "relleno-york-queso/tomate", "Tomate y un toque de sal", "Extiéndelo en la base con la cuchara y échale la sal por encima."),
-            Elaborar(2, "relleno-york-queso/poner", "Jamón york y queso", "2 lonchas de york y, encima, 1 de queso."),
-            Elaborar(3, "relleno-york-queso/fundir", "Otra vez al tostador, 30 segundos", "Hasta que el queso esté fundido y elástico."),
-            Elaborar(4, "relleno-york-queso/servir", "Ciérralo y sírvelo", "Encima del mantel de periódico. A un lado, las patatas; al otro, la servilleta y el cuchillo.")
+            Elaborar(1, "relleno-york-queso/poner", "Jamón york y queso", "2 lonchas de york y, encima, 1 de queso."),
+            Elaborar(2, "relleno-york-queso/fundir", "Otra vez al tostador, 30 segundos", "Hasta que el queso esté fundido y elástico."),
+            Elaborar(3, "relleno-york-queso/servir", "Ciérralo y sírvelo", "Encima del mantel de periódico. A un lado, las patatas; al otro, la servilleta y el cuchillo.")
         ]
     };
 
