@@ -17,6 +17,7 @@ public class FormacionDbContext(DbContextOptions<FormacionDbContext> options)
     public DbSet<IntentoEntity> Intentos => Set<IntentoEntity>();
     public DbSet<RespuestaEntity> Respuestas => Set<RespuestaEntity>();
     public DbSet<ContadorPreguntaEntity> ContadoresPregunta => Set<ContadorPreguntaEntity>();
+    public DbSet<PremioEntity> Premios => Set<PremioEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -64,6 +65,13 @@ public class FormacionDbContext(DbContextOptions<FormacionDbContext> options)
             contador.Property(c => c.Turno).HasConversion<string>().HasMaxLength(20);
             contador.Property(c => c.Modo).HasConversion<string>().HasMaxLength(20);
             contador.HasOne<PreguntaEntity>().WithMany().HasForeignKey(c => c.PreguntaId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<PremioEntity>(premio =>
+        {
+            premio.Property(p => p.Titulo).HasMaxLength(40);
+            premio.Property(p => p.Descripcion).HasMaxLength(120);
+            premio.Property(p => p.Periodo).HasConversion<string>().HasMaxLength(20);
         });
     }
 

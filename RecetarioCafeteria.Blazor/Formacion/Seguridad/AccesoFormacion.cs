@@ -46,6 +46,9 @@ public static class AccesoFormacion
         builder.Services.AddScoped<IIntentoRepository, IntentoRepository>();
         builder.Services.AddScoped<ITestService, TestService>();
         builder.Services.AddScoped<IProgresoService, ProgresoService>();
+        builder.Services.AddScoped<IPremioRepository, PremioRepository>();
+        builder.Services.AddScoped<IPremioService, PremioService>();
+        builder.Services.AddScoped<IValidador<GuardarPremioRequest>, PremioValidador>();
         builder.Services.AddSingleton(TimeProvider.System);
         builder.Services.AddScoped<IUserConfirmation<TrabajadorEntity>, SoloActivos>();
 

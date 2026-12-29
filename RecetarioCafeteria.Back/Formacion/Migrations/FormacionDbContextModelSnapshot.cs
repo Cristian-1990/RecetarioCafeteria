@@ -209,6 +209,32 @@ namespace RecetarioCafeteria.Back.Formacion.Migrations
                     b.ToTable("Preguntas");
                 });
 
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.PremioEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Periodo")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Titulo")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Premios");
+                });
+
             modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.RespuestaEntity", b =>
                 {
                     b.Property<int>("Id")

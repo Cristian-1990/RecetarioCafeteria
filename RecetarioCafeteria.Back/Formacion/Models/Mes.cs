@@ -8,4 +8,11 @@ public static class Mes
         var hoy = reloj.GetLocalNow();
         return new DateOnly(hoy.Year, hoy.Month, 1);
     }
+
+    /// <summary>Días que quedan después de hoy hasta que cierra el mes: el último día son 0.</summary>
+    public static int DiasParaCerrarElMes(this TimeProvider reloj)
+    {
+        var hoy = reloj.GetLocalNow();
+        return DateTime.DaysInMonth(hoy.Year, hoy.Month) - hoy.Day;
+    }
 }
