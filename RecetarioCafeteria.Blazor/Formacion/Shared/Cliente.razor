@@ -1,0 +1,36 @@
+@* El cliente que espera. La cara cambia sola con la misma duración que su paciencia. *@
+@{
+    var (piel, pelo, ropa) = Gente[Numero % Gente.Length];
+    var largo = Numero % 2 == 0;
+}
+<svg class="cliente" viewBox="0 0 90 104" style="--espera:@Espera" aria-hidden="true">
+    <g stroke="#111111" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+        @if (largo)
+        {
+            <path d="M18 40Q16 8 45 8T72 40L76 74H14Z" fill="@pelo"/>
+        }
+        <path d="M6 108Q6 74 34 72H56Q84 74 84 108Z" fill="@ropa"/>
+        <path d="M36 60V74Q45 82 54 74V60Z" fill="@piel"/>
+        <circle cx="21" cy="44" r="6" fill="@piel"/><circle cx="69" cy="44" r="6" fill="@piel"/>
+        <path d="M22 38Q22 16 45 16T68 38V46Q66 68 45 68T22 46Z" fill="@piel"/>
+        <path d="@(largo ? "M20 42Q20 8 45 8T70 42Q60 38 54 24Q42 36 20 42Z" : "M20 36Q18 8 46 7Q72 8 70 36Q64 22 52 24Q34 28 20 36Z")" fill="@pelo"/>
+        <g fill="none">
+            <g class="contento"><path d="M35 41v3M55 41v3M34 53Q45 64 56 53"/></g>
+            <g class="serio"><path d="M35 41v3M55 41v3M37 56H53"/></g>
+            <g class="enfadado"><path d="M29 36L39 40M61 36L51 40M35 44v2M55 44v2M36 60Q45 50 54 60"/><path d="M74 14l8-7M78 24l10-1" stroke="#A32D2D"/></g>
+        </g>
+    </g>
+</svg>
+
+@code {
+    [Parameter, EditorRequired] public int Numero { get; set; }
+
+    /// <summary>Lo que aguanta antes de irse, por ejemplo "42s".</summary>
+    [Parameter, EditorRequired] public string Espera { get; set; } = string.Empty;
+
+    private static readonly (string Piel, string Pelo, string Ropa)[] Gente =
+    [
+        ("#F2C79B", "#5A2E18", "#2F6B5A"), ("#C98A5B", "#1E1410", "#D9662B"), ("#F6D3B3", "#C98A2E", "#46589E"),
+        ("#8A5A3A", "#111111", "#E0BC4F"), ("#EDBE94", "#8E8A86", "#B0243D")
+    ];
+}

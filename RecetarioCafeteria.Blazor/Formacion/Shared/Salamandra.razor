@@ -1,0 +1,68 @@
+@* La salamandra de la barra: el pan va en la rejilla y el calor baja desde arriba. Es el mismo aparato que sale
+   en las animaciones de las tostadas del recetario. *@
+@using RecetarioCafeteria.Back.Formacion.Tostadas
+
+<svg class="salamandra @(Punto is null ? null : "encendida") @(Punto is PuntoPan.Pasado ? "humea" : null)" viewBox="48 20 504 440" aria-hidden="true">
+    <g stroke="#111111" stroke-width="9" stroke-linejoin="round">
+        <path d="M74 80H116V400H74Z M484 80H526V400H484Z" fill="#B9C0C4"/>
+        <rect x="116" y="110" width="368" height="276" fill="#4A3F3A"/>
+    </g>
+    <path class="calor" d="M120 254H480V350H120Z" fill="#FF8A3C"/>
+    <path d="M120 356H480" stroke="#E4E8EA" stroke-width="8"/>
+    @for (var x = 135; x < 480; x += 30)
+    {
+        <path d="@($"M{x} 356V370")" stroke="#E4E8EA" stroke-width="6"/>
+    }
+    @if (Punto is not null)
+    {
+        <g @key="Numero" transform="translate(300 322) scale(1.05 .62)" stroke="#111111" stroke-width="7" stroke-linejoin="round">
+            <path d="@PlatoTostada.Pan" fill="#9A5B22"/>
+            <path class="miga" style="@Duracion" transform="scale(.86)" d="@PlatoTostada.Pan" stroke="none"/>
+        </g>
+    }
+    <path d="M60 390H540V436H60Z" fill="#D5DADD" stroke="#111111" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M94 448H120M480 448H506" stroke="#111111" stroke-width="16" stroke-linecap="round"/>
+    <g class="tapa">
+        <path class="resistencia" d="M150 196H450" stroke-width="18" stroke-linecap="round"/>
+        <path d="M60 76Q60 60 76 60H524Q540 60 540 76V184H60Z" fill="#D5DADD" stroke="#111111" stroke-width="9" stroke-linejoin="round"/>
+        <path d="M84 82H300" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="96" cy="132" r="15" fill="#111111"/>
+        <circle class="piloto" cx="504" cy="132" r="15"/>
+        @if (Texto is null)
+        {
+            <path d="M200 136H400" stroke="#111111" stroke-width="18" stroke-linecap="round"/>
+        }
+        else
+        {
+            @Letrero
+        }
+    </g>
+    <g class="humo" fill="none" stroke="#5A5048" stroke-width="16" stroke-linecap="round">
+        <path d="M210 60q-26-30 0-56t0-56"/><path d="M300 60q-26-30 0-56t0-56"/><path d="M390 60q-26-30 0-56t0-56"/>
+    </g>
+</svg>
+
+@code {
+    /// <summary>Cómo está el pan que tiene dentro. Null si está vacía.</summary>
+    [Parameter] public PuntoPan? Punto { get; set; }
+
+    /// <summary>Qué pan es: con cada uno, el tueste empieza de nuevo.</summary>
+    [Parameter] public int Numero { get; set; }
+
+    /// <summary>Lo que se lee en la tapa. Sin texto se ve el tirador.</summary>
+    [Parameter] public string? Texto { get; set; }
+
+    /// <summary>Estilo con lo que tarda en quemarse. Los colores del tueste los pone la página, con sus tiempos.</summary>
+    [Parameter] public string? Duracion { get; set; }
+
+    // A mano, porque Razor se queda con la etiqueta <text> para él
+    private RenderFragment Letrero => builder =>
+    {
+        builder.OpenElement(0, "text");
+        builder.AddAttribute(1, "x", 300);
+        builder.AddAttribute(2, "y", 153);
+        builder.AddAttribute(3, "text-anchor", "middle");
+        builder.AddContent(4, Texto);
+        builder.CloseElement();
+    };
+}

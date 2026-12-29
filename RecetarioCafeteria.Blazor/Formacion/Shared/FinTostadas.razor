@@ -2,10 +2,10 @@
 @using RecetarioCafeteria.Back.Formacion.Puntos
 @using RecetarioCafeteria.Back.Formacion.Tostadas
 
-<div class="final">
+<div class="final-juego">
     <h1 @ref="_sello" class="sello" tabindex="-1">@(Partida.Fin is FinPartida.PanQuemado ? "¡Se quemó!" : "Servicio terminado")</h1>
     <p>@(Partida.Fin is FinPartida.PanQuemado
-           ? "El pan se pasó en la tostadora y ahí acaba la partida."
+           ? "El pan se pasó en la salamandra y ahí acaba la partida."
            : $"{ReglasTostadas.Vidas} errores: fin del servicio.")</p>
 </div>
 

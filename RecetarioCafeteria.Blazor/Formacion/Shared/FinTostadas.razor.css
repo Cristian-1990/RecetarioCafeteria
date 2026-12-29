@@ -1,22 +1,2 @@
-.final { padding: 20px 18px; border-radius: 20px; background: var(--tinta); color: var(--mantequilla); box-shadow: 4px 4px 0 var(--oro); }
-.final p { margin-top: 14px; }
-
-.final .sello {
-    display: inline-block;
-    scroll-margin-top: 200px;
-    padding: 6px 12px;
-    border: 4px double var(--oro);
-    border-radius: 10px;
-    color: var(--oro);
-    line-height: 1.05;
-    transform: rotate(-4deg);
-}
-
 .lecciones { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .lecciones li { padding: 10px 14px; border: 2px solid var(--tinta); border-left-width: 8px; border-radius: 10px; background: var(--papel); font-size: 16px; }
-
-@media (prefers-reduced-motion: no-preference) {
-    .final .sello { animation: sella .5s cubic-bezier(.3, 1.2, .5, 1) both; }
-}
-
-@keyframes sella { from { opacity: 0; transform: rotate(-4deg) scale(2.2); } }

@@ -10,7 +10,7 @@ namespace RecetarioCafeteria.Back.Formacion.Tostadas;
 public sealed class PartidaTostadas
 {
     private const int MaximoLecciones = 5;
-    private const int Columnas = 4;
+    private const int MaximoEnCuatroColumnas = 12;
 
     private static readonly TimeSpan PrimeraEspera = TimeSpan.FromSeconds(.8);
     private static readonly TimeSpan EsperaEntreComandas = TimeSpan.FromSeconds(1.5);
@@ -46,6 +46,9 @@ public sealed class PartidaTostadas
     public IReadOnlyList<ComandaTostada?> Comandas => _comandas;
     public IReadOnlyList<PanTostandose?> Tostadoras => _tostadoras;
     public IReadOnlyList<Hueco> Estanteria { get; private set; } = [];
+
+    /// <summary>Huecos por balda. Con muchos ingredientes, más por balda para que cada una sea más alta.</summary>
+    public int Columnas { get; private set; } = 4;
 
     /// <summary>La comanda en la que se está montando.</summary>
     public int Activa { get; private set; }
@@ -312,6 +315,7 @@ public sealed class PartidaTostadas
 
         // Cada uno en su hueco: se mueve y gira un poco, pero no puede tapar a otro ni salirse
         var todos = hacenFalta.Concat(intrusos).ToList();
+        Columnas = todos.Count > MaximoEnCuatroColumnas ? 5 : 4;
         var huecos = todos.Cast<IngredienteTostadaResponse?>()
             .Concat(Enumerable.Repeat<IngredienteTostadaResponse?>(null, (Columnas - todos.Count % Columnas) % Columnas)).ToArray();
         _azar.Shuffle(huecos);

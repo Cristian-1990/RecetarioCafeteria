@@ -1,0 +1,10 @@
+.cliente { display: block; width: 100%; height: auto; }
+
+/* Es información, como la barra de paciencia: cambia también con "reducir movimiento" */
+.contento { animation: contento var(--espera) step-end both; }
+.serio { animation: serio var(--espera) step-end both; }
+.enfadado { animation: enfadado var(--espera) step-end both; }
+
+@keyframes contento { 0% { opacity: 1; } 45%, 100% { opacity: 0; } }
+@keyframes serio { 0% { opacity: 0; } 45% { opacity: 1; } 75%, 100% { opacity: 0; } }
+@keyframes enfadado { 0% { opacity: 0; } 75%, 100% { opacity: 1; } }
