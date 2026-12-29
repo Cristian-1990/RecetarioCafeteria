@@ -1,4 +1,4 @@
-.final { display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 20px; background: var(--tinta); color: var(--mantequilla); box-shadow: 4px 4px 0 var(--oro); }
+.final { overflow: hidden; display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 20px; background: var(--tinta); color: var(--mantequilla); box-shadow: 4px 4px 0 var(--oro); }
 .taza { flex: none; width: 124px; }
 .nivel { min-width: 0; }
 .nivel p { margin-top: 14px; font-size: 16px; }
