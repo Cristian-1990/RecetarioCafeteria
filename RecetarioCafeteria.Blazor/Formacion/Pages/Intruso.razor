@@ -76,23 +76,33 @@ else
         </div>
         <div class="reloj" aria-hidden="true"><i style="transform:scaleX(@_queda)"></i></div>
 
+        <div class="local">
         <div class="visita">
-            <div class="quien"><ClienteHipster Animo="_animo"/></div>
+            <div class="quien"><ClienteLeon Animo="_animo"/></div>
             <div @key="_partida.Numero" class="bocadillo @(_partida.Acertada ? "bien" : _mal ? "mal" : null)">
+                <small>¡Comanda!</small>
                 <h1 @ref="_pedido" tabindex="-1">@_partida.Receta.Titulo</h1>
                 <p role="status"><span @key="_avisos">@_mensaje</span></p>
             </div>
         </div>
+        <div class="barra" aria-hidden="true">
+            <svg viewBox="0 0 92 40">
+                <g stroke="#111111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+                    <path d="M6 33Q6 14 24 14T42 33Z" fill="#E0BC4F"/><path d="M3 33H45V38H3Z" fill="#7A4A22"/><path d="M24 14V9" /><circle cx="24" cy="7" r="3.5" fill="#E0BC4F"/>
+                    <path d="M58 16H80V26Q80 35 69 35T58 26Z" fill="#FFFDF6"/><path d="M80 19Q88 19 87 25T79 29" fill="none"/><ellipse cx="69" cy="36.5" rx="16" ry="2.5" fill="#FFFDF6"/><path d="M65 11q-3-4 0-8M72 11q-3-4 0-8" fill="none" stroke-width="2"/>
+                </g>
+            </svg>
+        </div>
+
+        <div class="mesa">
 
         @if (_partida.Acertada)
         {
             <ProductoFinal @key="_partida.Numero" Receta="_partida.Receta" ConTitulo="false"/>
-            <button class="boton" type="button" @onclick="Seguir">@(_partida.Terminada ? "Ver el resultado" : "Siguiente receta")</button>
         }
         else
         {
-            <div @key="@($"mesa-{_partida.Numero}")" class="mesa">
-                <div class="tablero">
+                <div @key="@($"mesa-{_partida.Numero}")" class="tablero">
                     @for (var i = 0; i < _sitios.Count; i++)
                     {
                         var posicion = i;
@@ -127,7 +137,16 @@ else
                         </button>
                     }
                 </div>
-            </div>
+        }
+        </div>
+        </div>
+
+        @if (_partida.Acertada)
+        {
+            <button class="boton" type="button" @onclick="Seguir">@(_partida.Terminada ? "Ver el resultado" : "Siguiente receta")</button>
+        }
+        else
+        {
             <button class="boton probar" type="button" disabled="@(!_partida.HayElegidos)" @onclick="ProbarAsync">Probar</button>
         }
 
@@ -184,11 +203,11 @@ else
 
     private string _queda => (_partida!.Queda / ReglasIntruso.Duracion).ToString("0.###", CultureInfo.InvariantCulture);
 
-    private ClienteHipster.AnimoCliente _animo =>
-        _partida!.Acertada ? ClienteHipster.AnimoCliente.Encantado
-        : _mal ? ClienteHipster.AnimoCliente.Enfadado
-        : _partida.Queda <= Apuro ? ClienteHipster.AnimoCliente.Impaciente
-        : ClienteHipster.AnimoCliente.Contento;
+    private ClienteLeon.AnimoLeon _animo =>
+        _partida!.Acertada ? ClienteLeon.AnimoLeon.Encantado
+        : _mal ? ClienteLeon.AnimoLeon.Enfadado
+        : _partida.Queda <= Apuro ? ClienteLeon.AnimoLeon.Impaciente
+        : ClienteLeon.AnimoLeon.Contento;
 
     private List<RecetaParaJugar> _paraRepasar =>
         _partida!.Resueltas.Where(r => r.Fallos > 0).Select(r => r.Receta).DistinctBy(r => r.Id).ToList();

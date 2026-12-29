@@ -1,0 +1,25 @@
+@* El león, la mascota de la cafetería, que en El intruso hace de cliente. Las tres posturas están siempre cargadas,
+   una encima de otra, para que al cambiar no parpadee. Contento y encantado son la misma, con los ojos cerrados. *@
+<div class="leon @Animo.ToString().ToLowerInvariant()" aria-hidden="true">
+    <img class="@Ve(AnimoLeon.Contento, AnimoLeon.Encantado)" src="/images/clientes/leon-contento.webp" alt="" width="560" height="660"/>
+    <img class="@Ve(AnimoLeon.Impaciente)" src="/images/clientes/leon-impaciente.webp" alt="" width="560" height="660"/>
+    <img class="@Ve(AnimoLeon.Enfadado)" src="/images/clientes/leon-enfadado.webp" alt="" width="560" height="660"/>
+    @* En las medidas de la imagen original *@
+    <svg viewBox="92 30 840 990" fill="none" stroke="#111111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+        @if (Animo is AnimoLeon.Contento or AnimoLeon.Encantado)
+        {
+            <g class="ojos">
+                <g stroke="none" fill="#E8A44B"><ellipse cx="446" cy="283" rx="37" ry="29" transform="rotate(10 446 283)"/><ellipse cx="580" cy="276" rx="34" ry="28" transform="rotate(-8 580 276)"/></g>
+                <path d="@(Animo == AnimoLeon.Encantado ? "M416 292Q444 254 474 292M554 286Q580 248 608 282" : "M418 282Q444 300 472 288M556 284Q582 294 606 274")"/>
+            </g>
+        }
+    </svg>
+</div>
+
+@code {
+    [Parameter] public AnimoLeon Animo { get; set; }
+
+    public enum AnimoLeon { Contento, Impaciente, Enfadado, Encantado }
+
+    private string? Ve(params AnimoLeon[] animos) => animos.Contains(Animo) ? "visible" : null;
+}

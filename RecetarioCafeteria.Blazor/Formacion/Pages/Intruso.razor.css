@@ -13,25 +13,32 @@
 .reloj { flex: none; height: 12px; overflow: hidden; border: 2px solid var(--tinta); border-radius: 99px; background: var(--papel); }
 .reloj i { display: block; height: 100%; background: var(--teja); transform-origin: 0 50%; transition: transform 1s linear; }
 
-/* El cliente, apoyado en la mesa, y lo que pide */
-.visita { flex: none; position: relative; z-index: 1; display: flex; align-items: flex-end; gap: 14px; margin-bottom: -16px; pointer-events: none; }
-.quien { flex: none; width: 128px; }
+/* El local, por capas: la pared, el león detrás de la barra y, delante, la mesa de quien trabaja */
+.local { flex: 1; position: relative; display: flex; flex-direction: column; min-height: 0; overflow: hidden; border: 2px solid var(--tinta); border-radius: 16px; background: radial-gradient(60% 150px at 24% 20px, rgba(255, 240, 190, .9), rgba(255, 240, 190, 0)), linear-gradient(#C3D6CB 2px, transparent 2px) 0 0 / 30px 30px, linear-gradient(90deg, #C3D6CB 2px, transparent 2px) 0 0 / 30px 30px, #DCE8DF; }
 
-.bocadillo { position: relative; flex: 1; align-self: center; min-width: 0; padding: 10px 12px; border: 2px solid var(--tinta); border-radius: 16px; background: #FFFDF6; text-align: center; }
-.bocadillo::before { content: ''; position: absolute; top: 50%; left: -10px; width: 16px; height: 16px; border: solid var(--tinta); border-width: 0 0 2px 2px; background: inherit; transform: translateY(-50%) rotate(45deg); }
-.bocadillo h1 { font-size: 21px; outline: none; }
-.bocadillo p { display: grid; place-items: center; min-height: 36px; margin-top: 4px; font-size: 15px; font-weight: 700; line-height: 1.15; }
+.visita { flex: none; position: relative; z-index: 2; display: flex; align-items: flex-end; gap: 14px; margin-bottom: -13px; padding: 8px 10px 0 6px; pointer-events: none; }
+.quien { flex: none; width: 142px; }
+
+.bocadillo { position: relative; flex: 1; align-self: flex-start; min-width: 0; margin-top: 4px; padding: 6px 10px 8px; border: 2px solid var(--tinta); border-radius: 16px; background: #FFFDF6; text-align: center; }
+.bocadillo::before { content: ''; position: absolute; top: 56px; left: -10px; width: 16px; height: 16px; border: solid var(--tinta); border-width: 0 0 2px 2px; background: inherit; transform: rotate(45deg); }
+.bocadillo small { display: block; color: var(--teja); font-size: 13px; font-weight: 800; line-height: 1.2; }
+.bocadillo h1 { font-size: 20px; outline: none; }
+.bocadillo p { display: grid; place-items: center; min-height: 34px; margin-top: 2px; font-size: 14px; font-weight: 700; line-height: 1.15; }
 .bocadillo.mal { background: var(--mal-suave); }
 .bocadillo.mal p { color: var(--mal); }
 .bocadillo.bien { background: var(--bien-suave); }
 .bocadillo.bien p { color: var(--bien); font-size: 17px; }
 
-/* La mesa, vista desde arriba, con los alimentos por encima */
-.mesa { flex: 1; min-height: 0; padding: 18px 6px 6px; border: 2px solid var(--tinta); border-radius: 14px; background: repeating-linear-gradient(transparent 0 58px, rgba(90, 50, 19, .35) 58px 60px), linear-gradient(90deg, #E3B679, #EFC892 45%, #E3B679); box-shadow: inset 0 -7px 0 var(--madera-oscura); }
+/* La barra: la encimera de piedra y el frente de listones */
+.barra { flex: none; position: relative; z-index: 1; height: 44px; border-top: 2px solid var(--tinta); background: linear-gradient(#FFFFFF, #E9E2D8 11px, #B8AEA1 16px, #111111 16px 18px, transparent 18px), linear-gradient(rgba(0, 0, 0, .55) 18px, rgba(0, 0, 0, 0) 30px), repeating-linear-gradient(90deg, #6B3B1E 0 18px, #7D4825 18px 21px, #3B1E0D 21px 23px); }
+.barra svg { position: absolute; right: 14px; bottom: 32px; height: 36px; }
+
+/* La mesa, de madera de verdad, con la sombra de la barra al fondo y el canto delante */
+.mesa { flex: 1; position: relative; min-height: 0; padding: 14px 8px 20px; border-top: 2px solid var(--tinta); background: linear-gradient(rgba(30, 12, 0, .55), rgba(30, 12, 0, 0) 16px), linear-gradient(to top, #3A1C0A 0 2px, #8A5328 2px 11px, #F3D3A0 11px 13px, transparent 13px), url('/images/clientes/madera.webp') 50% 0 / 100% 100%; }
 .tablero { position: relative; height: 100%; }
 
 .mesa button { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 14px; background: none; color: var(--tinta); font: inherit; cursor: pointer; touch-action: manipulation; }
-.mesa svg { flex: 1; min-height: 0; width: 100%; max-height: 92px; filter: drop-shadow(2px 4px 0 rgba(70, 36, 10, .38)); pointer-events: none; transform: rotate(var(--giro)); transition: transform .15s ease-out; }
+.mesa svg { flex: 1; min-height: 0; width: 100%; max-height: 92px; filter: drop-shadow(1px 5px 3px rgba(40, 18, 2, .5)); pointer-events: none; transform: rotate(var(--giro)); transition: transform .15s ease-out; }
 .mesa svg ::deep text { font-family: 'Inter Dibujos', Helvetica, Arial, sans-serif; font-weight: 800; }
 /* El nombre puede asomar un poco de su hueco: mejor eso que partir una palabra */
 .mesa span { flex: none; min-width: min-content; max-width: calc(100% + 14px); padding: 1px 6px; border-radius: 6px; background: #FFF8E8; font-size: 13px; font-weight: 700; line-height: 1.05; text-align: center; }
@@ -65,12 +72,19 @@
 
 @media (max-height: 760px) {
     .juego { gap: 6px; }
-    .visita { margin-bottom: -12px; }
-    .quien { width: 86px; }
-    .bocadillo { padding: 5px 10px; }
-    .bocadillo h1 { font-size: 17px; }
-    .bocadillo p { min-height: 32px; margin-top: 0; font-size: 14px; }
-    .mesa { padding-top: 12px; }
+    .visita { margin-bottom: -10px; padding-top: 4px; }
+    .quien { width: 84px; }
+    .bocadillo { margin-top: 0; padding: 3px 8px 4px; }
+    .bocadillo::before { top: 40px; }
+    .bocadillo small { display: none; }
+    .bocadillo h1 { font-size: 16px; }
+    .bocadillo p { min-height: 30px; margin-top: 0; font-size: 13px; }
+    .barra { height: 27px; }
+    .barra svg { display: none; }
+    .mesa { padding: 6px 6px 15px; }
+    /* Con un nombre de tres líneas, el dibujo no se queda en nada: el nombre lo pisa un poco */
+    .mesa svg { min-height: 34px; }
+    .mesa span { position: relative; margin-top: -3px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

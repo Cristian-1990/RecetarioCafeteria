@@ -3,7 +3,7 @@
 @inject ILogger<ProductoFinal> Logger
 @inject FotosLigeras Fotos
 
-<section @ref="_caja" class="producto">
+<section @ref="_caja" class="producto @(ConTitulo ? null : "en-la-mesa")">
     @if (ConTitulo)
     {
         <p class="bien">✓ ¡Correcto!</p>
