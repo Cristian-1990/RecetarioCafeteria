@@ -1,5 +1,6 @@
 using CSharpFunctionalExtensions;
 using FluentAssertions;
+using Microsoft.EntityFrameworkCore;
 using RecetarioCafeteria.Back.Errors.Common;
 using RecetarioCafeteria.Back.Formacion.Dto;
 using RecetarioCafeteria.Back.Formacion.Entity;
@@ -45,19 +46,47 @@ public class PreguntaServiceTest
     public class CasosPositivos : PreguntaServiceTest
     {
         [Test]
-        public async Task BancoInicial_TraeLas23UnaSolaVezYTodasSonValidas()
+        public async Task BancoInicial_TraeLas103UnaSolaVezYTodasSonValidas()
         {
             // Act
             await SembrarAsync();
 
             // Assert
             var todas = await TodasAsync();
-            todas.Should().HaveCount(23);
+            todas.Should().HaveCount(103);
             todas.Select(p => p.Categoria.Nombre).Distinct().Should()
-                .BeEquivalentTo("Espresso", "Ajustes", "Leche", "Latte art", "Servicio", "Recetas", "Limpieza");
+                .BeEquivalentTo("Espresso", "Ajustes", "Leche", "Latte art", "Servicio", "Recetas", "Limpieza",
+                    "Tostadas", "Repostería", "Café técnico", "Filtros", "Alérgenos", "Higiene");
+            todas.Select(p => p.Texto).Should().OnlyHaveUniqueItems();
+            todas.Where(p => p.Explicacion.Contains(" Fuente: ")).GroupBy(p => p.Categoria.Nombre)
+                .Should().HaveCount(8).And.OnlyContain(g => g.Count() == 10);
             foreach (var p in todas)
                 (await GuardarAsync(p.Id, new GuardarPreguntaRequest(p.Categoria.Id, p.Texto, p.Opciones, p.Correcta, p.Explicacion, p.Activa)))
                     .IsSuccess.Should().BeTrue(p.Texto);
+        }
+
+        [Test]
+        public async Task BancoInicial_BaseDeAntes_AñadeLasContrastadasSinTocarLoDelEncargado()
+        {
+            // Arrange: como la dejaba la versión anterior, con una pregunta y una categoría cambiadas por el encargado
+            await _app.ConAsync(async (FormacionDbContext c) =>
+            {
+                await c.Preguntas.Where(p => p.Explicacion.Contains(" Fuente: ")).ExecuteDeleteAsync();
+                await c.Categorias.Where(x => !c.Preguntas.Any(p => p.CategoriaId == x.Id)).ExecuteDeleteAsync();
+                return await c.Database.ExecuteSqlRawAsync("PRAGMA user_version = 0");
+            });
+            var mia = (await TodasAsync())[0];
+            await GuardarAsync(mia.Id, Buena with { CategoriaId = mia.Categoria.Id });
+            await GuardarCategoriaAsync(mia.Categoria.Id, "Expreso de la casa");
+
+            // Act
+            await SembrarAsync();
+            await SembrarAsync();
+
+            // Assert
+            var todas = await TodasAsync();
+            todas.Should().HaveCount(103);
+            todas.Single(p => p.Id == mia.Id).Should().BeEquivalentTo(new { Buena.Texto, Categoria = new { Nombre = "Expreso de la casa" } });
         }
 
         [Test]
@@ -83,7 +112,7 @@ public class PreguntaServiceTest
 
             // Assert
             cambiada.Value.Should().Be(creada with { Nombre = "Tés e infusiones" });
-            (await _app.ConAsync((IPreguntaService s) => s.GetCategoriasAsync())).Should().HaveCount(8);
+            (await _app.ConAsync((IPreguntaService s) => s.GetCategoriasAsync())).Should().HaveCount(14);
         }
     }
 
@@ -109,7 +138,7 @@ public class PreguntaServiceTest
 
             // Assert
             resultado.Error.Should().BeOfType<PreguntaError.Validation>();
-            (await TodasAsync()).Should().HaveCount(23);
+            (await TodasAsync()).Should().HaveCount(103);
         }
 
         [Test]

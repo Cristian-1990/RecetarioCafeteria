@@ -4,28 +4,52 @@ using RecetarioCafeteria.Back.Formacion.Entity;
 namespace RecetarioCafeteria.Back.Formacion.Seed;
 
 /// <summary>
-/// Preguntas de ejemplo para empezar, con estándares generales de barra. Solo se cargan si no hay ninguna
-/// categoría: después manda lo que cambie el encargado en su pantalla.
+/// Preguntas para empezar, en dos lotes: los ejemplos generales de barra y las 80 contrastadas con su fuente.
+/// Cada lote se carga una sola vez: después manda lo que cambie el encargado en su pantalla.
 /// </summary>
 public static class BancoInicial
 {
+    /// <summary>Lotes que hay. Al añadir uno nuevo, sube este número.</summary>
+    private const int Lotes = 2;
+
     public static async Task SembrarAsync(FormacionDbContext context)
     {
-        if (await context.Categorias.AnyAsync())
+        // user_version es un número libre que SQLite guarda en el propio archivo: aquí, el último lote cargado
+        var cargados = await context.Database.SqlQueryRaw<int>("SELECT user_version AS Value FROM pragma_user_version").SingleAsync();
+        if (cargados >= Lotes)
             return;
 
-        var categorias = Categorias.ToDictionary(nombre => nombre, nombre => new CategoriaEntity { Nombre = nombre });
-        context.Categorias.AddRange(categorias.Values);
-        context.Preguntas.AddRange(Preguntas.Select(p => new PreguntaEntity
+        await using var transaccion = await context.Database.BeginTransactionAsync();
+        var categorias = await context.Categorias.ToListAsync();
+
+        // Las bases anteriores a los lotes ya tienen los ejemplos, pero no el número apuntado
+        if (categorias.Count == 0)
+            context.Preguntas.AddRange(Preguntas.Select(p => new PreguntaEntity
+            {
+                Categoria = Categoria(p.Categoria), Texto = p.Texto, Opciones = [.. p.Opciones], Correcta = p.Correcta, Explicacion = p.Explicacion
+            }));
+
+        context.Preguntas.AddRange(PreguntasConFuente.PorCategoria.SelectMany(grupo => grupo.Value.Select(p => new PreguntaEntity
         {
-            Categoria = categorias[p.Categoria], Texto = p.Texto, Opciones = [.. p.Opciones], Correcta = p.Correcta, Explicacion = p.Explicacion
-        }));
+            Categoria = Categoria(grupo.Key), Texto = p.Texto, Opciones = [.. p.Opciones], Correcta = 0,
+            Explicacion = $"{p.Explicacion} Fuente: {p.Fuente}."
+        })));
+
         await context.SaveChangesAsync();
+        await context.Database.ExecuteSqlRawAsync($"PRAGMA user_version = {Lotes}");
+        await transaccion.CommitAsync();
+        return;
+
+        CategoriaEntity Categoria(string nombre)
+        {
+            var categoria = categorias.FirstOrDefault(c => c.Nombre.Equals(nombre, StringComparison.CurrentCultureIgnoreCase));
+            if (categoria is null)
+                categorias.Add(categoria = new CategoriaEntity { Nombre = nombre });
+            return categoria;
+        }
     }
 
     private sealed record Ejemplo(string Categoria, string Texto, string[] Opciones, int Correcta, string Explicacion);
-
-    private static readonly string[] Categorias = ["Espresso", "Ajustes", "Leche", "Latte art", "Servicio", "Recetas", "Limpieza"];
 
     private static readonly Ejemplo[] Preguntas =
     [
