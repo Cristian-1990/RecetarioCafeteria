@@ -38,8 +38,23 @@ a.enlace.salir { align-self: flex-start; }
 
 .datos dt { color: var(--mantequilla); font-size: 13px; font-weight: 700; }
 .datos dd { margin: 0; color: var(--papel); font-size: 26px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.racha dd { justify-self: start; width: fit-content; margin-left: -6px; padding: 0 6px; border-radius: 8px; background: var(--mantequilla); color: var(--tinta); }
-.racha.encendida dd { background: var(--teja); color: var(--papel); }
+
+/* La racha es lo que más se ve: una llama con los aciertos seguidos y por cuánto multiplican. Se enciende con
+   ×1,5 y arde con ×2 */
+.racha dd { position: relative; display: flex; align-items: center; gap: 4px; width: fit-content; margin-left: -8px; padding: 1px 8px 1px 5px; border: 2px solid var(--tinta); border-radius: 99px; background: var(--mantequilla); color: var(--tinta); }
+.datos .racha dd { font-size: 34px; }
+.racha svg { flex: none; width: 32px; height: 38px; overflow: visible; }
+.llama { fill: #A9A48F; stroke: var(--tinta); stroke-width: 3; stroke-linejoin: round; }
+.centro { fill: var(--papel); }
+.racha span { font-size: .68em; }
+.racha.encendida dd { background: linear-gradient(100deg, #FFE27A, #FFB62E); }
+.racha.ardiendo dd { background: linear-gradient(100deg, #FFF3A8, #FFC21F 45%, #FF8A3C); }
+:is(.encendida, .ardiendo) .llama { fill: #E4431B; }
+:is(.encendida, .ardiendo) .centro { fill: #FFD84A; }
+.racha:is(.encendida, .ardiendo) dd::before { content: ""; position: absolute; z-index: -1; inset: -14px; border-radius: 99px; background: radial-gradient(closest-side, rgba(255, 170, 40, .95), rgba(255, 120, 20, 0)); }
+.racha { position: relative; z-index: 0; }
+.marcador.encendida { box-shadow: 0 0 0 3px var(--oro); }
+.marcador.ardiendo { box-shadow: 0 0 0 4px #FF7A1F, 0 0 22px 4px rgba(255, 122, 31, .75); }
 
 .ganados {
     position: absolute;
@@ -145,6 +160,8 @@ a.enlace.salir { align-self: flex-start; }
     .taza.sola { width: 52px; }
     .datos { grid-template-columns: repeat(4, auto); justify-content: space-between; padding: 0 6px; border: 0; background: none; }
     .datos dd { font-size: 20px; }
+    .datos .racha dd { gap: 2px; margin: 0; padding: 0 6px 0 3px; font-size: 22px; }
+    .racha svg { width: 20px; height: 24px; }
     .cabecera { padding: 5px 12px; }
     .comanda h1 { scroll-margin-top: 160px; padding: 10px 12px 12px; font-size: 21px; line-height: 1.15; }
     .opciones { gap: 8px; }
@@ -163,6 +180,12 @@ a.enlace.salir { align-self: flex-start; }
 
 @media (prefers-reduced-motion: no-preference) {
     .comanda, .correccion { animation: entra .35s cubic-bezier(.2, .8, .2, 1) both; }
+    /* Cada acierto cambia el número y vuelve a saltar */
+    .racha dd { animation: salta .5s cubic-bezier(.3, 1.6, .5, 1); }
+    :is(.encendida, .ardiendo) > dd > svg { transform-origin: 50% 100%; animation: arde .5s ease-in-out infinite alternate; }
+    .ardiendo > dd > svg { animation-duration: .24s; }
+    .racha:is(.encendida, .ardiendo) dd::before { animation: brilla .8s ease-in-out infinite alternate; }
+    .racha.ardiendo dd::before { animation-duration: .4s; }
     .ganados { animation: sube 1.1s ease-out both; }
     .correcta { animation: late .45s ease-out; }
     .fallada { animation: tiembla .4s ease-out; }
@@ -171,5 +194,8 @@ a.enlace.salir { align-self: flex-start; }
 @keyframes reloj { 0%, 69% { background: var(--oro); } 0% { transform: scaleX(1); } 70%, 100% { background: var(--mal); } 100% { transform: scaleX(0); } }
 @keyframes entra { from { opacity: 0; transform: translateY(12px); } }
 @keyframes sube { 0% { opacity: 0; transform: translateY(8px); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-30px); } }
+@keyframes salta { 0% { transform: scale(1); } 35% { transform: scale(1.35) rotate(-4deg); } }
+@keyframes arde { from { transform: scale(1, .92) rotate(-4deg); } to { transform: scale(1.06, 1.18) rotate(4deg); } }
+@keyframes brilla { from { opacity: .45; transform: scale(.94); } to { transform: scale(1.12); } }
 @keyframes late { 40% { transform: translate(3px, 3px) scale(1.03); } }
 @keyframes tiembla { 20% { transform: translate(-4px, 3px); } 50% { transform: translate(8px, 3px); } 80% { transform: translate(1px, 3px); } }

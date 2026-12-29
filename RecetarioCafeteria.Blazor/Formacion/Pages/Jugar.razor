@@ -24,7 +24,7 @@ else
 {
     <a class="enlace salir" href="/formacion">← Salir al menú</a>
 
-    <div class="marcador @(_repaso ? "sin-datos" : null)">
+    <div class="marcador @(_repaso ? "sin-datos" : _fuego)">
         @if (!_repaso)
         {
             <Local Despejada="true"/>
@@ -37,7 +37,13 @@ else
                 <div><dt>Comanda</dt><dd>@(_indice + 1)/@_partida.Preguntas.Count</dd></div>
                 <div><dt>Aciertos</dt><dd>@_marcador.Aciertos</dd></div>
                 <div><dt>Puntos</dt><dd>@_marcador.Puntos</dd></div>
-                <div class="racha @(_marcador.Racha >= 3 ? "encendida" : null)"><dt>Racha</dt><dd>×@ReglasPuntos.Multiplicador(_marcador.Racha).ToString("0.#", Espanol)</dd></div>
+                <div class="racha @_fuego">
+                    <dt>Racha</dt>
+                    <dd @key="_marcador.Racha">
+                        <svg viewBox="0 0 40 48" aria-hidden="true"><path class="llama" d="M21 2C24 13 36 17 36 31C36 41 29 46 20 46S4 41 4 31C4 23 9 20 11 12C15 14 16 17 16 20C20 16 22 9 21 2Z"/><path class="centro" d="M20 25C22 30 28 31 28 37C28 42 24 44 20 44S12 42 12 37C12 32 18 31 20 25Z"/></svg>
+                        <b>@_marcador.Racha</b><span>×@ReglasPuntos.Multiplicador(_marcador.Racha).ToString("0.#", Espanol)</span>
+                    </dd>
+                </div>
                 @if (_respondida && _marcador.Ganados > 0)
                 {
                     <span class="ganados" aria-hidden="true">+@_marcador.Ganados</span>
@@ -125,6 +131,9 @@ else
     private bool _enfocarSiguiente;
 
     private bool _repaso => Partida.Equals("repaso", StringComparison.OrdinalIgnoreCase);
+
+    // Sube con el premio: apagada, ×1,5 y ×2
+    private string? _fuego => ReglasPuntos.Multiplicador(_marcador.Racha) switch { >= 2 => "ardiendo", > 1 => "encendida", _ => null };
     private PreguntaResponse _pregunta => _partida!.Preguntas[_indice];
 
     // Aquí y no en OnInitializedAsync, que se ejecuta dos veces (al pintar la página y al conectarse): se
@@ -226,7 +235,7 @@ else
         _enfocarSiguiente = true;
         if (_marcador.Acierto)
         {
-            _titular = AlAzar(Bien) + (_repaso ? "" : $" +{_marcador.Ganados}");
+            _titular = AlAzar(Bien) + (_repaso ? "" : $" +{_marcador.Ganados}") + (_fuego is null ? "" : $" ¡Racha de {_marcador.Racha}!");
         }
         else
         {
