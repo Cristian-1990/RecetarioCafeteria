@@ -31,11 +31,4 @@ public class ElaboracionRepository(FormacionDbContext context) : IElaboracionRep
         await transaccion.CommitAsync();
         return true;
     }
-
-    public async Task<IReadOnlyDictionary<int, int>> GetMejoresAsync(string trabajadorId) =>
-        await context.Elaboraciones
-            .Where(e => e.TrabajadorId == trabajadorId)
-            .GroupBy(e => e.RecetaId)
-            .Select(g => new { g.Key, Fallos = g.Min(e => e.Fallos) })
-            .ToDictionaryAsync(g => g.Key, g => g.Fallos);
 }

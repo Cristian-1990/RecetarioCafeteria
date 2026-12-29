@@ -6,6 +6,9 @@ public interface IFichaRecetaRepository
 {
     Task<FichaRecetaEntity?> GetAsync(int recetaId);
 
+    /// <summary>Todas las fichas, por el Id de su receta.</summary>
+    Task<IReadOnlyDictionary<int, FichaRecetaEntity>> GetAllAsync();
+
     /// <summary>Las recetas que ya tienen ficha.</summary>
     Task<IReadOnlySet<int>> GetRevisadasAsync();
 

@@ -6,9 +6,10 @@ namespace RecetarioCafeteria.Back.Formacion.Repositories;
 public class FichaRecetaRepository(FormacionDbContext context) : IFichaRecetaRepository
 {
     public Task<FichaRecetaEntity?> GetAsync(int recetaId) =>
-        context.FichasReceta.AsNoTracking().AsSplitQuery()
-            .Include(f => f.Ingredientes).Include(f => f.Pasos).Include(f => f.Intrusos.OrderBy(i => i.Id))
-            .FirstOrDefaultAsync(f => f.RecetaId == recetaId);
+        Enteras().FirstOrDefaultAsync(f => f.RecetaId == recetaId);
+
+    public async Task<IReadOnlyDictionary<int, FichaRecetaEntity>> GetAllAsync() =>
+        await Enteras().ToDictionaryAsync(f => f.RecetaId);
 
     public async Task<IReadOnlySet<int>> GetRevisadasAsync() =>
         await context.FichasReceta.Select(f => f.RecetaId).ToHashSetAsync();
@@ -22,4 +23,8 @@ public class FichaRecetaRepository(FormacionDbContext context) : IFichaRecetaRep
         await context.SaveChangesAsync();
         await transaccion.CommitAsync();
     }
+
+    private IQueryable<FichaRecetaEntity> Enteras() =>
+        context.FichasReceta.AsNoTracking().AsSplitQuery()
+            .Include(f => f.Ingredientes).Include(f => f.Pasos).Include(f => f.Intrusos.OrderBy(i => i.Id));
 }

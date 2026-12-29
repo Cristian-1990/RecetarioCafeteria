@@ -5,7 +5,7 @@
 
 <PageTitle>@(_partida?.Receta.Titulo ?? "Elabora la receta")</PageTitle>
 
-<a class="enlace salir" href="/formacion/recetas">← Elegir otra receta</a>
+<a class="enlace salir" href="/formacion/intruso">← Volver a El intruso</a>
 
 @if (_partida is null)
 {
@@ -28,7 +28,7 @@ else if (_fase is Fase.Pasos)
 }
 else
 {
-    <div class="final">
+    <div class="final-juego">
         <h1 @ref="_sello" class="sello" tabindex="-1">@(_partida.Fallos == 0 ? "Sin fallos" : "Receta hecha")</h1>
         <p>@_mensaje</p>
     </div>
@@ -37,7 +37,7 @@ else
         <p class="aviso" role="alert">@_error</p>
     }
     <button class="boton" type="button" @onclick="EmpezarAsync">Repetir la receta</button>
-    <a class="boton claro" href="/formacion/recetas">Elegir otra receta</a>
+    <a class="boton claro" href="/formacion/intruso">Volver a El intruso</a>
 }
 
 @code {

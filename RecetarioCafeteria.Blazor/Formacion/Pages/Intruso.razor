@@ -1,0 +1,381 @@
+@page "/formacion/intruso/{Categoria}"
+@using System.Diagnostics
+@using RecetarioCafeteria.Back.Formacion.Puntos
+@using RecetarioCafeteria.Back.Formacion.Recetas
+@attribute [Authorize(Policy = AccesoFormacion.Politica)]
+@implements IAsyncDisposable
+@inject IServiceScopeFactory Scopes
+@inject IJSRuntime JS
+@inject ILogger<Intruso> Logger
+@inject FotosLigeras Fotos
+
+<PageTitle>El intruso</PageTitle>
+
+<div @ref="_caja" class="caja">
+@if (_partida is null)
+{
+    <a class="enlace salir" href="/formacion/intruso">← Elegir otra categoría</a>
+    @if (_error is null)
+    {
+        <p class="nota">Llenando las baldas…</p>
+    }
+    else
+    {
+        <p class="aviso" role="alert">@_error</p>
+    }
+}
+else if (_partida is { Terminada: true, Acertada: false })
+{
+    <div class="final-juego">
+        <h1 @ref="_sello" class="sello" tabindex="-1">¡Tiempo!</h1>
+        <p>@(_partida.Resueltas.Count == 0 ? "Esta vez no ha salido ninguna. ¡Otra ronda!" : "Buen trabajo. Esto es lo que has sacado:")</p>
+    </div>
+    <dl class="cifras">
+        <div><dt>Recetas</dt><dd>@_partida.Resueltas.Count</dd></div>
+        <div><dt>Puntos</dt><dd>@_partida.Puntos</dd></div>
+        <div><dt>Fallos</dt><dd>@_partida.FallosTotales</dd></div>
+    </dl>
+    @if (_error is not null)
+    {
+        <p class="aviso" role="alert">@_error</p>
+    }
+    @if (_partida.Resueltas.Count > 0)
+    {
+        <ul class="servidas">
+            @foreach (var resuelta in _partida.Resueltas)
+            {
+                <li>
+                    <img src="@Fotos.Ruta(resuelta.Receta.FotoUrl)" alt="" loading="lazy"/>
+                    <span>@resuelta.Receta.Titulo</span>
+                </li>
+            }
+        </ul>
+    }
+    @if (_paraRepasar.Count > 0)
+    {
+        <h2>Para repasar sin prisa</h2>
+        <ul class="repasar">
+            @foreach (var receta in _paraRepasar)
+            {
+                <li><a href="@($"/formacion/recetas/{receta.Id}")">@receta.Titulo <span aria-hidden="true">→</span></a></li>
+            }
+        </ul>
+    }
+    <button class="boton" type="button" @onclick="EmpezarAsync">Otra ronda</button>
+    <a class="boton claro" href="/formacion/intruso">Elegir otra categoría</a>
+}
+else
+{
+    <div class="juego @(_pausada ? "pausada" : null)">
+        <div class="marcador">
+            <a href="/formacion/intruso" aria-label="Salir del juego">✕</a>
+            <span>Recetas <b>@_partida.Resueltas.Count</b></span>
+            <span>Puntos <b>@_partida.Puntos</b></span>
+            <span class="tiempo @(_partida.Queda.TotalSeconds <= 15 ? "poco" : null)" role="timer"><b>@Math.Ceiling(_partida.Queda.TotalSeconds)</b> s</span>
+        </div>
+        <div class="reloj" aria-hidden="true"><i style="transform:scaleX(@_queda)"></i></div>
+
+        @if (_partida.Acertada)
+        {
+            <ProductoFinal @key="_partida.Numero" Receta="_partida.Receta" Premio="@($" +{ReglasIntruso.PorReceta}")"/>
+            <button class="boton" type="button" @onclick="Seguir">@(_partida.Terminada ? "Ver el resultado" : "Siguiente receta")</button>
+        }
+        else
+        {
+            <h1 @key="_partida.Numero" class="pedido">@_partida.Receta.Titulo</h1>
+            <p class="mensaje @(_mal ? "mal" : null)" role="status"><span @key="_avisos">@_mensaje</span></p>
+
+            <div @key="@($"estante-{_partida.Numero}")" class="estante" style="--columnas:@_columnas;--filas:@Math.Ceiling(_partida.Receta.Despensa.Count / (double)_columnas)">
+                @for (var i = 0; i < _partida.Receta.Despensa.Count; i++)
+                {
+                    var posicion = i;
+                    var ingrediente = _partida.Receta.Despensa[i];
+                    <button type="button" @key="posicion" class="@Estado(posicion)" aria-pressed="@(_partida.Elegido(posicion) ? "true" : "false")"
+                            disabled="@_partida.Descartado(posicion)" @onclick="() => Tocar(posicion)">
+                        @if (ingrediente.Dibujo is not null)
+                        {
+                            <svg data-dibujo="@ingrediente.Dibujo" viewBox="-64 -64 128 128" aria-hidden="true"></svg>
+                        }
+                        else
+                        {
+                            <svg viewBox="-64 -64 128 128" aria-hidden="true">
+                                <path d="M-34 -26H34L42 -8V44Q42 54 32 54H-32Q-42 54 -42 44V-8Z" fill="#FFFFFF" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+                                <rect x="-36" y="-50" width="72" height="22" rx="6" fill="#E0BC4F" stroke="#111111" stroke-width="5"/>
+                                <rect x="-26" y="4" width="52" height="28" rx="5" fill="#F6E7B4"/>
+                            </svg>
+                        }
+                        <span>@ingrediente.Nombre</span>
+                        @if (_partida.Elegido(posicion))
+                        {
+                            <b aria-hidden="true">✓</b>
+                        }
+                        else if (_partida.Descartado(posicion))
+                        {
+                            <b>No va</b>
+                        }
+                        else if (_partida.Pista(posicion))
+                        {
+                            <b>Falta</b>
+                        }
+                    </button>
+                }
+            </div>
+            <button class="boton probar" type="button" disabled="@(!_partida.HayElegidos)" @onclick="ProbarAsync">Probar</button>
+        }
+
+        @if (_pausada)
+        {
+            <div class="pausa">
+                <h2>En pausa</h2>
+                <p>El reloj te espera.</p>
+                <button class="boton" type="button" @onclick="Continuar">Seguir</button>
+            </div>
+        }
+    </div>
+}
+</div>
+
+@code {
+    public const string Experto = "experto";
+
+    public static readonly IReadOnlyDictionary<string, TipoReceta> Categorias = new Dictionary<string, TipoReceta>
+    {
+        ["bebidas"] = TipoReceta.Bebida, ["salados"] = TipoReceta.Salado, ["reposteria"] = TipoReceta.Reposteria
+    };
+
+    private const string Invitacion = "¿Qué lleva? Ojo con los intrusos.";
+    private static readonly TimeSpan Latido = TimeSpan.FromMilliseconds(100);
+
+    /// <summary>Una de las de <see cref="Categorias"/>, o <see cref="Experto"/> para mezclarlas todas.</summary>
+    [Parameter] public string Categoria { get; set; } = string.Empty;
+
+    [CascadingParameter] private Task<AuthenticationState> Usuario { get; set; } = null!;
+
+    private readonly CancellationTokenSource _salida = new();
+    private DotNetObjectReference<Intruso>? _yo;
+    private IJSObjectReference? _dibujos;
+    private IJSObjectReference? _aparato;
+    private ElementReference _caja;
+    private ElementReference _sello;
+
+    private string _trabajadorId = string.Empty;
+    private PartidaIntruso? _partida;
+    private string? _error;
+    private string _mensaje = Invitacion;
+    private bool _mal;
+    private int _avisos;
+    private bool _pausada;
+    private bool _finVisto;
+    private long _ultimo;
+    private int _dibujada = -1;
+
+    private int _columnas => _partida!.Receta.Despensa.Count switch { <= 9 => 3, <= 16 => 4, _ => 5 };
+
+    private string _queda => (_partida!.Queda / ReglasIntruso.Duracion).ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
+
+    private List<RecetaParaJugar> _paraRepasar =>
+        _partida!.Resueltas.Where(r => r.Fallos > 0).Select(r => r.Receta).DistinctBy(r => r.Id).ToList();
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _trabajadorId = (await Usuario).User.TrabajadorId() ?? string.Empty;
+            try
+            {
+                _yo = DotNetObjectReference.Create(this);
+                _dibujos = await JS.InvokeAsync<IJSObjectReference>("import", "./js/animaciones/reproductor.js");
+                await using var modulo = await JS.InvokeAsync<IJSObjectReference>("import", "./js/tostadas.js");
+                _aparato = await modulo.InvokeAsync<IJSObjectReference>("preparar", _caja, _yo);
+            }
+            catch (Exception ex) when (EsDelNavegador(ex))
+            {
+                // Se puede jugar igual: sin sonido, o con los nombres sin dibujo
+                Logger.LogWarning(ex, "El intruso empieza sin sonido o sin dibujos");
+            }
+
+            await EmpezarAsync();
+            _ = LatirAsync();
+            StateHasChanged();
+            return;
+        }
+
+        if (_partida is { Terminada: true, Acertada: false } && !_finVisto)
+        {
+            _finVisto = true;
+            await _sello.FocusAsync();
+        }
+        else if (_partida is { Terminada: false, Acertada: false } && _dibujada != _partida.Numero)
+        {
+            _dibujada = _partida.Numero;
+            await PedirAsync(_dibujos, "dibujar", _caja);
+        }
+    }
+
+    private async Task EmpezarAsync()
+    {
+        _error = null;
+        _partida = null;
+        if (!Categorias.TryGetValue(Categoria, out var tipo) && Categoria != Experto)
+        {
+            _error = "Esa categoría no existe.";
+            return;
+        }
+
+        var recetas = await Scopes.ConAsync((IElaboraService s) => s.GetRondaAsync(Categoria == Experto ? null : tipo));
+        if (recetas.Count == 0)
+        {
+            _error = "Todavía no hay recetas en esta categoría.";
+            return;
+        }
+
+        _partida = new PartidaIntruso(recetas);
+        _pausada = false;
+        _finVisto = false;
+        _dibujada = -1;
+        _ultimo = Stopwatch.GetTimestamp();
+        Avisar(Invitacion, mal: false);
+    }
+
+    private async Task LatirAsync()
+    {
+        using var reloj = new PeriodicTimer(Latido);
+        try
+        {
+            while (await reloj.WaitForNextTickAsync(_salida.Token))
+                await InvokeAsync(() =>
+                {
+                    if (PasarElTiempo())
+                        StateHasChanged();
+                });
+        }
+        catch (Exception ex) when (ex is OperationCanceledException or ObjectDisposedException)
+        {
+            // Ha salido de la página
+        }
+        catch (Exception ex)
+        {
+            // Nadie espera a esta tarea: sin esto, el reloj se quedaría parado sin dejar rastro
+            Logger.LogError(ex, "Se ha parado el reloj de El intruso");
+        }
+    }
+
+    private bool PasarElTiempo()
+    {
+        var ahora = Stopwatch.GetTimestamp();
+        var tiempo = Stopwatch.GetElapsedTime(_ultimo, ahora);
+        _ultimo = ahora;
+        return _partida is not null && !_pausada && _partida.Avanzar(tiempo);
+    }
+
+    private void Tocar(int posicion)
+    {
+        if (_pausada)
+            return;
+        _partida!.Tocar(posicion);
+        if (_mal)
+            Avisar(Invitacion, mal: false);
+    }
+
+    private async Task ProbarAsync()
+    {
+        if (_pausada || !_partida!.HayElegidos)
+            return;
+
+        PasarElTiempo();
+        if (_partida.Terminada)
+            return;
+
+        var antes = Enumerable.Range(0, _partida.Receta.Despensa.Count).Count(_partida.Descartado);
+        if (_partida.Probar())
+        {
+            await PedirAsync(_aparato, "avisar", "Bien");
+            var resuelta = _partida.Resueltas[^1];
+            var guardado = await Scopes.ConAsync((IElaboraService s) => s.TerminarAsync(_trabajadorId, resuelta.Receta.Id, resuelta.Fallos));
+            if (guardado.IsFailure)
+                _error = guardado.Error.Message;
+            return;
+        }
+
+        var hayIntruso = Enumerable.Range(0, _partida.Receta.Despensa.Count).Count(_partida.Descartado) > antes;
+        Avisar($"No es correcto: {(hayIntruso ? "había un intruso" : "falta algo")}. −{ReglasIntruso.PorFallo}", mal: true);
+        await PedirAsync(_aparato, "avisar", "Mal");
+    }
+
+    private void Seguir()
+    {
+        _partida!.Seguir();
+        _ultimo = Stopwatch.GetTimestamp();
+        Avisar(Invitacion, mal: false);
+    }
+
+    private void Avisar(string texto, bool mal)
+    {
+        _mensaje = texto;
+        _mal = mal;
+        _avisos++;
+    }
+
+    private string? Estado(int posicion) =>
+        _partida!.Descartado(posicion) ? "descartado"
+        : _partida.Elegido(posicion) ? "elegido"
+        : _partida.Pista(posicion) ? "pista"
+        : null;
+
+    /// <summary>La llama el navegador cuando se cambia de pestaña o de aplicación.</summary>
+    [JSInvokable]
+    public void Pausar()
+    {
+        if (_partida is not { Terminada: false, Acertada: false } || _pausada)
+            return;
+
+        PasarElTiempo();
+        _pausada = !_partida.Terminada;
+        StateHasChanged();
+    }
+
+    private void Continuar()
+    {
+        _pausada = false;
+        _ultimo = Stopwatch.GetTimestamp();
+    }
+
+    private async Task PedirAsync(IJSObjectReference? modulo, string funcion, params object?[] datos)
+    {
+        if (modulo is null)
+            return;
+        try
+        {
+            await modulo.InvokeVoidAsync(funcion, datos);
+        }
+        catch (Exception ex) when (EsDelNavegador(ex))
+        {
+            Logger.LogWarning(ex, "El intruso no ha podido usar {Funcion}", funcion);
+        }
+    }
+
+    private static bool EsDelNavegador(Exception ex) => ex is JSException or JSDisconnectedException or OperationCanceledException;
+
+    public async ValueTask DisposeAsync()
+    {
+        await _salida.CancelAsync();
+        try
+        {
+            if (_aparato is not null)
+            {
+                await _aparato.InvokeVoidAsync("soltar");
+                await _aparato.DisposeAsync();
+            }
+
+            if (_dibujos is not null)
+                await _dibujos.DisposeAsync();
+        }
+        catch (Exception ex) when (EsDelNavegador(ex))
+        {
+            // Se ha cerrado la pestaña: no queda nada que soltar
+        }
+
+        _yo?.Dispose();
+        _salida.Dispose();
+    }
+}

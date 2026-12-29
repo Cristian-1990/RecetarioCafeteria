@@ -147,9 +147,36 @@ public class ElaboraServiceTest
                 RecetaId = smoothie, Mes = TimeProvider.System.MesActual(), SinFallos = 1, ConFallos = 2
             });
             (await _app.ConAsync((FormacionDbContext c) => c.Elaboraciones.Select(e => e.Fallos).ToListAsync())).Should().Equal(3, 0, 1);
-            var recetas = await _app.ConAsync((IElaboraService s) => s.GetRecetasAsync(trabajador.Id));
-            recetas.Should().HaveCount(_app.Recetas.Count);
-            recetas.Single(r => r.Hecha).Should().Match<RecetaElegirResponse>(r => r.Id == smoothie && r.SinFallos);
+        }
+
+        [Test]
+        public async Task GetRondaAsync_TraeSoloLaCategoria_YExpertoLasMezclaTodas()
+        {
+            // Act
+            var porTipo = new Dictionary<TipoReceta, IReadOnlyList<RecetaParaJugar>>();
+            foreach (var tipo in Enum.GetValues<TipoReceta>())
+                porTipo[tipo] = await _app.ConAsync((IElaboraService s) => s.GetRondaAsync(tipo));
+            var experto = await _app.ConAsync((IElaboraService s) => s.GetRondaAsync(null));
+
+            // Assert
+            porTipo[TipoReceta.Salado].Select(r => r.Titulo).Should().Contain("Tostada de aguacate").And.NotContain("Carrot cake");
+            porTipo.Values.Should().OnlyContain(r => r.Count > 1);
+            experto.Select(r => r.Id).Should().OnlyHaveUniqueItems()
+                .And.BeEquivalentTo(porTipo.Values.SelectMany(r => r).Select(r => r.Id));
+            experto.Should().HaveCount(_app.Recetas.Count).And.OnlyContain(r => r.Presentacion != null, "al acertar se enseña cómo se sirve");
+        }
+
+        [Test]
+        public async Task GetRondaAsync_UsaLosIntrusosDelEncargado()
+        {
+            // Arrange
+            await GuardarAsync(await FichaAsync("Tostada de aguacate"), new IntrusoDto("Plátano", "Es dulce."));
+
+            // Act
+            var ronda = await _app.ConAsync((IElaboraService s) => s.GetRondaAsync(TipoReceta.Salado));
+
+            // Assert
+            ronda.Single(r => r.Titulo == "Tostada de aguacate").Despensa.Single(i => i.Intruso).Nombre.Should().Be("Plátano");
         }
     }
 
@@ -186,7 +213,7 @@ public class ElaboraServiceTest
             // Act y Assert
             foreach (var id in new[] { 99, 100 })
                 (await _app.ConAsync((IElaboraService s) => s.EmpezarAsync(id))).Error.Should().BeOfType<RecetaJuegoError.NotFound>();
-            (await _app.ConAsync((IElaboraService s) => s.GetRecetasAsync("nadie"))).Should().NotContain(r => r.Id == 99);
+            (await _app.ConAsync((IElaboraService s) => s.GetRondaAsync(null))).Should().NotContain(r => r.Id == 99);
         }
 
         [Test]

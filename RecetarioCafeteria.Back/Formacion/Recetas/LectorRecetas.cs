@@ -31,7 +31,8 @@ public class LectorRecetas(IRecetaService recetas) : ILectorRecetas
 
         return new RecetaLeida(
             receta.Id, receta.Titulo, receta.FotoUrl, Tipo(receta.Categoria), ingredientes, Leer(pasos),
-            textos.OfType<string>().SelectMany(NombreIngrediente.Palabras).ToHashSet());
+            textos.OfType<string>().SelectMany(NombreIngrediente.Palabras).ToHashSet(),
+            PresentacionesDibujadas.De(receta));
     }
 
     // La animación cambia menos que el texto del paso. Si falta o se repite, manda el texto

@@ -1,14 +1,18 @@
 using CSharpFunctionalExtensions;
 using RecetarioCafeteria.Back.Errors.Common;
 using RecetarioCafeteria.Back.Formacion.Dto;
+using RecetarioCafeteria.Back.Formacion.Models;
 
 namespace RecetarioCafeteria.Back.Formacion.Services;
 
-/// <summary>El juego "Elabora la receta", con las recetas del recetario.</summary>
+/// <summary>Los juegos "El intruso" y "Elabora la receta", con las recetas del recetario.</summary>
 public interface IElaboraService
 {
-    /// <summary>Las recetas que se pueden jugar y cómo le ha ido al trabajador en cada una.</summary>
-    Task<IReadOnlyList<RecetaElegirResponse>> GetRecetasAsync(string trabajadorId);
+    /// <summary>
+    /// Todas las recetas de una categoría, en un orden al azar y listas para jugar. Con null, las de todas las
+    /// categorías mezcladas. No guarda nada.
+    /// </summary>
+    Task<IReadOnlyList<RecetaParaJugar>> GetRondaAsync(TipoReceta? categoria);
 
     /// <summary>Prepara una partida: mezcla la despensa y pone las explicaciones. No guarda nada.</summary>
     Task<Result<RecetaParaJugar, DomainError>> EmpezarAsync(int recetaId);

@@ -1,19 +1,1 @@
 a.enlace.salir { align-self: flex-start; }
-
-.final { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 24px 18px; border-radius: 20px; background: var(--tinta); color: var(--crema); box-shadow: 4px 4px 0 var(--oro); }
-
-.final .sello {
-    scroll-margin-top: 200px;
-    padding: 6px 12px;
-    border: 4px double var(--oro);
-    border-radius: 10px;
-    color: var(--oro);
-    font-size: 28px;
-    transform: rotate(-4deg);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    .final .sello { animation: sella .5s cubic-bezier(.3, 1.2, .5, 1) both; }
-}
-
-@keyframes sella { from { opacity: 0; transform: rotate(-4deg) scale(2.2); } }

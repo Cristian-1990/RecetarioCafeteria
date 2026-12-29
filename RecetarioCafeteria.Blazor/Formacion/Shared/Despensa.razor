@@ -5,7 +5,7 @@
 @inject ILogger<Despensa> Logger
 
 <h1 @ref="_titulo" tabindex="-1">@Partida.Receta.Titulo: ¿qué lleva?</h1>
-<p>Toca sus @Partida.Necesarios ingredientes. Los demás son intrusos.</p>
+<p>Toca lo que lleva. Lo demás son intrusos.</p>
 
 <div @ref="_dibujos" class="despensa">
     @for (var i = 0; i < Partida.Receta.Despensa.Count; i++)
@@ -30,15 +30,7 @@
 <div aria-live="polite">
     @if (Partida.DespensaLista)
     {
-        <div class="correccion bien">
-            <h2>¡Despensa completa!</h2>
-            <ul>
-                @foreach (var ingrediente in Partida.Con(MarcaIngrediente.Bien))
-                {
-                    <li><b>@ingrediente.Nombre</b>@(ingrediente.Explicacion is null ? null : $": {ingrediente.Explicacion}")</li>
-                }
-            </ul>
-        </div>
+        <div class="producto-final"><ProductoFinal Receta="Partida.Receta"/></div>
     }
     else if (_fallos.Count > 0)
     {
@@ -61,7 +53,7 @@
 else
 {
     <button class="boton" type="button" disabled="@(Partida.Elegidos == 0)" @onclick="Comprobar">
-        Comprobar (@Partida.Elegidos de @Partida.Necesarios)
+        Probar
     </button>
 }
 

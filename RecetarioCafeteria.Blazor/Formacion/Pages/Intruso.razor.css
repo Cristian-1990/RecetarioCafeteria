@@ -1,0 +1,58 @@
+.caja { display: flex; flex-direction: column; gap: 16px; }
+.caja > .salir { align-self: flex-start; }
+
+/* Cabe entera sin desplazarse, como el juego de tostadas */
+.juego { position: relative; display: flex; flex-direction: column; gap: 8px; height: calc(100dvh - 158px); min-height: 480px; max-height: 820px; user-select: none; -webkit-user-select: none; }
+
+.marcador { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-right: 14px; border: 2px solid var(--tinta); border-radius: 14px; background: var(--pizarra); color: var(--crema); font-size: 15px; font-weight: 700; white-space: nowrap; }
+.marcador b { color: var(--oro); font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.marcador a { display: grid; place-items: center; width: 44px; height: 44px; color: var(--crema); font-size: 18px; text-decoration: none; }
+.marcador a:focus-visible { outline: 3px solid var(--oro); outline-offset: -4px; }
+.marcador .poco b { color: #FF8A73; }
+
+.reloj { flex: none; height: 12px; overflow: hidden; border: 2px solid var(--tinta); border-radius: 99px; background: var(--papel); }
+.reloj i { display: block; height: 100%; background: var(--teja); transform-origin: 0 50%; transition: transform 1s linear; }
+
+/* La comanda, colgada de su pinza */
+.pedido { flex: none; position: relative; align-self: center; margin-top: 6px !important; padding: 12px 22px 8px; border: 2px solid var(--tinta); background: #FFFDF6; box-shadow: 0 4px 0 rgba(90, 50, 19, .3); font-size: 23px !important; text-align: center; }
+.pedido::before { content: ''; position: absolute; top: -8px; left: 50%; width: 44px; height: 14px; margin-left: -22px; border: 2px solid var(--tinta); border-radius: 5px; background: var(--oro); }
+
+.mensaje { flex: none; display: grid; place-items: center; min-height: 34px; padding: 4px 12px; border: 2px solid var(--tinta); border-radius: 12px; background: var(--pizarra); color: var(--crema); font-size: 15px; font-weight: 700; line-height: 1.15; text-align: center; }
+.mensaje.mal { background: var(--mal); color: var(--papel); }
+
+.estante b { position: absolute; top: 4px; right: 4px; padding: 0 7px; border: 2px solid var(--tinta); border-radius: 99px; background: var(--bien); color: var(--papel); font-size: 13px; line-height: 20px; }
+.estante .elegido { background: radial-gradient(closest-side at 50% 42%, #FFD766 70%, rgba(255, 215, 102, 0)); }
+.estante .elegido svg { transform: translateY(-5px); }
+.estante .descartado { cursor: default; }
+.estante .descartado svg { opacity: .35; filter: grayscale(1); }
+.estante .descartado b { background: var(--mal); }
+.estante .pista b { background: var(--oro); color: var(--tinta); }
+
+.boton { flex: none; }
+
+.servidas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.servidas li { overflow: hidden; border: 2px solid var(--tinta); border-radius: 12px; background: var(--papel); font-size: 14px; font-weight: 700; line-height: 1.2; text-align: center; }
+.servidas img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-bottom: 2px solid var(--tinta); }
+.servidas span { display: block; padding: 6px; }
+
+.repasar { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.repasar a { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 6px 14px; border: 2px solid var(--tinta); border-radius: 12px; background: var(--papel); color: var(--tinta); font-weight: 700; text-decoration: none; }
+.repasar a:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+
+.pausa { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; border: 2px solid var(--tinta); border-radius: 14px; background: var(--crema); text-align: center; }
+
+@media (max-height: 760px) {
+    .juego { gap: 6px; }
+    .pedido { padding: 9px 18px 5px; font-size: 20px !important; }
+    .mensaje { min-height: 30px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .pedido { animation: cuelga .35s ease-out backwards; transform-origin: 50% 0; }
+    .mensaje.mal span { animation: tiembla .4s ease-out; }
+    .poco b { animation: late 1s ease-in-out infinite; }
+}
+
+@keyframes cuelga { from { opacity: 0; transform: translateY(-20px) rotate(-3deg); } }
+@keyframes tiembla { 20% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 80% { transform: translateX(-3px); } }
+@keyframes late { 50% { opacity: .55; } }

@@ -1,0 +1,66 @@
+@page "/formacion/intruso"
+@using RecetarioCafeteria.Back.Formacion.Puntos
+@attribute [Authorize(Policy = AccesoFormacion.Politica)]
+@inject IJSRuntime JS
+@inject ILogger<ElegirCategoria> Logger
+
+<PageTitle>El intruso</PageTitle>
+
+<a class="enlace salir" href="/formacion">← Volver al menú</a>
+<div class="portada">
+    <h1>El <em>intruso</em></h1>
+    <p>¿Qué lleva cada receta? Haz todas las que puedas en @ReglasIntruso.Duracion.TotalSeconds segundos.</p>
+</div>
+
+<h2>¿Con qué te atreves?</h2>
+<div @ref="_dibujos" class="categorias">
+    @foreach (var (ruta, nombre, dibujos) in Categorias)
+    {
+        <a class="@ruta" href="@($"/formacion/intruso/{ruta}")">
+            <span class="balda" aria-hidden="true">
+                @foreach (var dibujo in dibujos)
+                {
+                    <svg data-dibujo="@dibujo" viewBox="-64 -64 128 128"></svg>
+                }
+            </span>
+            <strong>@nombre</strong>
+            @if (ruta == Intruso.Experto)
+            {
+                <small>Todo mezclado</small>
+            }
+        </a>
+    }
+</div>
+<p class="nota">Cada receta suma @ReglasIntruso.PorReceta puntos y cada fallo resta @ReglasIntruso.PorFallo. Al acertar ves cómo se sirve, y ahí el tiempo se para.</p>
+
+@code {
+    private static readonly (string Ruta, string Nombre, string[] Dibujos)[] Categorias =
+    [
+        .. Intruso.Categorias.Select(c => (c.Key, c.Value.Nombre(), c.Value switch
+        {
+            TipoReceta.Bebida => new[] { "ice-matcha/leche", "ice-matcha/hielo" },
+            TipoReceta.Salado => ["tostada-aguacate/pan", "tostadas-juego/cherry"],
+            _ => ["carrot-cake/huevos", "carrot-cake/harina"]
+        })),
+        (Intruso.Experto, "Experto", ["tostada-hummus/arandanos", "tostadas-juego/aguacate"])
+    ];
+
+    private ElementReference _dibujos;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+
+        try
+        {
+            await using var modulo = await JS.InvokeAsync<IJSObjectReference>("import", "./js/animaciones/reproductor.js");
+            await modulo.InvokeVoidAsync("dibujar", _dibujos);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or OperationCanceledException)
+        {
+            // Sin dibujos quedan los nombres
+            Logger.LogWarning(ex, "No se pudieron poner los dibujos de las categorías");
+        }
+    }
+}

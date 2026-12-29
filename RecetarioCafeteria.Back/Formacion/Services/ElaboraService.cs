@@ -17,14 +17,16 @@ public class ElaboraService(
     /// <summary>Con dos pasos se acierta el orden por descarte: solo se juega la despensa.</summary>
     public const int MinimoPasos = 3;
 
-    public async Task<IReadOnlyList<RecetaElegirResponse>> GetRecetasAsync(string trabajadorId)
+    public async Task<IReadOnlyList<RecetaParaJugar>> GetRondaAsync(TipoReceta? categoria)
     {
-        var mejores = await elaboraciones.GetMejoresAsync(trabajadorId);
-        return (await lector.GetAllAsync())
-            .Where(SePuedeJugar)
-            .Select(r => new RecetaElegirResponse(r.Id, r.Titulo, r.FotoUrl, r.Tipo,
-                mejores.ContainsKey(r.Id), mejores.TryGetValue(r.Id, out var fallos) && fallos == 0))
-            .ToList();
+        var todas = await lector.GetAllAsync();
+        var escritas = await fichas.GetAllAsync();
+        var ronda = todas
+            .Where(r => SePuedeJugar(r) && (categoria is null || r.Tipo == categoria))
+            .Select(r => Preparar(r, todas, escritas.GetValueOrDefault(r.Id)))
+            .ToArray();
+        Random.Shared.Shuffle(ronda);
+        return ronda;
     }
 
     public async Task<Result<RecetaParaJugar, DomainError>> EmpezarAsync(int recetaId)
@@ -34,12 +36,7 @@ public class ElaboraService(
         if (receta is null || !SePuedeJugar(receta))
             return Result.Failure<RecetaParaJugar, DomainError>(RecetaJuegoErrors.NotFound());
 
-        var ficha = await fichas.GetAsync(recetaId);
-        var despensa = Ingredientes(receta, ficha).Concat(Intrusos.Para(receta, todas, ficha?.Intrusos ?? [])).ToArray();
-        Random.Shared.Shuffle(despensa);
-
-        return Result.Success<RecetaParaJugar, DomainError>(
-            new RecetaParaJugar(receta.Id, receta.Titulo, receta.FotoUrl, despensa, Pasos(receta, ficha)));
+        return Result.Success<RecetaParaJugar, DomainError>(Preparar(receta, todas, await fichas.GetAsync(recetaId)));
     }
 
     public async Task<UnitResult<DomainError>> TerminarAsync(string trabajadorId, int recetaId, int fallos)
@@ -59,6 +56,13 @@ public class ElaboraService(
             Log.Error(ex, "Error al guardar una receta completada");
             return UnitResult.Failure(RecetaJuegoErrors.DatabaseError(ex.Message));
         }
+    }
+
+    private static RecetaParaJugar Preparar(RecetaLeida receta, IReadOnlyList<RecetaLeida> todas, FichaRecetaEntity? ficha)
+    {
+        var despensa = Ingredientes(receta, ficha).Concat(Intrusos.Para(receta, todas, ficha?.Intrusos ?? [])).ToArray();
+        Random.Shared.Shuffle(despensa);
+        return new RecetaParaJugar(receta.Id, receta.Titulo, receta.FotoUrl, despensa, Pasos(receta, ficha), receta.Presentacion);
     }
 
     private static bool SePuedeJugar(RecetaLeida receta) => receta.Ingredientes.Any(i => !i.Opcional);
