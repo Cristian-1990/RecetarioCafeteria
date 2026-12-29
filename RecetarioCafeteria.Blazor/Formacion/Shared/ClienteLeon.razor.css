@@ -1,27 +1,13 @@
-.leon { position: relative; width: 100%; aspect-ratio: 560 / 660; transform-origin: 50% 100%; }
+.leon { position: relative; width: 100%; aspect-ratio: 560 / 660; }
 .leon img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
 .leon .visible { opacity: 1; }
 .leon svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.contento .ojos { opacity: 0; }
 
 /* Es información, como la barra de paciencia: cambia también con "reducir movimiento" */
 img.contento { animation: contento var(--espera) step-end both; }
 img.serio { animation: serio var(--espera) step-end both; }
 img.enfadado { animation: enfadado var(--espera) step-end both; }
 
-@media (prefers-reduced-motion: no-preference) {
-    .contento .ojos { animation: parpadea 4s step-end infinite; }
-    .leon.contento { animation: respira 2.6s ease-in-out infinite; }
-    .leon.impaciente { animation: tamborilea .5s ease-in-out infinite alternate; }
-    .leon.enfadado { animation: protesta .45s ease-out; }
-    .leon.encantado { animation: brinca .5s cubic-bezier(.3, 1.3, .5, 1) 3; }
-}
-
-@keyframes parpadea { 0% { opacity: 0; } 95% { opacity: 1; } 99% { opacity: 0; } }
-@keyframes respira { 50% { transform: scale(1.012, .988); } }
-@keyframes tamborilea { from { transform: rotate(-.8deg); } to { transform: rotate(.8deg); } }
-@keyframes protesta { 20% { transform: translateX(-7px) rotate(-2deg); } 50% { transform: translateX(7px) rotate(2deg); } 80% { transform: translateX(-3px); } }
-@keyframes brinca { 45% { transform: translateY(-12px) scale(.98, 1.03); } }
 @keyframes contento { 0% { opacity: 1; } 45%, 100% { opacity: 0; } }
 @keyframes serio { 0% { opacity: 0; } 45% { opacity: 1; } 75%, 100% { opacity: 0; } }
 @keyframes enfadado { 0% { opacity: 0; } 75%, 100% { opacity: 1; } }
