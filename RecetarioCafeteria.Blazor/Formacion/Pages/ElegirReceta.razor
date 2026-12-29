@@ -1,0 +1,53 @@
+@page "/formacion/recetas"
+@attribute [Authorize(Policy = AccesoFormacion.Politica)]
+@inject IServiceScopeFactory Scopes
+@inject FotosLigeras Fotos
+
+<PageTitle>Elabora la receta</PageTitle>
+
+<a class="enlace salir" href="/formacion">← Volver al menú</a>
+<h1>Elabora la receta</h1>
+
+@if (_recetas is null)
+{
+    <p class="nota">Cargando…</p>
+}
+else if (_recetas.Count == 0)
+{
+    <p class="ficha">Todavía no hay recetas para jugar.</p>
+}
+else
+{
+    <p>Sin fallos: <strong>@_recetas.Count(r => r.SinFallos) de @_recetas.Count</strong></p>
+    @foreach (var grupo in _recetas.GroupBy(r => r.Tipo))
+    {
+        <section class="grupo" @key="grupo.Key">
+            <h2>@grupo.Key.Nombre()</h2>
+            <div class="rejilla">
+                @foreach (var receta in grupo)
+                {
+                    <a href="@($"/formacion/recetas/{receta.Id}")">
+                        <img src="@Fotos.Ruta(receta.FotoUrl)" alt="" loading="lazy"/>
+                        <span>@receta.Titulo</span>
+                        @if (receta.Hecha)
+                        {
+                            <small class="@(receta.SinFallos ? "sin-fallos" : null)">@(receta.SinFallos ? "✓ Sin fallos" : "Hecha con fallos")</small>
+                        }
+                    </a>
+                }
+            </div>
+        </section>
+    }
+}
+
+@code {
+    [CascadingParameter] private Task<AuthenticationState> Usuario { get; set; } = null!;
+
+    private IReadOnlyList<RecetaElegirResponse>? _recetas;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var id = (await Usuario).User.TrabajadorId() ?? string.Empty;
+        _recetas = await Scopes.ConAsync((IElaboraService s) => s.GetRecetasAsync(id));
+    }
+}

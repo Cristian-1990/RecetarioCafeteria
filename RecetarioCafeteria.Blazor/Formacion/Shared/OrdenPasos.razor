@@ -1,0 +1,82 @@
+@* Segunda parte de "Elabora la receta": tocar los pasos en orden. Con cada acierto se ve la animación de ese
+   paso, la misma que en el recetario. *@
+@using RecetarioCafeteria.Back.Formacion.Recetas
+@using RecetarioCafeteria.Blazor.Components.Shared
+@inject FotosLigeras Fotos
+
+<div class="escena">
+    <div class="dibujo">
+        @if (_ultimo?.Animacion is { } animacion)
+        {
+            <AnimacionPaso Clave="@animacion"/>
+        }
+        else
+        {
+            <img src="@Fotos.Ruta(Partida.Receta.FotoUrl)" alt=""/>
+        }
+    </div>
+    <h1 @ref="_titulo" tabindex="-1">@(_ultimo?.Titulo ?? "¿Por dónde empiezas?")</h1>
+    <div aria-live="polite">
+        @if (_mal)
+        {
+            <p class="mal"><strong>Aún no.</strong> @_pista</p>
+        }
+        else if ((_ultimo?.Explicacion ?? _ultimo?.Detalle) is { } porque)
+        {
+            <p>@porque</p>
+        }
+    </div>
+</div>
+
+@if (Partida.Terminada)
+{
+    <button @ref="_acabar" class="boton" type="button" @onclick="Terminada">Terminar</button>
+}
+else
+{
+    <h2>Paso @(Partida.Hechos.Count + 1) de @Partida.Receta.Pasos.Count: ¿qué toca ahora?</h2>
+    <div class="pasos">
+        @foreach (var paso in _orden.Where(p => !Partida.Hechos.Contains(p)))
+        {
+            <button type="button" @key="paso" class="@(_mal && paso == _tocado ? $"fallado-{Partida.Fallos % 2}" : null)" @onclick="() => Tocar(paso)">
+                @Partida.Receta.Pasos[paso].Titulo
+            </button>
+        }
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired] public PartidaReceta Partida { get; set; } = null!;
+    [Parameter] public EventCallback Terminada { get; set; }
+
+    private int[] _orden = [];
+    private int _tocado;
+    private bool _mal;
+    private ElementReference _titulo;
+    private ElementReference _acabar;
+
+    private PasoJuego? _ultimo => Partida.Hechos.Count == 0 ? null : Partida.Receta.Pasos[Partida.Hechos[^1]];
+
+    private string _pista => Partida.Pista is not { } paso ? "Piensa qué tiene que estar hecho antes de ese paso."
+        : $"Pista: {paso.Explicacion ?? paso.Detalle ?? paso.Titulo}";
+
+    protected override void OnInitialized()
+    {
+        _orden = Enumerable.Range(0, Partida.Receta.Pasos.Count).ToArray();
+        Random.Shared.Shuffle(_orden);
+    }
+
+    private void Tocar(int paso)
+    {
+        _tocado = paso;
+        _mal = !Partida.Hacer(paso);
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+            await _titulo.FocusAsync();
+        else if (Partida.Terminada)
+            await _acabar.FocusAsync();
+    }
+}

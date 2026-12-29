@@ -1,0 +1,131 @@
+@* Primera parte de "Elabora la receta": tocar lo que lleva entre los intrusos. Los dibujos son los del
+   recetario y los pone JavaScript dentro del <svg>, que Blazor deja vacío. *@
+@using RecetarioCafeteria.Back.Formacion.Recetas
+@inject IJSRuntime JS
+@inject ILogger<Despensa> Logger
+
+<h1 @ref="_titulo" tabindex="-1">@Partida.Receta.Titulo: ¿qué lleva?</h1>
+<p>Toca sus @Partida.Necesarios ingredientes. Los demás son intrusos.</p>
+
+<div @ref="_dibujos" class="despensa">
+    @for (var i = 0; i < Partida.Receta.Despensa.Count; i++)
+    {
+        var posicion = i;
+        var ingrediente = Partida.Receta.Despensa[i];
+        <button type="button" @key="posicion" class="@Clase(posicion)" aria-pressed="@(Partida.Elegido(posicion) ? "true" : "false")"
+                disabled="@Partida.DespensaLista" @onclick="() => Partida.Tocar(posicion)">
+            @if (ingrediente.Dibujo is not null)
+            {
+                <svg data-dibujo="@ingrediente.Dibujo" viewBox="-64 -64 128 128" aria-hidden="true"></svg>
+            }
+            <span>@ingrediente.Nombre</span>
+            @if (Simbolo(posicion) is { } simbolo)
+            {
+                <b>@simbolo</b>
+            }
+        </button>
+    }
+</div>
+
+<div aria-live="polite">
+    @if (Partida.DespensaLista)
+    {
+        <div class="correccion bien">
+            <h2>¡Despensa completa!</h2>
+            <ul>
+                @foreach (var ingrediente in Partida.Con(MarcaIngrediente.Bien))
+                {
+                    <li><b>@ingrediente.Nombre</b>@(ingrediente.Explicacion is null ? null : $": {ingrediente.Explicacion}")</li>
+                }
+            </ul>
+        </div>
+    }
+    else if (_fallos.Count > 0)
+    {
+        <div class="correccion mal">
+            <h2>Casi. Revisa esto</h2>
+            <ul>
+                @foreach (var fallo in _fallos)
+                {
+                    <li><b>@fallo.Titulo</b> @fallo.Motivo</li>
+                }
+            </ul>
+        </div>
+    }
+</div>
+
+@if (Partida.DespensaLista)
+{
+    <button @ref="_seguir" class="boton" type="button" @onclick="Seguir">@(Partida.Terminada ? "Terminar" : "Siguiente: los pasos")</button>
+}
+else
+{
+    <button class="boton" type="button" disabled="@(Partida.Elegidos == 0)" @onclick="Comprobar">
+        Comprobar (@Partida.Elegidos de @Partida.Necesarios)
+    </button>
+}
+
+@code {
+    [Parameter, EditorRequired] public PartidaReceta Partida { get; set; } = null!;
+    [Parameter] public EventCallback Seguir { get; set; }
+
+    private ElementReference _titulo;
+    private ElementReference _dibujos;
+    private ElementReference _seguir;
+    private bool _enfocarSeguir;
+
+    // Se quedan a la vista mientras corrige, aunque al tocar un ingrediente se le quite la marca
+    private List<(string Titulo, string? Motivo)> _fallos = [];
+
+    private void Comprobar()
+    {
+        Partida.Comprobar();
+        _enfocarSeguir = Partida.DespensaLista;
+        _fallos =
+        [
+            .. Partida.Con(MarcaIngrediente.Sobra).Select(i => ($"Sobra {i.Nombre}.", i.Explicacion)),
+            .. Partida.Con(MarcaIngrediente.Falta).Select(i => ($"Falta {i.Nombre}.", i.Explicacion))
+        ];
+    }
+
+    private string Clase(int posicion) => Partida.Marca(posicion) switch
+    {
+        MarcaIngrediente.Bien => "bien",
+        MarcaIngrediente.Sobra => "mal",
+        MarcaIngrediente.Falta => "falta",
+        _ => Partida.Elegido(posicion) ? "elegido" : string.Empty
+    };
+
+    // Con palabras, y no solo con el color
+    private string? Simbolo(int posicion) => Partida.Marca(posicion) switch
+    {
+        MarcaIngrediente.Bien => "✓",
+        MarcaIngrediente.Sobra => "Sobra",
+        MarcaIngrediente.Falta => "Falta",
+        _ => null
+    };
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_enfocarSeguir)
+        {
+            _enfocarSeguir = false;
+            await _seguir.FocusAsync();
+        }
+
+        if (!firstRender)
+            return;
+
+        await _titulo.FocusAsync();
+        try
+        {
+            await using var modulo = await JS.InvokeAsync<IJSObjectReference>("import", "./js/animaciones/reproductor.js");
+            await modulo.InvokeVoidAsync("dibujar", _dibujos);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or OperationCanceledException)
+        {
+            // Sin dibujos quedan los nombres
+            Logger.LogWarning(ex, "No se pudieron poner los dibujos de la despensa");
+        }
+    }
+}
