@@ -27,10 +27,10 @@ const ic=pieza(IC);
 // Las dos mitades se doran en la salamandra, con el calor por arriba
 const dorar=tostarCon((i,c,b,q)=>`<g transform="scale(1 .85)">${mitad('',q)}</g>`,()=>ic('croissant',664,196,1.4)+txt(664,308,'Doradito',36,'middle'));
 // A un lado del mantel van la mantequilla y la mermelada
-const untables=k=>[[mantequilla,38,2,.83,0],[mermelada,16,-54,.83,.4]].reverse().map(([d,x,y,e,i])=>{const u=lin(k,i,i+.6);return u>0?`<g transform="translate(${x} ${mez(y-250,y,u*u)}) scale(${e})">${d}</g>`:''}).join('');
+export const untables=k=>[[mantequilla,38,2,.83,0],[mermelada,16,-54,.83,.4]].reverse().map(([d,x,y,e,i])=>{const u=lin(k,i,i+.6);return u>0?`<g transform="translate(${x} ${mez(y-250,y,u*u)}) scale(${e})">${d}</g>`:''}).join('');
 // El croissant se sirve abierto: las dos mitades tumbadas, con la miga dorada hacia arriba. La segunda cae después
 const tumbada=(x,y)=>`<g transform="translate(${x} ${y}) matrix(1 0 -.18 .62 0 0) scale(.82)">${[`fill="none" stroke="${K}" stroke-width="7" stroke-linejoin="round"`,'fill="#C9822F"'].map(e=>[24,18,12,6].map(d=>`<path transform="translate(0 ${d})" d="${LUNA}" ${e}/>`).join('')).join('')}${mitad('',1)}</g>`;
-const abierto=(dentro,sube,giro,cae)=>tumbada(10,-58)+(cae>0?`<g opacity="${cae}">${tumbada(-6,-4-sube)}</g>`:'');
+export const abierto=(dentro,sube,giro,cae)=>tumbada(10,-58)+(cae>0?`<g opacity="${cae}">${tumbada(-6,-4-sube)}</g>`:'');
 const servir=servirRelleno('',abierto,untables,true);
 
 /* ================= Lo que usa la app ================= */

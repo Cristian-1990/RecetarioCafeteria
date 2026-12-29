@@ -25,7 +25,8 @@ const ic=pieza(IC);
 /* ================= Los pasos ================= */
 const echarTomate=untarBase(tomate,ic,'tomate','Tomate','cuchara');
 const rellenar=poner(tomate(1)+sal(1),k=>lonchas(loncha,k*2),ic,[['jamon','2 lonchas',.02]]);
-const servir=servirRelleno(asoma(TOMATE[0],'#A9332F','#F6D9C8'));
+export const ASOMA=asoma(TOMATE[0],'#A9332F','#F6D9C8');
+const servir=servirRelleno(ASOMA);
 
 /* ================= Lo que usa la app ================= */
 export const dibujos=IC;

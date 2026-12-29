@@ -30,7 +30,8 @@ const loncha=q=>`<g transform="scale(.72 .6)">${queso(q)}</g>`;
 const poner=(t,s)=>{const k=lin(t,.08,.78)*3;return `${dosMitades(jamon(k)+lonchas(loncha(0),k-2,[[0,-24,0]]))}${txt(185,396,'Base',34,'middle')}${txt(455,396,'Tapa',34,'middle')}
   ${columna(ic,[['york','2 lonchas',.02],['queso','1 loncha',.5]],t,160)}${sello(704,408,lin(t,.87,.95))}`};
 const calentar=tostarCon((i,c,b,q)=>plano(mitad(i?'':jamon(2)+`<g transform="translate(0 -24)">${loncha(q)}</g>`)),()=>ic('queso',664,186,1.3)+txt(664,300,'Un poco',38,'middle'));
-const servir=servirRelleno(asoma('#FFC43A','#F4AEA6','#FFC43A'),deLado,undefined,true);
+export const ASOMA=asoma('#FFC43A','#F4AEA6','#FFC43A');
+const servir=servirRelleno(ASOMA,deLado,undefined,true);
 
 /* ================= Lo que usa la app ================= */
 export const dibujos=IC;

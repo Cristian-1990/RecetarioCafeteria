@@ -37,7 +37,8 @@ function batir(v,s){
 }
 const MOTAS=[...Array(50)].map((_,i)=>[((i*.618)%1-.5)*176,267+((i*.37)%1)*16]);
 // El granizado llena el vaso al ras, cae el cacao y entra la pajita
-function servir(v,s){
+// rotulos=false: sin la lista de la derecha, para la presentación
+export function servir(v,s,rotulos=true){
   const t=Math.min(1,v*1.13);
   const cx=310,k=lin(t,.1,.44),niv=k>0?mez(402,LLENO,Math.sqrt(k)*.35+k*.65):null,o=tramo(t,0,.04)*(1-tramo(t,.45,.5)),giro=t<.45?22+tramo(t,.03,.1)*12+k*61:99;
   const [jarra,trozos]=verterGranizado(cx,mez(170,136,tramo(k,.5,1)),giro,k,s,(niv??396)-6,'j8',COL);
@@ -46,7 +47,7 @@ function servir(v,s){
   return `${rec(VASO,cx,354,0,1,null,'',(niv==null?'':masa(cx,112,niv,FONDO,8,COL))+(b>0?linea(18,K,.3):'')+culo(cx),'v9')}<path d="M${cx-80} 284 L${cx-73} 388" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".5"/>${MOTAS.slice(0,Math.round(c*50)).map(([a,y],i)=>`<circle cx="${cx+a}" cy="${y}" r="${3+i%3}" fill="#B07A4E"/>`).join('')}
   ${b>0?`<clipPath id="fw"><rect y="-500" width="800" height="768"/></clipPath><g clip-path="url(#fw)">${linea(18,K)}${linea(4,'#777')}</g>`:''}${trozos}${o>0?`<g opacity="${o}">${jarra}</g>`:''}
   ${cae?rep(26,p=>{const q=(s*1.4+p*.137)%1;return `<circle cx="${cx+mu*.6+((p*37)%120)-60}" cy="${mez(196,266,q)}" r="${2.4+p%3}" fill="${CACAO}"/>`}):''}${oc>0?`<g opacity="${oc}" transform="translate(${cx+48+mu} 166) rotate(-110) scale(.95)">${BOTE_CACAO}</g>`:''}
-  ${lista(t,ic,[['vaso','Muy frío',0],['cacao','Cacao',.51],['pajita','Pajita',.77]],1.2,526)}${sello(600,390,lin(t,.9,.95))}`;
+  ${rotulos?lista(t,ic,[['vaso','Muy frío',0],['cacao','Cacao',.51],['pajita','Pajita',.77]],1.2,526):''}${sello(600,390,lin(t,.9,.95))}`;
 }
 
 /* ================= Lo que usa la app ================= */
@@ -54,5 +55,5 @@ export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
 export const pasos={
  batir:{f:batir,seg:8,quieto:.55,a:'En la jarra de la Blendtec caen 4 hielos, una cucharada y media de azúcar blanco y un doble espresso de 30 mililitros. Baja la cúpula y bate hasta que queda un granizado oscuro.'},
- servir:{f:servir,seg:7,quieto:.98,a:'El granizado de café llena al ras un vaso de whisky muy frío, ancho y de culo grueso. Después cae cacao y entra una pajita.'}
+ servir:{f:(t,s)=>servir(t,s),seg:7,quieto:.98,a:'El granizado de café llena al ras un vaso de whisky muy frío, ancho y de culo grueso. Después cae cacao y entra una pajita.'}
 };

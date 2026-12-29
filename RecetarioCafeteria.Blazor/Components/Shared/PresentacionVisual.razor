@@ -1,0 +1,18 @@
+@* Dibujo de cómo queda la receta servida, con lo imprescindible en pocas líneas. *@
+@using RecetarioCafeteria.Back.Animaciones
+
+<section class="presentacion" aria-label="Cómo se presenta">
+    <div class="escena">
+        <AnimacionPaso Clave="@Presentacion.Clave"/>
+    </div>
+    <ol class="colocacion">
+        @foreach (var linea in Presentacion.Pasos)
+        {
+            <li>@linea</li>
+        }
+    </ol>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public PresentacionDibujada Presentacion { get; set; } = null!;
+}

@@ -912,7 +912,7 @@ public static class RecetasAnimadas
         MinutosElaboracion = 12,
         MinutosHorneado = 38,
         MinutosEspera = 120,
-        Raciones = 12,
+        Raciones = 10,
         // Falta mirar las etiquetas del chocolate y del dulce de leche, por si llevan algo más
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
         Ingredientes =
@@ -993,7 +993,7 @@ public static class RecetasAnimadas
         Utensilios =
         [
             "Báscula digital", "Bol grande", "Jarra", "Espátula", "Rodillo", "Film transparente", "Rallador", "Papel de cocina",
-            "Brocha de silicona", "Colador", "Cuchillo", "2 bandejas metálicas con papel de horno", "Batidora de varillas", "Manga pastelera",
+            "Brocha de silicona", "Colador", "Cuchillo", "2 bandejas metálicas con papel de horno", "Batidora de varillas", "Manga pastelera", "Microondas",
             "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Tenedor", "Cuchillo de mesa"
         ],
         Pasos =
@@ -1012,7 +1012,8 @@ public static class RecetasAnimadas
             Elaborar(6, "cinnamon-roll/congelar", "Pinta con huevo y congela", "En 2 bandejas metálicas con papel de horno. Tapa con film. Se quedan congelados y se usan poco a poco."),
             Elaborar(7, "cinnamon-roll/hornear", "Al horno 15 minutos", "Saca solo 1 o 2 al día, según se pidan. Descongélalos media hora antes y al horno, a 180 °C."),
             Elaborar(8, "cinnamon-roll/crema", "Bate la crema", "150 g de queso de untar, 90 g de azúcar blanco y 20 ml de sirope de galleta."),
-            Elaborar(9, "cinnamon-roll/servir", "Decora y sirve", "La crema en forma de rejilla y un toque de canela.")
+            Elaborar(9, "cinnamon-roll/calentar", "Quita el film y caliéntalo", "30 segundos en el microondas, al máximo."),
+            Elaborar(10, "cinnamon-roll/servir", "Decora y sirve", "La crema en forma de rejilla y un toque de canela.")
         ],
         NotaFinal = "Salen 16. La masa se empieza el día antes."
     };
@@ -1074,7 +1075,7 @@ public static class RecetasAnimadas
         MinutosElaboracion = 12,
         MinutosHorneado = 48,
         MinutosEspera = 120,
-        Raciones = 10,
+        Raciones = 8,
         // Por confirmar en las etiquetas
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
         Ingredientes =
@@ -1110,7 +1111,7 @@ public static class RecetasAnimadas
             Elaborar(5, "juan-limon/cubrir", "Cúbrelo y decóralo", "Con el bizcocho ya frío, echa el glaseado por encima. Para acabar, semillas de amapola."),
             Elaborar(6, "juan-limon/servir", "Sirve la rebanada", "Bandeja, servilleta, tenedor y cuchillo.")
         ],
-        NotaFinal = "Salen 10 raciones."
+        NotaFinal = "Salen 8 raciones."
     };
 
     private static Receta CookieBizcocho() => new()
@@ -1121,7 +1122,7 @@ public static class RecetasAnimadas
         MinutosElaboracion = 12,
         MinutosHorneado = 48,
         MinutosEspera = 120,
-        Raciones = 10,
+        Raciones = 8,
         // Falta mirar la etiqueta del chocolate, por si lleva algo más
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
         Ingredientes =
@@ -1152,7 +1153,7 @@ public static class RecetasAnimadas
             Elaborar(5, "cookie-bizcocho/hornear", "Al molde y al horno 48 minutos", "A 180 °C."),
             Elaborar(6, "cookie-bizcocho/servir", "Sirve la rebanada", "Bandeja, servilleta, tenedor y cuchillo.")
         ],
-        NotaFinal = "Salen 10 raciones."
+        NotaFinal = "Salen 8 raciones."
     };
 
     private static Paso Preparar(int orden, string animacion, string titulo, string apoyo) =>

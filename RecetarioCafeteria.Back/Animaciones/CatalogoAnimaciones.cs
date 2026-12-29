@@ -495,6 +495,7 @@ public static class CatalogoAnimaciones
                 ("congelar", "Pintar, filmar y congelar"),
                 ("hornear", "Descongelar y hornear"),
                 ("crema", "Batir la crema"),
+                ("calentar", "Quitar el film y calentar"),
                 ("servir", "Decorar y servir")
             ],
             Ingredientes:
@@ -513,7 +514,7 @@ public static class CatalogoAnimaciones
                 new("cuchilloMesa", "cuchillo de mesa"), new("bandejaHorno", "bandejas metalicas"), new("mantel", "mantel"),
                 new("bol", "bol"), new("jarra", "jarra"), new("bascula", "bascula"), new("espatula", "espatula"),
                 new("rodillo", "rodillo"), new("film", "film"), new("rallador", "rallador"), new("papel", "papel"),
-                new("brocha", "brocha"), new("colador", "colador"), new("cuchillo", "cuchillo"),
+                new("micro", "microondas"), new("brocha", "brocha"), new("colador", "colador"), new("cuchillo", "cuchillo"),
                 new("batidora", "batidora"), new("manga", "manga"), new("bandeja", "bandeja"),
                 new("servilleta", "servilleta"), new("tenedor", "tenedor")
             ])

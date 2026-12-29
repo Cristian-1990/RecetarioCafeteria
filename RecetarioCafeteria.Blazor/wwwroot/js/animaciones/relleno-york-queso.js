@@ -28,7 +28,8 @@ const echarTomate=untarBase(tomate,ic,'tomate','Tomate','cuchara');
 const FONDO=tomate(1)+sal(1);
 const rellenar=poner(FONDO,k=>lonchas(york,k*3)+lonchas(queso(),k*3-2,[[0,0,0]]),ic,[['york','2 lonchas',.02],['queso','1 loncha',.5]]);
 const fundir=gratinar(q=>FONDO+lonchas(york,2)+queso(q));
-const servir=servirRelleno(asoma(TOMATE[0],'#F4AEA6','#FFC43A'));
+export const ASOMA=asoma(TOMATE[0],'#F4AEA6','#FFC43A');
+const servir=servirRelleno(ASOMA);
 
 /* ================= Lo que usa la app ================= */
 export const dibujos=IC;

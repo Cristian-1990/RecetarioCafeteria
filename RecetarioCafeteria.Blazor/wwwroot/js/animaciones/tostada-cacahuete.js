@@ -38,7 +38,7 @@ function cubrir(t,s){
   ${lluvia(m,s,50,(x,y,r)=>`<circle cx="${x}" cy="${y}" r="3" fill="${AMAPOLA[Math.round(r)%3]}"/>`)}
   ${columna(ic,[['platano','Plátano',.02],['condensada','Leche cond.',.38,24],['amapola','Amapola',.7]],t)}${sello(704,448,lin(t,.92,.98))}`;
 }
-const LISTA=con(5,1,1);
+export const LISTA=con(5,1,1);
 const emplatar=(t,s)=>{const a=tramo(t,.08,.36),b=tramo(t,.32,.6);
   return `${mesa}${plato(300,258)}${tosta(mez(-260,300,a),182,1.28,mez(-30,-5,a),'pa',LISTA)}${tosta(mez(-260,300,b),334,1.28,mez(30,-5,b),'pb',LISTA)}${sello(676,258,lin(t,.74,.84))}`};
 
