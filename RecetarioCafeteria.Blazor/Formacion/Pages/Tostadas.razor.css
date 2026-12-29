@@ -29,6 +29,7 @@
 
 @media (max-width: 480px) {
     .marcador { gap: 3px; font-size: 13px; letter-spacing: -.01em; }
+    .marcador span:not(.vidas) { display: grid; justify-items: center; font-size: 13px; line-height: 1; }
     .marcador b { font-size: 17px; }
     .marcador .vidas { font-size: 16px; }
 }

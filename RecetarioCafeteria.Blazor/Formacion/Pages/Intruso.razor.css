@@ -4,10 +4,12 @@
 /* Cabe entera sin desplazarse, como el juego de tostadas */
 .juego { position: relative; display: flex; flex-direction: column; gap: 8px; height: calc(100dvh - 158px); min-height: 480px; max-height: 820px; user-select: none; -webkit-user-select: none; }
 
-.marcador { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-right: 14px; border: 2px solid var(--tinta); border-radius: 14px; background: var(--pizarra); color: var(--crema); font-size: 15px; font-weight: 700; white-space: nowrap; }
+.marcador { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 2px solid var(--tinta); border-radius: 14px; background: var(--pizarra); color: var(--crema); font-size: 15px; font-weight: 700; white-space: nowrap; }
 .marcador b { color: var(--oro); font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.marcador a { display: grid; place-items: center; width: 44px; height: 44px; color: var(--crema); font-size: 18px; text-decoration: none; }
-.marcador a:focus-visible { outline: 3px solid var(--oro); outline-offset: -4px; }
+.marcador :is(a, button) { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--crema); font-size: 18px; text-decoration: none; cursor: pointer; }
+.marcador button:disabled { opacity: .4; cursor: default; }
+.marcador svg { width: 24px; height: 24px; }
+.marcador :is(a, button):focus-visible { outline: 3px solid var(--oro); outline-offset: -4px; }
 .marcador .poco b { color: #FF8A73; }
 
 .reloj { flex: none; height: 12px; overflow: hidden; border: 2px solid var(--tinta); border-radius: 99px; background: var(--papel); }
@@ -54,6 +56,8 @@
 }
 
 @media (max-width: 480px) {
+    .marcador { gap: 4px; }
+    .marcador span:not(.tiempo, .vidas) { display: grid; justify-items: center; font-size: 13px; line-height: 1; }
     .mesa span { padding: 1px 4px; font-size: 11px; letter-spacing: -.01em; }
 }
 

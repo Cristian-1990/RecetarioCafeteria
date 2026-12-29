@@ -73,6 +73,9 @@ else
             <span>Recetas <b>@_partida.Resueltas.Count</b></span>
             <span>Puntos <b>@_partida.Puntos</b></span>
             <span class="tiempo @(_partida.Queda <= Apuro ? "poco" : null)" role="timer"><b>@Math.Ceiling(_partida.Queda.TotalSeconds)</b> s</span>
+            <button type="button" aria-label="Pausar" disabled="@_partida.Acertada" @onclick="Pausar">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 4h4v16H6ZM14 4h4v16h-4Z"/></svg>
+            </button>
         </div>
         <div class="reloj" aria-hidden="true"><i style="transform:scaleX(@_queda)"></i></div>
 
