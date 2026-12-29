@@ -127,7 +127,7 @@ Los tiempos son de la receta entera. El total es elaboración más horneado; la 
 
 ## Formación
 
-El juego de formación de los trabajadores está en las carpetas `Formacion` de cada proyecto. De momento tiene la entrada, la gestión de trabajadores, el test, el banco de preguntas, el ranking, el perfil y los premios.
+El juego de formación de los trabajadores está en las carpetas `Formacion` de cada proyecto. De momento tiene la entrada, la gestión de trabajadores, el test, el banco de preguntas, el ranking, el perfil, los premios y «Elabora la receta».
 
 - **Trabajadores:** entran en `/formacion` con su nombre y su contraseña. Tras 5 fallos seguidos, la cuenta se bloquea 15 minutos.
 - **Encargado:** entra en `/formacion/trabajadores` con el PIN de edición. Puede añadir trabajadores, editarlos, desactivarlos y cambiarles la contraseña.
@@ -135,7 +135,9 @@ El juego de formación de los trabajadores está en las carpetas `Formacion` de 
 - **Preguntas:** el encargado las cambia en `/formacion/preguntas`, y también sus categorías. Al arrancar se cargan una sola vez 83: 23 de ejemplo y 60 contrastadas, con sus fuentes en `docs/fuentes-formacion.md`. Una pregunta no se borra: se desmarca «Sale en los tests».
 - **Ranking y perfil:** el ranking cuenta el mejor test del mes de cada uno. Cada trabajador ve a los tres primeros y su propio puesto. Las insignias no se guardan: se calculan con lo jugado (`Formacion/Puntos/Insignias.cs`).
 - **Premios:** el encargado los escribe en `/formacion/premios/editar`: quién lo gana, qué se lleva y si es de cada mes o de cada trimestre. Los trabajadores los ven en `/formacion/premios`. La app no los reparte: los entrega el encargado.
-- **Qué se guarda:** cada test y cada respuesta del trabajador, y aparte unos contadores por pregunta, mes y turno que no dicen quién respondió.
+- **Elabora la receta:** en `/formacion/recetas` el trabajador elige una receta, toca sus ingredientes entre intrusos y ordena los pasos. Con menos de 3 pasos solo se juega la despensa. No da puntos.
+- **Recetas del juego:** el encargado escribe en `/formacion/recetas/editar` para qué sirve cada ingrediente, por qué va cada paso donde va, si el orden importa y qué intrusos salen. Hasta que guarda una receta, valen los textos de `Formacion/Recetas/ExplicacionesIniciales.cs` y 4 intrusos al azar de otras recetas. El recetario solo se lee, siempre a través de `ILectorRecetas`.
+- **Qué se guarda:** cada test, cada respuesta y cada receta completada del trabajador, y aparte unos contadores por pregunta o receta, mes y turno que no dicen quién fue.
 - **Permisos separados:** cada entrada tiene su propia cookie. Un trabajador no puede editar recetas.
 - **Contraseñas:** las guarda ASP.NET Core Identity como una huella (hash) que no se puede deshacer. Como con el PIN, sirve la aplicación por HTTPS para que no viajen sin cifrar.
 
