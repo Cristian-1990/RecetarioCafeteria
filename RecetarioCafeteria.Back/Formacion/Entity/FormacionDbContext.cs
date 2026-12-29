@@ -18,6 +18,9 @@ public class FormacionDbContext(DbContextOptions<FormacionDbContext> options)
     public DbSet<RespuestaEntity> Respuestas => Set<RespuestaEntity>();
     public DbSet<ContadorPreguntaEntity> ContadoresPregunta => Set<ContadorPreguntaEntity>();
     public DbSet<PremioEntity> Premios => Set<PremioEntity>();
+    public DbSet<FichaRecetaEntity> FichasReceta => Set<FichaRecetaEntity>();
+    public DbSet<ElaboracionEntity> Elaboraciones => Set<ElaboracionEntity>();
+    public DbSet<ContadorRecetaEntity> ContadoresReceta => Set<ContadorRecetaEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -72,6 +75,46 @@ public class FormacionDbContext(DbContextOptions<FormacionDbContext> options)
             premio.Property(p => p.Titulo).HasMaxLength(40);
             premio.Property(p => p.Descripcion).HasMaxLength(120);
             premio.Property(p => p.Periodo).HasConversion<string>().HasMaxLength(20);
+        });
+
+        // RecetaId es el Id del recetario, que está en otra base: no puede haber una relación de verdad
+        modelBuilder.Entity<FichaRecetaEntity>(ficha =>
+        {
+            ficha.HasKey(f => f.RecetaId);
+            ficha.Property(f => f.RecetaId).ValueGeneratedNever();
+            ficha.HasMany(f => f.Ingredientes).WithOne().HasForeignKey(e => e.RecetaId).OnDelete(DeleteBehavior.Cascade);
+            ficha.HasMany(f => f.Pasos).WithOne().HasForeignKey(e => e.RecetaId).OnDelete(DeleteBehavior.Cascade);
+            ficha.HasMany(f => f.Intrusos).WithOne().HasForeignKey(i => i.RecetaId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<ExplicacionIngredienteEntity>(explicacion =>
+        {
+            explicacion.ToTable("ExplicacionesIngrediente");
+            explicacion.HasKey(e => new { e.RecetaId, e.Clave });
+            explicacion.Property(e => e.Texto).HasMaxLength(200);
+        });
+
+        modelBuilder.Entity<ExplicacionPasoEntity>(explicacion =>
+        {
+            explicacion.ToTable("ExplicacionesPaso");
+            explicacion.HasKey(e => new { e.RecetaId, e.Clave });
+            explicacion.Property(e => e.Texto).HasMaxLength(200);
+        });
+
+        modelBuilder.Entity<IntrusoEntity>(intruso =>
+        {
+            intruso.ToTable("Intrusos");
+            intruso.Property(i => i.Nombre).HasMaxLength(40);
+            intruso.Property(i => i.Motivo).HasMaxLength(200);
+        });
+
+        modelBuilder.Entity<ElaboracionEntity>(elaboracion =>
+            elaboracion.HasOne<TrabajadorEntity>().WithMany().HasForeignKey(e => e.TrabajadorId).OnDelete(DeleteBehavior.Cascade));
+
+        modelBuilder.Entity<ContadorRecetaEntity>(contador =>
+        {
+            contador.HasKey(c => new { c.RecetaId, c.Mes, c.Turno });
+            contador.Property(c => c.Turno).HasConversion<string>().HasMaxLength(20);
         });
     }
 

@@ -130,6 +130,104 @@ namespace RecetarioCafeteria.Back.Formacion.Migrations
                     b.ToTable("ContadoresPregunta");
                 });
 
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.ContadorRecetaEntity", b =>
+                {
+                    b.Property<int>("RecetaId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateOnly>("Mes")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Turno")
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ConFallos")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("SinFallos")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("RecetaId", "Mes", "Turno");
+
+                    b.ToTable("ContadoresReceta");
+                });
+
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.ElaboracionEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Fallos")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("FechaUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("RecetaId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("TrabajadorId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TrabajadorId");
+
+                    b.ToTable("Elaboraciones");
+                });
+
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.ExplicacionIngredienteEntity", b =>
+                {
+                    b.Property<int>("RecetaId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Clave")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Texto")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("RecetaId", "Clave");
+
+                    b.ToTable("ExplicacionesIngrediente", (string)null);
+                });
+
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.ExplicacionPasoEntity", b =>
+                {
+                    b.Property<int>("RecetaId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Clave")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("OrdenImporta")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Texto")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("RecetaId", "Clave");
+
+                    b.ToTable("ExplicacionesPaso", (string)null);
+                });
+
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.FichaRecetaEntity", b =>
+                {
+                    b.Property<int>("RecetaId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("RecetaId");
+
+                    b.ToTable("FichasReceta");
+                });
+
             modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.IntentoEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -171,6 +269,32 @@ namespace RecetarioCafeteria.Back.Formacion.Migrations
                     b.HasIndex("TrabajadorId");
 
                     b.ToTable("Intentos");
+                });
+
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.IntrusoEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Motivo")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("RecetaId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RecetaId");
+
+                    b.ToTable("Intrusos", (string)null);
                 });
 
             modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.PreguntaEntity", b =>
@@ -384,6 +508,33 @@ namespace RecetarioCafeteria.Back.Formacion.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.ElaboracionEntity", b =>
+                {
+                    b.HasOne("RecetarioCafeteria.Back.Formacion.Entity.TrabajadorEntity", null)
+                        .WithMany()
+                        .HasForeignKey("TrabajadorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.ExplicacionIngredienteEntity", b =>
+                {
+                    b.HasOne("RecetarioCafeteria.Back.Formacion.Entity.FichaRecetaEntity", null)
+                        .WithMany("Ingredientes")
+                        .HasForeignKey("RecetaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.ExplicacionPasoEntity", b =>
+                {
+                    b.HasOne("RecetarioCafeteria.Back.Formacion.Entity.FichaRecetaEntity", null)
+                        .WithMany("Pasos")
+                        .HasForeignKey("RecetaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.IntentoEntity", b =>
                 {
                     b.HasOne("RecetarioCafeteria.Back.Formacion.Entity.TrabajadorEntity", "Trabajador")
@@ -393,6 +544,15 @@ namespace RecetarioCafeteria.Back.Formacion.Migrations
                         .IsRequired();
 
                     b.Navigation("Trabajador");
+                });
+
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.IntrusoEntity", b =>
+                {
+                    b.HasOne("RecetarioCafeteria.Back.Formacion.Entity.FichaRecetaEntity", null)
+                        .WithMany("Intrusos")
+                        .HasForeignKey("RecetaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.PreguntaEntity", b =>
@@ -425,6 +585,15 @@ namespace RecetarioCafeteria.Back.Formacion.Migrations
                         .HasForeignKey("PreguntaId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.FichaRecetaEntity", b =>
+                {
+                    b.Navigation("Ingredientes");
+
+                    b.Navigation("Intrusos");
+
+                    b.Navigation("Pasos");
                 });
 
             modelBuilder.Entity("RecetarioCafeteria.Back.Formacion.Entity.IntentoEntity", b =>

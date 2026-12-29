@@ -10,10 +10,14 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Moq;
 using RecetarioCafeteria.Back.Formacion.Dto;
 using RecetarioCafeteria.Back.Formacion.Entity;
 using RecetarioCafeteria.Back.Formacion.Models;
 using RecetarioCafeteria.Back.Formacion.Services;
+using RecetarioCafeteria.Back.Models;
+using RecetarioCafeteria.Back.Seed;
+using RecetarioCafeteria.Back.Services.Recetas;
 using RecetarioCafeteria.Blazor.Formacion.Seguridad;
 using RecetarioCafeteria.Blazor.Seguridad;
 
@@ -32,10 +36,16 @@ public sealed class AppFormacion : IAsyncDisposable
     private readonly WebApplication _app;
 
     public ConcurrentQueue<string> Registros { get; } = [];
+
+    /// <summary>El recetario, con las recetas animadas de verdad. Es de mentira para ver que nunca se le pide escribir.</summary>
+    public Mock<IRecetaService> Recetario { get; } = new(MockBehavior.Strict);
+
+    public List<Receta> Recetas { get; } = RecetasAnimadas.Todas().Select((r, i) => r with { Id = i + 1 }).ToList();
     public IServiceProvider Servicios => _app.Services;
 
     private AppFormacion()
     {
+        Recetario.Setup(r => r.GetAllAsync()).ReturnsAsync(() => Recetas);
         _carpeta = Directory.CreateTempSubdirectory("formacion-test-").FullName;
 
         var builder = WebApplication.CreateSlimBuilder(new WebApplicationOptions { ContentRootPath = _carpeta });
@@ -45,6 +55,7 @@ public sealed class AppFormacion : IAsyncDisposable
         builder.Services.AddAntiforgery();
         builder.AddAccesoEdicion();
         builder.AddFormacion($"Data Source={Path.Combine(_carpeta, "formacion.db")}");
+        builder.Services.AddSingleton(Recetario.Object);
         // Así se nota al momento que un trabajador ya no vale, sin esperar un minuto
         builder.Services.Configure<SecurityStampValidatorOptions>(o => o.ValidationInterval = TimeSpan.Zero);
 

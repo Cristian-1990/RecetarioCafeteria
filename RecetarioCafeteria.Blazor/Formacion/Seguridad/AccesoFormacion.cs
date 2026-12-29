@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using RecetarioCafeteria.Back.Formacion.Dto;
 using RecetarioCafeteria.Back.Formacion.Entity;
 using RecetarioCafeteria.Back.Formacion.Errors;
+using RecetarioCafeteria.Back.Formacion.Recetas;
 using RecetarioCafeteria.Back.Formacion.Repositories;
 using RecetarioCafeteria.Back.Formacion.Services;
 using RecetarioCafeteria.Back.Formacion.Validators;
@@ -49,6 +50,12 @@ public static class AccesoFormacion
         builder.Services.AddScoped<IPremioRepository, PremioRepository>();
         builder.Services.AddScoped<IPremioService, PremioService>();
         builder.Services.AddScoped<IValidador<GuardarPremioRequest>, PremioValidador>();
+        builder.Services.AddScoped<ILectorRecetas, LectorRecetas>();
+        builder.Services.AddScoped<IFichaRecetaRepository, FichaRecetaRepository>();
+        builder.Services.AddScoped<IFichaRecetaService, FichaRecetaService>();
+        builder.Services.AddScoped<IValidador<GuardarFichaRequest>, FichaRecetaValidador>();
+        builder.Services.AddScoped<IElaboracionRepository, ElaboracionRepository>();
+        builder.Services.AddScoped<IElaboraService, ElaboraService>();
         builder.Services.AddSingleton(TimeProvider.System);
         builder.Services.AddScoped<IUserConfirmation<TrabajadorEntity>, SoloActivos>();
 
