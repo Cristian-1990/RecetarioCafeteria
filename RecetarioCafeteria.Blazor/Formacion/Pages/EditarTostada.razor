@@ -1,0 +1,164 @@
+@page "/formacion/tostadas/editar/nueva"
+@page "/formacion/tostadas/editar/{Id:int}"
+@using RecetarioCafeteria.Back.Formacion.Puntos
+@* [Authorize] a secas: se entra con el PIN de edición, como encargado *@
+@attribute [Authorize]
+@inject IServiceScopeFactory Scopes
+@inject NavigationManager Nav
+
+<PageTitle>@(Id is null ? "Tostada nueva" : "Editar tostada")</PageTitle>
+
+<MenuEncargado/>
+<h1>@(Id is null ? "Tostada nueva" : "Editar tostada")</h1>
+
+@if (!_cargada)
+{
+    <p class="nota">Cargando…</p>
+}
+else if (_noEsta)
+{
+    <p class="aviso" role="alert">Esa tostada ya no existe.</p>
+    <a class="boton claro" href="/formacion/tostadas/editar">Volver a la lista</a>
+}
+else
+{
+    <form class="partes" @onsubmit="GuardarAsync">
+        <section class="ficha">
+            <label class="campo">
+                Nombre
+                <input @bind="_nombre" list="del-recetario" maxlength="@TostadaValidador.MaximoNombre" autocomplete="off"/>
+            </label>
+            <datalist id="del-recetario">
+                @foreach (var sugerencia in _sugerencias)
+                {
+                    <option value="@sugerencia"></option>
+                }
+            </datalist>
+            <label class="casilla"><input type="checkbox" @bind="_activa"/> Sale en el juego</label>
+        </section>
+
+        <section class="ficha">
+            <h2>Qué lleva, en orden</h2>
+            <p class="nota">Primero va siempre el pan de masa madre tostado. Aquí, lo que se pone encima.</p>
+            <ol class="capas">
+                @for (var i = 0; i < _capas.Count; i++)
+                {
+                    var sitio = i;
+                    var capa = _capas[i];
+                    <li @key="capa.Id">
+                        <span>@(i + 1). @capa.Nombre</span>
+                        <button type="button" disabled="@(i == 0)" aria-label="@($"Subir {capa.Nombre}")" @onclick="() => Mover(sitio, -1)">↑</button>
+                        <button type="button" disabled="@(i == _capas.Count - 1)" aria-label="@($"Bajar {capa.Nombre}")" @onclick="() => Mover(sitio, 1)">↓</button>
+                        <button type="button" aria-label="@($"Quitar {capa.Nombre}")" @onclick="() => _capas.Remove(capa)">✕</button>
+                    </li>
+                }
+            </ol>
+            @if (_capas.Count < ReglasTostadas.MaximoCapas)
+            {
+                <label class="campo">
+                    Añadir ingrediente
+                    <select value="" @onchange="Anadir">
+                        <option value="">Elige uno…</option>
+                        @foreach (var ingrediente in _ingredientes.Where(i => _capas.All(c => c.Id != i.Id)))
+                        {
+                            <option value="@ingrediente.Id">@ingrediente.Nombre</option>
+                        }
+                    </select>
+                </label>
+                <div class="nuevo">
+                    <label class="campo">
+                        ¿No está? Escríbelo
+                        <input @bind="_nuevo" maxlength="@TostadaValidador.MaximoIngrediente" autocomplete="off"/>
+                    </label>
+                    <button class="boton claro" type="button" @onclick="CrearAsync">Crear</button>
+                </div>
+                <p class="nota">Un ingrediente nuevo sale con un bote y su nombre, y también puede aparecer como intruso en otras tostadas.</p>
+            }
+            else
+            {
+                <p class="nota">Es el máximo: con más ingredientes no caben en el móvil.</p>
+            }
+        </section>
+
+        @if (_error is not null)
+        {
+            <p class="aviso" role="alert">@_error</p>
+        }
+        <div class="botones">
+            <a class="boton claro" href="/formacion/tostadas/editar">Cancelar</a>
+            <button class="boton" type="submit" disabled="@_guardando">Guardar</button>
+        </div>
+    </form>
+}
+
+@code {
+    /// <summary>Null para una tostada nueva.</summary>
+    [Parameter] public int? Id { get; set; }
+
+    private List<IngredienteTostadaResponse> _ingredientes = [];
+    private List<IngredienteTostadaResponse> _capas = [];
+    private IReadOnlyList<string> _sugerencias = [];
+    private string _nombre = string.Empty;
+    private string _nuevo = string.Empty;
+    private bool _activa = true;
+    private bool _cargada;
+    private bool _noEsta;
+    private bool _guardando;
+    private string? _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _ingredientes = [.. await Scopes.ConAsync((ITostadasEditorService s) => s.GetIngredientesAsync())];
+        if (Id is null)
+        {
+            _sugerencias = await Scopes.ConAsync((ITostadasEditorService s) => s.GetSugerenciasAsync());
+        }
+        else if ((await Scopes.ConAsync((ITostadasEditorService s) => s.GetAllAsync())).FirstOrDefault(t => t.Id == Id) is { } tostada)
+        {
+            _nombre = tostada.Nombre;
+            _activa = tostada.Activa;
+            _capas = [.. tostada.Capas];
+        }
+        else
+        {
+            _noEsta = true;
+        }
+
+        _cargada = true;
+    }
+
+    private void Mover(int sitio, int hacia) => (_capas[sitio], _capas[sitio + hacia]) = (_capas[sitio + hacia], _capas[sitio]);
+
+    private void Anadir(ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value?.ToString(), out var id) && _ingredientes.FirstOrDefault(i => i.Id == id) is { } ingrediente)
+            _capas.Add(ingrediente);
+    }
+
+    private async Task CrearAsync()
+    {
+        var resultado = await Scopes.ConAsync((ITostadasEditorService s) => s.CreateIngredienteAsync(_nuevo));
+        _error = resultado.IsFailure ? resultado.Error.Message : null;
+        if (resultado.IsFailure)
+            return;
+
+        _ingredientes.Add(resultado.Value);
+        _capas.Add(resultado.Value);
+        _nuevo = string.Empty;
+    }
+
+    private async Task GuardarAsync()
+    {
+        if (_guardando)
+            return;
+
+        _guardando = true;
+        var resultado = await Scopes.ConAsync((ITostadasEditorService s) =>
+            s.SaveAsync(Id, new GuardarTostadaRequest(_nombre, _activa, _capas.Select(c => c.Id).ToList())));
+        _guardando = false;
+        if (resultado.IsSuccess)
+            Nav.NavigateTo("/formacion/tostadas/editar");
+        else
+            _error = resultado.Error.Message;
+    }
+}
