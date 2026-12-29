@@ -56,6 +56,8 @@ public static class AccesoFormacion
         builder.Services.AddScoped<IValidador<GuardarFichaRequest>, FichaRecetaValidador>();
         builder.Services.AddScoped<IElaboracionRepository, ElaboracionRepository>();
         builder.Services.AddScoped<IElaboraService, ElaboraService>();
+        builder.Services.AddScoped<ITostadasRepository, TostadasRepository>();
+        builder.Services.AddScoped<ITostadasService, TostadasService>();
         builder.Services.AddSingleton(TimeProvider.System);
         builder.Services.AddScoped<IUserConfirmation<TrabajadorEntity>, SoloActivos>();
 

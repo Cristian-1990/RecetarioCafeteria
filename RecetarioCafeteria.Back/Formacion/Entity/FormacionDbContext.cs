@@ -21,6 +21,9 @@ public class FormacionDbContext(DbContextOptions<FormacionDbContext> options)
     public DbSet<FichaRecetaEntity> FichasReceta => Set<FichaRecetaEntity>();
     public DbSet<ElaboracionEntity> Elaboraciones => Set<ElaboracionEntity>();
     public DbSet<ContadorRecetaEntity> ContadoresReceta => Set<ContadorRecetaEntity>();
+    public DbSet<IngredienteTostadaEntity> IngredientesTostada => Set<IngredienteTostadaEntity>();
+    public DbSet<RecetaTostadaEntity> RecetasTostada => Set<RecetaTostadaEntity>();
+    public DbSet<AjustesTostadasEntity> AjustesTostadas => Set<AjustesTostadasEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -116,6 +119,32 @@ public class FormacionDbContext(DbContextOptions<FormacionDbContext> options)
             contador.HasKey(c => new { c.RecetaId, c.Mes, c.Turno });
             contador.Property(c => c.Turno).HasConversion<string>().HasMaxLength(20);
         });
+
+        modelBuilder.Entity<IngredienteTostadaEntity>(ingrediente =>
+        {
+            ingrediente.Property(i => i.Nombre).HasMaxLength(40);
+            ingrediente.Property(i => i.Dibujo).HasMaxLength(40);
+            ingrediente.HasIndex(i => i.Nombre).IsUnique();
+        });
+
+        // Un ingrediente que está en una receta no se puede borrar
+        modelBuilder.Entity<RecetaTostadaEntity>(receta =>
+        {
+            receta.Property(r => r.Nombre).HasMaxLength(60);
+            receta.HasIndex(r => r.Nombre).IsUnique();
+            receta.HasOne(r => r.Pan).WithMany().HasForeignKey(r => r.PanId).OnDelete(DeleteBehavior.Restrict);
+            receta.HasMany(r => r.Capas).WithOne().HasForeignKey(c => c.RecetaId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<CapaTostadaEntity>(capa =>
+        {
+            capa.ToTable("CapasTostada");
+            capa.HasKey(c => new { c.RecetaId, c.Orden });
+            capa.HasIndex(c => new { c.RecetaId, c.IngredienteId }).IsUnique();
+            capa.HasOne(c => c.Ingrediente).WithMany().HasForeignKey(c => c.IngredienteId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<AjustesTostadasEntity>().Property(a => a.Id).ValueGeneratedNever();
     }
 
     /// <summary>Si no se indica otra, formacion.db va en la misma carpeta que la base del recetario.</summary>

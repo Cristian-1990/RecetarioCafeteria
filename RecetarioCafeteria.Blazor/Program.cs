@@ -99,6 +99,7 @@ try
         var formacion = scope.ServiceProvider.GetRequiredService<FormacionDbContext>();
         await formacion.Database.MigrateAsync();
         await BancoInicial.SembrarAsync(formacion);
+        await TostadasIniciales.SembrarAsync(formacion);
     }
     catch (Exception ex)
     {
