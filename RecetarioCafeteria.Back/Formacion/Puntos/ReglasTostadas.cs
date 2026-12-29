@@ -10,7 +10,8 @@ public static class ReglasTostadas
     public const int MaximoPorRapidez = 60;
     public const int PorServirDorada = 30;
 
-    public const int Vidas = 3;
+    /// <summary>Lo que quita cada error. La partida sigue, y los puntos no bajan de 0.</summary>
+    public const int PorFallo = 25;
 
     /// <summary>Ingredientes que sobran en cada comanda. Uno es siempre el otro pan.</summary>
     public const int Intrusos = 4;

@@ -6,7 +6,7 @@ public enum PuntoPan { Palido, Dorado, Pasado }
 
 public enum TipoAviso { Neutro, Nueva, Bien, Mal }
 
-public enum FinPartida { PanQuemado, SinVidas }
+public enum FinPartida { PanQuemado, Terminado }
 
 /// <param name="Numero">Cambia con cada aviso, aunque el texto sea el mismo.</param>
 public record AvisoTostadas(int Numero, TipoAviso Tipo, string Texto);

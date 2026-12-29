@@ -13,11 +13,12 @@ public sealed class PartidaTostadas
     private const int MaximoEnCuatroColumnas = 12;
 
     private static readonly TimeSpan PrimeraEspera = TimeSpan.FromSeconds(.8);
-    private static readonly TimeSpan EsperaEntreComandas = TimeSpan.FromSeconds(1.5);
+    private static readonly TimeSpan EsperaEntreComandas = TimeSpan.FromSeconds(2);
 
     private readonly JuegoTostadasResponse _juego;
     private readonly Random _azar;
     private readonly ComandaTostada?[] _comandas;
+    private readonly ComandaTostada?[] _recienServidas;
     private readonly PanTostandose?[] _tostadoras;
     private readonly TimeSpan[] _esperas;
     private readonly List<string> _lecciones = [];
@@ -37,6 +38,7 @@ public sealed class PartidaTostadas
         _juego = juego;
         _azar = azar ?? Random.Shared;
         _comandas = new ComandaTostada?[Math.Max(1, juego.Ajustes.ComandasSimultaneas)];
+        _recienServidas = new ComandaTostada?[_comandas.Length];
         _tostadoras = new PanTostandose?[Math.Max(1, juego.Ajustes.Tostadoras)];
         _esperas = Enumerable.Repeat(PrimeraEspera, _comandas.Length).ToArray();
         _paciencia = juego.Ajustes.Paciencia;
@@ -44,6 +46,9 @@ public sealed class PartidaTostadas
     }
 
     public IReadOnlyList<ComandaTostada?> Comandas => _comandas;
+    /// <summary>La tostada acabada se queda en la barra hasta que llega el siguiente cliente a su sitio.</summary>
+    public IReadOnlyList<ComandaTostada?> RecienServidas => _recienServidas;
+
     public IReadOnlyList<PanTostandose?> Tostadoras => _tostadoras;
     public IReadOnlyList<Hueco> Estanteria { get; private set; } = [];
 
@@ -113,11 +118,16 @@ public sealed class PartidaTostadas
             Error(comanda, $"Se fue el cliente de {ElNombre(comanda)}.",
                 $"Un cliente se cansó de esperar su {Nombre(comanda)}. Mientras se tuesta el pan, busca ya los ingredientes. {Lleva(comanda)}");
             cambio = true;
-            if (Fin is not null)
-                break;
         }
 
         return cambio;
+    }
+
+    /// <summary>Cierra el servicio por gusto, con los puntos que se lleven.</summary>
+    public void Terminar()
+    {
+        if (Fin is null)
+            Acabar(FinPartida.Terminado);
     }
 
     /// <summary>Pasa a montar otra comanda. Solo sirve cuando hay varias a la vez.</summary>
@@ -259,6 +269,7 @@ public sealed class PartidaTostadas
         if (_paciencia < minimo)
             _paciencia = minimo;
 
+        _recienServidas[Activa] = comanda;
         Quitar(Activa);
         Avisar(TipoAviso.Bien, $"¡Servida! +{puntos}");
     }
@@ -268,6 +279,7 @@ public sealed class PartidaTostadas
         var otras = _juego.Recetas.Where(r => r.Id != _recetaAnterior?.Id).ToList();
         var receta = _recetaAnterior = otras.Count == 0 ? _juego.Recetas[0] : otras[_azar.Next(otras.Count)];
         _comandas[indice] = new ComandaTostada(++_numero, receta, _paciencia);
+        _recienServidas[indice] = null;
         if (_comandas[Activa] is null)
             Activa = indice;
         LlenarEstanteria();
@@ -334,10 +346,9 @@ public sealed class PartidaTostadas
         comanda.ConError = true;
         _racha = 0;
         Errores++;
+        Puntos = Math.Max(0, Puntos - ReglasTostadas.PorFallo);
         _lecciones.Add(leccion);
-        Avisar(TipoAviso.Mal, texto);
-        if (Errores >= ReglasTostadas.Vidas)
-            Acabar(FinPartida.SinVidas);
+        Avisar(TipoAviso.Mal, $"{texto} −{ReglasTostadas.PorFallo}");
     }
 
     private void Acabar(FinPartida fin) => Fin = fin;

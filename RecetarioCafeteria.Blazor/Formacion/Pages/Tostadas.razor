@@ -26,7 +26,7 @@
         <li>Toca el <b>pan de masa madre</b>: va solo a la salamandra.</li>
         <li>Cuando <b>suene la alarma</b>, toca la salamandra para sacarlo.</li>
         <li>Toca los ingredientes <b>en el orden de la receta</b>. Hay @ReglasTostadas.Intrusos que sobran.</li>
-        <li>Se acaba si <b>el pan se quema</b> o con @ReglasTostadas.Vidas errores.</li>
+        <li>Se acaba si <b>el pan se quema</b> . Un error resta @ReglasTostadas.PorFallo, pero sigues.</li>
     </ol>
     <label class="casilla"><input type="checkbox" @bind="_ayuda"/> <span><b>Ayuda:</b> ver los ingredientes de cada receta</span></label>
     @if (_error is not null)
@@ -56,7 +56,6 @@ else
             <a href="/formacion" aria-label="Salir del juego">✕</a>
             <span>Servidas <b>@_partida.Servidas</b></span>
             <span>Puntos <b>@_partida.Puntos</b></span>
-            <span class="vidas" role="img" aria-label="@($"Te quedan {_vidas} vidas")">@(new string('♥', _vidas))@(new string('♡', ReglasTostadas.Vidas - _vidas))</span>
             <button type="button" aria-pressed="@(_sonido ? "true" : "false")" aria-label="Sonido" @onclick="CambiarSonidoAsync">
                 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/>
@@ -126,6 +125,18 @@ else
                             </div>
                         </section>
                     }
+                    else if (_partida.RecienServidas[i] is { } servida)
+                    {
+                        <div @key="@($"servida-{servida.Numero}")" class="comanda servida">
+                            <div class="mostrador">
+                                @if (i == 0)
+                                {
+                                    <div class="quien"><ClienteLeon Animo="ClienteLeon.AnimoLeon.Encantado"/></div>
+                                }
+                                <div class="plato"><PlatoTostada Tueste="servida.Pan" Capas="servida.Receta.Capas"/></div>
+                            </div>
+                        </div>
+                    }
                     else
                     {
                         <div class="comanda libre"><span>Llega otro cliente…</span></div>
@@ -191,6 +202,7 @@ else
                 <h2>En pausa</h2>
                 <p>El pan y los clientes te esperan.</p>
                 <button class="boton" type="button" @onclick="Seguir">Seguir</button>
+                <button class="boton claro" type="button" @onclick="TerminarAsync">Acabar y guardar mis puntos</button>
             </div>
         }
     </div>
@@ -223,8 +235,6 @@ else
     private int _avisoOido;
     private int _alarma;
     private object? _dibujada;
-
-    private int _vidas => ReglasTostadas.Vidas - _partida!.Errores;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -385,6 +395,13 @@ else
     {
         _pausada = false;
         _ultimo = Stopwatch.GetTimestamp();
+        await ReaccionarAsync();
+    }
+
+    private async Task TerminarAsync()
+    {
+        _pausada = false;
+        _partida!.Terminar();
         await ReaccionarAsync();
     }
 

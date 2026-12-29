@@ -22,16 +22,14 @@
 
 .marcador { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 6px; border: 2px solid var(--tinta); border-radius: 14px; background: var(--pizarra); color: var(--crema); font-size: 14px; font-weight: 700; white-space: nowrap; }
 .marcador b { color: var(--oro); font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.marcador .vidas { color: #FF8A73; font-size: 19px; }
 .marcador :is(a, button) { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--crema); text-decoration: none; font-size: 18px; }
 .marcador :is(a, button):focus-visible { outline-color: var(--oro); outline-offset: -4px; }
 .marcador svg { width: 24px; height: 24px; }
 
 @media (max-width: 480px) {
     .marcador { gap: 3px; font-size: 13px; letter-spacing: -.01em; }
-    .marcador span:not(.vidas) { display: grid; justify-items: center; font-size: 13px; line-height: 1; }
+    .marcador span { display: grid; justify-items: center; font-size: 13px; line-height: 1; }
     .marcador b { font-size: 17px; }
-    .marcador .vidas { font-size: 16px; }
 }
 
 /* Arriba, la comanda colgada; abajo, sobre la barra, el cliente, el plato y la salamandra */
@@ -57,6 +55,13 @@
 .comanda { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
 .comanda.activa .nota-comanda { outline: 3px solid var(--teja); }
 .comanda.activa h2 { background: var(--pizarra); color: var(--papel); }
+/* La tostada acabada, sola en la barra: no hay nota que la tape */
+.comanda.servida { justify-content: flex-end; }
+.servida .mostrador { flex: none; }
+.servida .plato { position: relative; }
+.servida .plato::before { content: ""; position: absolute; inset: -30% 0 0; background: radial-gradient(closest-side, #FFF6C9, rgba(255, 215, 102, .75) 45%, rgba(255, 215, 102, 0)); }
+.servida .plato ::deep svg { position: relative; max-width: 260px; }
+
 .comanda.libre { justify-content: center; align-items: center; padding-right: 116px; font-weight: 700; }
 .comanda.libre span { padding: 6px 14px; text-align: center; border-radius: 99px; background: var(--papel); }
 
@@ -94,6 +99,8 @@
     .tostadora.suena { animation: avisa .35s ease-in-out infinite alternate; }
     .nota-comanda { animation: cuelga .35s ease-out backwards; transform-origin: 50% 0; }
     .quien { animation: asoma .4s cubic-bezier(.3, 1.3, .5, 1) backwards; }
+    .servida .plato ::deep svg { animation: posa .45s cubic-bezier(.3, 1.4, .5, 1) backwards; }
+    .servida .plato::before { animation: destella .9s ease-out infinite alternate; }
     .mensaje.mal span { animation: tiembla .4s ease-out; }
 }
 
@@ -103,6 +110,8 @@
 @keyframes avisa { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg) scale(1.04); } }
 @keyframes cuelga { from { transform: translateY(-100%); } }
 @keyframes asoma { from { transform: translateY(80%); } }
+@keyframes posa { from { opacity: 0; transform: translateY(-46px) scale(.8); } }
+@keyframes destella { from { opacity: .55; transform: scale(.92); } }
 @keyframes tiembla { 20% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 80% { transform: translateX(-3px); } }
 
 /* En el móvil, las salamandras más pequeñas: el sitio es para los alimentos */

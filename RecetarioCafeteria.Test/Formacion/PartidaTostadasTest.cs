@@ -157,8 +157,35 @@ public class PartidaTostadasTest
                 partida.TocarIngrediente(capa.Id);
 
             partida.Estanteria.Should().BeEmpty();
-            Pasar(partida, 1.6);
+            Pasar(partida, 2);
             partida.Comandas[0]!.Receta.Id.Should().NotBe(antes);
+        }
+
+        [Test]
+        public void Servida_SeQuedaEnLaBarraHastaQueLlegaOtroCliente()
+        {
+            var partida = ConPan();
+            partida.RecienServidas.Should().Equal([null]);
+            partida.TocarIngrediente(Jamon.Id);
+            partida.TocarIngrediente(Queso.Id);
+
+            Pasar(partida, 1.9);
+            partida.RecienServidas[0]!.Puestas.Should().Be(2);
+
+            Pasar(partida, .1);
+            partida.RecienServidas[0].Should().BeNull();
+            partida.Comandas[0].Should().NotBeNull();
+        }
+
+        [Test]
+        public void Terminar_CierraElServicioConSusPuntos()
+        {
+            var partida = ConPan();
+            partida.Terminar();
+
+            partida.Fin.Should().Be(FinPartida.Terminado);
+            partida.Puntos.Should().Be(40);
+            partida.Avanzar(TimeSpan.FromSeconds(1)).Should().BeFalse();
         }
 
         [Test]
@@ -252,16 +279,26 @@ public class PartidaTostadasTest
         }
 
         [Test]
-        public void TresErrores_AcabanLaPartidaSinRepetirLeccion()
+        public void MuchosErrores_NoAcabanLaPartidaNiRepitenLeccion()
         {
             var partida = ConComanda();
-            for (var i = 0; i < 4; i++)
+            for (var i = 0; i < 10; i++)
                 partida.TocarIngrediente(Molde.Id);
 
-            partida.Fin.Should().Be(FinPartida.SinVidas);
-            partida.Errores.Should().Be(3, "el cuarto toque ya no cuenta");
+            partida.Fin.Should().BeNull();
+            partida.Puntos.Should().Be(0, "no bajan de 0");
             partida.Lecciones.Should().ContainSingle();
-            partida.Fallos[(Mixta.Id, Molde.Id)].Should().Be(3);
+            partida.Fallos[(Mixta.Id, Molde.Id)].Should().Be(10);
+        }
+
+        [Test]
+        public void UnError_Resta25()
+        {
+            var partida = ConPan();
+            partida.TocarIngrediente(Queso.Id);
+
+            partida.Puntos.Should().Be(40 - 25);
+            partida.Aviso.Texto.Should().EndWith("−25");
         }
 
         [Test]
