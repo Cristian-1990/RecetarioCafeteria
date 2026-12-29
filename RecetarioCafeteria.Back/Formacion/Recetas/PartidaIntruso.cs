@@ -3,7 +3,7 @@ using RecetarioCafeteria.Back.Formacion.Puntos;
 
 namespace RecetarioCafeteria.Back.Formacion.Recetas;
 
-/// <param name="Fallos">Veces que se ha probado sin acertar.</param>
+/// <param name="Fallos">Cartas erróneas que se han tocado.</param>
 public record RecetaResuelta(RecetaParaJugar Receta, int Fallos);
 
 /// <summary>
@@ -51,16 +51,11 @@ public class PartidaIntruso
 
     public bool Terminada => Queda <= TimeSpan.Zero;
     public IReadOnlyList<RecetaResuelta> Resueltas => _resueltas;
-    public bool HayElegidos => _elegidos.Count > 0;
 
     public bool Elegido(int ingrediente) => _elegidos.Contains(ingrediente);
 
-    /// <summary>Se probó, no iba en la receta y ya no se puede tocar.</summary>
+    /// <summary>Se tocó, no iba en la receta y está boca abajo.</summary>
     public bool Descartado(int ingrediente) => _descartados.Contains(ingrediente);
-
-    /// <summary>Le falta a la receta y ya toca dar una pista.</summary>
-    public bool Pista(int ingrediente) =>
-        !Acertada && Fallos >= ReglasIntruso.FallosParaPista && !Cartas[ingrediente].Intruso && !Elegido(ingrediente);
 
     /// <summary>Pasa el tiempo. Devuelve si ha cambiado algo que se vea: el segundo o el final.</summary>
     public bool Avanzar(TimeSpan tiempo)
@@ -73,35 +68,34 @@ public class PartidaIntruso
         return Math.Ceiling(Queda.TotalSeconds) != antes;
     }
 
-    public void Tocar(int ingrediente)
+    /// <summary>
+    /// Se toca una carta. Si va en la receta, se queda elegida, y con la última la receta está hecha: el orden da
+    /// igual. Si no va, es un fallo y se descarta.
+    /// </summary>
+    /// <returns>Si iba en la receta. Null si esa carta ya no se puede tocar.</returns>
+    public bool? Tocar(int ingrediente)
     {
-        if (Terminada || Acertada || Descartado(ingrediente))
-            return;
-        if (!_elegidos.Remove(ingrediente))
-            _elegidos.Add(ingrediente);
-    }
+        if (Terminada || Acertada || Elegido(ingrediente) || Descartado(ingrediente))
+            return null;
 
-    /// <summary>Comprueba lo elegido. Devuelve si la receta está completa y sin intrusos.</summary>
-    public bool Probar()
-    {
-        if (Terminada || Acertada || !HayElegidos)
+        if (Cartas[ingrediente].Intruso)
+        {
+            Fallos++;
+            FallosTotales++;
+            Puntos -= ReglasIntruso.PorFallo;
+            _descartados.Add(ingrediente);
             return false;
+        }
 
-        var intrusos = _elegidos.Where(i => Cartas[i].Intruso).ToList();
-        if (intrusos.Count == 0 && _elegidos.Count == Cartas.Count(i => !i.Intruso))
+        _elegidos.Add(ingrediente);
+        if (_elegidos.Count == Cartas.Count(i => !i.Intruso))
         {
             Acertada = true;
             Puntos += ReglasIntruso.PorReceta;
             _resueltas.Add(new RecetaResuelta(Receta, Fallos));
-            return true;
         }
 
-        Fallos++;
-        FallosTotales++;
-        Puntos -= ReglasIntruso.PorFallo;
-        _elegidos.ExceptWith(intrusos);
-        _descartados.UnionWith(intrusos);
-        return false;
+        return true;
     }
 
     /// <summary>Pasa a la receta siguiente y vuelve a correr el tiempo.</summary>

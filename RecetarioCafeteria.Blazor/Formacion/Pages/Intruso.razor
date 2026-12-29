@@ -112,7 +112,7 @@ else
                         var posicion = i;
                         var ingrediente = _partida.Cartas[i];
                         <button type="button" @key="posicion" class="@Estado(posicion)" aria-pressed="@(_partida.Elegido(posicion) ? "true" : "false")"
-                                style="--orden:@i" disabled="@_partida.Descartado(posicion)" @onclick="() => Tocar(posicion)">
+                                style="--orden:@i" disabled="@_partida.Descartado(posicion)" @onclick="() => TocarAsync(posicion)">
                             @if (ingrediente.Dibujo is not null)
                             {
                                 <svg data-dibujo="@ingrediente.Dibujo" viewBox="-64 -64 128 128" aria-hidden="true"></svg>
@@ -134,10 +134,6 @@ else
                             {
                                 <b>No va</b>
                             }
-                            else if (_partida.Pista(posicion))
-                            {
-                                <b>Falta</b>
-                            }
                         </button>
                     }
                 </div>
@@ -147,11 +143,7 @@ else
 
         @if (_partida.Acertada)
         {
-            <button class="boton" type="button" @onclick="Seguir">@(_partida.Terminada ? "Ver el resultado" : "Siguiente receta")</button>
-        }
-        else
-        {
-            <button class="boton probar" type="button" disabled="@(!_partida.HayElegidos)" @onclick="ProbarAsync">Probar</button>
+            <button class="boton siguiente" type="button" @onclick="Seguir">@(_partida.Terminada ? "Ver el resultado" : "Siguiente receta")</button>
         }
 
         @if (_pausada)
@@ -319,39 +311,32 @@ else
         return _partida is not null && !_pausada && _partida.Avanzar(tiempo);
     }
 
-    private void Tocar(int posicion)
+    private async Task TocarAsync(int posicion)
     {
         if (_pausada)
             return;
-        _partida!.Tocar(posicion);
-        if (_mal)
-            Avisar(Invitacion, mal: false);
-    }
-
-    private async Task ProbarAsync()
-    {
-        if (_pausada || !_partida!.HayElegidos)
-            return;
 
         PasarElTiempo();
-        if (_partida.Terminada)
-            return;
-
-        var antes = Enumerable.Range(0, _partida.Cartas.Count).Count(_partida.Descartado);
-        if (_partida.Probar())
+        switch (_partida!.Tocar(posicion))
         {
-            Avisar($"✓ ¡Correcto! +{ReglasIntruso.PorReceta}", mal: false);
-            await PedirAsync(_aparato, "avisar", "Bien");
-            var resuelta = _partida.Resueltas[^1];
-            var guardado = await Scopes.ConAsync((IElaboraService s) => s.TerminarAsync(_trabajadorId, resuelta.Receta.Id, resuelta.Fallos));
-            if (guardado.IsFailure)
-                _error = guardado.Error.Message;
-            return;
+            case false:
+                Avisar($"{_partida.Cartas[posicion].Nombre}: no va. −{ReglasIntruso.PorFallo}", mal: true);
+                await PedirAsync(_aparato, "avisar", "Mal");
+                break;
+            case true when _partida.Acertada:
+                Avisar($"✓ ¡Correcto! +{ReglasIntruso.PorReceta}", mal: false);
+                await PedirAsync(_aparato, "avisar", "Bien");
+                var resuelta = _partida.Resueltas[^1];
+                var guardado = await Scopes.ConAsync((IElaboraService s) => s.TerminarAsync(_trabajadorId, resuelta.Receta.Id, resuelta.Fallos));
+                if (guardado.IsFailure)
+                    _error = guardado.Error.Message;
+                break;
+            case true:
+                if (_mal)
+                    Avisar(Invitacion, mal: false);
+                await PedirAsync(_aparato, "avisar", "Carta");
+                break;
         }
-
-        var hayIntruso = Enumerable.Range(0, _partida.Cartas.Count).Count(_partida.Descartado) > antes;
-        Avisar($"No es correcto: {(hayIntruso ? "había un intruso" : "falta algo")}. −{ReglasIntruso.PorFallo}", mal: true);
-        await PedirAsync(_aparato, "avisar", "Mal");
     }
 
     private void Seguir()
@@ -371,7 +356,6 @@ else
     private string? Estado(int posicion) =>
         _partida!.Descartado(posicion) ? "descartado"
         : _partida.Elegido(posicion) ? "elegido"
-        : _partida.Pista(posicion) ? "pista"
         : null;
 
     /// <summary>La llama el navegador cuando se cambia de pestaña o de aplicación.</summary>

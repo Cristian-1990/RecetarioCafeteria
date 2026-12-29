@@ -8,9 +8,6 @@ public static class ReglasIntruso
     public const int PorReceta = 100;
     public const int PorFallo = 25;
 
-    /// <summary>Con estos fallos en la misma receta se señala lo que falta, para que nadie se quede atascado.</summary>
-    public const int FallosParaPista = 2;
-
     public const int MinimoIntrusos = 3;
     public const int MaximoIntrusos = 8;
 

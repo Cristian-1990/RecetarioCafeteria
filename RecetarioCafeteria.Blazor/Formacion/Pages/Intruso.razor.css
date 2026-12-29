@@ -33,9 +33,8 @@
 
 /* La receta ya hecha, de pie en la barra: se ve lo que hay que preparar */
 .terminada { flex: none; align-self: flex-end; width: 92px; height: 150px; margin: 0 2px 5px -4px; object-fit: contain; filter: drop-shadow(0 3px 3px rgba(40, 18, 2, .45)); }
-/* Ni el sello de acabado ni la raya de la mesa de la receta */
-.terminada ::deep :is(.sello, path[d$="446 H450"]) { display: none; }
-.terminada ::deep text { font-family: 'Inter Dibujos', Helvetica, Arial, sans-serif; font-weight: 800; }
+/* Ni el sello de acabado, ni la raya de la mesa de la receta, ni rótulos que ahí no se leen */
+.terminada ::deep :is(.sello, text, path[d$="446 H450"]) { display: none; }
 
 .mesa { flex: 1; position: relative; min-height: 0; padding: 14px 8px 20px; border-top: 2px solid var(--tinta); background: var(--mesa); }
 /* Una carta por alimento, todas del mismo tamaño: gruesas, con su canto y su sombra en la mesa */
@@ -54,10 +53,7 @@
 .mesa b { position: absolute; top: 2px; right: 2px; padding: 0 6px; border-radius: 99px; background: var(--bien); color: var(--papel); font-size: 13px; line-height: 20px; white-space: nowrap; }
 .mesa .elegido { --claro: #F6DC83; --oscuro: #D9AC35; --lado: #8F6A14; }
 .mesa .descartado { border-color: var(--mal); background: var(--mal-suave); box-shadow: inset 0 2px 4px rgba(120, 30, 20, .3); transform: translateY(var(--canto)); cursor: default; }
-.mesa .descartado svg { opacity: .35; filter: grayscale(1); }
-.mesa .descartado b { background: var(--mal); }
-.mesa .pista { border: 2px dashed var(--mal); }
-.mesa .pista b { background: var(--mal); }
+.mesa .descartado b { z-index: 1; background: var(--mal); }
 
 /* Con sitio, el estante se ve al lado del bocadillo */
 @media (min-width: 560px) {
@@ -83,6 +79,8 @@
 }
 
 .boton { flex: none; }
+/* Sale donde estaban las cartas: el último toque, si es doble, no debe pulsarlo */
+.siguiente { animation: espera .5s step-end; }
 
 .servidas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
 .servidas li { overflow: hidden; border: 2px solid var(--tinta); border-radius: 12px; background: var(--papel); font-size: 14px; font-weight: 700; line-height: 1.2; text-align: center; }
@@ -125,6 +123,7 @@
     .poco b { animation: late 1s ease-in-out infinite; }
 }
 
+@keyframes espera { from { pointer-events: none; } }
 @keyframes habla { from { opacity: 0; transform: scale(.6); } }
 @keyframes reparte { from { opacity: 0; transform: translateY(8px); } }
 @keyframes tiembla { 20% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 80% { transform: translateX(-3px); } }

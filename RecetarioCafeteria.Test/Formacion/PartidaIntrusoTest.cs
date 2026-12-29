@@ -19,11 +19,12 @@ public class PartidaIntrusoTest
     private static int Carta(PartidaIntruso partida, string nombre) =>
         partida.Cartas.Select(c => c.Nombre).ToList().IndexOf(nombre);
 
-    private static bool Probar(PartidaIntruso partida, params string[] ingredientes)
+    // Toca las cartas una a una. Devuelve si con ellas la receta está hecha
+    private static bool Tocar(PartidaIntruso partida, params string[] ingredientes)
     {
         foreach (var ingrediente in ingredientes)
             partida.Tocar(Carta(partida, ingrediente));
-        return partida.Probar();
+        return partida.Acertada;
     }
 
     [TestFixture]
@@ -36,12 +37,21 @@ public class PartidaIntrusoTest
             var partida = Nueva();
 
             // Act y Assert
-            Probar(partida, Pan, Queso).Should().BeTrue();
+            Tocar(partida, Pan, Queso).Should().BeTrue();
             partida.Should().Match<PartidaIntruso>(p => p.Acertada && p.Puntos == ReglasIntruso.PorReceta && p.Resueltas.Count == 1);
 
             partida.Seguir();
             partida.Receta.Id.Should().Be(2);
-            partida.Should().Match<PartidaIntruso>(p => !p.Acertada && !p.HayElegidos && p.Fallos == 0);
+            partida.Should().Match<PartidaIntruso>(p => !p.Acertada && !p.Elegido(0) && p.Fallos == 0);
+        }
+
+        [TestCase(Pan, Queso)]
+        [TestCase(Queso, Pan)]
+        public void LaRecetaSeAcabaSola_ConLaUltimaCarta_SinImportarElOrden(string primera, string ultima)
+        {
+            var partida = Nueva();
+            Tocar(partida, primera).Should().BeFalse();
+            Tocar(partida, ultima).Should().BeTrue();
         }
 
         [Test]
@@ -55,7 +65,7 @@ public class PartidaIntrusoTest
             for (var i = 0; i < 5; i++)
             {
                 salen.Add(partida.Receta.Id);
-                Probar(partida, Pan, Queso);
+                Tocar(partida, Pan, Queso);
                 partida.Seguir();
             }
 
@@ -70,7 +80,7 @@ public class PartidaIntrusoTest
             // Arrange
             var partida = Nueva();
             partida.Avanzar(TimeSpan.FromSeconds(10));
-            Probar(partida, Pan, Queso);
+            Tocar(partida, Pan, Queso);
 
             // Act
             partida.Avanzar(TimeSpan.FromSeconds(30)).Should().BeFalse();
@@ -109,7 +119,7 @@ public class PartidaIntrusoTest
             for (var i = 0; i < 7; i++)
             {
                 erroneas.Add(partida.Cartas.Count(c => c.Intruso));
-                Probar(partida, "Sí 0", "Sí 1", "Sí 2", "Sí 3").Should().BeTrue();
+                Tocar(partida, "Sí 0", "Sí 1", "Sí 2", "Sí 3").Should().BeTrue();
                 partida.Seguir();
             }
 
@@ -136,41 +146,25 @@ public class PartidaIntrusoTest
     public class CasosNegativos : PartidaIntrusoTest
     {
         [Test]
-        public void Fallar_RestaPuntos_QuitaElIntruso_YDejaSeguir()
+        public void CartaErronea_RestaPuntos_SeDescarta_YDejaSeguir()
         {
             // Arrange
             var partida = Nueva();
 
             // Act
-            Probar(partida, Pan, Platano).Should().BeFalse();
+            Tocar(partida, Pan, Platano).Should().BeFalse();
 
             // Assert
             partida.Should().Match<PartidaIntruso>(p => p.Puntos == -ReglasIntruso.PorFallo && p.Fallos == 1 && !p.Terminada && !p.Acertada);
             partida.Descartado(Carta(partida, Platano)).Should().BeTrue();
             partida.Elegido(Carta(partida, Pan)).Should().BeTrue("lo que estaba bien se queda");
 
-            partida.Tocar(Carta(partida, Platano));
-            partida.Elegido(Carta(partida, Platano)).Should().BeFalse();
-            Probar(partida, Queso).Should().BeTrue();
+            partida.Tocar(Carta(partida, Platano)).Should().BeNull("ya está boca abajo");
+            partida.Tocar(Carta(partida, Pan)).Should().BeNull("ya está elegida");
+            partida.Fallos.Should().Be(1);
+            Tocar(partida, Queso).Should().BeTrue();
             partida.Puntos.Should().Be(ReglasIntruso.PorReceta - ReglasIntruso.PorFallo);
             partida.Resueltas.Single().Fallos.Should().Be(1);
-        }
-
-        [Test]
-        public void ConDosFallos_SeSenalaLoQueFalta()
-        {
-            // Arrange
-            var partida = Nueva();
-            Probar(partida, Pan);
-            partida.Pista(Carta(partida, Queso)).Should().BeFalse();
-
-            // Act
-            partida.Probar();
-
-            // Assert
-            partida.Pista(Carta(partida, Queso)).Should().BeTrue();
-            partida.Pista(Carta(partida, Pan)).Should().BeFalse();
-            partida.Pista(Carta(partida, Platano)).Should().BeFalse();
         }
 
         [Test]
@@ -184,17 +178,9 @@ public class PartidaIntrusoTest
             partida.Avanzar(ReglasIntruso.Duracion + TimeSpan.FromSeconds(1)).Should().BeTrue();
 
             // Assert
-            Probar(partida, Queso).Should().BeFalse();
+            Tocar(partida, Queso).Should().BeFalse();
             partida.Should().Match<PartidaIntruso>(p => p.Terminada && p.Queda == TimeSpan.Zero && p.Puntos == 0);
             partida.Avanzar(TimeSpan.FromSeconds(1)).Should().BeFalse();
-        }
-
-        [Test]
-        public void SinElegirNada_ProbarNoEsUnFallo()
-        {
-            var partida = Nueva();
-            partida.Probar().Should().BeFalse();
-            partida.Fallos.Should().Be(0);
         }
 
         [Test]

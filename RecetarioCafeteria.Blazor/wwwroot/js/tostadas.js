@@ -9,6 +9,7 @@ const TIMBRES = {
 };
 const SONIDOS = {
     Nueva: [[1568, 0, .9, .12, 'campana']],
+    Carta: [[587, 0, .3, .26, 'madera']],
     Bien: [[523, 0, .35, .3, 'madera'], [659, .08, .35, .3, 'madera'], [784, .16, .55, .34, 'madera']],
     Mal: [[196, 0, .22, .5, 'sordo'], [139, .15, .4, .55, 'sordo']]
 };
