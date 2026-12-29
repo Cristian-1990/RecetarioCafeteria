@@ -147,7 +147,7 @@ public class TestServiceTest
         }
 
         [Test]
-        public async Task Contadores_VanPorPreguntaMesYTurno()
+        public async Task Contadores_VanPorPreguntaYMes()
         {
             // Arrange: dos personas del mismo turno y solo 10 preguntas, para que coincidan
             var marcos = await _app.CrearAsync("Marcos");
@@ -165,7 +165,7 @@ public class TestServiceTest
             var hoy = DateTime.Now;
             (await ContadoresAsync()).Should().ContainSingle().Which.Should().BeEquivalentTo(new
             {
-                PreguntaId = deLucia.Preguntas[0].Id, Mes = new DateOnly(hoy.Year, hoy.Month, 1), Turno = Turno.Tarde,
+                PreguntaId = deLucia.Preguntas[0].Id, Mes = new DateOnly(hoy.Year, hoy.Month, 1),
                 Respuestas = 2, Aciertos = 1, MilisegundosTotales = 20_000L
             });
         }

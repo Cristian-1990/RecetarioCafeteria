@@ -88,7 +88,7 @@ public sealed class AppFormacion : IAsyncDisposable
 
     public async Task<TrabajadorResponse> CrearAsync(string alias = "Lucía")
     {
-        var resultado = await ConAsync((ITrabajadorService s) => s.CreateAsync(new CrearTrabajadorRequest(alias, Turno.Tarde, Clave)));
+        var resultado = await ConAsync((ITrabajadorService s) => s.CreateAsync(new CrearTrabajadorRequest(alias, Clave)));
         return resultado.Value;
     }
 

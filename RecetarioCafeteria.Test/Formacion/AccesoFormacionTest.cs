@@ -44,7 +44,7 @@ public class AccesoFormacionTest
         (await _navegador.GetAsync(pagina)).StatusCode == HttpStatusCode.OK;
 
     private Task DesactivarAsync() => _app.ConAsync((ITrabajadorService s) =>
-        s.UpdateAsync(_lucia.Id, new EditarTrabajadorRequest(_lucia.Alias, Turno.Tarde, Activo: false)));
+        s.UpdateAsync(_lucia.Id, new EditarTrabajadorRequest(_lucia.Alias, Activo: false)));
 
     [TestFixture]
     public class CasosPositivos : AccesoFormacionTest

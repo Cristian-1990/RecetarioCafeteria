@@ -23,7 +23,7 @@ public class TrabajadorServiceTest
     public async Task TearDown() => await _app.DisposeAsync();
 
     private Task<Result<TrabajadorResponse, DomainError>> CrearAsync(string alias, string contrasena) =>
-        _app.ConAsync((ITrabajadorService s) => s.CreateAsync(new CrearTrabajadorRequest(alias, Turno.Manana, contrasena)));
+        _app.ConAsync((ITrabajadorService s) => s.CreateAsync(new CrearTrabajadorRequest(alias, contrasena)));
 
     [TestFixture]
     public class CasosPositivos : TrabajadorServiceTest
@@ -40,7 +40,7 @@ public class TrabajadorServiceTest
             resultado.IsSuccess.Should().BeTrue();
             var guardados = await _app.ConAsync((ITrabajadorService s) => s.GetAllAsync());
             guardados.Should().Equal(new TrabajadorResponse(
-                resultado.Value.Id, alias, Turno.Manana, NivelMaestria.Aprendiz, Activo: true, Bloqueado: false));
+                resultado.Value.Id, alias, NivelMaestria.Aprendiz, Activo: true, Bloqueado: false));
         }
 
         [Test]
@@ -57,19 +57,19 @@ public class TrabajadorServiceTest
         }
 
         [Test]
-        public async Task UpdateAsync_CambiaNombreTurnoYActivo()
+        public async Task UpdateAsync_CambiaNombreYActivo()
         {
             // Arrange
             var creada = await _app.CrearAsync();
 
             // Act
             var resultado = await _app.ConAsync((ITrabajadorService s) =>
-                s.UpdateAsync(creada.Id, new EditarTrabajadorRequest("Lucía B.", Turno.FinDeSemana, Activo: false)));
+                s.UpdateAsync(creada.Id, new EditarTrabajadorRequest("Lucía B.", Activo: false)));
 
             // Assert
             resultado.IsSuccess.Should().BeTrue();
             var guardada = await _app.ConAsync((ITrabajadorService s) => s.GetByIdAsync(creada.Id));
-            guardada.Value.Should().Be(creada with { Alias = "Lucía B.", Turno = Turno.FinDeSemana, Activo = false });
+            guardada.Value.Should().Be(creada with { Alias = "Lucía B.", Activo = false });
         }
     }
 
@@ -122,7 +122,7 @@ public class TrabajadorServiceTest
         {
             // Act
             var edicion = await _app.ConAsync((ITrabajadorService s) =>
-                s.UpdateAsync("nadie", new EditarTrabajadorRequest("Lucía", Turno.Tarde, true)));
+                s.UpdateAsync("nadie", new EditarTrabajadorRequest("Lucía", true)));
             var contrasena = await _app.ConAsync((ITrabajadorService s) => s.ResetPasswordAsync("nadie", AppFormacion.Clave));
 
             // Assert
@@ -132,7 +132,7 @@ public class TrabajadorServiceTest
 
         [Test]
         public void LaPeticionDeAlta_NoEnsenaLaContrasenaAlPasarlaATexto() =>
-            new CrearTrabajadorRequest("Lucía", Turno.Tarde, AppFormacion.Clave).ToString()
+            new CrearTrabajadorRequest("Lucía", AppFormacion.Clave).ToString()
                 .Should().NotContain(AppFormacion.Clave).And.NotContain("Lucía");
     }
 

@@ -9,6 +9,7 @@ namespace RecetarioCafeteria.Back.Formacion.Entity;
 /// </summary>
 public class TrabajadorEntity : IdentityUser
 {
+    /// <summary>Ya no se pregunta: queda el valor por defecto. Sigue aquí porque es parte de la clave de los contadores.</summary>
     public Turno Turno { get; set; }
     public NivelMaestria Nivel { get; set; }
     public bool Activo { get; set; } = true;

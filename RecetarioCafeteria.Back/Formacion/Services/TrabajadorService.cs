@@ -45,7 +45,7 @@ public class TrabajadorService(UserManager<TrabajadorEntity> userManager, IValid
 
         var trabajador = new TrabajadorEntity
         {
-            UserName = alias.Value, Turno = request.Turno, Nivel = NivelMaestria.Aprendiz
+            UserName = alias.Value, Nivel = NivelMaestria.Aprendiz
         };
         return await GuardarAsync(trabajador, () => userManager.CreateAsync(trabajador, request.Contrasena));
     }
@@ -61,7 +61,6 @@ public class TrabajadorService(UserManager<TrabajadorEntity> userManager, IValid
             return Result.Failure<TrabajadorResponse, DomainError>(TrabajadorErrors.NotFound());
 
         trabajador.UserName = alias.Value;
-        trabajador.Turno = request.Turno;
         trabajador.Activo = request.Activo;
 
         // Los dos guardan todos los cambios. El segundo, además, deja sin valor las sesiones abiertas

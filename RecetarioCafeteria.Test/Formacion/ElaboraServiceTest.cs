@@ -144,7 +144,7 @@ public class ElaboraServiceTest
             var contador = await _app.ConAsync((FormacionDbContext c) => c.ContadoresReceta.SingleAsync());
             contador.Should().BeEquivalentTo(new ContadorRecetaEntity
             {
-                RecetaId = smoothie, Mes = TimeProvider.System.MesActual(), Turno = Turno.Tarde, SinFallos = 1, ConFallos = 2
+                RecetaId = smoothie, Mes = TimeProvider.System.MesActual(), SinFallos = 1, ConFallos = 2
             });
             (await _app.ConAsync((FormacionDbContext c) => c.Elaboraciones.Select(e => e.Fallos).ToListAsync())).Should().Equal(3, 0, 1);
             var recetas = await _app.ConAsync((IElaboraService s) => s.GetRecetasAsync(trabajador.Id));

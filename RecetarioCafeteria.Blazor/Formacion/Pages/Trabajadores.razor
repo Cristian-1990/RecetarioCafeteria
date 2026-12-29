@@ -43,7 +43,6 @@ else
         <section class="ficha" @key="trabajador.Id">
             <h2>@trabajador.Alias</h2>
             <div class="etiquetas">
-                <span class="etiqueta">@trabajador.Turno.Nombre()</span>
                 <span class="etiqueta">@trabajador.Nivel.Nombre()</span>
                 @if (!trabajador.Activo)
                 {
@@ -108,7 +107,6 @@ else
     private string? _hecho;
 
     private string _alias = string.Empty;
-    private Turno _turno;
     private bool _activo;
     private string _contrasena = string.Empty;
     private bool _verContrasena;
@@ -117,15 +115,6 @@ else
         <label class="campo">
             Nombre para entrar
             <input @bind="_alias" autocomplete="off" maxlength="30" required/>
-        </label>
-        <label class="campo">
-            Turno
-            <select @bind="_turno">
-                @foreach (var turno in Enum.GetValues<Turno>())
-                {
-                    <option value="@turno">@turno.Nombre()</option>
-                }
-            </select>
         </label>
     </text>;
 
@@ -159,7 +148,6 @@ else
     {
         Abrir(trabajador.Id);
         _alias = trabajador.Alias;
-        _turno = trabajador.Turno;
         _activo = trabajador.Activo;
     }
 
@@ -188,17 +176,16 @@ else
         _formulario = Formulario.Datos;
         _error = null;
         _alias = string.Empty;
-        _turno = default;
         _contrasena = string.Empty;
         _verContrasena = false;
     }
 
     private Task CrearAsync() => GuardarAsync(
-        s => s.CreateAsync(new CrearTrabajadorRequest(_alias, _turno, _contrasena)),
+        s => s.CreateAsync(new CrearTrabajadorRequest(_alias, _contrasena)),
         t => $"{t.Alias} ya puede entrar con su contraseña.");
 
     private Task EditarAsync(TrabajadorResponse trabajador) => GuardarAsync(
-        s => s.UpdateAsync(trabajador.Id, new EditarTrabajadorRequest(_alias, _turno, _activo)),
+        s => s.UpdateAsync(trabajador.Id, new EditarTrabajadorRequest(_alias, _activo)),
         t => $"Cambios de {t.Alias} guardados.");
 
     private Task CambiarContrasenaAsync(TrabajadorResponse trabajador) => GuardarAsync(
