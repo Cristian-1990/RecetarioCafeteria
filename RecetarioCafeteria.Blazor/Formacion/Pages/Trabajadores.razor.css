@@ -1,0 +1,5 @@
+/* Aparte de los otros botones: no es algo que se toque por error */
+.ficha > .enlace { align-self: flex-start; color: var(--mal); }
+
+.baja { gap: 10px; font-weight: 400; }
+.baja h3 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3; }

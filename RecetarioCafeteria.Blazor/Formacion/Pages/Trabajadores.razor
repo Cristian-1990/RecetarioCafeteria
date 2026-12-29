@@ -1,4 +1,5 @@
 @page "/formacion/trabajadores"
+@using RecetarioCafeteria.Back.Services.Copias
 @* [Authorize] a secas: se entra con el PIN de edición, como encargado *@
 @attribute [Authorize]
 @inject IServiceScopeFactory Scopes
@@ -54,12 +55,22 @@ else
                 }
             </div>
 
-            @if (_abierto == trabajador.Id && _cambiandoContrasena)
+            @if (_abierto == trabajador.Id && _formulario is Formulario.Contrasena)
             {
                 <form class="campo" @onsubmit="() => CambiarContrasenaAsync(trabajador)">
                     @CampoContrasena
                     <p class="nota">La anterior dejará de valer y se cerrará su sesión.</p>
                     @Acciones("Cambiar")
+                </form>
+            }
+            else if (_abierto == trabajador.Id && _formulario is Formulario.Baja)
+            {
+                <form class="campo baja" @onsubmit="() => DarDeBajaAsync(trabajador)">
+                    <h3>¿Dar de baja a @trabajador.Alias?</h3>
+                    <p><strong>Se borra para siempre:</strong> su nombre, su contraseña, sus tests, sus recetas y su puesto en el ranking.</p>
+                    <p><strong>Se conserva:</strong> cuántas veces se acierta cada pregunta y cada receta, sin decir quién fue.</p>
+                    <p class="nota">En las copias de seguridad ya hechas seguirá hasta que se renueven: se guardan las @CopiaSeguridad.CopiasGuardadas últimas. Si solo quieres que no entre por un tiempo, desmarca «Puede entrar» en Editar.</p>
+                    @Acciones("Dar de baja")
                 </form>
             }
             else if (_abierto == trabajador.Id)
@@ -76,6 +87,7 @@ else
                     <button class="boton claro" type="button" @onclick="() => AbrirEditar(trabajador)">Editar</button>
                     <button class="boton claro" type="button" @onclick="() => AbrirContrasena(trabajador)">Contraseña</button>
                 </div>
+                <button class="enlace" type="button" @onclick="() => AbrirBaja(trabajador)">Dar de baja</button>
             }
         </section>
     }
@@ -84,11 +96,13 @@ else
 @code {
     private const string Nuevo = "nuevo";
 
+    private enum Formulario { Datos, Contrasena, Baja }
+
     private IReadOnlyList<TrabajadorResponse>? _trabajadores;
 
     // Solo hay un formulario abierto a la vez: el de alta, o el del trabajador con este Id
     private string? _abierto;
-    private bool _cambiandoContrasena;
+    private Formulario _formulario;
     private bool _guardando;
     private string? _error;
     private string? _hecho;
@@ -152,7 +166,13 @@ else
     private void AbrirContrasena(TrabajadorResponse trabajador)
     {
         Abrir(trabajador.Id);
-        _cambiandoContrasena = true;
+        _formulario = Formulario.Contrasena;
+    }
+
+    private void AbrirBaja(TrabajadorResponse trabajador)
+    {
+        Abrir(trabajador.Id);
+        _formulario = Formulario.Baja;
     }
 
     private void Abrir(string id)
@@ -165,7 +185,7 @@ else
     private void Cerrar()
     {
         _abierto = null;
-        _cambiandoContrasena = false;
+        _formulario = Formulario.Datos;
         _error = null;
         _alias = string.Empty;
         _turno = default;
@@ -184,6 +204,10 @@ else
     private Task CambiarContrasenaAsync(TrabajadorResponse trabajador) => GuardarAsync(
         s => s.ResetPasswordAsync(trabajador.Id, _contrasena),
         t => $"Contraseña de {t.Alias} cambiada.");
+
+    private Task DarDeBajaAsync(TrabajadorResponse trabajador) => GuardarAsync(
+        s => s.DeleteAsync(trabajador.Id),
+        t => $"{t.Alias} ya no está. Su historial se ha borrado.");
 
     private async Task GuardarAsync(
         Func<ITrabajadorService, Task<Result<TrabajadorResponse, DomainError>>> accion, Func<TrabajadorResponse, string> mensaje)
