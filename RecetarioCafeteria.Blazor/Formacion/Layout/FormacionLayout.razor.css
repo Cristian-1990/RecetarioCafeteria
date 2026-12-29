@@ -234,7 +234,7 @@
 .formacion ::deep .boton small { font-size: 15px; font-weight: 400; }
 .formacion ::deep .boton.claro { background: var(--papel); }
 .formacion ::deep .boton:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--tinta); }
-.formacion ::deep .boton:disabled { opacity: .55; cursor: default; }
+.formacion ::deep .boton:disabled { border-color: var(--gris); background: var(--crema); color: var(--gris); box-shadow: none; cursor: default; }
 .formacion ::deep .botones { display: flex; gap: 12px; }
 
 .formacion ::deep .enlace {

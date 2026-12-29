@@ -124,7 +124,8 @@ a.enlace.salir { align-self: flex-start; }
 .opcion.opcion.correcta .letra { border-color: var(--bien); background: var(--bien); color: var(--papel); }
 .fallada { border-color: var(--mal); background: var(--mal-suave); }
 .opcion.opcion.fallada .letra { border-color: var(--mal); background: var(--mal); color: var(--papel); }
-.apagada { opacity: .5; }
+.apagada { border-color: var(--gris); background: var(--crema); color: var(--gris); }
+.opcion.opcion.apagada .letra { border-color: var(--gris); background: none; }
 
 .correccion ::deep .leon { flex: none; align-self: flex-end; width: 84px; margin-bottom: -14px; }
 .correccion { display: flex; gap: 12px; padding: 14px 16px; border: 2px solid; border-radius: 14px; }
