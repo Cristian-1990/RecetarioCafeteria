@@ -1,6 +1,6 @@
 import { st, pieza } from './comun.js';
 import { TARTA } from './bizcocho.js';
-import { RELLENO, TOMATE, abrir, tostar, untarBase, poner, gratinar, servirRelleno, tomate, sal, lonchas, fiambre, queso, asoma } from './relleno.js';
+import { RELLENO, TOMATE, abrir, tostar, untarBase, poner, gratinar, servirRelleno, tomate, sal, lonchas, fiambre, abanico, queso, asoma } from './relleno.js';
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
 const york=fiambre('#F4AEA6','#D9776F','#FBD3CD');
@@ -8,7 +8,7 @@ const IC={
  mollete:RELLENO.mollete,
  tomate:`<path d="M-52 -4 H52 C50 32 28 46 0 46 C-28 46 -50 32 -52 -4Z" fill="#fff" ${st}/><ellipse cy="-6" rx="52" ry="20" fill="#DB4630" ${st}/><path d="M-32 -8 Q-16 -16 0 -9 T30 -10 M-22 3 Q-4 -4 18 3" fill="none" stroke="#F58A6A" stroke-width="4" stroke-linecap="round"/><path d="M-12 -2h.1M8 -14h.1M26 -2h.1M-30 0h.1" stroke="#FFE3A8" stroke-width="5" stroke-linecap="round"/>`,
  sal:RELLENO.sal,
- york:`<g transform="translate(-2 -21) rotate(-10) scale(.52)">${york}</g><g transform="translate(2 21) rotate(-10) scale(.52)">${york}</g>`,
+ york:abanico('#F4AEA6','#D9776F','#FBD3CD'),
  queso:RELLENO.queso,
  aceite:TARTA.aceite,
  patatas:RELLENO.patatas,

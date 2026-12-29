@@ -1,10 +1,10 @@
 // Piezas que comparten las recetas de repostería: horno, reloj, boles y batidora.
 import { mez, tramo, color, rep, K, st, txt, rec } from './comun.js';
 
-const huevo=(x,y,r=0,e=1)=>`<path transform="translate(${x} ${y}) rotate(${r}) scale(${e})" d="M0 -26 C14 -26 22 -4 22 7 A22 20 0 0 1 -22 7 C-22 -4 -14 -26 0 -26Z" fill="#E9B98A" ${st}/>`;
+const huevo=(x,y,r=0,e=1)=>`<path transform="translate(${x} ${y}) rotate(${r}) scale(${e})" d="M0 -26 C14 -26 22 -4 22 7 A22 20 0 0 1 -22 7 C-22 -4 -14 -26 0 -26Z" fill="#E9B98A" ${st}/><path transform="translate(${x} ${y}) rotate(${r}) scale(${e})" d="M-12 2 Q-11 -11 -4 -17" fill="none" stroke="#FBE3CB" stroke-width="5" stroke-linecap="round"/>`;
 // Dibujos sueltos (caja de 120 x 120)
 export const PIEZAS={
- azucar:[[-24,14],[24,14],[0,-22]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M-22 -10 L0 -20 L22 -10 V14 L0 26 L-22 14Z" fill="#fff" ${st}/><path d="M-22 -10 L0 2 L22 -10 M0 2 V26" fill="none" ${st}/></g>`).join(''),
+ azucar:[[-24,14],[24,14],[0,-22]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M-22 -10 L0 -20 L22 -10 V14 L0 26 L-22 14Z" fill="#fff" ${st}/><path d="M0 2 L22 -10 V14 L0 26Z" fill="#D3DAE0"/><path d="M0 2 L-22 -10 V14 L0 26Z" fill="#EEF1F3"/><path d="M-22 -10 L0 2 L22 -10 M0 2 V26" fill="none" ${st}/></g>`).join(''),
  huevos:huevo(-24,-22)+huevo(24,-22)+huevo(-24,28)+huevo(24,28),
  bol:`<path d="M-54 -24 H54 C52 20 28 42 14 42 H-14 C-28 42 -52 20 -54 -24Z" fill="#fff" ${st}/><path d="M-58 -24 H58" ${st} stroke-width="8"/>`,
  rallador:`<path d="M-16 -44 Q-16 -58 0 -58 Q16 -58 16 -44" fill="none" ${st} stroke-width="7"/><path d="M-24 -44 H24 L36 54 H-36Z" fill="#D8D2CA" ${st}/>${rep(5,r=>rep(4,c=>`<path d="M${-19.5+c*13+(r%2?3:-3)} ${-28+r*16} q5 6 0 9" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`))}`,

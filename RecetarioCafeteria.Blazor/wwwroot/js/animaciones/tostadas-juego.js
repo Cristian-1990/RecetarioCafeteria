@@ -1,17 +1,25 @@
-// Los 12 dibujos del prototipo del juego de tostadas. Venían en una caja de 56 x 56 y aquí van en la de siempre,
-// de -64 a 64. El resto de ingredientes del juego usa los dibujos de las recetas.
-const caja=d=>`<g transform="translate(-60 -60) scale(2.14)">${d}</g>`;
+// Los dibujos del juego de tostadas. Casi todos son los mismos de las recetas, para que cada alimento sea igual en
+// toda la app; aquí solo se dibuja lo que no tiene ninguna receta.
+import { st } from './comun.js';
+import { TARTA } from './bizcocho.js';
+import { TOSTADA_SUELTA } from './tostada.js';
+import { RELLENO } from './relleno.js';
+import { dibujos as AGUACATE } from './tostada-aguacate.js';
+import { dibujos as BOMBAY } from './tostada-bombay.js';
+import { dibujos as CAPRESE } from './relleno-caprese.js';
+import { dibujos as JAMON } from './relleno-jamon-tomate.js';
+
 export const dibujos={
- pan:caja('<path d="M5 32C5 14 15 5 28 5S51 14 51 32V45Q51 51 45 51H11Q5 51 5 45Z" fill="#B9772F" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M11 33C11 20 18 12 28 12S45 20 45 33V44H11Z" fill="#F2DDAE"/><circle cx="21" cy="28" r="2.4" fill="#d9bd83"/><circle cx="33" cy="22" r="2.8" fill="#d9bd83"/><circle cx="36" cy="36" r="2.2" fill="#d9bd83"/><circle cx="25" cy="39" r="2.6" fill="#d9bd83"/><path d="M18 9L24 4M30 6L36 3" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>'),
- panmolde:caja('<path d="M9 46V22Q4 22 4 15Q4 8 12 8H44Q52 8 52 15Q52 22 47 22V46Q47 49 44 49H12Q9 49 9 46Z" fill="#F4E4BE" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M12 24H44V44H12Z" fill="#FBF1D6"/>'),
- feta:caja('<path d="M7 21L28 11L49 21V42L28 52L7 42Z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M7 21L28 31L49 21M28 31V52" stroke="#111" stroke-width="3" fill="none" stroke-linejoin="round"/><circle cx="17" cy="34" r="2.2" fill="#d8d4c4"/><circle cx="38" cy="38" r="2.2" fill="#d8d4c4"/><circle cx="28" cy="20" r="2" fill="#d8d4c4"/>'),
- mantequilla:caja('<path d="M6 26L22 16H50L34 26Z" fill="#FBEB9A" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M6 26H34V46H6Z" fill="#F2D95B" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M34 26L50 16V36L34 46Z" fill="#E8C93F" stroke="#111" stroke-width="3" stroke-linejoin="round"/>'),
- aguacate:caja('<path d="M28 5C40 5 49 22 49 35C49 47 40 53 28 53C16 53 7 47 7 35C7 22 16 5 28 5Z" fill="#4f7a2b" stroke="#111" stroke-width="3"/><path d="M28 12C37 12 43 24 43 35C43 43 37 47 28 47C19 47 13 43 13 35C13 24 19 12 28 12Z" fill="#CFE38A"/><circle cx="28" cy="36" r="8" fill="#7a4a22" stroke="#111" stroke-width="2.5"/>'),
- cherry:caja('<circle cx="28" cy="34" r="17" fill="#d8362b" stroke="#111" stroke-width="3"/><path d="M28 17q2-10 13-12" stroke="#23704a" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="21" cy="28" rx="4" ry="3" fill="#fff" opacity=".55"/>'),
- queso:caja('<path d="M5 41L50 22V42Q50 47 45 47H10Q5 47 5 42Z" fill="#F2C94C" stroke="#111" stroke-width="3" stroke-linejoin="round"/><circle cx="19" cy="41" r="3.2" fill="#E0A82E"/><circle cx="34" cy="39" r="2.6" fill="#E0A82E"/><circle cx="42" cy="32" r="2.2" fill="#E0A82E"/>'),
- jamon:caja('<rect x="7" y="13" width="42" height="31" rx="11" fill="#F0A5A0" stroke="#111" stroke-width="3"/><path d="M14 24Q28 33 43 22" stroke="#fff" stroke-width="3.5" fill="none" opacity=".75" stroke-linecap="round"/>'),
- tomate:caja('<circle cx="28" cy="32" r="20" fill="#e04a2f" stroke="#111" stroke-width="3"/><path d="M17 15l11 7 11-7-4 11H21Z" fill="#23704a" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>'),
- aceite:caja('<rect x="19" y="3" width="18" height="10" rx="3" fill="#111"/><path d="M19 13h18l7 13v22Q44 53 39 53H17Q12 53 12 48V26Z" fill="#A9B83A" stroke="#111" stroke-width="3" stroke-linejoin="round"/><rect x="17" y="30" width="22" height="13" rx="3" fill="#fff" opacity=".75"/>'),
- huevo:caja('<path d="M28 5C41 5 47 24 47 35C47 46 38 53 28 53C18 53 9 46 9 35C9 24 15 5 28 5Z" fill="#fff" stroke="#111" stroke-width="3"/><ellipse cx="21" cy="25" rx="4" ry="7" fill="#F6E7B4"/>'),
- mermelada:caja('<rect x="10" y="10" width="36" height="9" rx="3" fill="#111"/><path d="M12 19H44V47Q44 53 38 53H18Q12 53 12 47Z" fill="#b0243d" stroke="#111" stroke-width="3" stroke-linejoin="round"/><rect x="16" y="29" width="24" height="12" rx="3" fill="#F6E7B4"/>')
+ pan:TOSTADA_SUELTA,
+ panmolde:`<path d="M-42 50 V-10 C-56 -14 -58 -46 -34 -48 H34 C58 -46 56 -14 42 -10 V50 Q42 54 36 54 H-36 Q-42 54 -42 50Z" fill="#C98A45" ${st}/><path d="M-34 46 V-16 C-48 -20 -46 -40 -31 -40 H31 C46 -40 48 -20 34 -16 V46Z" fill="#FFF3D6"/><path d="M26 -38 H31 C46 -40 48 -20 34 -16 V46 H22 Q30 10 26 -38Z" fill="#F3DDB0"/><path d="M-22 -24h.1M-6 -30h.1M12 -22h.1M-14 -8h.1M6 -4h.1M-22 10h.1M-4 16h.1M14 12h.1M-12 32h.1M8 34h.1" fill="none" stroke="#DFC08A" stroke-width="5" stroke-linecap="round"/>`,
+ feta:AGUACATE.feta,
+ mantequilla:`<path d="M-54 26 H54 L46 42 H-46Z" fill="#E8F1F4" ${st}/><path d="M-40 -8 L-22 -26 H46 L30 -8Z" fill="#FFF0A8" ${st}/><path d="M-40 -8 H30 V26 H-40Z" fill="#FBD95F" ${st}/><path d="M30 -8 L46 -26 V8 L30 26Z" fill="#E5B530" ${st}/><path d="M12 -8 V26 M12 -8 L29 -26" fill="none" ${st}/><path d="M-30 2 H-6" fill="none" stroke="#FFF6CF" stroke-width="6" stroke-linecap="round"/>`,
+ aguacate:BOMBAY.aguacate,
+ cherry:AGUACATE.cherry,
+ queso:RELLENO.queso,
+ jamon:JAMON.jamon,
+ tomate:CAPRESE.tomate,
+ aceite:TARTA.aceite,
+ huevo:`<path d="M18 -50 C36 -50 50 -20 50 0 A32 30 0 0 1 -14 0 C-14 -20 0 -50 18 -50Z" fill="#E9B98A" ${st}/><path d="M2 -14 Q5 -30 14 -37" fill="none" stroke="#FBE3CB" stroke-width="6" stroke-linecap="round"/><path d="M-20 -26 C0 -26 16 0 16 18 A36 34 0 0 1 -56 18 C-56 0 -40 -26 -20 -26Z" fill="#fff" ${st}/><path d="M-50 22 A30 27 0 0 0 10 22 A33 24 0 0 1 -50 22Z" fill="#E3E6E4"/><circle cx="-20" cy="18" r="19" fill="#FFB52E" stroke="#E08A12" stroke-width="3"/><path d="M-31 13 Q-28 6 -21 5" fill="none" stroke="#FFE6A6" stroke-width="5" stroke-linecap="round"/>`,
+ mermelada:`<path d="M-36 -30 H36 Q46 -24 46 -12 V42 Q46 54 34 54 H-34 Q-46 54 -46 42 V-12 Q-46 -24 -36 -30Z" fill="#fff" ${st}/><path d="M-42 -14 Q-20 -22 0 -14 T42 -14 V41 Q42 50 33 50 H-33 Q-42 50 -42 41Z" fill="#C4213F"/><path d="M-40 -54 H40 V-30 H-40Z" fill="#E2452A" ${st}/><path d="M-24 -52 V-32 M-8 -52 V-32 M8 -52 V-32 M24 -52 V-32" stroke="#fff" stroke-width="5"/><path d="M-26 -4 H26 V40 H-26Z" fill="#FFF6DC" ${st}/><path d="M0 34 C-14 26 -18 12 -12 8 Q0 2 12 8 C18 12 14 26 0 34Z" fill="#E2452A" ${st} stroke-width="3"/><path d="M-10 8 Q0 -4 10 8 Q0 13 -10 8Z" fill="#4E9A3B"/><path d="M-5 17h.1M5 17h.1M0 25h.1" stroke="#FFE9B8" stroke-width="4" stroke-linecap="round"/><path d="M-37 -2 V30" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>`
 };
