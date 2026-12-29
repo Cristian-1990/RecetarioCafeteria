@@ -250,6 +250,7 @@ public static class ExplicacionesIniciales
         ["cinnamon-roll/congelar"] = "Se congelan ya cortados, para sacar solo los que hagan falta.",
         ["cinnamon-roll/hornear"] = "Se hornean solo los del día, ya descongelados.",
         ["cinnamon-roll/crema"] = "Se deja lista para decorar el rollo ya horneado.",
+        ["cinnamon-roll/calentar"] = "Se calienta antes de decorar: con la crema puesta se derretiría.",
         ["cinnamon-roll/servir"] = "La crema va al final: en el horno se derretiría."
     };
 }
