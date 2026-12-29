@@ -24,7 +24,7 @@ else
 {
     <a class="enlace salir" href="/formacion">← Salir al menú</a>
 
-    <div class="marcador">
+    <div class="marcador @(_repaso ? "sin-datos" : null)">
         <div class="taza @(_repaso ? "sola" : null)"><V60 Paso="_marcador.Aciertos" ConNombre="!_repaso"/></div>
         @* En el repaso, el V60 va solo: nada que distraiga de leer *@
         @if (!_repaso)
@@ -33,7 +33,7 @@ else
                 <div><dt>Comanda</dt><dd>@(_indice + 1)/@_partida.Preguntas.Count</dd></div>
                 <div><dt>Aciertos</dt><dd>@_marcador.Aciertos</dd></div>
                 <div><dt>Puntos</dt><dd>@_marcador.Puntos</dd></div>
-                <div class="racha"><dt>Racha</dt><dd>×@ReglasPuntos.Multiplicador(_marcador.Racha).ToString("0.#", Espanol)</dd></div>
+                <div class="racha @(_marcador.Racha >= 3 ? "encendida" : null)"><dt>Racha</dt><dd>×@ReglasPuntos.Multiplicador(_marcador.Racha).ToString("0.#", Espanol)</dd></div>
                 @if (_respondida && _marcador.Ganados > 0)
                 {
                     <span class="ganados" aria-hidden="true">+@_marcador.Ganados</span>

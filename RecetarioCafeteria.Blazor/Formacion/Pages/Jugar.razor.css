@@ -9,10 +9,13 @@ a.enlace.salir { align-self: flex-start; }
     display: flex;
     align-items: stretch;
     gap: 12px;
-    margin: 0 -8px;
     padding: 8px;
-    background: var(--crema);
+    border: 2px solid var(--tinta);
+    border-radius: 16px;
+    background: linear-gradient(to top, var(--madera) 0 26px, var(--madera-oscura) 26px 29px, transparent 29px), var(--azulejos);
 }
+
+.sin-datos { justify-content: center; }
 
 .taza { flex: none; width: 104px; }
 .taza.sola { width: 136px; margin: 0 auto; }
@@ -27,14 +30,14 @@ a.enlace.salir { align-self: flex-start; }
     margin: 0;
     padding: 8px 14px;
     border: 2px solid var(--tinta);
-    border-radius: 16px;
-    background: var(--papel);
-    box-shadow: 4px 4px 0 var(--tinta);
+    border-radius: 12px;
+    background: var(--pizarra);
 }
 
-.datos dt { color: var(--gris); font-size: 13px; font-weight: 700; }
-.datos dd { margin: 0; font-size: 26px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.racha dd { justify-self: start; width: fit-content; margin-left: -6px; padding: 0 6px; border-radius: 8px; background: var(--mantequilla); }
+.datos dt { color: var(--mantequilla); font-size: 13px; font-weight: 700; }
+.datos dd { margin: 0; color: var(--papel); font-size: 26px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.racha dd { justify-self: start; width: fit-content; margin-left: -6px; padding: 0 6px; border-radius: 8px; background: var(--mantequilla); color: var(--tinta); }
+.racha.encendida dd { background: var(--teja); color: var(--papel); }
 
 .ganados {
     position: absolute;
@@ -56,15 +59,16 @@ a.enlace.salir { align-self: flex-start; }
 .reloj i { display: block; height: 100%; background: var(--oro); transform-origin: 0 50%; animation: reloj linear both; }
 .reloj.parado i { animation-play-state: paused; }
 
-.comanda { overflow: hidden; border: 2px solid var(--tinta); border-radius: 16px; background: var(--papel); box-shadow: 4px 4px 0 var(--tinta); }
+.comanda { overflow: hidden; border: 2px solid var(--tinta); border-radius: 16px 16px 4px 4px; background: #FFFDF6; box-shadow: 4px 4px 0 var(--tinta); }
 
 .cabecera {
     display: flex;
     justify-content: space-between;
     gap: 8px;
     padding: 8px 16px;
-    background: var(--tinta);
-    color: var(--mantequilla);
+    border-bottom: 2px dashed var(--tinta);
+    background: var(--teja);
+    color: var(--papel);
     font-size: 14px;
     font-weight: 700;
 }
@@ -108,10 +112,16 @@ a.enlace.salir { align-self: flex-start; }
     font-weight: 800;
 }
 
+/* Un color por letra, como los sabores de la carta */
+.opcion:nth-child(4n+1) .letra { background: #F6B9A6; }
+.opcion:nth-child(4n+2) .letra { background: #F6D77A; }
+.opcion:nth-child(4n+3) .letra { background: #B9DBA6; }
+.opcion:nth-child(4n) .letra { background: #B4D6E4; }
+
 .correcta { border-color: var(--bien); background: var(--bien-suave); }
-.correcta .letra { border-color: var(--bien); background: var(--bien); color: var(--papel); }
+.opcion.opcion.correcta .letra { border-color: var(--bien); background: var(--bien); color: var(--papel); }
 .fallada { border-color: var(--mal); background: var(--mal-suave); }
-.fallada .letra { border-color: var(--mal); background: var(--mal); color: var(--papel); }
+.opcion.opcion.fallada .letra { border-color: var(--mal); background: var(--mal); color: var(--papel); }
 .apagada { opacity: .5; }
 
 .correccion { padding: 14px 16px; border: 2px solid; border-radius: 14px; }
