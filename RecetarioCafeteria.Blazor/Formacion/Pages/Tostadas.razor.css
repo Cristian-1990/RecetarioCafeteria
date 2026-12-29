@@ -40,7 +40,7 @@
 
 /* Con dos comandas o dos salamandras no caben al lado: las salamandras van en fila, delante de la barra */
 .escena.varias { --barra: 122px; }
-.escena.varias ::deep :is(.repisa, .servilletero) { display: none; }
+.escena.varias ::deep .repisa { display: none; }
 .varias .comandas { min-height: 0; }
 .varias .tostadoras { right: auto; bottom: auto; position: relative; justify-content: center; gap: 24px; padding: 0 6px 5px; }
 .varias .mostrador { padding: 4px 4px 0; }

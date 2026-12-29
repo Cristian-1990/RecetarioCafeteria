@@ -27,7 +27,7 @@ else
     <div class="marcador @(_repaso ? "sin-datos" : _fuego)">
         @if (!_repaso)
         {
-            <Local Despejada="true"/>
+            <Local/>
         }
         <div class="taza @(_repaso ? "sola" : null)"><V60 Paso="_marcador.Aciertos" ConNombre="!_repaso"/></div>
         @* En el repaso, el V60 va solo: nada que distraiga de leer *@

@@ -31,6 +31,12 @@
 .bocadillo.bien { background: var(--bien-suave); }
 .bocadillo.bien p { color: var(--bien); font-size: 17px; }
 
+/* La receta ya hecha, de pie en la barra: se ve lo que hay que preparar */
+.terminada { flex: none; align-self: flex-end; width: 92px; height: 150px; margin: 0 2px 5px -4px; object-fit: contain; filter: drop-shadow(0 3px 3px rgba(40, 18, 2, .45)); }
+/* Ni el sello de acabado ni la raya de la mesa de la receta */
+.terminada ::deep :is(.sello, path[d$="446 H450"]) { display: none; }
+.terminada ::deep text { font-family: 'Inter Dibujos', Helvetica, Arial, sans-serif; font-weight: 800; }
+
 .mesa { flex: 1; position: relative; min-height: 0; padding: 14px 8px 20px; border-top: 2px solid var(--tinta); background: var(--mesa); }
 /* Una carta por alimento, todas del mismo tamaño */
 .tablero { display: grid; grid-auto-rows: minmax(0, 1fr); gap: 7px; height: 100%; }
@@ -62,6 +68,10 @@
     .marcador { gap: 4px; }
     .marcador span:not(.tiempo, .vidas) { display: grid; justify-items: center; font-size: 13px; line-height: 1; }
     .quien { width: 116px; }
+    .visita { gap: 10px; }
+    .bocadillo { padding-inline: 6px; }
+    .bocadillo h1 { font-size: 18px; }
+    .terminada { width: 78px; height: 124px; margin-inline: -6px 0; }
     /* Cuantas más cartas, más pequeña la letra */
     .mesa { padding-inline: 4px; }
     .tablero { gap: 4px; }
@@ -90,6 +100,7 @@
     .juego { gap: 6px; }
     .visita { --barra: 28px; padding: 4px 10px 17px 6px; }
     .quien { width: 84px; }
+    .terminada { width: 66px; height: 94px; margin-bottom: 4px; }
     .bocadillo { margin-top: 0; padding: 3px 8px 4px; }
     .bocadillo::before { top: 40px; }
     .bocadillo small { display: none; }

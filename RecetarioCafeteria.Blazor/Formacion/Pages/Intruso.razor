@@ -80,7 +80,7 @@ else
         <div class="reloj" aria-hidden="true"><i style="transform:scaleX(@_queda)"></i></div>
 
         <div class="escena">
-        <div class="visita">
+        <div @ref="_visita" class="visita">
             <Local/>
             <div class="quien"><ClienteLeon Animo="_animo"/></div>
             <div @key="_partida.Numero" class="bocadillo @(_partida.Acertada ? "bien" : _mal ? "mal" : null)">
@@ -88,6 +88,15 @@ else
                 <h1 @ref="_pedido" tabindex="-1">@_partida.Receta.Titulo</h1>
                 <p role="status"><span @key="_avisos">@_mensaje</span></p>
             </div>
+            @if (_partida.Receta.Presentacion is not null)
+            {
+                <svg @key="@($"barra-{_partida.Numero}")" class="terminada" data-presentacion="@_partida.Receta.Presentacion.Clave" data-en-la-barra
+                     preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg>
+            }
+            else
+            {
+                <img class="terminada" src="@Fotos.Ruta(_partida.Receta.FotoUrl)" alt=""/>
+            }
         </div>
         <div class="mesa">
 
@@ -165,7 +174,7 @@ else
         ["bebidas"] = TipoReceta.Bebida, ["salados"] = TipoReceta.Salado, ["reposteria"] = TipoReceta.Reposteria
     };
 
-    private const string Invitacion = "¿Qué lleva? Ojo con los intrusos.";
+    private const string Invitacion = "¿Qué lleva?";
     private static readonly TimeSpan Apuro = TimeSpan.FromSeconds(15);
     private static readonly TimeSpan Latido = TimeSpan.FromMilliseconds(100);
 
@@ -177,8 +186,10 @@ else
     private readonly CancellationTokenSource _salida = new();
     private DotNetObjectReference<Intruso>? _yo;
     private IJSObjectReference? _dibujos;
+    private IJSObjectReference? _producto;
     private IJSObjectReference? _aparato;
     private ElementReference _caja;
+    private ElementReference _visita;
     private ElementReference _sello;
     private ElementReference _pedido;
 
@@ -216,6 +227,7 @@ else
             {
                 _yo = DotNetObjectReference.Create(this);
                 _dibujos = await JS.InvokeAsync<IJSObjectReference>("import", "./js/animaciones/reproductor.js");
+                _producto = await JS.InvokeAsync<IJSObjectReference>("import", "./js/producto.js");
                 await using var modulo = await JS.InvokeAsync<IJSObjectReference>("import", "./js/tostadas.js");
                 _aparato = await modulo.InvokeAsync<IJSObjectReference>("preparar", _caja, _yo);
             }
@@ -240,6 +252,7 @@ else
         {
             _dibujada = _partida.Numero;
             await PedirAsync(_dibujos, "dibujar", _caja);
+            await PedirAsync(_producto, "presentar", _visita);
         }
         else if (_partida is { Acertada: true } && _servida != _partida.Numero)
         {
@@ -408,6 +421,8 @@ else
 
             if (_dibujos is not null)
                 await _dibujos.DisposeAsync();
+            if (_producto is not null)
+                await _producto.DisposeAsync();
         }
         catch (Exception ex) when (EsDelNavegador(ex))
         {

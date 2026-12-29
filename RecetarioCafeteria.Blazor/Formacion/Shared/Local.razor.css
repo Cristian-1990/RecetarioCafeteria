@@ -7,21 +7,7 @@
 
 /* La encimera de mármol, con su canto, y el frente de madera en sombra */
 .barra { position: absolute; right: 0; bottom: 0; left: 0; height: var(--barra); border-top: 2px solid var(--tinta); background: linear-gradient(rgba(255, 255, 255, .7), rgba(255, 255, 255, 0) 5px, rgba(90, 70, 50, .4) 17px, var(--tinta) 17px 19px, rgba(0, 0, 0, .6) 19px, rgba(0, 0, 0, 0) 34px), url('/images/local/marmol.webp') 0 0 / 480px 19px repeat-x, url('/images/local/nogal.webp') 0 100% / 240px 60px; }
-.barra img { bottom: calc(100% - 12px); }
-.cafetera { right: 6px; width: 92px; }
-.servilletero { right: 104px; width: 32px; }
-.local .campana, .local .despejada img { display: none; }
-
-@container (max-width: 459px) or (max-height: 175px) {
-    .cafetera { width: 60px; }
-    .servilletero { right: 72px; width: 24px; }
-}
 
 @container (min-width: 460px) {
     .local .repisa { display: block; }
-    .cafetera { width: 122px; }
-    .local .campana { display: block; right: 136px; width: 62px; }
-    .servilletero { right: 206px; width: 38px; }
-    .local .despejada .campana { display: none; }
-    .local .despejada .servilletero { display: block; right: 128px; }
 }

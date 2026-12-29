@@ -4,14 +4,5 @@
     <div class="pared">
         <img class="repisa" src="/images/local/estante.svg" alt=""/>
     </div>
-    <div class="barra @(Despejada ? "despejada" : null)">
-        <img class="cafetera" src="/images/local/cafetera.svg" alt=""/>
-        <img class="campana" src="/images/local/campana.svg" alt=""/>
-        <img class="servilletero" src="/images/local/servilletero.svg" alt=""/>
-    </div>
+    <div class="barra"></div>
 </div>
-
-@code {
-    /// <summary>Sin la cafetera ni los cruasanes, para poner otras cosas encima.</summary>
-    [Parameter] public bool Despejada { get; set; }
-}

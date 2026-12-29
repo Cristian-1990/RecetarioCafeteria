@@ -68,7 +68,7 @@ else
         </div>
 
         <div class="escena @(_partida.Comandas.Count + _partida.Tostadoras.Count > 2 ? "varias" : null)">
-            <Local Despejada="true"/>
+            <Local/>
             <div class="comandas">
                 @for (var i = 0; i < _partida.Comandas.Count; i++)
                 {
