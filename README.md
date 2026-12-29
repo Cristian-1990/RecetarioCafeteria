@@ -127,13 +127,14 @@ Los tiempos son de la receta entera. El total es elaboración más horneado; la 
 
 ## Formación
 
-El juego de formación de los trabajadores está en las carpetas `Formacion` de cada proyecto. De momento tiene la entrada, la gestión de trabajadores, el test, el banco de preguntas, el ranking y el perfil.
+El juego de formación de los trabajadores está en las carpetas `Formacion` de cada proyecto. De momento tiene la entrada, la gestión de trabajadores, el test, el banco de preguntas, el ranking, el perfil y los premios.
 
 - **Trabajadores:** entran en `/formacion` con su nombre y su contraseña. Tras 5 fallos seguidos, la cuenta se bloquea 15 minutos.
 - **Encargado:** entra en `/formacion/trabajadores` con el PIN de edición. Puede añadir trabajadores, editarlos, desactivarlos y cambiarles la contraseña.
 - **Test con puntos:** 10 preguntas al azar, 20 segundos cada una. Las reglas de los puntos están en `Formacion/Puntos/ReglasPuntos.cs`. El **repaso libre** no tiene tiempo ni puntos.
 - **Preguntas:** el encargado las cambia en `/formacion/preguntas`, y también sus categorías. Al arrancar se cargan una sola vez 83: 23 de ejemplo y 60 contrastadas, con sus fuentes en `docs/fuentes-formacion.md`. Una pregunta no se borra: se desmarca «Sale en los tests».
 - **Ranking y perfil:** el ranking cuenta el mejor test del mes de cada uno. Cada trabajador ve a los tres primeros y su propio puesto. Las insignias no se guardan: se calculan con lo jugado (`Formacion/Puntos/Insignias.cs`).
+- **Premios:** el encargado los escribe en `/formacion/premios/editar`: quién lo gana, qué se lleva y si es de cada mes o de cada trimestre. Los trabajadores los ven en `/formacion/premios`. La app no los reparte: los entrega el encargado.
 - **Qué se guarda:** cada test y cada respuesta del trabajador, y aparte unos contadores por pregunta, mes y turno que no dicen quién respondió.
 - **Permisos separados:** cada entrada tiene su propia cookie. Un trabajador no puede editar recetas.
 - **Contraseñas:** las guarda ASP.NET Core Identity como una huella (hash) que no se puede deshacer. Como con el PIN, sirve la aplicación por HTTPS para que no viajen sin cifrar.
