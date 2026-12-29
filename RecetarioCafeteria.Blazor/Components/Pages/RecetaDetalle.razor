@@ -289,7 +289,7 @@ else
             _miseEnPlaceMarcados = _receta.MiseEnPlace.Select(_ => false).ToList();
 
             var presentacion = await PresentacionService.GetByRecetaIdAsync(Id);
-            _tienePresentacion = presentacion.IsSuccess;
+            _tienePresentacion = presentacion.IsSuccess || PresentacionesDibujadas.De(_receta) is not null;
         }
         _cargando = false;
     }

@@ -44,14 +44,14 @@ function batir(t,s){
 }
 const NIVEL=182;
 // Queda espeso: la superficie hace un montoncito en vez de quedarse plana
-const servido=(cx,niv,monte,extra='')=>rec(VASO_XL,cx,294,0,1,niv,`rgb(${SMOOTHIE})`,(niv==null?'':`<path d="M${cx-80} ${niv+7} Q${cx-34} ${niv+2-monte*.3} ${cx-14} ${niv-monte} Q${cx+6} ${niv-monte*1.2} ${cx+26} ${niv-monte*.4} Q${cx+44} ${niv+2} ${cx+80} ${niv+7}Z" fill="rgb(${SMOOTHIE})"/>${[[-44,60],[30,84],[-20,130],[42,170],[-38,204]].map(([a,b])=>niv+b<440?`<path d="M${cx+a} ${niv+b} h.1" stroke="#C9423F" stroke-width="7" stroke-linecap="round"/>`:'').join('')}`)+extra,'v3')+`<path d="M${cx-58} 172 L${cx-48} 400" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".55"/>`;
-// Se llena el vaso y entra la pajita
-function servir(t,s){
+const servido=(cx,niv,monte,extra,col,pepitas)=>rec(VASO_XL,cx,294,0,1,niv,col,(niv==null?'':`<path d="M${cx-80} ${niv+7} Q${cx-34} ${niv+2-monte*.3} ${cx-14} ${niv-monte} Q${cx+6} ${niv-monte*1.2} ${cx+26} ${niv-monte*.4} Q${cx+44} ${niv+2} ${cx+80} ${niv+7}Z" fill="${col}"/>${[[-44,60],[30,84],[-20,130],[42,170],[-38,204]].map(([a,b])=>niv+b<440?`<path d="M${cx+a} ${niv+b} h.1" stroke="${pepitas}" stroke-width="7" stroke-linecap="round"/>`:'').join('')}`)+extra,'v3')+`<path d="M${cx-58} 172 L${cx-48} 400" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".55"/>`;
+// Se llena el vaso y entra la pajita. col y pepitas: los colores del sabor
+export function servir(t,s,col=`rgb(${SMOOTHIE})`,pepitas='#C9423F'){
   const cx=310,k=lin(t,.1,.5),niv=k>0?mez(444,NIVEL,k):null,o=tramo(t,0,.03)*(1-tramo(t,.52,.57)),giro=t<.51?22+tramo(t,.02,.1)*12+k*61:99;
-  const [,j,X]=verter(JARRA,[-62,-88],.9,cx,84,giro,`rgb(${SMOOTHIE})`,`rgb(${SMOOTHIE})`,Math.min(424,(niv??424)+6),44,'j3',34);
+  const [,j,X]=verter(JARRA,[-62,-88],.9,cx,84,giro,col,col,Math.min(424,(niv??424)+6),44,'j3',34);
   const b=tramo(t,.58,.8),dy=mez(-450,0,b),P=`M${cx+44} ${44+dy} L${cx-18} ${420+dy}`;
   const linea=(w,c,op=1)=>`<path d="${P}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" opacity="${op}"/>`;
-  return `${servido(cx,niv,k<1&&k>0?20+Math.sin(s*7)*3:mez(20,10,lin(t,.5,.6)),b>0?linea(20,K,.16):'')}${b>0?`<clipPath id="fp"><rect y="-500" width="800" height="${NIVEL+496}"/></clipPath><g clip-path="url(#fp)">${linea(20,K)}${linea(4,'#777')}</g>`:''}
+  return `${servido(cx,niv,k<1&&k>0?20+Math.sin(s*7)*3:mez(20,10,lin(t,.5,.6)),b>0?linea(20,K,.16):'',col,pepitas)}${b>0?`<clipPath id="fp"><rect y="-500" width="800" height="${NIVEL+496}"/></clipPath><g clip-path="url(#fp)">${linea(20,K)}${linea(4,'#777')}</g>`:''}
   ${o>0?`<g opacity="${o}">${j}${marcas(X,84,.9,giro)}</g>`:''}${vasoFrio(600,120)}${txt(600,318,'Textura espesa',42,'middle',K,tramo(t,.5,.58))}${sello(600,390,lin(t,.84,.92))}`;
 }
 
@@ -60,5 +60,5 @@ export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
 export const pasos={
  batir:{f:batir,seg:10,quieto:.895,a:'El zumo cae en la jarra de la licuadora hasta la marca de 350 mililitros, y después una bolsa de fresa y plátano. Baja la cúpula y bate a potencia 5 mientras el reloj llega a 45 segundos.'},
- servir:{f:servir,seg:7,quieto:.97,a:'El smoothie, espeso, llena un vaso frío y después entra una pajita.'}
+ servir:{f:(t,s)=>servir(t,s),seg:7,quieto:.97,a:'El smoothie, espeso, llena un vaso frío y después entra una pajita.'}
 };

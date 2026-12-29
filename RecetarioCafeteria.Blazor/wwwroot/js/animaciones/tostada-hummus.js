@@ -43,7 +43,7 @@ function alinar(t,s){
   ${o>0?`<g opacity="${o}"><path d="M${X} ${Y} V${Y-60}" stroke="#F2C230" stroke-width="4" stroke-linecap="round"/><g transform="translate(${X+46} ${Y-78}) rotate(-110) scale(.9)">${IC.aceite}</g></g>`:''}
   ${ic('pimenton',714,104,1.05)}${txt(708,200,'Pimentón',28,'middle')}${ic('aceite',714,272,1,0,mez(.28,1,tramo(t,.44,.5)))}${txt(714,362,'Aceite',34,'middle',K,mez(.28,1,tramo(t,.44,.5)))}${sello(714,430,lin(t,.94,.98))}`;
 }
-const LISTA=con(5,1,1,1);
+export const LISTA=con(5,1,1,1);
 const emplatar=(t,s)=>conSalYLima(LISTA,tramo(t,.06,.26),tramo(t,.22,.42),tramo(t,.46,.6),tramo(t,.64,.78),lin(t,.86,.93));
 
 /* ================= Lo que usa la app ================= */
