@@ -1,0 +1,41 @@
+@* El cliente de El intruso. La imagen es una sola, contento: las demás caras se dibujan encima, en las medidas
+   de la imagen original. *@
+<div class="cliente @Animo.ToString().ToLowerInvariant()" aria-hidden="true">
+    <img src="/images/clientes/hipster.webp" alt="" width="520" height="615"/>
+    <svg viewBox="112 10 1040 1230" fill="none" stroke="#111111" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+        @if (Animo == AnimoCliente.Encantado)
+        {
+            <g stroke="none" fill="#FCB480"><circle cx="553" cy="374" r="50"/><circle cx="712" cy="360" r="49"/></g>
+            <path d="M521 388Q553 346 585 385M681 374Q712 332 745 370" stroke-width="14"/>
+            <g stroke="none" fill="#E8694A" fill-opacity=".45"><ellipse cx="516" cy="446" rx="24" ry="13"/><ellipse cx="764" cy="418" rx="22" ry="13"/></g>
+        }
+        else
+        {
+            <g class="parpadeo"><g stroke="none" fill="#FCB480"><circle cx="553" cy="374" r="50"/><circle cx="712" cy="360" r="49"/></g><path d="M524 382Q553 394 584 380M684 368Q712 380 743 366"/></g>
+        }
+        @if (Animo is AnimoCliente.Enfadado or AnimoCliente.Impaciente)
+        {
+            <g stroke="#FCB480"><path d="M521 296Q545 283 574 290" stroke-width="42"/><path d="M680 270Q706 258 736 272" stroke-width="42"/></g>
+            <path d="M598 500Q652 516 704 498L700 524Q676 548 646 546Q612 542 598 500Z" fill="#FCB480" stroke="#FCB480" stroke-width="12"/>
+        }
+        @if (Animo == AnimoCliente.Enfadado)
+        {
+            <path d="M508 268L594 306M676 294L758 248" stroke="#36190F" stroke-width="26"/>
+            <path d="M610 540Q652 508 696 536" stroke-width="13"/>
+            <g class="humo" stroke="#B2452A" stroke-width="20"><path d="M905 250l70-52M925 320l86-14M885 180l34-76"/></g>
+        }
+        else if (Animo == AnimoCliente.Impaciente)
+        {
+            <g stroke="none"><circle cx="563" cy="376" r="29" fill="#FFFFFF"/><circle cx="711" cy="361" r="29" fill="#FFFFFF"/><circle cx="582" cy="366" r="16" fill="#111111"/><circle cx="732" cy="351" r="16" fill="#111111"/></g>
+            <path d="M512 296H580M676 256Q708 226 748 246" stroke="#36190F" stroke-width="24"/>
+            <path d="M616 526L690 520" stroke-width="13"/>
+            <g class="gota" fill="#9AD2EA" stroke-width="8"><path d="M880 300Q846 356 880 372Q914 356 880 300Z"/></g>
+        }
+    </svg>
+</div>
+
+@code {
+    [Parameter] public AnimoCliente Animo { get; set; }
+
+    public enum AnimoCliente { Contento, Impaciente, Enfadado, Encantado }
+}

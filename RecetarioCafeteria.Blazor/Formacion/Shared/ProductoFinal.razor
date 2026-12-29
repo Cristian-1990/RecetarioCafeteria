@@ -4,8 +4,11 @@
 @inject FotosLigeras Fotos
 
 <section @ref="_caja" class="producto">
-    <p class="bien">✓ ¡Correcto!@Premio</p>
-    <h1 @ref="_titulo" tabindex="-1">@Receta.Titulo</h1>
+    @if (ConTitulo)
+    {
+        <p class="bien">✓ ¡Correcto!</p>
+        <h1 @ref="_titulo" tabindex="-1">@Receta.Titulo</h1>
+    }
     @if (Receta.Presentacion is null || _sinDibujo)
     {
         <img src="@Fotos.Ruta(Receta.FotoUrl)" alt="@Receta.Titulo"/>
@@ -28,8 +31,8 @@
 @code {
     [Parameter, EditorRequired] public RecetaParaJugar Receta { get; set; } = null!;
 
-    /// <summary>Lo que se ha ganado, por ejemplo " +100".</summary>
-    [Parameter] public string? Premio { get; set; }
+    /// <summary>Sin título cuando la página ya lo dice de otra forma.</summary>
+    [Parameter] public bool ConTitulo { get; set; } = true;
 
     private ElementReference _caja;
     private ElementReference _titulo;
@@ -42,7 +45,8 @@
 
         try
         {
-            await _titulo.FocusAsync(preventScroll: true);
+            if (ConTitulo)
+                await _titulo.FocusAsync(preventScroll: true);
             await using var modulo = await JS.InvokeAsync<IJSObjectReference>("import", "./js/producto.js");
             await modulo.InvokeVoidAsync("presentar", _caja);
         }

@@ -1,5 +1,6 @@
 @page "/formacion/intruso/{Categoria}"
 @using System.Diagnostics
+@using System.Globalization
 @using RecetarioCafeteria.Back.Formacion.Puntos
 @using RecetarioCafeteria.Back.Formacion.Recetas
 @attribute [Authorize(Policy = AccesoFormacion.Politica)]
@@ -71,54 +72,61 @@ else
             <a href="/formacion/intruso" aria-label="Salir del juego">✕</a>
             <span>Recetas <b>@_partida.Resueltas.Count</b></span>
             <span>Puntos <b>@_partida.Puntos</b></span>
-            <span class="tiempo @(_partida.Queda.TotalSeconds <= 15 ? "poco" : null)" role="timer"><b>@Math.Ceiling(_partida.Queda.TotalSeconds)</b> s</span>
+            <span class="tiempo @(_partida.Queda <= Apuro ? "poco" : null)" role="timer"><b>@Math.Ceiling(_partida.Queda.TotalSeconds)</b> s</span>
         </div>
         <div class="reloj" aria-hidden="true"><i style="transform:scaleX(@_queda)"></i></div>
 
+        <div class="visita">
+            <div class="quien"><ClienteHipster Animo="_animo"/></div>
+            <div @key="_partida.Numero" class="bocadillo @(_partida.Acertada ? "bien" : _mal ? "mal" : null)">
+                <h1 @ref="_pedido" tabindex="-1">@_partida.Receta.Titulo</h1>
+                <p role="status"><span @key="_avisos">@_mensaje</span></p>
+            </div>
+        </div>
+
         @if (_partida.Acertada)
         {
-            <ProductoFinal @key="_partida.Numero" Receta="_partida.Receta" Premio="@($" +{ReglasIntruso.PorReceta}")"/>
+            <ProductoFinal @key="_partida.Numero" Receta="_partida.Receta" ConTitulo="false"/>
             <button class="boton" type="button" @onclick="Seguir">@(_partida.Terminada ? "Ver el resultado" : "Siguiente receta")</button>
         }
         else
         {
-            <h1 @key="_partida.Numero" class="pedido">@_partida.Receta.Titulo</h1>
-            <p class="mensaje @(_mal ? "mal" : null)" role="status"><span @key="_avisos">@_mensaje</span></p>
-
-            <div @key="@($"estante-{_partida.Numero}")" class="estante" style="--columnas:@_columnas;--filas:@Math.Ceiling(_partida.Receta.Despensa.Count / (double)_columnas)">
-                @for (var i = 0; i < _partida.Receta.Despensa.Count; i++)
-                {
-                    var posicion = i;
-                    var ingrediente = _partida.Receta.Despensa[i];
-                    <button type="button" @key="posicion" class="@Estado(posicion)" aria-pressed="@(_partida.Elegido(posicion) ? "true" : "false")"
-                            disabled="@_partida.Descartado(posicion)" @onclick="() => Tocar(posicion)">
-                        @if (ingrediente.Dibujo is not null)
-                        {
-                            <svg data-dibujo="@ingrediente.Dibujo" viewBox="-64 -64 128 128" aria-hidden="true"></svg>
-                        }
-                        else
-                        {
-                            <svg viewBox="-64 -64 128 128" aria-hidden="true">
-                                <path d="M-34 -26H34L42 -8V44Q42 54 32 54H-32Q-42 54 -42 44V-8Z" fill="#FFFFFF" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
-                                <rect x="-36" y="-50" width="72" height="22" rx="6" fill="#E0BC4F" stroke="#111111" stroke-width="5"/>
-                                <rect x="-26" y="4" width="52" height="28" rx="5" fill="#F6E7B4"/>
-                            </svg>
-                        }
-                        <span>@ingrediente.Nombre</span>
-                        @if (_partida.Elegido(posicion))
-                        {
-                            <b aria-hidden="true">✓</b>
-                        }
-                        else if (_partida.Descartado(posicion))
-                        {
-                            <b>No va</b>
-                        }
-                        else if (_partida.Pista(posicion))
-                        {
-                            <b>Falta</b>
-                        }
-                    </button>
-                }
+            <div @key="@($"mesa-{_partida.Numero}")" class="mesa">
+                <div class="tablero">
+                    @for (var i = 0; i < _sitios.Count; i++)
+                    {
+                        var posicion = i;
+                        var ingrediente = _partida.Receta.Despensa[i];
+                        <button type="button" @key="posicion" class="@Estado(posicion)" aria-pressed="@(_partida.Elegido(posicion) ? "true" : "false")"
+                                style="@Sitio(_sitios[i], i)" disabled="@_partida.Descartado(posicion)" @onclick="() => Tocar(posicion)">
+                            @if (ingrediente.Dibujo is not null)
+                            {
+                                <svg data-dibujo="@ingrediente.Dibujo" viewBox="-64 -64 128 128" aria-hidden="true"></svg>
+                            }
+                            else
+                            {
+                                <svg viewBox="-64 -64 128 128" aria-hidden="true">
+                                    <path d="M-34 -26H34L42 -8V44Q42 54 32 54H-32Q-42 54 -42 44V-8Z" fill="#FFFFFF" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+                                    <rect x="-36" y="-50" width="72" height="22" rx="6" fill="#E0BC4F" stroke="#111111" stroke-width="5"/>
+                                    <rect x="-26" y="4" width="52" height="28" rx="5" fill="#F6E7B4"/>
+                                </svg>
+                            }
+                            <span>@ingrediente.Nombre</span>
+                            @if (_partida.Elegido(posicion))
+                            {
+                                <b aria-hidden="true">✓</b>
+                            }
+                            else if (_partida.Descartado(posicion))
+                            {
+                                <b>No va</b>
+                            }
+                            else if (_partida.Pista(posicion))
+                            {
+                                <b>Falta</b>
+                            }
+                        </button>
+                    }
+                </div>
             </div>
             <button class="boton probar" type="button" disabled="@(!_partida.HayElegidos)" @onclick="ProbarAsync">Probar</button>
         }
@@ -144,6 +152,7 @@ else
     };
 
     private const string Invitacion = "¿Qué lleva? Ojo con los intrusos.";
+    private static readonly TimeSpan Apuro = TimeSpan.FromSeconds(15);
     private static readonly TimeSpan Latido = TimeSpan.FromMilliseconds(100);
 
     /// <summary>Una de las de <see cref="Categorias"/>, o <see cref="Experto"/> para mezclarlas todas.</summary>
@@ -157,6 +166,7 @@ else
     private IJSObjectReference? _aparato;
     private ElementReference _caja;
     private ElementReference _sello;
+    private ElementReference _pedido;
 
     private string _trabajadorId = string.Empty;
     private PartidaIntruso? _partida;
@@ -168,10 +178,17 @@ else
     private bool _finVisto;
     private long _ultimo;
     private int _dibujada = -1;
+    private int _servida = -1;
 
-    private int _columnas => _partida!.Receta.Despensa.Count switch { <= 9 => 3, <= 16 => 4, _ => 5 };
+    private IReadOnlyList<SitioMesa> _sitios = [];
 
-    private string _queda => (_partida!.Queda / ReglasIntruso.Duracion).ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
+    private string _queda => (_partida!.Queda / ReglasIntruso.Duracion).ToString("0.###", CultureInfo.InvariantCulture);
+
+    private ClienteHipster.AnimoCliente _animo =>
+        _partida!.Acertada ? ClienteHipster.AnimoCliente.Encantado
+        : _mal ? ClienteHipster.AnimoCliente.Enfadado
+        : _partida.Queda <= Apuro ? ClienteHipster.AnimoCliente.Impaciente
+        : ClienteHipster.AnimoCliente.Contento;
 
     private List<RecetaParaJugar> _paraRepasar =>
         _partida!.Resueltas.Where(r => r.Fallos > 0).Select(r => r.Receta).DistinctBy(r => r.Id).ToList();
@@ -210,6 +227,12 @@ else
             _dibujada = _partida.Numero;
             await PedirAsync(_dibujos, "dibujar", _caja);
         }
+        else if (_partida is { Acertada: true } && _servida != _partida.Numero)
+        {
+            // El botón que se ha tocado ya no está: quien usa lector de pantalla sigue desde el nombre
+            _servida = _partida.Numero;
+            await _pedido.FocusAsync(preventScroll: true);
+        }
     }
 
     private async Task EmpezarAsync()
@@ -233,6 +256,8 @@ else
         _pausada = false;
         _finVisto = false;
         _dibujada = -1;
+        _servida = -1;
+        Esparcir();
         _ultimo = Stopwatch.GetTimestamp();
         Avisar(Invitacion, mal: false);
     }
@@ -289,6 +314,7 @@ else
         var antes = Enumerable.Range(0, _partida.Receta.Despensa.Count).Count(_partida.Descartado);
         if (_partida.Probar())
         {
+            Avisar($"✓ ¡Correcto! +{ReglasIntruso.PorReceta}", mal: false);
             await PedirAsync(_aparato, "avisar", "Bien");
             var resuelta = _partida.Resueltas[^1];
             var guardado = await Scopes.ConAsync((IElaboraService s) => s.TerminarAsync(_trabajadorId, resuelta.Receta.Id, resuelta.Fallos));
@@ -305,9 +331,15 @@ else
     private void Seguir()
     {
         _partida!.Seguir();
+        Esparcir();
         _ultimo = Stopwatch.GetTimestamp();
         Avisar(Invitacion, mal: false);
     }
+
+    private void Esparcir() => _sitios = MesaIngredientes.Repartir(_partida!.Receta.Despensa.Count, Random.Shared);
+
+    private static string Sitio(SitioMesa sitio, int orden) => string.Create(CultureInfo.InvariantCulture,
+        $"left:{sitio.X:0.#}%;top:{sitio.Y:0.#}%;width:{sitio.Ancho:0.#}%;height:{sitio.Alto:0.#}%;--giro:{sitio.Giro}deg;--orden:{orden}");
 
     private void Avisar(string texto, bool mal)
     {
