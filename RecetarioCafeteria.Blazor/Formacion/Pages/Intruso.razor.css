@@ -40,7 +40,7 @@
 .mesa button:active svg { transform: rotate(var(--giro)) scale(1.1); }
 .mesa button:focus-visible { outline: 3px solid var(--tinta); outline-offset: -2px; }
 
-.mesa b { position: absolute; top: 0; right: 0; padding: 0 7px; border: 2px solid var(--tinta); border-radius: 99px; background: var(--bien); color: var(--papel); font-size: 13px; line-height: 20px; }
+.mesa b { position: absolute; top: 0; right: 0; padding: 0 7px; border: 2px solid var(--tinta); border-radius: 99px; background: var(--bien); color: var(--papel); font-size: 13px; line-height: 20px; white-space: nowrap; }
 .mesa .elegido { background: radial-gradient(closest-side, #FFE28A 60%, rgba(255, 226, 138, 0)); }
 .mesa .elegido svg { transform: rotate(0deg) scale(1.08); }
 .mesa .descartado { cursor: default; }
