@@ -20,6 +20,6 @@ export const dibujos={
  jamon:JAMON.jamon,
  tomate:CAPRESE.tomate,
  aceite:TARTA.aceite,
- huevo:`<path d="M18 -50 C36 -50 50 -20 50 0 A32 30 0 0 1 -14 0 C-14 -20 0 -50 18 -50Z" fill="#E9B98A" ${st}/><path d="M2 -14 Q5 -30 14 -37" fill="none" stroke="#FBE3CB" stroke-width="6" stroke-linecap="round"/><path d="M-20 -26 C0 -26 16 0 16 18 A36 34 0 0 1 -56 18 C-56 0 -40 -26 -20 -26Z" fill="#fff" ${st}/><path d="M-50 22 A30 27 0 0 0 10 22 A33 24 0 0 1 -50 22Z" fill="#E3E6E4"/><circle cx="-20" cy="18" r="19" fill="#FFB52E" stroke="#E08A12" stroke-width="3"/><path d="M-31 13 Q-28 6 -21 5" fill="none" stroke="#FFE6A6" stroke-width="5" stroke-linecap="round"/>`,
+ huevo:BOMBAY.huevoHecho,
  mermelada:`<path d="M-36 -30 H36 Q46 -24 46 -12 V42 Q46 54 34 54 H-34 Q-46 54 -46 42 V-12 Q-46 -24 -36 -30Z" fill="#fff" ${st}/><path d="M-42 -14 Q-20 -22 0 -14 T42 -14 V41 Q42 50 33 50 H-33 Q-42 50 -42 41Z" fill="#C4213F"/><path d="M-40 -54 H40 V-30 H-40Z" fill="#E2452A" ${st}/><path d="M-24 -52 V-32 M-8 -52 V-32 M8 -52 V-32 M24 -52 V-32" stroke="#fff" stroke-width="5"/><path d="M-26 -4 H26 V40 H-26Z" fill="#FFF6DC" ${st}/><path d="M0 34 C-14 26 -18 12 -12 8 Q0 2 12 8 C18 12 14 26 0 34Z" fill="#E2452A" ${st} stroke-width="3"/><path d="M-10 8 Q0 -4 10 8 Q0 13 -10 8Z" fill="#4E9A3B"/><path d="M-5 17h.1M5 17h.1M0 25h.1" stroke="#FFE9B8" stroke-width="4" stroke-linecap="round"/><path d="M-37 -2 V30" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>`
 };

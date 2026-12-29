@@ -27,6 +27,7 @@ const IC={
  pan:TOSTADA_SUELTA,
  crema:`<path d="M-50 -14 L-42 40 Q0 54 42 40 L50 -14Z" fill="#7FB2DC" ${st}/><ellipse cy="-16" rx="50" ry="17" fill="#fff" ${st}/><ellipse cy="-15" rx="40" ry="11" fill="#FFFDF5"/><path d="M-24 -16 Q-8 -24 4 -16 T28 -17" fill="none" stroke="#D9CEAE" stroke-width="4" stroke-linecap="round"/><path d="M-32 4 L32 4 L28 32 Q0 40 -28 32Z" fill="#fff" ${st}/><text y="26" font-size="19" text-anchor="middle" fill="${K}">queso</text>`,
  huevo:`<path d="M0 -50 C24 -50 38 -14 38 10 C38 34 21 48 0 48 C-21 48 -38 34 -38 10 C-38 -14 -24 -50 0 -50Z" fill="#F3D3AE" ${st}/><path d="M-22 -2 Q-19 -22 -8 -32" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`,
+ huevoHecho:`<g transform="scale(1.15)">${huevo}</g>`,
  aguacate:`<g transform="rotate(24)"><path d="M0 -54 C18 -54 22 -30 32 -10 C48 22 30 52 0 52 C-30 52 -48 22 -32 -10 C-22 -30 -18 -54 0 -54Z" fill="#3E6B26" ${st}/><path d="M0 -44 C12 -44 15 -24 24 -6 C37 20 23 43 0 43 C-23 43 -37 20 -24 -6 C-15 -24 -12 -44 0 -44Z" fill="#DDE68E"/><circle cy="16" r="16" fill="#8A5520" ${st}/><path d="M-7 12 Q-4 6 2 5" fill="none" stroke="#D9A66B" stroke-width="4" stroke-linecap="round"/></g>`,
  salsa:`<g transform="translate(0 56) scale(.63)">${biberonSalsa.replace(/stroke-width="4"/g,'stroke-width="6"')}</g>`,
  sal:RELLENO.sal,

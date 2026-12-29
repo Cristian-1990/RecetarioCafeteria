@@ -121,7 +121,7 @@ else
                                         <Cliente Numero="comanda.Numero" Espera="@Css(comanda.Paciencia)"/>
                                     }
                                 </div>
-                                <div class="plato"><PlatoTostada Tueste="comanda.Pan" Capas="comanda.Receta.Capas.Take(comanda.Puestas).ToList()"/></div>
+                                <div class="plato"><PlatoTostada Tueste="comanda.Pan" Capas="comanda.Receta.Capas" Puestas="comanda.Puestas"/></div>
                             </div>
                         </section>
                     }
