@@ -1,0 +1,87 @@
+@* La tostada según se va montando. Cada capa se dibuja de una de estas cuatro formas, con sus colores. *@
+@using RecetarioCafeteria.Back.Formacion.Tostadas
+
+<svg viewBox="8 6 144 90" aria-hidden="true">
+    <ellipse cx="80" cy="80" rx="68" ry="13" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
+    @if (Pan is not null)
+    {
+        <path d="M34 72V46Q24 46 24 36Q24 20 46 18Q80 8 114 18Q136 20 136 36Q136 46 126 46V72Q126 80 118 80H42Q34 80 34 72Z"
+              fill="@Color(Pan.Value)" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+        @for (var i = 0; i < Capas.Count; i++)
+        {
+            var (forma, color, borde) = Aspectos.GetValueOrDefault(Capas[i].Dibujo ?? string.Empty, Generico);
+            var vuelta = i;
+            <g>
+                @switch (forma)
+                {
+                    case Forma.Untado:
+                        <path d="M42 34Q58 25 80 28T120 32V62Q100 71 80 68T42 66Z" fill="@color" stroke="@borde" stroke-width="2"/>
+                        break;
+                    case Forma.Hilo:
+                        <path d="M44 @(38 + vuelta)L54 58L64 36L74 60L84 36L94 60L104 36L116 58" fill="none" stroke="@color" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                        break;
+                    case Forma.Polvo:
+                        @foreach (var (x, y) in Motas)
+                        {
+                            <circle cx="@((x + vuelta * 5) % 78 + 42)" cy="@((y + vuelta * 7) % 36 + 32)" r="1.8" fill="@color"/>
+                        }
+                        break;
+                    default:
+                        @foreach (var (x, y) in Trozos)
+                        {
+                            <circle cx="@(x + vuelta % 3 * 7 - 7)" cy="@(y + vuelta % 2 * 6 - 3)" r="6" fill="@color" stroke="@borde" stroke-width="2"/>
+                        }
+                        break;
+                }
+            </g>
+        }
+    }
+</svg>
+
+@code {
+    [Parameter] public PuntoPan? Pan { get; set; }
+    [Parameter, EditorRequired] public IReadOnlyList<IngredienteTostadaResponse> Capas { get; set; } = [];
+
+    private enum Forma { Untado, Trozos, Hilo, Polvo }
+
+    private static readonly (Forma, string, string) Generico = (Forma.Trozos, "#F6E7B4", "#111111");
+
+    private static readonly Dictionary<string, (Forma, string, string)> Aspectos = new()
+    {
+        ["tostadas-juego/aguacate"] = (Forma.Untado, "#7EAA3A", "#5F8A2B"),
+        ["tostadas-juego/jamon"] = (Forma.Untado, "#F0A5A0", "#D9827C"),
+        ["tostadas-juego/tomate"] = (Forma.Untado, "#E04A2F", "#B83B25"),
+        ["tostadas-juego/queso"] = (Forma.Untado, "#F2C94C", "#E0A82E"),
+        ["tostadas-juego/mermelada"] = (Forma.Untado, "#B0243D", "#8A1A2E"),
+        ["tostadas-juego/mantequilla"] = (Forma.Untado, "#F2D95B", "#E8C93F"),
+        ["tostadas-juego/huevo"] = (Forma.Trozos, "#FFF3C4", "#E0A82E"),
+        ["tostadas-juego/cherry"] = (Forma.Trozos, "#D8362B", "#111111"),
+        ["tostadas-juego/feta"] = (Forma.Trozos, "#FFFFFF", "#111111"),
+        ["tostadas-juego/aceite"] = (Forma.Hilo, "#E0BC4F", "#E0BC4F"),
+        ["tostada-aguacate/sesamo"] = (Forma.Polvo, "#111111", "#111111"),
+        ["tostada-pesto-rosso/pesto"] = (Forma.Hilo, "#A8441A", "#A8441A"),
+        ["tostada-pesto-rosso/tajin"] = (Forma.Polvo, "#C8401A", "#C8401A"),
+        ["tostada-hummus/hummus"] = (Forma.Untado, "#E6CB94", "#B28C4C"),
+        ["tostada-hummus/arandanos"] = (Forma.Trozos, "#46589E", "#111111"),
+        ["tostada-hummus/rucula"] = (Forma.Trozos, "#4E8F2F", "#2F6B1F"),
+        ["tostada-hummus/pimenton"] = (Forma.Polvo, "#B3261A", "#B3261A"),
+        ["tostada-cacahuete/cacahuete"] = (Forma.Untado, "#C4823C", "#9A5B22"),
+        ["tostada-cacahuete/platano"] = (Forma.Trozos, "#FBEFC0", "#C9A01E"),
+        ["tostada-cacahuete/condensada"] = (Forma.Hilo, "#FFFFFF", "#FFFFFF"),
+        ["tostada-cacahuete/amapola"] = (Forma.Polvo, "#3A3F6B", "#3A3F6B"),
+        ["tostada-bombay/crema"] = (Forma.Untado, "#FFFDF5", "#D9CEAE"),
+        ["tostada-bombay/salsa"] = (Forma.Hilo, "#E08A1E", "#E08A1E"),
+        ["tostada-bombay/brotes"] = (Forma.Trozos, "#9CC75A", "#2F6B1F")
+    };
+
+    private static readonly (int X, int Y)[] Trozos = [(54, 40), (80, 36), (106, 41), (67, 58), (94, 57)];
+    private static readonly (int X, int Y)[] Motas =
+        [(2, 5), (11, 22), (19, 9), (27, 30), (34, 14), (41, 25), (48, 3), (55, 18), (62, 31), (69, 10), (74, 24), (8, 33)];
+
+    private static string Color(PuntoPan punto) => punto switch
+    {
+        PuntoPan.Palido => "#F3DFAE",
+        PuntoPan.Dorado => "#D9A24A",
+        _ => "#8A4F1C"
+    };
+}

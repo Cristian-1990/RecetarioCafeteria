@@ -36,7 +36,7 @@ else
     <section class="mi-puesto">
         <div>
             <h2>Tu posición</h2>
-            <p>@(_ranking.Mio is null ? "Haz un test con puntos y saldrás aquí." : $"{_ranking.Mio.Puntos} puntos en tu mejor test")</p>
+            <p>@(_ranking.Mio is null ? "Haz un test con puntos y saldrás aquí." : $"{_ranking.Mio.Puntos} puntos{(_ranking.MisTostadas > 0 ? $", {_ranking.MisTostadas} de las tostadas" : " en tu mejor test")}")</p>
         </div>
         @if (_ranking.Mio is not null)
         {
@@ -44,7 +44,7 @@ else
         }
     </section>
 
-    <p class="nota">Cuenta tu mejor test del mes. Los demás solo ven a los tres primeros.</p>
+    <p class="nota">Cuenta tu mejor test del mes, y las tostadas suman un poco cada día. Los demás solo ven a los tres primeros.</p>
 }
 
 @code {

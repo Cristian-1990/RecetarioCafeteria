@@ -1,0 +1,18 @@
+@* Dibujo de un ingrediente del juego de tostadas. Lo pone JavaScript dentro del <svg>, que Blazor deja vacío. *@
+@if (Ingrediente.Dibujo is not null)
+{
+    <svg class="@Class" data-dibujo="@Ingrediente.Dibujo" viewBox="-64 -64 128 128" aria-hidden="true"></svg>
+}
+else
+{
+    <svg class="@Class" viewBox="-64 -64 128 128" aria-hidden="true">
+        <path d="M-34 -26 H34 L42 -8 V44 Q42 54 32 54 H-32 Q-42 54 -42 44 V-8Z" fill="#FFFFFF" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="-36" y="-50" width="72" height="22" rx="6" fill="#E0BC4F" stroke="#111111" stroke-width="5"/>
+        <rect x="-26" y="4" width="52" height="28" rx="5" fill="#F6E7B4"/>
+    </svg>
+}
+
+@code {
+    [Parameter, EditorRequired] public IngredienteTostadaResponse Ingrediente { get; set; } = null!;
+    [Parameter] public string? Class { get; set; }
+}

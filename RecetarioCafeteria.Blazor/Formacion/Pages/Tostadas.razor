@@ -1,0 +1,425 @@
+@page "/formacion/tostadas"
+@using System.Diagnostics
+@using System.Globalization
+@using RecetarioCafeteria.Back.Formacion.Puntos
+@using RecetarioCafeteria.Back.Formacion.Tostadas
+@attribute [Authorize(Policy = AccesoFormacion.Politica)]
+@implements IAsyncDisposable
+@inject IServiceScopeFactory Scopes
+@inject IJSRuntime JS
+@inject ILogger<Tostadas> Logger
+
+<PageTitle>Servicio de tostadas</PageTitle>
+
+<div @ref="_caja" class="caja">
+@if (_partida is null)
+{
+    <a class="enlace salir" href="/formacion">← Volver al menú</a>
+    <div class="portada">
+        <h1>¡Que no se <em>queme</em> el pan!</h1>
+        <p>Llega una comanda cada vez. Tú tuestas, montas y sirves, todo con toques.</p>
+    </div>
+    <ol class="ficha pasos">
+        <li>Toca el <b>pan de masa madre</b>: va solo a la tostadora.</li>
+        <li>Cuando <b>suene la alarma</b>, toca la tostadora para sacarlo.</li>
+        <li>Toca los ingredientes <b>en el orden de la receta</b>. Hay @ReglasTostadas.Intrusos que sobran.</li>
+        <li>Se acaba si <b>el pan se quema</b> o con @ReglasTostadas.Vidas errores.</li>
+    </ol>
+    <label class="casilla"><input type="checkbox" @bind="_ayuda"/> <span><b>Ayuda:</b> ver los ingredientes de cada receta</span></label>
+    @if (_error is not null)
+    {
+        <p class="aviso" role="alert">@_error</p>
+    }
+    <button class="boton" type="button" disabled="@(!_lista)" @onclick="EmpezarAsync">Empezar servicio</button>
+}
+else if (_partida.Fin is not null)
+{
+    <FinTostadas Partida="_partida" Resultado="_resultado" Error="@_error" OtraVez="EmpezarAsync"/>
+}
+else
+{
+    var ajustes = _juego!.Ajustes;
+    <style>
+        @@keyframes tueste {
+            0% { fill: #F3DFAE; }
+            @Tramo((ajustes.DoradoDesde + ajustes.DoradoHasta) / 2) { fill: #D9A24A; }
+            @Tramo((ajustes.DoradoHasta + ajustes.Quemado) / 2) { fill: #8A4F1C; }
+            100% { fill: #2A1A0E; }
+        }
+    </style>
+
+    <div class="juego @(_pausada ? "pausada" : null)">
+        <div class="marcador">
+            <a href="/formacion" aria-label="Salir del juego">✕</a>
+            <span>Servidas <b>@_partida.Servidas</b></span>
+            <span>Puntos <b>@_partida.Puntos</b></span>
+            <span class="vidas" role="img" aria-label="@($"Te quedan {_vidas} vidas")">@(new string('♥', _vidas))@(new string('♡', ReglasTostadas.Vidas - _vidas))</span>
+            <button type="button" aria-pressed="@(_sonido ? "true" : "false")" aria-label="Sonido" @onclick="CambiarSonidoAsync">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/>
+                    <path d="@(_sonido ? "M17 9q2 3 0 6M20 6q4 6 0 12" : "M17 9l5 6M22 9l-5 6")"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="barra">
+            <div class="comandas">
+                @for (var i = 0; i < _partida.Comandas.Count; i++)
+                {
+                    var indice = i;
+                    if (_partida.Comandas[i] is { } comanda)
+                    {
+                        <section @key="comanda.Numero" class="comanda @(_partida.Comandas.Count > 1 && _partida.Activa == i ? "activa" : null)"
+                                 @onclick="() => TocarAsync(p => p.Elegir(indice))">
+                            <h2>@comanda.Receta.Nombre</h2>
+                            <div class="paciencia"><i style="animation-duration:@Css(comanda.Paciencia)"></i></div>
+                            <ol class="receta" aria-label="Receta">
+                                <li class="@Ficha(comanda.Pan is not null, comanda.Pan is null)">
+                                    @if (_ayuda)
+                                    {
+                                        <DibujoTostada Ingrediente="comanda.Receta.Pan"/>
+                                        <span class="oculto">@comanda.Receta.Pan.Nombre</span>
+                                    }
+                                    else
+                                    {
+                                        @(comanda.Pan is null ? "?" : "✓")
+                                    }
+                                </li>
+                                @for (var c = 0; c < comanda.Receta.Capas.Count; c++)
+                                {
+                                    var capa = comanda.Receta.Capas[c];
+                                    <li @key="capa.Id" class="@Ficha(c < comanda.Puestas, comanda.Pan is not null && c == comanda.Puestas)">
+                                        @if (_ayuda)
+                                        {
+                                            <DibujoTostada Ingrediente="capa"/>
+                                            <span class="oculto">@capa.Nombre</span>
+                                        }
+                                        else
+                                        {
+                                            @(c < comanda.Puestas ? "✓" : "?")
+                                        }
+                                    </li>
+                                }
+                            </ol>
+                            <div class="plato"><PlatoTostada Pan="comanda.Pan" Capas="comanda.Receta.Capas.Take(comanda.Puestas).ToList()"/></div>
+                        </section>
+                    }
+                    else
+                    {
+                        <div class="comanda libre">Esperando comanda</div>
+                    }
+                }
+            </div>
+
+            <div class="tostadoras">
+                @for (var i = 0; i < _partida.Tostadoras.Count; i++)
+                {
+                    var indice = i;
+                    var pan = _partida.Tostadoras[i];
+                    <button type="button" class="tostadora @(pan is { Punto: not PuntoPan.Palido } ? "suena" : null)"
+                            @onclick="() => TocarAsync(p => p.TocarTostadora(indice))">
+                        <svg viewBox="8 0 104 90" aria-hidden="true">
+                            @if (pan is not null)
+                            {
+                                <path @key="pan.Numero" class="pan" style="animation-duration:@Css(ajustes.Quemado)" transform="translate(0 @(pan.Punto is PuntoPan.Palido ? 24 : 8))"
+                                      d="M32 50V30Q22 30 22 22Q22 8 44 6Q60 0 76 6Q98 8 98 22Q98 30 88 30V50Z" stroke="#111111" stroke-width="3.5" stroke-linejoin="round"/>
+                            }
+                            <rect x="14" y="48" width="92" height="38" rx="12" fill="#111111"/>
+                            <rect x="26" y="66" width="68" height="4" rx="2" fill="@(pan is null ? "#4A4A4A" : "#E0BC4F")"/>
+                        </svg>
+                        <span class="punto" style="background:@_zonas">
+                            @if (pan is not null)
+                            {
+                                <i @key="pan.Numero" style="animation-duration:@Css(ajustes.Quemado)"></i>
+                            }
+                        </span>
+                        <strong>@(pan?.Punto switch
+                                 {
+                                     null => "Vacía",
+                                     PuntoPan.Palido => "Tostando…",
+                                     PuntoPan.Dorado => "¡SÁCALO!",
+                                     _ => "¡Se quema!"
+                                 })</strong>
+                    </button>
+                }
+            </div>
+        </div>
+
+        <p class="mensaje @_partida.Aviso.Tipo.ToString().ToLowerInvariant()" role="status">
+            <span @key="_partida.Aviso.Numero">@_partida.Aviso.Texto</span>
+        </p>
+
+        <div class="estanteria">
+            @if (_partida.Estanteria.Count == 0)
+            {
+                <p>Preparando la siguiente comanda…</p>
+            }
+            @foreach (var (hueco, i) in _partida.Estanteria.Select((h, i) => (h, i)))
+            {
+                if (hueco.Ingrediente is { } ingrediente)
+                {
+                    <button @key="(_partida.Estanteria, ingrediente.Id)" type="button" style="@Colocar(hueco)"
+                            @onclick="() => TocarAsync(p => p.TocarIngrediente(ingrediente.Id))">
+                        <DibujoTostada Ingrediente="ingrediente"/>
+                        <span>@ingrediente.Nombre</span>
+                    </button>
+                }
+                else
+                {
+                    <span @key="(_partida.Estanteria, -1 - i)"></span>
+                }
+            }
+        </div>
+
+        @if (_pausada)
+        {
+            <div class="pausa">
+                <h2>En pausa</h2>
+                <p>El pan y los clientes te esperan.</p>
+                <button class="boton" type="button" @onclick="Seguir">Seguir</button>
+            </div>
+        }
+    </div>
+}
+</div>
+
+@code {
+    private static readonly TimeSpan Latido = TimeSpan.FromMilliseconds(100);
+
+    [CascadingParameter] private Task<AuthenticationState> Usuario { get; set; } = null!;
+
+    private readonly CancellationTokenSource _salida = new();
+    private DotNetObjectReference<Tostadas>? _yo;
+    private IJSObjectReference? _dibujos;
+    private IJSObjectReference? _aparato;
+    private ElementReference _caja;
+
+    private JuegoTostadasResponse? _juego;
+    private PartidaTostadas? _partida;
+    private FinTostadasResponse? _resultado;
+    private string? _error;
+    private string _zonas = string.Empty;
+    private bool _lista;
+    private bool _ayuda = true;
+    private bool _sonido = true;
+    private bool _pausada;
+    private bool _guardada;
+
+    private long _ultimo;
+    private int _avisoOido;
+    private int _alarma;
+    private object? _dibujada;
+
+    private int _vidas => ReglasTostadas.Vidas - _partida!.Errores;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try
+            {
+                _yo = DotNetObjectReference.Create(this);
+                _dibujos = await JS.InvokeAsync<IJSObjectReference>("import", "./js/animaciones/reproductor.js");
+                await using var modulo = await JS.InvokeAsync<IJSObjectReference>("import", "./js/tostadas.js");
+                _aparato = await modulo.InvokeAsync<IJSObjectReference>("preparar", _caja, _yo);
+            }
+            catch (Exception ex) when (EsDelNavegador(ex))
+            {
+                // Se puede jugar igual: sin sonido, o con los nombres sin dibujo
+                Logger.LogWarning(ex, "El juego de tostadas empieza sin sonido o sin dibujos");
+            }
+
+            _lista = true;
+            _ = LatirAsync();
+            StateHasChanged();
+            return;
+        }
+
+        // La estantería se rehace entera con cada comanda, y a la vez cambia la receta de arriba
+        if (_partida is { Fin: null } && !ReferenceEquals(_dibujada, _partida.Estanteria))
+        {
+            _dibujada = _partida.Estanteria;
+            await PedirAsync(_dibujos, "dibujar", _caja);
+        }
+    }
+
+    private async Task EmpezarAsync()
+    {
+        _error = null;
+        // Se lee cada vez: el encargado puede haber cambiado una receta
+        _juego = await Scopes.ConAsync((ITostadasService s) => s.GetJuegoAsync());
+        if (_juego.Recetas.Count == 0)
+        {
+            _partida = null;
+            _error = "Ahora mismo no hay ninguna tostada activa. Díselo al encargado.";
+            return;
+        }
+
+        var (desde, hasta) = (Tramo(_juego.Ajustes.DoradoDesde), Tramo(_juego.Ajustes.DoradoHasta));
+        _zonas = $"linear-gradient(90deg, #F3DFAE 0 {desde}, #D9A24A {desde} {hasta}, #8A4F1C {hasta} 94%, #2A1A0E 94%)";
+        _resultado = null;
+        _guardada = false;
+        _pausada = false;
+        _avisoOido = 0;
+        _dibujada = null;
+        _partida = new PartidaTostadas(_juego);
+        _ultimo = Stopwatch.GetTimestamp();
+    }
+
+    private async Task LatirAsync()
+    {
+        using var reloj = new PeriodicTimer(Latido);
+        try
+        {
+            while (await reloj.WaitForNextTickAsync(_salida.Token))
+                await InvokeAsync(async () =>
+                {
+                    if (!PasarElTiempo())
+                        return;
+                    StateHasChanged();
+                    await ReaccionarAsync();
+                });
+        }
+        catch (Exception ex) when (ex is OperationCanceledException or ObjectDisposedException)
+        {
+            // Ha salido de la página
+        }
+        catch (Exception ex)
+        {
+            // Nadie espera a esta tarea: sin esto, el juego se quedaría parado sin dejar rastro
+            Logger.LogError(ex, "Se ha parado el reloj del juego de tostadas");
+        }
+    }
+
+    private bool PasarElTiempo()
+    {
+        var ahora = Stopwatch.GetTimestamp();
+        var tiempo = Stopwatch.GetElapsedTime(_ultimo, ahora);
+        _ultimo = ahora;
+        return _partida is { Fin: null } && !_pausada && _partida.Avanzar(tiempo);
+    }
+
+    private async Task TocarAsync(Action<PartidaTostadas> toque)
+    {
+        if (_partida is null || _pausada)
+            return;
+
+        // Primero el tiempo hasta este momento: si no, el pan se sacaría con el punto del último latido
+        PasarElTiempo();
+        toque(_partida);
+        await ReaccionarAsync();
+    }
+
+    /// <summary>Lo que suena o se guarda después de cada cambio.</summary>
+    private async Task ReaccionarAsync()
+    {
+        var partida = _partida!;
+        var acabada = partida.Fin is not null;
+        if (partida.Aviso.Numero != _avisoOido)
+        {
+            _avisoOido = partida.Aviso.Numero;
+            await PedirAsync(_aparato, "avisar", partida.Aviso.Tipo.ToString());
+        }
+
+        await SonarAsync(acabada || _pausada ? 0 : partida.Tostadoras.Max(t => (int?)t?.Punto) ?? 0);
+        if (acabada && !_guardada)
+        {
+            _guardada = true;
+            await GuardarAsync(partida);
+        }
+    }
+
+    private async Task GuardarAsync(PartidaTostadas partida)
+    {
+        var id = (await Usuario).User.TrabajadorId() ?? string.Empty;
+        var resultado = await Scopes.ConAsync((ITostadasService s) => s.TerminarAsync(id, partida));
+        if (resultado.IsSuccess)
+            _resultado = resultado.Value;
+        else
+            _error = resultado.Error.Message;
+        StateHasChanged();
+    }
+
+    private async Task SonarAsync(int nivel)
+    {
+        if (nivel == _alarma)
+            return;
+        _alarma = nivel;
+        await PedirAsync(_aparato, "alarma", nivel);
+    }
+
+    private async Task CambiarSonidoAsync()
+    {
+        _sonido = !_sonido;
+        await PedirAsync(_aparato, "sonido", _sonido);
+    }
+
+    /// <summary>La llama el navegador cuando se cambia de pestaña o de aplicación.</summary>
+    [JSInvokable]
+    public async Task Pausar()
+    {
+        if (_partida is not { Fin: null } || _pausada)
+            return;
+
+        PasarElTiempo();
+        _pausada = _partida.Fin is null;
+        StateHasChanged();
+        await ReaccionarAsync();
+    }
+
+    private async Task Seguir()
+    {
+        _pausada = false;
+        _ultimo = Stopwatch.GetTimestamp();
+        await ReaccionarAsync();
+    }
+
+    private async Task PedirAsync(IJSObjectReference? modulo, string funcion, params object?[] datos)
+    {
+        if (modulo is null)
+            return;
+        try
+        {
+            await modulo.InvokeVoidAsync(funcion, datos);
+        }
+        catch (Exception ex) when (EsDelNavegador(ex))
+        {
+            Logger.LogWarning(ex, "El juego de tostadas no ha podido usar {Funcion}", funcion);
+        }
+    }
+
+    private static bool EsDelNavegador(Exception ex) => ex is JSException or JSDisconnectedException or OperationCanceledException;
+
+    private static string Ficha(bool puesta, bool toca) => puesta ? "puesta" : toca ? "toca" : string.Empty;
+
+    /// <summary>Qué parte del tueste es ese momento, en tanto por ciento.</summary>
+    private string Tramo(TimeSpan momento) => string.Create(CultureInfo.InvariantCulture, $"{momento / _juego!.Ajustes.Quemado * 100:0.#}%");
+
+    private static string Css(TimeSpan duracion) => string.Create(CultureInfo.InvariantCulture, $"{duracion.TotalSeconds:0.##}s");
+
+    private static string Colocar(Hueco hueco) =>
+        string.Create(CultureInfo.InvariantCulture, $"--x:{hueco.X * 3:0.#}px;--y:{hueco.Y * 3:0.#}px;--giro:{hueco.Giro}deg");
+
+    public async ValueTask DisposeAsync()
+    {
+        await _salida.CancelAsync();
+        try
+        {
+            if (_aparato is not null)
+            {
+                await _aparato.InvokeVoidAsync("soltar");
+                await _aparato.DisposeAsync();
+            }
+
+            if (_dibujos is not null)
+                await _dibujos.DisposeAsync();
+        }
+        catch (Exception ex) when (EsDelNavegador(ex))
+        {
+            // Se ha cerrado la pestaña: no queda nada que soltar
+        }
+
+        _yo?.Dispose();
+        _salida.Dispose();
+    }
+}

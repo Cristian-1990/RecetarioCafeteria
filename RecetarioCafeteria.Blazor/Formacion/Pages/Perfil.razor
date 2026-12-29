@@ -23,6 +23,13 @@
         <div><dt>Mejor racha</dt><dd>@_perfil.MejorRacha</dd></div>
     </dl>
 
+    @if (_perfil.MejorTostadas > 0)
+    {
+        <dl class="lista">
+            <div><dt>Récord en tostadas</dt><dd>@_perfil.MejorTostadas puntos</dd></div>
+        </dl>
+    }
+
     <h2>Insignias</h2>
     <ul class="insignias">
         @foreach (var insignia in _perfil.Insignias)
