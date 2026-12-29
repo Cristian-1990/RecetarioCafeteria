@@ -56,6 +56,7 @@
 }
 
 @media (max-width: 480px) {
+    .servidas li { font-size: 13px; }
     .marcador { gap: 4px; }
     .marcador span:not(.tiempo, .vidas) { display: grid; justify-items: center; font-size: 13px; line-height: 1; }
     .quien { width: 116px; }
