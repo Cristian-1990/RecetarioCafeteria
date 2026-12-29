@@ -38,22 +38,22 @@
 .terminada ::deep text { font-family: 'Inter Dibujos', Helvetica, Arial, sans-serif; font-weight: 800; }
 
 .mesa { flex: 1; position: relative; min-height: 0; padding: 14px 8px 20px; border-top: 2px solid var(--tinta); background: var(--mesa); }
-/* Una carta por alimento, todas del mismo tamaño */
-.tablero { display: grid; grid-auto-rows: minmax(0, 1fr); gap: 7px; height: 100%; }
+/* Una carta por alimento, todas del mismo tamaño: gruesas, con su canto y su sombra en la mesa */
+.tablero { --canto: 5px; display: grid; grid-auto-rows: minmax(0, 1fr); gap: calc(var(--canto) + 7px) 8px; height: 100%; }
 .c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .c5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 
-.mesa button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 44px; min-height: 44px; padding: 4px 1px; border: 2px solid var(--tinta); border-radius: 10px; background: var(--papel); color: var(--tinta); box-shadow: 2px 2px 0 var(--tinta); font: inherit; cursor: pointer; touch-action: manipulation; transition: transform .1s ease-out, box-shadow .1s ease-out; }
-.mesa svg { flex: 1; min-height: 0; width: 100%; max-height: 84px; pointer-events: none; }
+.mesa button { --claro: #FFF6DF; --oscuro: #F0D5A0; --lado: #B98243; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 44px; min-height: 44px; padding: 4px 1px; border: 2px solid var(--tinta); border-radius: 12px; background: radial-gradient(75% 60% at 50% 34%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0)), linear-gradient(var(--claro), var(--oscuro)); color: var(--tinta); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .9), inset 0 0 0 2px rgba(255, 255, 255, .35), 0 var(--canto) 0 var(--lado), 0 calc(var(--canto) + 2px) 0 var(--tinta), 0 calc(var(--canto) + 7px) 9px rgba(30, 12, 0, .5); font: inherit; cursor: pointer; touch-action: manipulation; transition: transform .1s ease-out, box-shadow .1s ease-out; }
+.mesa svg { flex: 1; min-height: 0; width: 100%; max-height: 84px; pointer-events: none; filter: drop-shadow(0 3px 2px rgba(70, 35, 5, .35)); }
 .mesa svg ::deep text { font-family: 'Inter Dibujos', Helvetica, Arial, sans-serif; font-weight: 800; }
 .mesa span { flex: none; max-width: 100%; font-size: 14px; font-weight: 700; line-height: 1.05; text-align: center; }
-.mesa button:active { transform: translate(2px, 2px); box-shadow: none; }
+.mesa button:active { transform: translateY(var(--canto)); box-shadow: inset 0 2px 4px rgba(70, 35, 5, .4), 0 2px 0 var(--tinta); }
 .mesa button:focus-visible { outline: 3px solid var(--papel); outline-offset: 1px; }
 
 .mesa b { position: absolute; top: 2px; right: 2px; padding: 0 6px; border-radius: 99px; background: var(--bien); color: var(--papel); font-size: 13px; line-height: 20px; white-space: nowrap; }
-.mesa .elegido { background: var(--oro); }
-.mesa .descartado { border-color: var(--mal); background: var(--mal-suave); box-shadow: none; cursor: default; }
+.mesa .elegido { --claro: #F6DC83; --oscuro: #D9AC35; --lado: #8F6A14; }
+.mesa .descartado { border-color: var(--mal); background: var(--mal-suave); box-shadow: inset 0 2px 4px rgba(120, 30, 20, .3); transform: translateY(var(--canto)); cursor: default; }
 .mesa .descartado svg { opacity: .35; filter: grayscale(1); }
 .mesa .descartado b { background: var(--mal); }
 .mesa .pista { border: 2px dashed var(--mal); }
@@ -74,7 +74,7 @@
     .terminada { width: 78px; height: 124px; margin-inline: -6px 0; }
     /* Cuantas más cartas, más pequeña la letra */
     .mesa { padding-inline: 4px; }
-    .tablero { gap: 4px; }
+    .tablero { --canto: 4px; column-gap: 5px; }
     .mesa .larga { font-size: 13px; letter-spacing: -.03em; }
     .c4 span { font-size: 13px; letter-spacing: -.02em; }
     .c4 .larga { font-size: 12px; }
@@ -101,6 +101,8 @@
     .visita { --barra: 28px; padding: 4px 10px 17px 6px; }
     .quien { width: 84px; }
     .terminada { width: 66px; height: 94px; margin-bottom: 4px; }
+    .tablero { --canto: 3px; row-gap: 7px; }
+    :is(.c4, .c5) { --canto: 2px; row-gap: 5px; }
     .bocadillo { margin-top: 0; padding: 3px 8px 4px; }
     .bocadillo::before { top: 40px; }
     .bocadillo small { display: none; }
