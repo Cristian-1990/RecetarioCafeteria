@@ -44,7 +44,7 @@ public class AccesoFormacionTest
         (await _navegador.GetAsync(pagina)).StatusCode == HttpStatusCode.OK;
 
     private Task DesactivarAsync() => _app.ConAsync((ITrabajadorService s) =>
-        s.UpdateAsync(_lucia.Id, new EditarTrabajadorRequest(_lucia.Alias, Activo: false)));
+        s.UpdateAsync(_lucia.Id, new EditarTrabajadorRequest(_lucia.Alias, _lucia.Rol, Activo: false)));
 
     [TestFixture]
     public class CasosPositivos : AccesoFormacionTest
@@ -69,7 +69,7 @@ public class AccesoFormacionTest
             await AppFormacion.EntrarAsync(_navegador, "Lucía", AppFormacion.Clave);
 
             // Assert
-            (await PuedeAsync("/editar")).Should().BeTrue();
+            (await PuedeAsync("/usuarios")).Should().BeTrue();
             (await PuedeAsync("/jugar")).Should().BeTrue();
         }
 
@@ -85,7 +85,25 @@ public class AccesoFormacionTest
 
             // Assert
             (await PuedeAsync("/jugar")).Should().BeFalse();
-            (await PuedeAsync("/editar")).Should().BeTrue();
+            (await PuedeAsync("/usuarios")).Should().BeTrue();
+        }
+
+        [TestCase(Rol.Trabajador, false, false)]
+        [TestCase(Rol.Encargado, true, false)]
+        [TestCase(Rol.Admin, true, true)]
+        public async Task CadaRol_AbreLoSuyoYLoDeLosAnteriores(Rol rol, bool edita, bool gestionaUsuarios)
+        {
+            // Arrange
+            await _app.CrearAsync("Marcos", rol);
+
+            // Act
+            await AppFormacion.EntrarAsync(_navegador, "Marcos", AppFormacion.Clave);
+
+            // Assert
+            (await PuedeAsync("/jugar")).Should().BeTrue();
+            (await PuedeAsync("/editar")).Should().Be(edita);
+            (await PuedeAsync("/sin-politica")).Should().Be(edita, "olvidar la política no puede abrir la página a todos");
+            (await PuedeAsync("/usuarios")).Should().Be(gestionaUsuarios);
         }
 
         [Test]
@@ -109,7 +127,7 @@ public class AccesoFormacionTest
     public class CasosNegativos : AccesoFormacionTest
     {
         [Test]
-        public async Task UnTrabajador_NoPuedeEditarRecetasYSeLePideElPin()
+        public async Task UnTrabajador_NoPuedeEditarRecetasYSeLeExplica()
         {
             // Act
             await AppFormacion.EntrarAsync(_navegador, "Lucía", AppFormacion.Clave);
@@ -117,7 +135,43 @@ public class AccesoFormacionTest
 
             // Assert
             respuesta.StatusCode.Should().Be(HttpStatusCode.Redirect);
-            respuesta.Headers.Location!.PathAndQuery.Should().Be("/acceso?volver=%2Feditar");
+            respuesta.Headers.Location!.OriginalString.Should().Be("/formacion/entrar?error=permiso&volver=%2Feditar");
+        }
+
+        [TestCase("/editar")]
+        [TestCase("/usuarios")]
+        public async Task SinEntrar_SePideElUsuario(string pagina)
+        {
+            var respuesta = await _navegador.GetAsync(pagina);
+
+            respuesta.Headers.Location!.PathAndQuery.Should().Be($"/formacion/entrar?volver={Uri.EscapeDataString(pagina)}");
+        }
+
+        [Test]
+        public async Task ConElPin_SoloSeGestionanUsuarios()
+        {
+            // Act
+            await AppFormacion.PonerPinAsync(_navegador);
+
+            // Assert
+            (await PuedeAsync("/usuarios")).Should().BeTrue();
+            (await PuedeAsync("/editar")).Should().BeFalse();
+        }
+
+        [Test]
+        public async Task AlCambiarElRol_SeCierraLaSesionAbierta()
+        {
+            // Arrange
+            var marcos = await _app.CrearAsync("Marcos", Rol.Encargado);
+            await AppFormacion.EntrarAsync(_navegador, "Marcos", AppFormacion.Clave);
+
+            // Act
+            await _app.ConAsync((ITrabajadorService s) =>
+                s.UpdateAsync(marcos.Id, new EditarTrabajadorRequest("Marcos", Rol.Trabajador, Activo: true)));
+
+            // Assert
+            (await PuedeAsync("/editar")).Should().BeFalse();
+            (await PuedeAsync("/jugar")).Should().BeFalse();
         }
 
         [Test]

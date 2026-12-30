@@ -45,7 +45,7 @@ public class TrabajadorService(UserManager<TrabajadorEntity> userManager, IValid
 
         var trabajador = new TrabajadorEntity
         {
-            UserName = alias.Value, Nivel = NivelMaestria.Aprendiz
+            UserName = alias.Value, Nivel = NivelMaestria.Aprendiz, Rol = request.Rol
         };
         return await GuardarAsync(trabajador, () => userManager.CreateAsync(trabajador, request.Contrasena));
     }
@@ -60,13 +60,19 @@ public class TrabajadorService(UserManager<TrabajadorEntity> userManager, IValid
         if (trabajador is null)
             return Result.Failure<TrabajadorResponse, DomainError>(TrabajadorErrors.NotFound());
 
+        if (!(request is { Rol: Rol.Admin, Activo: true }) && await EsElUltimoAdminAsync(trabajador))
+            return Result.Failure<TrabajadorResponse, DomainError>(TrabajadorErrors.UltimoAdmin());
+
+        // La sesión lleva el rol escrito: si cambia, hay que volver a entrar
+        var cerrarSesiones = !request.Activo || trabajador.Rol != request.Rol;
         trabajador.UserName = alias.Value;
+        trabajador.Rol = request.Rol;
         trabajador.Activo = request.Activo;
 
-        // Los dos guardan todos los cambios. El segundo, además, deja sin valor las sesiones abiertas
-        return await GuardarAsync(trabajador, () => request.Activo
-            ? userManager.UpdateAsync(trabajador)
-            : userManager.UpdateSecurityStampAsync(trabajador));
+        // Los dos guardan todos los cambios. El primero, además, deja sin valor las sesiones abiertas
+        return await GuardarAsync(trabajador, () => cerrarSesiones
+            ? userManager.UpdateSecurityStampAsync(trabajador)
+            : userManager.UpdateAsync(trabajador));
     }
 
     public async Task<Result<TrabajadorResponse, DomainError>> ResetPasswordAsync(string id, string nueva)
@@ -94,9 +100,16 @@ public class TrabajadorService(UserManager<TrabajadorEntity> userManager, IValid
         if (trabajador is null)
             return Result.Failure<TrabajadorResponse, DomainError>(TrabajadorErrors.NotFound());
 
+        if (await EsElUltimoAdminAsync(trabajador))
+            return Result.Failure<TrabajadorResponse, DomainError>(TrabajadorErrors.UltimoAdmin());
+
         // Sus tests, respuestas y recetas se van con él: borrado en cascada, en FormacionDbContext
         return await GuardarAsync(trabajador, () => userManager.DeleteAsync(trabajador));
     }
+
+    private async Task<bool> EsElUltimoAdminAsync(TrabajadorEntity trabajador) =>
+        trabajador is { Rol: Rol.Admin, Activo: true }
+        && !await userManager.Users.AnyAsync(t => t.Id != trabajador.Id && t.Rol == Rol.Admin && t.Activo);
 
     private static async Task<Result<TrabajadorResponse, DomainError>> GuardarAsync(
         TrabajadorEntity trabajador, Func<Task<IdentityResult>> guardar)

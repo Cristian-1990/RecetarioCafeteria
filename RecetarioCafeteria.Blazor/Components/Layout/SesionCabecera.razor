@@ -1,0 +1,36 @@
+@inject NavigationManager Navigation
+
+@* Quién está dentro, en la barra de arriba. En una tablet compartida tiene que verse siempre, para poder salir. *@
+<AuthorizeView Policy="@Politicas.Pin">
+    <Authorized>
+        <form method="post" action="/acceso/salir">
+            <AntiforgeryToken/>
+            <MudButton ButtonType="ButtonType.Submit" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Lock">Cerrar PIN</MudButton>
+        </form>
+    </Authorized>
+    <NotAuthorized>
+        <AuthorizeView Policy="@AccesoFormacion.Politica" Context="sesion">
+            <Authorized>
+                <form method="post" action="/formacion/sesion/salir">
+                    <AntiforgeryToken/>
+                    <MudButton ButtonType="ButtonType.Submit" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Logout"
+                               title="@($"Has entrado como {sesion.User.Trabajador()?.Name}")">Salir</MudButton>
+                </form>
+            </Authorized>
+            <NotAuthorized>
+                <MudButton Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Person" OnClick="Entrar">Entrar</MudButton>
+            </NotAuthorized>
+        </AuthorizeView>
+    </NotAuthorized>
+</AuthorizeView>
+
+@code {
+    // forceLoad, como en IrAlAcceso: la cookie solo se escribe en una petición HTTP normal
+    private void Entrar()
+    {
+        var pagina = "/" + Navigation.ToBaseRelativePath(Navigation.Uri);
+        Navigation.NavigateTo(pagina.StartsWith(AccesoFormacion.PaginaEntrar)
+            ? AccesoFormacion.PaginaEntrar
+            : $"{AccesoFormacion.PaginaEntrar}?volver={Uri.EscapeDataString(pagina)}", forceLoad: true);
+    }
+}

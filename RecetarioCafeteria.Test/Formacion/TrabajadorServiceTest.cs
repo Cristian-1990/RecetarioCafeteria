@@ -25,6 +25,46 @@ public class TrabajadorServiceTest
     private Task<Result<TrabajadorResponse, DomainError>> CrearAsync(string alias, string contrasena) =>
         _app.ConAsync((ITrabajadorService s) => s.CreateAsync(new CrearTrabajadorRequest(alias, contrasena)));
 
+    /// <summary>Quitar el rol, desactivar o dar de baja: las tres formas de perder a un Admin.</summary>
+    [TestFixture]
+    public class PerderAUnAdmin : TrabajadorServiceTest
+    {
+        private static readonly Func<ITrabajadorService, string, Task<Result<TrabajadorResponse, DomainError>>>[] FormasDeQuitarlo =
+        [
+            (s, id) => s.UpdateAsync(id, new EditarTrabajadorRequest("Lucía", Rol.Encargado, Activo: true)),
+            (s, id) => s.UpdateAsync(id, new EditarTrabajadorRequest("Lucía", Rol.Admin, Activo: false)),
+            (s, id) => s.DeleteAsync(id)
+        ];
+
+        [Test]
+        public async Task ElUltimoAdmin_NoSePuedeQuitar([Values(0, 1, 2)] int forma)
+        {
+            // Arrange: otro Admin desactivado no cuenta, porque no puede entrar
+            var lucia = await _app.CrearAsync("Lucía", Rol.Admin);
+            var marcos = await _app.CrearAsync("Marcos", Rol.Admin);
+            await _app.ConAsync((ITrabajadorService s) =>
+                s.UpdateAsync(marcos.Id, new EditarTrabajadorRequest("Marcos", Rol.Admin, Activo: false)));
+
+            // Act
+            var resultado = await _app.ConAsync((ITrabajadorService s) => FormasDeQuitarlo[forma](s, lucia.Id));
+
+            // Assert
+            resultado.Error.Should().Be(TrabajadorErrors.UltimoAdmin());
+            (await _app.ConAsync((ITrabajadorService s) => s.GetByIdAsync(lucia.Id))).Value.Should().Be(lucia);
+        }
+
+        [Test]
+        public async Task SiHayOtroAdmin_SiSePuedeQuitar([Values(0, 1, 2)] int forma)
+        {
+            var lucia = await _app.CrearAsync("Lucía", Rol.Admin);
+            await _app.CrearAsync("Marcos", Rol.Admin);
+
+            var resultado = await _app.ConAsync((ITrabajadorService s) => FormasDeQuitarlo[forma](s, lucia.Id));
+
+            resultado.IsSuccess.Should().BeTrue();
+        }
+    }
+
     [TestFixture]
     public class CasosPositivos : TrabajadorServiceTest
     {
@@ -40,7 +80,7 @@ public class TrabajadorServiceTest
             resultado.IsSuccess.Should().BeTrue();
             var guardados = await _app.ConAsync((ITrabajadorService s) => s.GetAllAsync());
             guardados.Should().Equal(new TrabajadorResponse(
-                resultado.Value.Id, alias, NivelMaestria.Aprendiz, Activo: true, Bloqueado: false));
+                resultado.Value.Id, alias, NivelMaestria.Aprendiz, Rol.Trabajador, Activo: true, Bloqueado: false));
         }
 
         [Test]
@@ -64,7 +104,7 @@ public class TrabajadorServiceTest
 
             // Act
             var resultado = await _app.ConAsync((ITrabajadorService s) =>
-                s.UpdateAsync(creada.Id, new EditarTrabajadorRequest("Lucía B.", Activo: false)));
+                s.UpdateAsync(creada.Id, new EditarTrabajadorRequest("Lucía B.", Rol.Trabajador, Activo: false)));
 
             // Assert
             resultado.IsSuccess.Should().BeTrue();
@@ -122,7 +162,7 @@ public class TrabajadorServiceTest
         {
             // Act
             var edicion = await _app.ConAsync((ITrabajadorService s) =>
-                s.UpdateAsync("nadie", new EditarTrabajadorRequest("Lucía", true)));
+                s.UpdateAsync("nadie", new EditarTrabajadorRequest("Lucía", Rol.Trabajador, true)));
             var contrasena = await _app.ConAsync((ITrabajadorService s) => s.ResetPasswordAsync("nadie", AppFormacion.Clave));
 
             // Assert

@@ -18,12 +18,12 @@ using Serilog;
 namespace RecetarioCafeteria.Blazor.Formacion.Seguridad;
 
 /// <summary>
-/// Entrada de los trabajadores con nombre y contraseña. Va con su propia cookie, aparte de la del PIN de
-/// edición: entrar como trabajador no deja editar recetas y saber el PIN no deja jugar en nombre de nadie.
+/// Entrada de los usuarios con nombre y contraseña. Lo que puede hacer cada uno lo dice su rol. Va con su
+/// propia cookie, aparte de la del PIN: saber el PIN no deja jugar en nombre de nadie.
 /// </summary>
 public static class AccesoFormacion
 {
-    /// <summary>Permiso de las páginas del trabajador. Las del encargado usan [Authorize] a secas: piden el PIN.</summary>
+    /// <summary>Permiso de las páginas del trabajador, con cualquier rol. Los demás permisos están en <see cref="Politicas"/>.</summary>
     public const string Politica = "Trabajador";
 
     public const string PaginaEntrar = "/formacion/entrar";
@@ -79,18 +79,30 @@ public static class AccesoFormacion
             })
             .AddEntityFrameworkStores<FormacionDbContext>()
             .AddErrorDescriber<ErroresIdentityEnEspanol>()
+            .AddClaimsPrincipalFactory<SesionConRol>()
             .AddSignInManager()
             .AddDefaultTokenProviders();
 
-        builder.Services.AddAuthentication().AddIdentityCookies();
+        // Quien no puede abrir una página va a la entrada con usuario, no a la del PIN
+        builder.Services.AddAuthentication(options =>
+        {
+            options.DefaultChallengeScheme = IdentityConstants.ApplicationScheme;
+            options.DefaultForbidScheme = IdentityConstants.ApplicationScheme;
+        }).AddIdentityCookies();
         builder.Services.ConfigureApplicationCookie(options =>
         {
             options.Cookie.Name = "recetario.formacion";
             options.LoginPath = PaginaEntrar;
-            options.AccessDeniedPath = PaginaEntrar;
             options.ReturnUrlParameter = "volver";
             options.ExpireTimeSpan = Duracion;
             options.SlidingExpiration = false;
+            // Ha entrado, pero su rol no llega: se le explica y puede entrar con otro usuario
+            options.Events.OnRedirectToAccessDenied = context =>
+            {
+                var pagina = Uri.EscapeDataString(context.Request.Path + context.Request.QueryString);
+                context.Response.Redirect($"{PaginaEntrar}?error=permiso&volver={pagina}");
+                return Task.CompletedTask;
+            };
         });
 
         // Cada cuánto se mira si han desactivado al trabajador o le han cambiado la contraseña

@@ -1,13 +1,12 @@
 @page "/formacion/trabajadores"
 @using RecetarioCafeteria.Back.Services.Copias
-@* [Authorize] a secas: se entra con el PIN de edición, como encargado *@
-@attribute [Authorize]
+@attribute [Authorize(Policy = Politicas.Admin)]
 @inject IServiceScopeFactory Scopes
 
-<PageTitle>Trabajadores</PageTitle>
+<PageTitle>Usuarios</PageTitle>
 
 <MenuEncargado/>
-<h1>Trabajadores</h1>
+<h1>Usuarios</h1>
 
 @if (_hecho is not null)
 {
@@ -17,7 +16,7 @@
 @if (_abierto == Nuevo)
 {
     <form class="ficha" @onsubmit="CrearAsync">
-        <h2>Añadir trabajador</h2>
+        <h2>Añadir usuario</h2>
         @CamposFicha
         @CampoContrasena
         @Acciones("Añadir")
@@ -25,7 +24,7 @@
 }
 else
 {
-    <button class="boton" type="button" @onclick="AbrirNuevo">Añadir trabajador</button>
+    <button class="boton" type="button" @onclick="AbrirNuevo">Añadir usuario</button>
 }
 
 @if (_trabajadores is null)
@@ -43,6 +42,7 @@ else
         <section class="ficha" @key="trabajador.Id">
             <h2>@trabajador.Alias</h2>
             <div class="etiquetas">
+                <span class="etiqueta">@trabajador.Rol</span>
                 <span class="etiqueta">@trabajador.Nivel.Nombre()</span>
                 @if (!trabajador.Activo)
                 {
@@ -77,6 +77,7 @@ else
                 <form class="campo" @onsubmit="() => EditarAsync(trabajador)">
                     @CamposFicha
                     <label class="casilla"><input type="checkbox" @bind="_activo"/> Puede entrar</label>
+                    <p class="nota">Si cambias el rol, se cerrará su sesión y tendrá que volver a entrar.</p>
                     @Acciones("Guardar")
                 </form>
             }
@@ -107,6 +108,7 @@ else
     private string? _hecho;
 
     private string _alias = string.Empty;
+    private Rol _rol;
     private bool _activo;
     private string _contrasena = string.Empty;
     private bool _verContrasena;
@@ -116,6 +118,21 @@ else
             Nombre para entrar
             <input @bind="_alias" autocomplete="off" maxlength="30" required/>
         </label>
+        <label class="campo">
+            Rol
+            <select @bind="_rol">
+                @foreach (var rol in Enum.GetValues<Rol>())
+                {
+                    <option value="@rol">@rol</option>
+                }
+            </select>
+        </label>
+        <p class="nota">@(_rol switch
+        {
+            Rol.Trabajador => "Consulta recetas y juega en la formación.",
+            Rol.Encargado => "Además, cambia recetas, presentaciones y el contenido de la formación.",
+            _ => "Además, gestiona los usuarios."
+        })</p>
     </text>;
 
     private RenderFragment CampoContrasena => @<text>
@@ -148,6 +165,7 @@ else
     {
         Abrir(trabajador.Id);
         _alias = trabajador.Alias;
+        _rol = trabajador.Rol;
         _activo = trabajador.Activo;
     }
 
@@ -176,16 +194,17 @@ else
         _formulario = Formulario.Datos;
         _error = null;
         _alias = string.Empty;
+        _rol = Rol.Trabajador;
         _contrasena = string.Empty;
         _verContrasena = false;
     }
 
     private Task CrearAsync() => GuardarAsync(
-        s => s.CreateAsync(new CrearTrabajadorRequest(_alias, _contrasena)),
+        s => s.CreateAsync(new CrearTrabajadorRequest(_alias, _contrasena, _rol)),
         t => $"{t.Alias} ya puede entrar con su contraseña.");
 
     private Task EditarAsync(TrabajadorResponse trabajador) => GuardarAsync(
-        s => s.UpdateAsync(trabajador.Id, new EditarTrabajadorRequest(_alias, _activo)),
+        s => s.UpdateAsync(trabajador.Id, new EditarTrabajadorRequest(_alias, _rol, _activo)),
         t => $"Cambios de {t.Alias} guardados.");
 
     private Task CambiarContrasenaAsync(TrabajadorResponse trabajador) => GuardarAsync(

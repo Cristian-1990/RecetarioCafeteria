@@ -6,13 +6,15 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using RecetarioCafeteria.Back.Formacion.Models;
 using RecetarioCafeteria.Back.Seguridad;
 using Serilog;
 
 namespace RecetarioCafeteria.Blazor.Seguridad;
 
 /// <summary>
-/// Entrada con PIN a las páginas de edición. Consultar recetas sigue abierto a todos.
+/// Entrada con el PIN de emergencia: solo abre la gestión de usuarios (ver <see cref="Politicas"/>).
+/// Consultar recetas sigue abierto a todos.
 /// </summary>
 public static class AccesoEdicion
 {
@@ -30,15 +32,18 @@ public static class AccesoEdicion
                 options.Cookie.Name = "recetario.edicion";
                 options.Cookie.SameSite = SameSiteMode.Strict;
                 options.LoginPath = "/acceso";
-                options.AccessDeniedPath = "/acceso"; // Un trabajador de la formación que intenta editar
                 options.ReturnUrlParameter = "volver";
                 options.ExpireTimeSpan = Duracion;
                 options.SlidingExpiration = false;
             });
-        // [Authorize] a secas pide haber entrado con el PIN. No basta con "haber entrado": un trabajador de la
-        // formación también entra, con su propia cookie, y no debe poder editar recetas.
         builder.Services.AddAuthorization(options =>
-            options.DefaultPolicy = new AuthorizationPolicyBuilder().RequireClaim(CaducidadEdicion.Claim).Build());
+        {
+            options.AddPolicy(Politicas.Encargado, p => p.RequireAssertion(c => c.User.EsAlMenos(Rol.Encargado)));
+            options.AddPolicy(Politicas.Admin, p => p.RequireAssertion(c => c.User.EsAlMenos(Rol.Admin) || c.User.TienePin()));
+            options.AddPolicy(Politicas.Pin, p => p.RequireAssertion(c => c.User.TienePin()));
+            // Un [Authorize] a secas no puede bastar con "haber entrado": un trabajador no edita recetas
+            options.DefaultPolicy = options.GetPolicy(Politicas.Encargado)!;
+        });
         builder.Services.AddCascadingAuthenticationState();
         builder.Services.AddScoped<AuthenticationStateProvider, CaducidadEdicion>();
 

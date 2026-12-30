@@ -54,13 +54,15 @@ else
             </div>
             @if (_presentacion is not null)
             {
-                <MudButton Variant="Variant.Outlined"
-                           Color="Color.Primary"
-                           StartIcon="@Icons.Material.Filled.Edit"
-                           Class="mt-3"
-                           Href="@($"/recetas/{RecetaId}/presentacion/editar")">
-                    Editar presentación
-                </MudButton>
+                <AuthorizeView Policy="@Politicas.Encargado">
+                    <MudButton Variant="Variant.Outlined"
+                               Color="Color.Primary"
+                               StartIcon="@Icons.Material.Filled.Edit"
+                               Class="mt-3"
+                               Href="@($"/recetas/{RecetaId}/presentacion/editar")">
+                        Editar presentación
+                    </MudButton>
+                </AuthorizeView>
             }
         </div>
     </div>

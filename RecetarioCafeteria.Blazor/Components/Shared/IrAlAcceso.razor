@@ -1,18 +1,13 @@
-@using System.Reflection
 @using RecetarioCafeteria.Blazor.Formacion.Seguridad
 @inject NavigationManager Navigation
 
 @code {
-    [Parameter, EditorRequired] public Type Pagina { get; set; } = null!;
-
     // forceLoad: la cookie solo puede leerse y escribirse en una petición HTTP normal,
     // no dentro del circuito de Blazor que ya está abierto.
     protected override void OnInitialized()
     {
-        var esDeTrabajador = Pagina.GetCustomAttribute<AuthorizeAttribute>()?.Policy == AccesoFormacion.Politica;
-        var acceso = esDeTrabajador ? AccesoFormacion.PaginaEntrar : "/acceso";
         Navigation.NavigateTo(
-            $"{acceso}?volver={Uri.EscapeDataString("/" + Navigation.ToBaseRelativePath(Navigation.Uri))}",
+            $"{AccesoFormacion.PaginaEntrar}?volver={Uri.EscapeDataString("/" + Navigation.ToBaseRelativePath(Navigation.Uri))}",
             forceLoad: true);
     }
 }

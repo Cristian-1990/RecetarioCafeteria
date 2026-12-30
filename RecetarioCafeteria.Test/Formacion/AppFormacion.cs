@@ -24,8 +24,8 @@ using RecetarioCafeteria.Blazor.Seguridad;
 namespace RecetarioCafeteria.Test.Formacion;
 
 /// <summary>
-/// App pequeña con la seguridad de verdad (PIN y trabajadores), una base temporal y dos páginas de
-/// mentira: una que pide el PIN y otra que pide ser trabajador.
+/// App pequeña con la seguridad de verdad (PIN y trabajadores), una base temporal y tres páginas de
+/// mentira: una por cada permiso.
 /// </summary>
 public sealed class AppFormacion : IAsyncDisposable
 {
@@ -67,7 +67,9 @@ public sealed class AppFormacion : IAsyncDisposable
         _app.MapAccesoEdicion();
         _app.MapAccesoFormacion();
         _app.MapGet("/ficha", (HttpContext context, IAntiforgery antiforgery) => antiforgery.GetAndStoreTokens(context).RequestToken);
-        _app.MapGet("/editar", () => "editar").RequireAuthorization();
+        _app.MapGet("/editar", () => "editar").RequireAuthorization(Politicas.Encargado);
+        _app.MapGet("/sin-politica", () => "sin política").RequireAuthorization();
+        _app.MapGet("/usuarios", () => "usuarios").RequireAuthorization(Politicas.Admin);
         _app.MapGet("/jugar", () => "jugar").RequireAuthorization(AccesoFormacion.Politica);
     }
 
@@ -86,9 +88,9 @@ public sealed class AppFormacion : IAsyncDisposable
         return await accion(scope.ServiceProvider.GetRequiredService<TServicio>());
     }
 
-    public async Task<TrabajadorResponse> CrearAsync(string alias = "Lucía")
+    public async Task<TrabajadorResponse> CrearAsync(string alias = "Lucía", Rol rol = Rol.Trabajador)
     {
-        var resultado = await ConAsync((ITrabajadorService s) => s.CreateAsync(new CrearTrabajadorRequest(alias, Clave)));
+        var resultado = await ConAsync((ITrabajadorService s) => s.CreateAsync(new CrearTrabajadorRequest(alias, Clave, rol)));
         return resultado.Value;
     }
 

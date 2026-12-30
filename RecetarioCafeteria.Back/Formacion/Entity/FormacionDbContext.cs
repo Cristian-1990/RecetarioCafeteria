@@ -37,6 +37,7 @@ public class FormacionDbContext(DbContextOptions<FormacionDbContext> options)
             trabajador.ToTable("Trabajadores");
             trabajador.Property(t => t.Turno).HasConversion<string>().HasMaxLength(20);
             trabajador.Property(t => t.Nivel).HasConversion<string>().HasMaxLength(20);
+            trabajador.Property(t => t.Rol).HasConversion<string>().HasMaxLength(20);
         });
 
         modelBuilder.Entity<CategoriaEntity>(categoria =>

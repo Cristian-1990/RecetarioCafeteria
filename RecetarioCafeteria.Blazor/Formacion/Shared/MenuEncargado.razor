@@ -1,8 +1,10 @@
-@* Las pantallas del encargado. Todas piden el PIN de edición. *@
+@* Las pantallas de gestión. Cada uno ve las que puede abrir: con el PIN, solo la de usuarios. *@
 <nav class="pildoras" aria-label="Pantallas del encargado">
-    <NavLink href="formacion/trabajadores">Trabajadores</NavLink>
-    <NavLink href="formacion/preguntas">Preguntas</NavLink>
-    <NavLink href="formacion/recetas/editar">Recetas</NavLink>
-    <NavLink href="formacion/tostadas/editar">Tostadas</NavLink>
-    <NavLink href="formacion/premios/editar">Premios</NavLink>
+    <AuthorizeView Policy="@Politicas.Admin"><NavLink href="formacion/trabajadores">Usuarios</NavLink></AuthorizeView>
+    <AuthorizeView Policy="@Politicas.Encargado">
+        <NavLink href="formacion/preguntas">Preguntas</NavLink>
+        <NavLink href="formacion/recetas/editar">Recetas</NavLink>
+        <NavLink href="formacion/tostadas/editar">Tostadas</NavLink>
+        <NavLink href="formacion/premios/editar">Premios</NavLink>
+    </AuthorizeView>
 </nav>

@@ -1,7 +1,7 @@
 @page "/formacion/entrar"
 @inject NavigationManager Navigation
 
-<PageTitle>Entrar en la formación</PageTitle>
+<PageTitle>Entrar</PageTitle>
 
 <div class="portada">
     <h1>¿Cuánto sabes de <em>barra</em>?</h1>
@@ -29,10 +29,10 @@
         <input name="contrasena" type="password" autocomplete="current-password" maxlength="100" required/>
     </label>
     <button class="boton" type="submit">Entrar</button>
-    <p class="nota">¿No te acuerdas de la contraseña? Pide al encargado que te ponga otra.</p>
+    <p class="nota">¿No te acuerdas de la contraseña? Pide al Admin que te ponga otra.</p>
 </form>
 
-<a class="enlace" href="/formacion/trabajadores">Soy el encargado</a>
+<a class="enlace" href="/acceso">Entrar con el PIN de emergencia</a>
 
 @code {
     [CascadingParameter] private Task<AuthenticationState> Estado { get; set; } = null!;
@@ -45,14 +45,15 @@
     private string? _aviso => Error switch
     {
         "datos" => "El nombre o la contraseña no son correctos.",
-        "bloqueado" => $"Demasiados intentos. Espera {AccesoFormacion.Bloqueo.TotalMinutes} minutos o pide al encargado una contraseña nueva.",
+        "bloqueado" => $"Demasiados intentos. Espera {AccesoFormacion.Bloqueo.TotalMinutes} minutos o pide al Admin una contraseña nueva.",
+        "permiso" => "Tu usuario no puede abrir esa página. Entra con otro que sí pueda.",
         "caducado" => "La página llevaba mucho tiempo abierta. Vuelve a entrar.",
         _ => null
     };
 
     protected override async Task OnInitializedAsync()
     {
-        if ((await Estado).User.Trabajador() is not null)
+        if (Error != "permiso" && (await Estado).User.Trabajador() is not null)
             Navigation.NavigateTo(AccesoFormacion.Destino(Volver));
     }
 }

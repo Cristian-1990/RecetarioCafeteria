@@ -1,8 +1,7 @@
 @page "/formacion/tostadas/editar/nueva"
 @page "/formacion/tostadas/editar/{Id:int}"
 @using RecetarioCafeteria.Back.Formacion.Puntos
-@* [Authorize] a secas: se entra con el PIN de edición, como encargado *@
-@attribute [Authorize]
+@attribute [Authorize(Policy = Politicas.Encargado)]
 @inject IServiceScopeFactory Scopes
 @inject NavigationManager Nav
 

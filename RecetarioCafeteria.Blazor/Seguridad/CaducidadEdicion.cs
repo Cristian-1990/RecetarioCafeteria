@@ -36,7 +36,7 @@ public class CaducidadEdicion(ILoggerFactory loggerFactory, IServiceScopeFactory
         if (DateTimeOffset.UtcNow - _abierta >= AccesoFormacion.Duracion)
             return false;
 
-        // El sello cambia al desactivar al trabajador o al cambiarle la contraseña
+        // El sello cambia al desactivar al trabajador o al cambiarle el rol o la contraseña
         await using var scope = scopes.CreateAsyncScope();
         var signInManager = scope.ServiceProvider.GetRequiredService<SignInManager<TrabajadorEntity>>();
         return await signInManager.ValidateSecurityStampAsync(new(trabajador)) is not null;
