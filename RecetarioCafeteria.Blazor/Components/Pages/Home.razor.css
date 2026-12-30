@@ -26,6 +26,8 @@ a.tarjeta:active { transform: scale(.98); }
 .categorias { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .categorias .tarjeta { display: flex; flex-direction: column; align-items: center; padding: 1.1rem .5rem; text-align: center; }
 
+.alergenos { margin-top: 1rem; }
+
 .columnas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.25rem; }
 .columnas section { display: flex; flex-direction: column; }
 .columnas .tarjeta { flex: 1; }
