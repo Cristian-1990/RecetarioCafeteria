@@ -26,6 +26,16 @@
         </MudPaper>
     </div>
 
+    <div class="grupos" role="group" aria-label="Qué quieres ver">
+        @foreach (var bebida in new[] { false, true })
+        {
+            <button type="button" aria-pressed="@(!Buscando && _bebida == bebida ? "true" : "false")" @onclick="() => Elegir(bebida)" @key="bebida">
+                <IconoCategoria Categoria="@(bebida ? CategoriaReceta.Bebidas : CategoriaReceta.Salados)"/>
+                @(bebida ? "Bebida" : "Comida")
+            </button>
+        }
+    </div>
+
     <div class="filtros" role="group" aria-label="Quitar las recetas que llevan">
         @foreach (var alergeno in _apuntados)
         {
@@ -101,20 +111,29 @@
     private List<Receta> _recetas = [];
     private List<Alergeno> _apuntados = [];
     private string? _busqueda;
+    private bool? _bebida;
     private string _noApuntados = string.Empty;
 
+    private bool Buscando => !string.IsNullOrWhiteSpace(_busqueda);
     private List<Receta> Visibles => Encontradas.Where(r => r.SinNinguno(_evitar)).ToList();
     private List<Receta> SinEspecificar => Encontradas.Where(r => r.AlergenosSinEspecificar()).ToList();
 
-    private IEnumerable<Receta> Encontradas => _recetas.Where(r => r.TituloContiene(_busqueda));
+
+    // Al buscar se mira en los dos grupos; si no, solo sale el elegido
+    private IEnumerable<Receta> Encontradas => Buscando
+        ? _recetas.Where(r => r.TituloContiene(_busqueda))
+        : _recetas.Where(r => r.Categoria.EsBebida() == _bebida);
 
     private string Resumen
     {
         get
         {
+            if (!Buscando && _bebida is null)
+                return "Elige Comida o Bebida para ver sus recetas";
+
             var cuantas = Visibles.Count switch { 0 => "Ninguna receta", 1 => "1 receta", var n => $"{n} recetas" };
             var cuales = _evitar.Count == 0 ? "con los alérgenos apuntados" : TextoEvitar;
-            return string.IsNullOrWhiteSpace(_busqueda) ? $"{cuantas} {cuales}" : $"{cuantas} {cuales} para «{_busqueda.Trim()}»";
+            return Buscando ? $"{cuantas} {cuales} para «{_busqueda!.Trim()}»" : $"{cuantas} {cuales}";
         }
     }
 
@@ -125,6 +144,12 @@
         _recetas = (await RecetaService.GetAllAsync()).OrderBy(r => r.Titulo).ToList();
         _apuntados = _recetas.SelectMany(r => r.Alergenos).Distinct().Order().ToList();
         _noApuntados = string.Join(", ", Enum.GetValues<Alergeno>().Except(_apuntados).Select(a => a.Nombre().ToLower()));
+    }
+
+    private void Elegir(bool bebida)
+    {
+        _bebida = bebida;
+        _busqueda = null;
     }
 
     private void Alternar(Alergeno alergeno)

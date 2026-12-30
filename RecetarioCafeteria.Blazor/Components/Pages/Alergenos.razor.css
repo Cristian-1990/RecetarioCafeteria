@@ -4,6 +4,12 @@
 .aviso { display: flex; gap: .75rem; margin: 0 0 1.25rem; padding: .9rem 1.1rem; border-left: 5px solid var(--accent-terracota); border-radius: 12px; background: var(--accent-terracota-soft); }
 .aviso ::deep .mud-icon-root { flex: none; }
 
+.grupos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+.grupos button { --mud-palette-surface: var(--bg-surface); display: flex; flex-direction: column; align-items: center; padding: .9rem; border: 2px solid rgba(var(--rgb-borde), .35); border-radius: var(--radius-card); background: var(--bg-surface); box-shadow: var(--shadow-card); color: var(--text-espresso); font: inherit; font-size: 1.25rem; font-weight: 700; cursor: pointer; }
+.grupos button[aria-pressed="true"] { --mud-palette-surface: var(--boton-destacado); border-color: var(--boton-destacado); background: var(--boton-destacado); color: var(--texto-sobre-boton, #FFFFFF); }
+.grupos ::deep .icono-categoria { height: 3rem; }
+.grupos button[aria-pressed="true"] ::deep .icono-categoria { color: inherit; }
+
 .filtros { display: flex; flex-wrap: wrap; gap: .6rem; }
 .filtros button { display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: 0 1.1rem 0 .4rem; border: 2px solid rgba(var(--rgb-borde), .35); border-radius: var(--radius-pill); background: var(--bg-surface); color: var(--text-espresso); font: inherit; font-size: 1.05rem; font-weight: 600; cursor: pointer; }
 .filtros button[aria-pressed="true"] { border-color: var(--boton-destacado); background: var(--boton-destacado); color: var(--texto-sobre-boton, #FFFFFF); }
