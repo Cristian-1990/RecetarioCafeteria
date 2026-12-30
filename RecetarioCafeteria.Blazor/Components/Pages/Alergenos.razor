@@ -11,6 +11,21 @@
         <span>Sale lo apuntado en cada receta. Si el cliente tiene alergia, <b>mira también las etiquetas</b> y avísale de que puede haber restos de otros alimentos.</span>
     </p>
 
+    <div class="d-flex justify-center mb-4">
+        <MudPaper Elevation="2" Class="pa-1 px-4 buscador-pildora" Style="width:100%; max-width:400px;">
+            <MudTextField T="string"
+                          @bind-Value="_busqueda"
+                          Immediate="true"
+                          Clearable="true"
+                          Placeholder="Buscar receta..."
+                          Variant="Variant.Text"
+                          UserAttributes="@(new() { ["aria-label"] = "Buscar receta" })"
+                          Underline="false"
+                          Adornment="Adornment.Start"
+                          AdornmentIcon="@Icons.Material.Filled.Search"/>
+        </MudPaper>
+    </div>
+
     <div class="filtros" role="group" aria-label="Quitar las recetas que llevan">
         @foreach (var alergeno in _apuntados)
         {
@@ -61,13 +76,13 @@
         </table>
     }
 
-    @if (_sinEspecificar.Count > 0)
+    @if (SinEspecificar.Count > 0)
     {
         <section class="sin-apuntar">
             <h2>Sin especificar</h2>
             <p>Nadie ha apuntado sus alérgenos. Compruébalo antes de responder al cliente.</p>
             <ul>
-                @foreach (var receta in _sinEspecificar)
+                @foreach (var receta in SinEspecificar)
                 {
                     <li @key="receta.Id"><a href="@($"/recetas/{receta.Id}")">@receta.Titulo</a></li>
                 }
@@ -84,26 +99,30 @@
 @code {
     private readonly HashSet<Alergeno> _evitar = [];
     private List<Receta> _recetas = [];
-    private List<Receta> _sinEspecificar = [];
     private List<Alergeno> _apuntados = [];
+    private string? _busqueda;
     private string _noApuntados = string.Empty;
 
-    private List<Receta> Visibles => _recetas.Where(r => r.SinNinguno(_evitar)).ToList();
+    private List<Receta> Visibles => Encontradas.Where(r => r.SinNinguno(_evitar)).ToList();
+    private List<Receta> SinEspecificar => Encontradas.Where(r => r.AlergenosSinEspecificar()).ToList();
 
-    private string Resumen => (_evitar.Count, Visibles.Count) switch
+    private IEnumerable<Receta> Encontradas => _recetas.Where(r => r.TituloContiene(_busqueda));
+
+    private string Resumen
     {
-        (0, var n) => $"{n} recetas con los alérgenos apuntados",
-        (_, 0) => $"Ninguna receta {TextoEvitar}",
-        (_, 1) => $"1 receta {TextoEvitar}",
-        (_, var n) => $"{n} recetas {TextoEvitar}"
-    };
+        get
+        {
+            var cuantas = Visibles.Count switch { 0 => "Ninguna receta", 1 => "1 receta", var n => $"{n} recetas" };
+            var cuales = _evitar.Count == 0 ? "con los alérgenos apuntados" : TextoEvitar;
+            return string.IsNullOrWhiteSpace(_busqueda) ? $"{cuantas} {cuales}" : $"{cuantas} {cuales} para «{_busqueda.Trim()}»";
+        }
+    }
 
     private string TextoEvitar => string.Join(" ni ", _evitar.Order().Select((a, i) => $"{(i == 0 ? "sin " : "")}{a.Nombre().ToLower()}"));
 
     protected override async Task OnInitializedAsync()
     {
         _recetas = (await RecetaService.GetAllAsync()).OrderBy(r => r.Titulo).ToList();
-        _sinEspecificar = _recetas.Where(r => r.AlergenosSinEspecificar()).ToList();
         _apuntados = _recetas.SelectMany(r => r.Alergenos).Distinct().Order().ToList();
         _noApuntados = string.Join(", ", Enum.GetValues<Alergeno>().Except(_apuntados).Select(a => a.Nombre().ToLower()));
     }
