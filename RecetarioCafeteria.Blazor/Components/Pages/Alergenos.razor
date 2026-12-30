@@ -20,6 +20,7 @@
                 {
                     <MudIcon Icon="@Icons.Material.Filled.Check" Size="Size.Small"/>
                 }
+                <span aria-hidden="true"><IconoAlergeno Alergeno="alergeno"/></span>
                 Sin @alergeno.Nombre().ToLower()
             </button>
         }
@@ -49,7 +50,7 @@
                                 <ul>
                                     @foreach (var alergeno in receta.Alergenos.Order())
                                     {
-                                        <li @key="alergeno">@alergeno.Nombre()</li>
+                                        <li @key="alergeno"><IconoAlergeno Alergeno="alergeno"/></li>
                                     }
                                 </ul>
                             </td>
