@@ -24,7 +24,7 @@ else
                 <div class="d-flex flex-wrap gap-2">
                     @foreach (var alergeno in Alergenos)
                     {
-                        <MudChip T="string" Color="Color.Secondary" Variant="Variant.Filled" Size="Size.Large" Class="ma-0">@Nombre(alergeno)</MudChip>
+                        <MudChip T="string" Color="Color.Secondary" Variant="Variant.Filled" Size="Size.Large" Class="ma-0">@alergeno.Nombre()</MudChip>
                     }
                 </div>
             }
@@ -39,14 +39,5 @@ else
     // Una lista vacía no significa "no lleva": puede que nadie los haya apuntado
     private string Texto => Alergenos.Count == 0
         ? "sin especificar"
-        : string.Join(", ", Alergenos.Select(Nombre));
-
-    private static string Nombre(Alergeno alergeno) => alergeno switch
-    {
-        Alergeno.FrutosDeCascara => "Frutos de cáscara",
-        Alergeno.Crustaceos => "Crustáceos",
-        Alergeno.Lacteos => "Lácteos",
-        Alergeno.Sesamo => "Sésamo",
-        _ => alergeno.ToString()
-    };
+        : string.Join(", ", Alergenos.Select(a => a.Nombre()));
 }
