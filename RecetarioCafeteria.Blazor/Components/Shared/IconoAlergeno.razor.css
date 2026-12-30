@@ -1,0 +1,18 @@
+.alergeno { display: inline-flex; align-items: center; gap: .5rem; vertical-align: middle; }
+svg { flex: none; display: block; width: 2.25rem; height: 2.25rem; }
+
+/* Un color por alérgeno. El dibujo blanco contrasta 3:1 o más con todos */
+.gluten { color: #A86A12; }
+.crustaceos { color: #D23B26; }
+.huevos { color: #D9661F; }
+.pescado { color: #1C5A9C; }
+.cacahuetes { color: #8A5A33; }
+.soja { color: #4B8A2B; }
+.lacteos { color: #1F8FB8; }
+.frutosdecascara { color: #7A3B1D; }
+.apio { color: #1F7A57; }
+.mostaza { color: #A58200; }
+.sesamo { color: #6E6558; }
+.sulfitos { color: #7C3A9A; }
+.altramuces { color: #C23B77; }
+.moluscos { color: #5058A8; }
