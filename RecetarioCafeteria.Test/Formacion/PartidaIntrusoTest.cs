@@ -146,7 +146,7 @@ public class PartidaIntrusoTest
     public class CasosNegativos : PartidaIntrusoTest
     {
         [Test]
-        public void CartaErronea_RestaPuntos_SeDescarta_YDejaSeguir()
+        public void CartaErronea_RestaPuntosYTiempo_SeDescarta_YDejaSeguir()
         {
             // Arrange
             var partida = Nueva();
@@ -156,15 +156,28 @@ public class PartidaIntrusoTest
 
             // Assert
             partida.Should().Match<PartidaIntruso>(p => p.Puntos == -ReglasIntruso.PorFallo && p.Fallos == 1 && !p.Terminada && !p.Acertada);
+            partida.Queda.Should().Be(ReglasIntruso.Duracion - ReglasIntruso.TiempoPorFallo);
             partida.Descartado(Carta(partida, Platano)).Should().BeTrue();
             partida.Elegido(Carta(partida, Pan)).Should().BeTrue("lo que estaba bien se queda");
 
             partida.Tocar(Carta(partida, Platano)).Should().BeNull("ya está boca abajo");
             partida.Tocar(Carta(partida, Pan)).Should().BeNull("ya está elegida");
             partida.Fallos.Should().Be(1);
+            partida.Queda.Should().Be(ReglasIntruso.Duracion - ReglasIntruso.TiempoPorFallo, "acertar no quita tiempo, ni tocar una ya descartada");
             Tocar(partida, Queso).Should().BeTrue();
             partida.Puntos.Should().Be(ReglasIntruso.PorReceta - ReglasIntruso.PorFallo);
             partida.Resueltas.Single().Fallos.Should().Be(1);
+        }
+
+        [Test]
+        public void CartaErronea_ConMenosTiempoDelQueQuita_AcabaLaRonda()
+        {
+            var partida = Nueva();
+            partida.Avanzar(ReglasIntruso.Duracion - TimeSpan.FromSeconds(2));
+
+            partida.Tocar(Carta(partida, Platano)).Should().BeFalse();
+
+            partida.Should().Match<PartidaIntruso>(p => p.Terminada && p.Queda == TimeSpan.Zero);
         }
 
         [Test]

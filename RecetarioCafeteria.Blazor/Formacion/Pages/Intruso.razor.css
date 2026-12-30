@@ -12,8 +12,13 @@
 .marcador :is(a, button):focus-visible { outline: 3px solid var(--oro); outline-offset: -4px; }
 .marcador .poco b { color: #FF8A73; }
 
-.reloj { flex: none; height: 12px; overflow: hidden; border: 2px solid var(--tinta); border-radius: 99px; background: var(--papel); }
+.reloj { flex: none; position: relative; height: 12px; overflow: hidden; border: 2px solid var(--tinta); border-radius: 99px; background: var(--papel); }
 .reloj i { display: block; height: 100%; background: var(--teja); transform-origin: 0 50%; transition: transform 1s linear; }
+/* El tiempo que quita un fallo: el trozo de barra se enciende y se va, y el reloj dice cuánto ha sido */
+.reloj b { position: absolute; top: 0; height: 100%; background: var(--oro); opacity: 0; animation: perdido 1s ease-in; }
+.tiempo { position: relative; }
+.menos { position: absolute; top: 100%; right: 0; z-index: 3; padding: 2px 9px; border-radius: 99px; background: var(--mal); color: var(--papel); font-size: 15px; font-style: normal; line-height: 1.3; opacity: 0; animation: perdido 1s ease-in; }
+@keyframes perdido { 0%, 60% { opacity: 1; } to { opacity: 0; } }
 
 /* Por capas: el local, el león detrás de la barra y, delante, la mesa de quien trabaja */
 .escena { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; border: 2px solid var(--tinta); border-radius: 16px; }

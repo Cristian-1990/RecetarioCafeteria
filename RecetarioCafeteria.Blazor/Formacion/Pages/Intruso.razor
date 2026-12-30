@@ -72,12 +72,23 @@ else
             <a href="/formacion/intruso" aria-label="Salir del juego">✕</a>
             <span>Nivel <b>@_partida.Nivel</b></span>
             <span>Puntos <b>@_partida.Puntos</b></span>
-            <span class="tiempo @(_partida.Queda <= Apuro ? "poco" : null)" role="timer"><b>@Math.Ceiling(_partida.Queda.TotalSeconds)</b> s</span>
+            <span class="tiempo @(_partida.Queda <= Apuro ? "poco" : null)" role="timer"><b>@Math.Ceiling(_partida.Queda.TotalSeconds)</b> s
+                @if (_partida.FallosTotales > 0)
+                {
+                    <i @key="_partida.FallosTotales" class="menos" aria-hidden="true">−@ReglasIntruso.TiempoPorFallo.TotalSeconds</i>
+                }
+            </span>
             <button type="button" aria-label="Pausar" disabled="@_partida.Acertada" @onclick="Pausar">
                 <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 4h4v16H6ZM14 4h4v16h-4Z"/></svg>
             </button>
         </div>
-        <div class="reloj" aria-hidden="true"><i style="transform:scaleX(@_queda)"></i></div>
+        <div class="reloj" aria-hidden="true">
+            <i style="transform:scaleX(@_queda)"></i>
+            @if (_partida.FallosTotales > 0)
+            {
+                <b @key="_partida.FallosTotales" style="left:calc(@_queda * 100%); width:@(ReglasIntruso.TiempoPorFallo / ReglasIntruso.Duracion * 100)%"></b>
+            }
+        </div>
 
         <div class="escena">
         <div @ref="_visita" class="visita">
@@ -321,7 +332,7 @@ else
         switch (_partida!.Tocar(posicion))
         {
             case false:
-                Avisar($"{_partida.Cartas[posicion].Nombre}: no va. −{ReglasIntruso.PorFallo}", mal: true);
+                Avisar($"{_partida.Cartas[posicion].Nombre}: no va. −{ReglasIntruso.PorFallo} y −{ReglasIntruso.TiempoPorFallo.TotalSeconds} s", mal: true);
                 await PedirAsync(_aparato, "avisar", "Mal");
                 break;
             case true when _partida.Acertada:

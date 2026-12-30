@@ -7,8 +7,8 @@ namespace RecetarioCafeteria.Back.Formacion.Recetas;
 public record RecetaResuelta(RecetaParaJugar Receta, int Fallos);
 
 /// <summary>
-/// Una ronda de "El intruso": recetas sin parar hasta que se acaba el tiempo. Fallar resta puntos, pero no
-/// termina nada. No guarda nada ni sabe de pantallas: quien la usa le dice cuánto tiempo ha pasado.
+/// Una ronda de "El intruso": recetas sin parar hasta que se acaba el tiempo. Fallar resta puntos y
+/// tiempo, pero deja seguir mientras quede. No guarda nada ni sabe de pantallas: quien la usa le dice cuánto tiempo ha pasado.
 /// </summary>
 public class PartidaIntruso
 {
@@ -64,7 +64,7 @@ public class PartidaIntruso
             return false;
 
         var antes = Math.Ceiling(Queda.TotalSeconds);
-        Queda = tiempo >= Queda ? TimeSpan.Zero : Queda - tiempo;
+        Quitar(tiempo);
         return Math.Ceiling(Queda.TotalSeconds) != antes;
     }
 
@@ -83,6 +83,7 @@ public class PartidaIntruso
             Fallos++;
             FallosTotales++;
             Puntos -= ReglasIntruso.PorFallo;
+            Quitar(ReglasIntruso.TiempoPorFallo);
             _descartados.Add(ingrediente);
             return false;
         }
@@ -111,6 +112,8 @@ public class PartidaIntruso
         _indice++;
         Repartir();
     }
+
+    private void Quitar(TimeSpan tiempo) => Queda = tiempo >= Queda ? TimeSpan.Zero : Queda - tiempo;
 
     private void Repartir()
     {

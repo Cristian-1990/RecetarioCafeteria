@@ -8,6 +8,9 @@ public static class ReglasIntruso
     public const int PorReceta = 100;
     public const int PorFallo = 25;
 
+    /// <summary>Lo que quita del reloj cada carta errónea, además de los puntos.</summary>
+    public static readonly TimeSpan TiempoPorFallo = TimeSpan.FromSeconds(5);
+
     public const int MinimoIntrusos = 3;
     public const int MaximoIntrusos = 8;
 
