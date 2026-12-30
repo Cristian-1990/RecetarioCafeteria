@@ -30,7 +30,7 @@ export function barra({corteza,lado,miga,tira,dentro,a}){
   return {f:presentar({entero,racion,rotulo:'8 rebanadas',centro:[250,426],conCuchillo:true}),seg:13,quieto:.95,caja:CAJA,a:`${a} se marca en 8 rebanadas. Un cuchillo corta una y pasa tumbada a la bandeja ovalada de madera, en vertical, con el mantel, la servilleta blanca en rombo arriba y, a la derecha, el tenedor y el cuchillo rectos.`};
 }
 
-// La tabla de madera del mostrador, con lo que lleva encima
+// La tabla de madera del mostrador. La usan también las tartas
 export const TABLA=`<path d="M26 338 H414 Q428 338 428 352 V366 Q428 380 414 380 H26 Q12 380 12 366 V352 Q12 338 26 338Z" fill="#A9602B" ${borde(7)}/><path d="M84 236 H400 L428 350 H12Z" fill="#E8BC7E" ${borde(7)}/>`;
 export const CAJA_MOSTRADOR='0 0 440 390';
 

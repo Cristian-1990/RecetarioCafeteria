@@ -1,5 +1,6 @@
 // Tartas redondas de las presentaciones: la tarta entera vista desde arriba y su porción en triángulo.
 import { lin, mez, rep } from './comun.js';
+import { CAJA_MOSTRADOR, TABLA } from './barra.js';
 import { borde, cortar, marcas, presentar } from './bandeja-vertical.js';
 
 // La porción ya servida, con la punta hacia abajo
@@ -39,4 +40,19 @@ export function tartaRedonda({raciones,lado,arriba,adorno,capas,migas,encima,ado
       +(encima?`<g transform="translate(${-10*ex*k} ${-186*ey}) rotate(${-g}) scale(${mez(.44,1,k)})">${encima}</g>`:'')+'</g>';
   };
   return conf=>presentar({entero,racion,rotulo:t=>t<.115?'En cuartos':`Un cuarto, en ${porCuarto}`,centro:[270,470],ritmo:[[0,0],[.22,.15],[1,1]],...conf});
+}
+
+/* Para el mostrador: la tarta entera, vista de lado, y delante una porción con todo el corte a la vista */
+export function tartaEnMostrador({raciones,lado,arriba,capas,migas,encima,adornoEntera}){
+  const E=.76, PLANO=.46, H=78, X=172, Y=150, radio=R*E, corte={x:212,y:258,ancho:200,alto:98};
+  const tarta=`<path d="M${X-radio} ${Y} V${Y+H} A${radio} ${R*PLANO} 0 0 0 ${X+radio} ${Y+H} V${Y}Z" fill="${lado}" ${borde(7)}/>
+   <g transform="translate(${X} ${Y}) scale(${E} ${PLANO}) translate(${-CX} ${-CY})"><circle cx="${CX}" cy="${CY}" r="${R}" fill="${arriba}" ${borde(9)}/>${adornoEntera??''}</g>
+   ${encima?rep(raciones,i=>{const [x,y]=en((i+.5)*360/raciones,157);return `<g transform="translate(${X+(x-CX)*E} ${Y+(y-CY)*PLANO-4}) scale(.36 .3)">${encima}</g>`}):''}`;
+  // El corte va de fuera, a la derecha, hasta la punta
+  const p=(u,w)=>[corte.x+corte.ancho*(1-u),corte.y+corte.alto*w];
+  const porcion=`${capas.map(([y0,y1,c])=>`<rect x="${corte.x}" y="${corte.y+corte.alto*y0}" width="${corte.ancho}" height="${corte.alto*(y1-y0)}" fill="${c}"/>`).join('')}${migas?migas(p):''}
+   <rect x="${corte.x}" y="${corte.y}" width="${corte.ancho}" height="${corte.alto}" fill="none" ${borde(7)}/>
+   <path d="M${corte.x} ${corte.y} L${corte.x+148} ${corte.y-58} Q${corte.x+194} ${corte.y-44} ${corte.x+corte.ancho} ${corte.y}Z" fill="${arriba}" ${borde(7)}/>
+   ${encima?`<g transform="translate(${corte.x+142} ${corte.y-34}) scale(.62 .55)">${encima}</g>`:''}`;
+  return {f:()=>TABLA+tarta+porcion,seg:1,quieto:0,caja:CAJA_MOSTRADOR};
 }

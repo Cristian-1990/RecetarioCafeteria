@@ -11,7 +11,7 @@ export async function presentar(caja) {
     await Promise.all([...caja.querySelectorAll('svg[data-presentacion]')].map(async svg => {
         const [archivo, nombre] = svg.dataset.presentacion.split('/');
         const { pasos } = await import(`./animaciones/${archivo}.js`), enLaBarra = 'enLaBarra' in svg.dataset;
-        // Los bizcochos tienen un dibujo propio para la barra: la pieza entera y una rebanada
+        // Bizcochos y tartas tienen un dibujo propio para la barra: la pieza entera y una porción
         const paso = enLaBarra && pasos.mostrador || pasos[nombre];
         svg.setAttribute('viewBox', enLaBarra ? EN_LA_BARRA[svg.dataset.presentacion] ?? EN_LA_BARRA[archivo] ?? paso.caja : paso.caja);
         svg.innerHTML = paso.f(paso.quieto, paso.quieto * paso.seg);
