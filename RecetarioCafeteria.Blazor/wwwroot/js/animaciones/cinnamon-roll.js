@@ -3,8 +3,11 @@ import { mesa } from './tostada.js';
 import { PIEZAS, bolGrande, horno, reloj } from './reposteria.js';
 import { TARTA, batir, conPausa } from './bizcocho.js';
 import { SERVICIO, servirEn } from './bandeja.js';
-import { cuencoCon, azar, FRIGO } from './juan-limon.js';
 import { MICRO, micro } from './microondas.js';
+
+const cuencoCon=(monton,adorno='')=>`${monton}<path d="M-50 0 H50 C48 34 26 46 0 46 C-26 46 -48 34 -50 0Z" fill="#fff" ${st}/>${adorno}`;
+const azar=i=>{const v=Math.sin(i*12.9898+4.1)*43758.5453;return v-Math.floor(v)};
+const FRIGO=`<path d="M96 40 H424 Q440 40 440 56 V446 H80 V56 Q80 40 96 40Z" fill="#D5DADD" stroke="${K}" stroke-width="8" stroke-linejoin="round"/><rect x="108" y="68" width="304" height="352" rx="10" fill="#E3F1F7" stroke="${K}" stroke-width="7"/><path d="M112 190 H408 M112 366 H408" stroke="${K}" stroke-width="7"/><path d="M118 180 H402 M118 356 H402" stroke="#A9CBDA" stroke-width="6"/><rect x="214" y="80" width="92" height="12" rx="6" fill="#fff" stroke="#A9CBDA" stroke-width="3"/>`;
 
 const SECO=[255,248,232], HUMEDA=[250,232,192], MASA=[248,226,172], DORADA=[214,146,70], CREMA='#FFFDF4';
 const rgb=c=>`rgb(${c})`, POMADA='#FFE08A', CANELA='#8A4B1F', PANELA='#B9793A', MANZANA='#FBF0B8';

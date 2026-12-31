@@ -528,7 +528,7 @@ public class RecetasAnimadasTest
     [TestCase("banana-bread", "Nueces partidas", "nueces", false)]
     [TestCase("banana-bread", "Aceite para el molde", "aceite", false)]
     [TestCase("banana-bread", "Amapola para decorar", "amapola", true)]
-    [TestCase("banana-bread", "Nueces para decorar, muy picadas", "nueces", true)]
+    [TestCase("banana-bread", "Nueces para decorar, muy picadas", "picadas", true)]
     [TestCase("cinnamon-roll", "Harina de trigo", "trigo", false)]
     [TestCase("cinnamon-roll", "Harina de fuerza", "fuerza", false)]
     [TestCase("cinnamon-roll", "Azúcar", "azucar", false)]

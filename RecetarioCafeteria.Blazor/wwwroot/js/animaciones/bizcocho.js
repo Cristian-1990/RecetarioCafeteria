@@ -1,6 +1,6 @@
-// Piezas y pasos que comparten las tartas y los bizcochos: ingredientes, moldes, engrasar y batir.
-import { lin, tramo, mez, color, rep, K, st, pieza, txt, vapor, sello, rec } from './comun.js';
-import { PIEZAS, batidora, BOL, VASO, enBol, aMano, apagada, encendida, bolGrande, reloj, horno } from './reposteria.js';
+// Piezas y batido que usan el cinnamon roll y el juego de las tostadas.
+import { lin, tramo, mez, color, rep, K, st, pieza, txt, sello, rec } from './comun.js';
+import { PIEZAS, batidora, VASO, enBol, aMano, apagada, encendida, bolGrande } from './reposteria.js';
 
 const cuenco=d=>`${d}<path d="M-50 0 H50 C48 34 26 46 0 46 C-26 46 -48 34 -50 0Z" fill="#E0BC4F" ${st}/>`;
 // Dibujos sueltos (caja de 120 x 120)
@@ -30,28 +30,8 @@ export const TARTA={
 };
 const IC=TARTA, ic=pieza(IC);
 
-export const hebra=(x,y,r)=>`<path transform="translate(${x} ${y}) rotate(${r})" d="M-11 0 Q0 -6 11 0" fill="none" stroke="#E8701A" stroke-width="6" stroke-linecap="round"/>`;
-export const AZ=[...Array(40)].map((_,i)=>({x:(i*.57+.2)%1-.5,y:(i*.755+.1)%1,r:(i*67)%180}));
-export const MOLDE='M-165 -66 H165 L154 66 H-154Z';
-export const moldeFrente=(cx,by,e,alto,col,h=72)=>`<g transform="translate(${cx} ${by}) scale(${e})"><path d="M-136 ${12-h} V${6-h-alto*.35} Q-120 ${-h-2-alto} 0 ${-h-6-alto} Q120 ${-h-2-alto} 136 ${6-h-alto*.35} V${12-h}Z" fill="${col}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><path d="M-146 ${-h} H146 L136 0 H-136Z" fill="#B9B1A8" stroke="${K}" stroke-width="8" stroke-linejoin="round"/><path d="M-120 ${18-h} L-114 -18" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".7"/></g>`;
-export const tabla=(cx,w)=>`<rect x="${cx-w/2}" y="430" width="${w}" height="20" rx="8" fill="#fff" stroke="${K}" stroke-width="7"/>`;
-
-export function engrasar(t,s){
-  const k=lin(t,.05,.42), h=lin(t,.52,.84), cx=330, cy=290, va=tramo(t,.42,.49), so=tramo(t,.46,.52)*(1-tramo(t,.84,.9));
-  const P=q=>[cx+150*Math.cos(q),cy+22+38*Math.sin(q)], [px,py]=P((k*400-200)*Math.PI/180);
-  const arco=rep(41,i=>(i?'L':'M')+P((i/40*k*400-200)*Math.PI/180).join(' '));
-  const mota=(a,i)=>`<circle cx="${cx+Math.cos(i*2.4)*Math.sqrt(a.y)*158}" cy="${cy+18+Math.sin(i*2.4)*Math.sqrt(a.y)*42}" r="${4+i%4*1.6}" fill="#fff"/>`;
-  return `<path d="M${cx-200} ${cy} L${cx-184} 420 Q${cx} 474 ${cx+184} 420 L${cx+200} ${cy}Z" fill="#B9B1A8" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>
-  <ellipse cx="${cx}" cy="${cy}" rx="200" ry="66" fill="#E5DFD7" stroke="${K}" stroke-width="8"/><ellipse cx="${cx}" cy="${cy+14}" rx="172" ry="50" fill="#A79E94"/>
-  ${k>0?`<path d="${arco}" fill="none" stroke="#FFD84F" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>`:''}${k>.6?`<ellipse cx="${cx}" cy="${cy+22}" rx="130" ry="24" fill="#FFD84F" opacity="${lin(k,.6,.95)}"/>`:''}
-  ${[...AZ,...AZ.map(a=>({y:(a.y+.37)%1})),...AZ.map(a=>({y:(a.y+.71)%1}))].slice(0,Math.round(h*120)).map(mota).join('')}
-  ${h>0&&h<1?rep(34,i=>{const v=(s*1.5+i*.137)%1;return `<circle cx="${cx+((i*37)%130)-65}" cy="${mez(150,cy+20,v)}" r="${3+i%3}" fill="#fff" stroke="#b9a58c" stroke-width="1.2"/>`}):''}
-  <path d="M${cx-200} ${cy} A200 66 0 0 0 ${cx+200} ${cy}" fill="none" stroke="${K}" stroke-width="8"/>
-  ${va<1?`<g opacity="${1-va}" transform="translate(${px} ${py-va*90}) scale(2.1) rotate(8) translate(30 -46)">${IC.pincel}</g>`:''}
-  ${so>0?`<g opacity="${so}" transform="translate(${cx+14+Math.sin(s*15)*11} 92) scale(1.7)">${IC.colador}</g>`:''}
-  ${ic('mantequilla',668,390,1.35,0,1-va*.65)}${ic('harina',668,262,1.25,0,mez(.35,1,va))}${sello(668,128,lin(t,.9,.96))}`;
-}
-
+const hebra=(x,y,r)=>`<path transform="translate(${x} ${y}) rotate(${r})" d="M-11 0 Q0 -6 11 0" fill="none" stroke="#E8701A" stroke-width="6" stroke-linecap="round"/>`;
+const AZ=[...Array(40)].map((_,i)=>({x:(i*.57+.2)%1-.5,y:(i*.755+.1)%1,r:(i*67)%180}));
 // Echar cosas en un bol y batir. Sirve para las masas y las cremas. Cada cosa: k (cómo cae), q y n (letrero), alto y c (color)
 // final.sigue: al final se sacan las varillas, para echar más cosas. final.lista: la escena pone su propia lista y su tic
 // final.varillas: se bate a mano. final.mano: primero con la batidora apagada y después encendida. final.trozo: dibujo de lo que queda dentro; final.desde: cuándo empieza a verse,
@@ -82,17 +62,3 @@ export function batir(cosas,final){return (t,s)=>{
 
 // Para que el final de la escena se quede un momento a la vista
 export const conPausa=(f,x=1.1)=>(v,s)=>f(Math.min(1,v*x),s);
-export const YOGUR=`<path d="M-36 -34 H36 L27 48 H-27Z" fill="#fff" ${st}/><path d="M-33 -8 H33 L29 26 H-29Z" fill="#7FB2DC" ${st}/><path d="M-41 -34 H41" ${st} stroke-width="8"/><path d="M36 -36 Q56 -44 50 -58" fill="none" ${st}/><text y="16" font-size="17" text-anchor="middle" fill="${K}">yogur</text>`;
-export const TABLETA=`<g transform="rotate(-10)"><path d="M-40 -54 H40 V54 H-40Z" fill="#5A2E18" ${st}/><path d="M-13 -54 V4 M13 -54 V4 M-40 -34 H40 M-40 -14 H40" stroke="#331707" stroke-width="4"/><path d="M-44 0 l9 -8 l9 8 l9 -8 l9 8 l9 -8 l9 8 l9 -8 l9 8 l9 -8 l7 8 V56 H-44Z" fill="#E0BC4F" ${st}/><text y="36" font-size="19" text-anchor="middle" fill="${K}">choco</text></g>`;
-// La masa pasa del bol al molde y va al horno. masa y hecho: colores antes y después; alto: cuánto sube; base: lo que ya hay
-// en el molde; forma y altoMolde: para un molde más bajo; enHorno: dibujo propio dentro del horno, según lo hecho que está; trozo: dibujo de lo que lleva la masa
-export const alHorno=({min,masa,hecho,alto=58,lleno=358,base='',trozo,forma=MOLDE,altoMolde=72,enHorno})=>conPausa((t,s)=>{
-  const u=lin(t,0,.42),d=tramo(t,.42,.48),k=lin(t,.5,.9);
-  if(d<.5){
-    const cx=300,e=.82,ang=tramo(u,.06,.2)*32+lin(u,.2,.8)*62,X=cx+146,Y=136,r=ang*Math.PI/180,lx=-150*e,ly=-75*e,px=X+lx*Math.cos(r)+ly*Math.sin(r),py=Y-lx*Math.sin(r)+ly*Math.cos(r);
-    const ini=Y-22,vert=u>.1&&u<.84&&py>ini,k2=lin(u,.2,.86),sup=mez(442,lleno,k2),M=`rgb(${masa})`;
-    return `<g opacity="${1-d*2}">${rec(forma,cx,380,0,1,k2>0?sup:null,M,(trozo&&k2>0?AZ.slice(0,22).map(a=>trozo(cx+a.x*290,sup+16+a.y*66,a.r)).join(''):'')+base,'h4')}${vert?`<path d="M${px+4} ${py} Q${px-10} ${py+14} ${px-10} ${py+50} V${Math.min(422,sup+10)}" fill="none" stroke="${M}" stroke-width="34" stroke-linecap="round"/>`:''}${rec(BOL,X,Y,ang,e,u<.84?Math.max(ini,py):null,M,'','h5')}</g>`;
-  }
-  const a=mez(-6,alto,tramo(k,.05,.75));
-  return `<g opacity="${d*2-1}">${horno(60,1,`<path d="M90 386 H430" stroke="${K}" stroke-width="7"/>${enHorno?enHorno(k):moldeFrente(260,384,.86,a,color(masa,hecho,k),altoMolde)}${vapor(260,264,.5*k,s)}`,180,230)}${reloj(640,240,k,Math.round(min*k),'min')}</g>${sello(728,372,lin(t,.92,.97))}`;
-});

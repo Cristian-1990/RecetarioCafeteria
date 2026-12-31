@@ -8,7 +8,7 @@ import { MOSTRADOR, presentarPintada } from './tarta-pintada.js';
 // La porción ya servida, con la punta hacia abajo
 const IZQ=[152,344], DER=[380,332], PUNTA=[280,566], ALTO=84;
 // Cuchillo de cortar con los colores pintados
-const cortarPintado=(c,k,t)=>cortar(c,k,t).replaceAll('fill="#D9D5D0"',`fill="${G('acero')}"`).replaceAll('fill="#3A2A22"',`fill="${G('mango')}"`);
+export const cortarPintado=(c,k,t)=>cortar(c,k,t).replaceAll('fill="#D9D5D0"',`fill="${G('acero')}"`).replaceAll('fill="#3A2A22"',`fill="${G('mango')}"`);
 // La tarta entera
 const CX=300, CY=430, R=214, RAD=Math.PI/180;
 const en=(g,r=R)=>[CX+Math.sin(g*RAD)*r,CY-Math.cos(g*RAD)*r];

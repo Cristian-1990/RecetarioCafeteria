@@ -15,7 +15,6 @@ export const PIEZAS={
 };
 export const batidora=g=>[-24,8].map((x,i)=>{const a=Math.abs(Math.cos(g+i*1.57))*8+3;return `<path d="M${x} -16 V6" stroke="${K}" stroke-width="6"/><path d="M${x} 4 C${x-17} 14 ${x-15} 54 ${x} 54 C${x+15} 54 ${x+17} 14 ${x} 4 M${x} 4 C${x-a} 16 ${x-a} 54 ${x} 54 C${x+a} 54 ${x+a} 16 ${x} 4" fill="none" stroke="${K}" stroke-width="3.5"/>`}).join('')+`<path d="M-30 -40 Q-26 -60 -4 -60 H26 Q44 -60 44 -36" fill="none" stroke="${K}" stroke-width="10"/><path d="M-50 -32 Q-50 -42 -40 -42 H40 Q52 -42 52 -30 Q52 -14 36 -14 H-40 Q-50 -14 -50 -24Z" fill="#fff" ${st}/><path d="M-50 -28 H-34 V-14 H-40 Q-50 -14 -50 -24Z" fill="#E0BC4F" ${st}/><circle cx="26" cy="-28" r="5" fill="#E0BC4F" stroke="${K}" stroke-width="3"/>`;
 
-export const piel=(x,y,r)=>`<path transform="translate(${x} ${y}) rotate(${r})" d="M-6 0 H6" stroke="#FFC23D" stroke-width="6" stroke-linecap="round"/>`;
 export const BOL='M-150 -75 H150 C146 25 90 75 58 75 H-58 C-90 75 -146 25 -150 -75Z';
 export const VASO='M-53 -58 H53 L44 58 H-44Z';
 export const enBol=(cx,s,g,on)=>g<=0?'':`<g transform="translate(${cx+(on>0&&on<1?mez(Math.sin(s*3.4)*44,Math.sin(s*2.6)*30,on):Math.sin(s*(on?2.6:3.4))*(on?30:44))*g} ${mez(-200,286,g)}) scale(2.7)"><path d="M50 -30 C90 -30 70 -80 90 -140" fill="none" stroke="${K}" stroke-width="4"/>${batidora(on?s*17:.6)}</g>`;
