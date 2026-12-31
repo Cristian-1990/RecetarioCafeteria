@@ -1,6 +1,8 @@
 // El helado de nata en bloque, para los batidos.
-import { st } from './comun.js';
+import { G } from './tostada-pintada.js';
+import { forma, raya, suelto } from './bebida-pintada.js';
 
-export const HELADO=[255,246,224];
-export const trozo=(x,y,r=0,e=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})"><path d="M-23 -50 L-9 -64 H37 L23 -50Z" fill="#fff" ${st}/><path d="M23 -50 L37 -64 V46 L23 60Z" fill="#E9D9B4" ${st}/><path d="M-23 -50 H23 V60 H-23Z" fill="rgb(${HELADO})" ${st}/></g>`;
-export const HELADO_NATA=`<path d="M-54 -14 L-32 -34 H56 L34 -14Z" fill="#fff" ${st}/><path d="M34 -14 L56 -34 V14 L34 36Z" fill="#E9D9B4" ${st}/><path d="M-54 -14 H34 V36 H-54Z" fill="rgb(${HELADO})" ${st}/><path d="M12 -14 V36 M12 -14 L34 -34" ${st} stroke-dasharray="7 7"/><path d="M-50 -10 H8 V8 Q2 18 -4 8 T-16 10 T-30 8 T-42 12 Q-48 14 -50 6Z" fill="#fff"/><text x="-21" y="31" font-size="15" text-anchor="middle" fill="#111">nata</text>`;
+const LADO='#E6CF9C';
+export const trozo=(x,y,r=0,e=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})">${forma('M-23 -50L-9 -64H37L23 -50Z','#fff',3)}${forma('M23 -50L37 -64V46L23 60Z',LADO,3)}${forma('M-23 -50H23V60H-23Z',G('bloque'),3)}${raya('M-14 -38V18','#fff',4)}${raya('M-6 30h14M4 -12h10M-2 44h8','#E3CB94',3)}</g>`;
+// Bloque entero, con la raya por donde se corta el trozo
+export const HELADO_NATA=suelto(`${forma('M-56 -10L-34 -34H58L36 -10Z','#fff',3)}${forma('M36 -10L58 -34V26L36 52Z',LADO,3)}${forma('M-56 -10H36V52H-56Z',G('bloque'),3)}<path d="M12 -10V52M12 -10L34 -34" fill="none" stroke="#4A2412" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 7"/>${raya('M-46 2V36','#fff',5)}${raya('M-28 34h14M-10 12h10M-22 -2h8','#E3CB94',3)}`);

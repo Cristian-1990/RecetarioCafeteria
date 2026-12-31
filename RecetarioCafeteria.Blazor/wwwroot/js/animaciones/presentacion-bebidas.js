@@ -1,11 +1,11 @@
 // Presentación de las bebidas: cómo se llena el vaso y el toque final. Es lo ya dibujado en cada receta, sin los rótulos.
-import { lin, tramo, mez, K, txt, sello } from './comun.js';
+import { lin, tramo, mez, txt, sello } from './comun.js';
 import { pasos as iceMatcha } from './ice-matcha.js';
 import { pasos as iceLatte } from './ice-latte.js';
 import { pasos as iceChoco } from './ice-choco.js';
 import { pasos as iceCaramel } from './ice-caramel-latte.js';
 import { pasos as tonic } from './espresso-tonic.js';
-import { pasos as shakerato, servir as sinLista } from './shakerato.js';
+import { pasos as shakerato } from './shakerato.js';
 import { pasos as frappe } from './frappe-latte.js';
 import { pasos as matchashake } from './matchashake.js';
 import { pasos as colacao } from './colacao-frio.js';
@@ -14,11 +14,14 @@ import { pasos as chai } from './chai-latte-frio.js';
 import { pasos as milkshake } from './milkshake.js';
 import { servir as smoothie } from './smoothie.js';
 
-// El vaso está siempre en x=310. Los rótulos de la receta quedan a la derecha: se quitan los textos y se recorta el resto.
+const K='#2A1B12';
+
+// El vaso está siempre en x=310. Los rótulos de la receta quedan a la derecha: se recortan. Se quita su tic, que va en otro sitio,
+// y se deshace lo que la receta baja el dibujo (36), para que el vaso se apoye en el suelo.
 // hasta: dónde se corta; con JARRA cabe la jarra al volcar y con DIBUJOS no asoman los de la derecha. arriba: desde qué altura se ve
 const CAJA='70 -30 440 480';
 const JARRA=530, DIBUJOS=475;
-const recorte=(dibujo,hasta,arriba=-900)=>`<clipPath id="pb"><rect x="-400" y="${arriba}" width="${hasta+400}" height="1500"/></clipPath><g clip-path="url(#pb)">${dibujo.replace(/<text x="[56]\d\d[^>]*>[^<]*<\/text>/g,'')}</g>`;
+const recorte=(dibujo,hasta,arriba=-900)=>`<clipPath id="pb"><rect x="-400" y="${arriba}" width="${hasta+400}" height="1500"/></clipPath><g clip-path="url(#pb)">${dibujo.replace(/<g class="sello".*?<\/g>/g,'').replace('translate(0 36)','translate(0 0)')}</g>`;
 const suelo=(o=1)=>`<rect x="-1200" y="450" width="3000" height="600" fill="var(--animacion-suelo, #111)" opacity="${o}"/>`;
 const tic=k=>sello(458,30,k);
 // El último paso de la receta, sin prisa al final para que se vea terminado
@@ -47,7 +50,7 @@ export const pasos={
  icechoco:solo(iceChoco),
  icecaramel:solo(iceCaramel),
  tonic:solo(tonic),
- shakerato:solo({servir:{...shakerato.servir,f:(t,s)=>sinLista(t,s,false)}},1),
+ shakerato:solo(shakerato,1),
  frappe:solo(frappe,1),
  matchashake:solo(matchashake,1),
  colacao:solo(colacao,1),
