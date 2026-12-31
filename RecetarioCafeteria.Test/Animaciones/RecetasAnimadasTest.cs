@@ -574,7 +574,7 @@ public class RecetasAnimadasTest
         var piezas = File.ReadAllText(Path.Combine(CarpetaJs(), "tostada-pintada.js"));
         var definidos = Regex.Matches(piezas, @"(?:lineal|radial)\('(\w+)'").Select(m => m.Groups[1].Value).ToList();
         var usados = Directory.GetFiles(CarpetaJs(), "*.js")
-            .SelectMany(f => Regex.Matches(File.ReadAllText(f), @"\bG\('(\w+)'\)|\bloncha\('(\w+)'|\bpliegues\([^,]+,'(\w+)'"))
+            .SelectMany(f => Regex.Matches(File.ReadAllText(f), @"\bG\('(\w+)'\)|\bloncha\('(\w+)'|\bpliegues\([^,]+,'(\w+)'|\bgajo\('[^']+','(\w+)'|\btarrinaPlana\('(\w+)'"))
             .Select(m => m.Groups.Values.Skip(1).First(g => g.Success).Value).ToList();
 
         definidos.Should().NotBeEmpty().And.OnlyHaveUniqueItems();

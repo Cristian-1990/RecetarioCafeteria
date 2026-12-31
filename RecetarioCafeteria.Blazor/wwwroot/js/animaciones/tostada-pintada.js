@@ -1,5 +1,5 @@
 // Las tostadas en estilo pintado: el pan, lo que llevan encima, la tabla de madera, el plato y los pasos iguales.
-// Los rellenos usan también sus colores, la tabla y el tostador. Las demás recetas siguen con los dibujos de tostada.js.
+// Los rellenos y los croissants usan también sus colores, la tabla y el tostador. Las demás recetas siguen con los suyos.
 import { lin, tramo, mez, rep, txt, sello } from './comun.js';
 import { dibujos as T } from './tostadas-pintadas.js';
 
@@ -25,7 +25,8 @@ export const DEGRADADOS=`<defs>${lineal('canto',['#8A4A1C','#5A2C0E'])+lineal('c
  +lineal('negro',['#5A5653','#35312F','#1D1A19'])+radial('negroDentro',['#4A4643','#332F2D','#242120'],.5,.4,.7)+lineal('blanco',['#FFFFFF','#EEF0EF','#C5CBCD'])+radial('blancoDentro',['#FFFFFF','#EDF0F0','#D3D9DB'],.5,.4,.7)
  +lineal('loza',['#FFFFFF','#F3EDE1','#CFC4B0'],0)+radial('salRosa',['#FFDCD0','#F2AE9A','#DB8670'],.45,.4,.7)+radial('cascara',['#FBE3C6','#EDBE90','#C98A58'],.35)+radial('clara',['#FBFBEF','#E9EDD8','#C9D0B4'],.4)+lineal('tapa',['#D9EEF7','#9CC6DB'])
  +lineal('molleteBase',['#E8B56A','#A9682A'])+radial('molleteTapa',['#FFF3D2','#EFC582','#BD7A34'],.35,.3)+radial('york',['#FFD9D2','#F6AFA6','#E28A84'],.5,.45,.6)+radial('pavo',['#FFF4E0','#F3D9B8','#DDB78A'],.5,.45,.6)+lineal('jamon',['#D9534A','#B22A2C','#8A161C'])+lineal('salmon',['#FFA070','#F06A38','#D2521F'])
- +lineal('queso',['#FFE485','#FBC63A','#F0AE22'])+radial('tomate',['#FF9A78','#E5452C','#B9200F'])+radial('atun',['#FBE8CC','#EBC9A0','#C99A68'])+radial('patata',['#FFEFA8','#F6CB4C','#D8982A'],.5,.45,.6)+lineal('bandeja',['#E8B066','#D2924A','#B06F2C'],0)+lineal('bandejaCanto',['#B87434','#6E3A14'])+lineal('papel',['#FBF4E2','#E6D8BC'])+lineal('tela',['#FFFFFF','#E9E2D6'])}</defs>`;
+ +lineal('queso',['#FFE485','#FBC63A','#F0AE22'])+radial('tomate',['#FF9A78','#E5452C','#B9200F'])+radial('atun',['#FBE8CC','#EBC9A0','#C99A68'])+radial('patata',['#FFEFA8','#F6CB4C','#D8982A'],.5,.45,.6)+lineal('bandeja',['#E8B066','#D2924A','#B06F2C'],0)+lineal('bandejaCanto',['#B87434','#6E3A14'])+lineal('papel',['#FBF4E2','#E6D8BC'])+lineal('tela',['#FFFFFF','#E9E2D6'])
+ +lineal('gajoCroissant',['#F8C76E','#DB8C34','#A35A1C'])+radial('gajoArriba',['#F9CD7A','#DF9440','#AE6424'],.45,.35,.8)+lineal('croissantBase',['#D98F3C','#8E4A16'])+lineal('mantequilla',['#FFF3A8','#FBDD62','#E3B22E'])+lineal('mermelada',['#FFC06A','#F28A2C','#C95E12'])}</defs>`;
 const sombra=(x,y,rx,ry)=>`<ellipse cx="${x+2}" cy="${y+4}" rx="${rx}" ry="${ry}" fill="#2A1206" opacity=".35"/>`;
 // En vuelo (inclinado, vertiendo) un dibujo de la despensa no lleva su sombra de apoyo
 export const enVuelo=d=>d.replace(/<ellipse[^>]*opacity="\.28"\/>/,'');

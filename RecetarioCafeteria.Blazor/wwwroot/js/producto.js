@@ -4,7 +4,6 @@
 // De pie en la barra va recortado: sin el aire de alrededor ni los cubiertos
 const EN_LA_BARRA = {
     'presentacion-bebidas': '190 -5 240 455', 'presentacion-platos': '14 176 548 312',
-    'presentacion-platos/cheesegg': '14 64 532 532', // El único que sigue visto desde arriba
     'presentacion-bebidas/smoothie': '120 -5 345 457' // Son cuatro vasos
 };
 
