@@ -1,7 +1,8 @@
-@* Dibujo de un ingrediente del juego de tostadas. Lo pone JavaScript dentro del <svg>, que Blazor deja vacío. *@
+@* Dibujo de un ingrediente del juego de tostadas. Lo pone JavaScript dentro del <svg>, que Blazor deja vacío.
+   Se guarda el dibujo de la receta ("tostada-hummus/rucula"), pero aquí sale el pintado, que se llama igual. *@
 @if (Ingrediente.Dibujo is not null)
 {
-    <svg class="@Class" data-dibujo="@Ingrediente.Dibujo" viewBox="-64 -64 128 128" aria-hidden="true"></svg>
+    <svg class="@Class" data-dibujo="@($"tostadas-pintadas/{Ingrediente.Dibujo.Split('/')[^1]}")" viewBox="-64 -64 128 128" aria-hidden="true"></svg>
 }
 else
 {
