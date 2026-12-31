@@ -1,7 +1,7 @@
 import { lin, tramo, mez, rep, txt } from './comun.js';
 import { dibujos as T } from './tostadas-pintadas.js';
 import { dibujos as A } from './alimentos-pintados.js';
-import { DEGRADADOS, UTENSILIOS, D, G, o, X, TAJIN, tabla, apoyo, etiqueta, listo, columna, cuchilloDePie, untadorCon, biberonDe, platoBlanco, deUnoEnUno, motas, semillas, brote, enVuelo, tosta, tostarCon } from './tostada-pintada.js';
+import { DEGRADADOS, UTENSILIOS, D, G, o, X, TAJIN, tabla, apoyo, etiqueta, listo, columna, cuchilloDePie, untadorCon, biberonDe, platoBlanco, deUnoEnUno, motas, semillas, brote, enVuelo, tosta, tostarCon, reloj } from './tostada-pintada.js';
 
 /* ================= Dibujos sueltos (caja de 128 x 128) ================= */
 const HUEVO='M-45 2C-47 -24 -26 -41 0 -41C27 -42 47 -23 45 2C46 26 25 41 -1 41C-27 41 -44 25 -45 2Z';
@@ -62,7 +62,6 @@ function cascar(t){
   ${p>0&&p<1?`<g transform="translate(${x+52} 176) rotate(-140) scale(1.3)">${enVuelo(A.sal)}</g>${rep(12,i=>{const v=(p*3+i*.137)%1;return `<rect x="${x-34+(i*29)%60}" y="${mez(250,y+6,v)}" width="6" height="6" fill="#fff" ${o('#8E8574',1.5)}/>`})}`:''}
   ${columna(IC,[['huevo','1 huevo'],['sal','Una pizca',.46],['recipiente','Tápalo',.68]],t)}`;
 }
-const reloj=(k,seg)=>{const a=k*Math.PI*2,x=62*Math.sin(a),y=-62*Math.cos(a);return `<ellipse cx="4" cy="8" rx="84" ry="84" fill="#2A1206" opacity=".35"/><circle r="82" fill="${G('loza')}" ${o(D,6)}/><circle r="66" fill="#FFFDF6"/>${k>=1?'<circle r="62" fill="#F6C94A"/>':k>0?`<path d="M0 0V-62A62 62 0 ${k>.5?1:0} 1 ${x} ${y}Z" fill="#F6C94A"/>`:''}${txt(0,12,seg,50,'middle','#111')}${txt(0,38,'seg',24,'middle','#111')}`};
 function microondas(t,s){
   const k=lin(t,.12,.84),on=k>0&&k<1,x=52,y=124;
   return `${DEGRADADOS}${apoyo(x+246,450,250,18)}<path d="M${x+50} 432V446M${x+438} 432V446" ${o(D,20)}/><rect x="${x}" y="${y}" width="488" height="306" rx="24" fill="${G('chapa')}" ${o(D,6)}/><path d="M${x+28} ${y+17}H${x+300}" ${o('#fff',7)}/>

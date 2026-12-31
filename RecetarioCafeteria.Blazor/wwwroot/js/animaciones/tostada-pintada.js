@@ -1,5 +1,5 @@
 // Las tostadas en estilo pintado: el pan, lo que llevan encima, la tabla de madera, el plato y los pasos iguales.
-// Lo usan solo las cinco tostadas. Las demás recetas siguen con los dibujos de tostada.js.
+// Los rellenos usan también sus colores, la tabla y el tostador. Las demás recetas siguen con los dibujos de tostada.js.
 import { lin, tramo, mez, rep, txt, sello } from './comun.js';
 import { dibujos as T } from './tostadas-pintadas.js';
 
@@ -18,7 +18,9 @@ export const DEGRADADOS=`<defs>${lineal('canto',['#8A4A1C','#5A2C0E'])+lineal('c
  +lineal('brote',['#C3E676','#7DBB3E','#3F8A2C'])+lineal('broteMorado',['#C77FBE','#7E3A80','#4F1F55'])+lineal('gajo',['#E9F5AE','#B4DA55'])+lineal('piel',['#6FAF33','#3F7A1C'])
  +lineal('tabla',['#F0C98E','#E0B06C'])+lineal('mango',['#8A5230','#4E2A12'],0)+lineal('acero',['#FFFFFF','#DCE2E5','#A9B2B7'],0)+lineal('chapa',['#F4F7F8','#D3DADD','#A7B0B5'])
  +lineal('negro',['#5A5653','#35312F','#1D1A19'])+radial('negroDentro',['#4A4643','#332F2D','#242120'],.5,.4,.7)+lineal('blanco',['#FFFFFF','#EEF0EF','#C5CBCD'])+radial('blancoDentro',['#FFFFFF','#EDF0F0','#D3D9DB'],.5,.4,.7)
- +lineal('loza',['#FFFFFF','#F3EDE1','#CFC4B0'],0)+radial('salRosa',['#FFDCD0','#F2AE9A','#DB8670'],.45,.4,.7)+radial('cascara',['#FBE3C6','#EDBE90','#C98A58'],.35)+radial('clara',['#FBFBEF','#E9EDD8','#C9D0B4'],.4)+lineal('tapa',['#D9EEF7','#9CC6DB'])}</defs>`;
+ +lineal('loza',['#FFFFFF','#F3EDE1','#CFC4B0'],0)+radial('salRosa',['#FFDCD0','#F2AE9A','#DB8670'],.45,.4,.7)+radial('cascara',['#FBE3C6','#EDBE90','#C98A58'],.35)+radial('clara',['#FBFBEF','#E9EDD8','#C9D0B4'],.4)+lineal('tapa',['#D9EEF7','#9CC6DB'])
+ +lineal('molleteBase',['#E8B56A','#A9682A'])+radial('molleteTapa',['#FFF3D2','#EFC582','#BD7A34'],.35,.3)+radial('york',['#FFD9D2','#F6AFA6','#E28A84'],.5,.45,.6)+radial('pavo',['#FFF4E0','#F3D9B8','#DDB78A'],.5,.45,.6)+lineal('jamon',['#D9534A','#B22A2C','#8A161C'])+lineal('salmon',['#FFA070','#F06A38','#D2521F'])
+ +lineal('queso',['#FFE485','#FBC63A','#F0AE22'])+radial('tomate',['#FF9A78','#E5452C','#B9200F'])+radial('atun',['#FBE8CC','#EBC9A0','#C99A68'])+radial('patata',['#FFEFA8','#F6CB4C','#D8982A'],.5,.45,.6)+lineal('bandeja',['#E8B066','#D2924A','#B06F2C'],0)+lineal('bandejaCanto',['#B87434','#6E3A14'])+lineal('papel',['#FBF4E2','#E6D8BC'])+lineal('tela',['#FFFFFF','#E9E2D6'])}</defs>`;
 const sombra=(x,y,rx,ry)=>`<ellipse cx="${x+2}" cy="${y+4}" rx="${rx}" ry="${ry}" fill="#2A1206" opacity=".35"/>`;
 // En vuelo (inclinado, vertiendo) un dibujo de la despensa no lleva su sombra de apoyo
 export const enVuelo=d=>d.replace(/<ellipse[^>]*opacity="\.28"\/>/,'');
@@ -47,7 +49,7 @@ const MIGA=puntos(34,.84).map(([x,y],i)=>`M${x} ${y}h${2+i%4}`).join('');
 // miga y corteza: colores, para cuando se está tostando
 export const rebanada=(miga=G('miga'),corteza=G('corteza'))=>`<ellipse cx="6" cy="33" rx="126" ry="44" fill="#1E0C04" opacity=".4"/><path d="${PAN}" transform="translate(0 17)" fill="${G('canto')}" ${o(D,3.5)}/><path d="M-120 42Q-60 72 10 73T112 48" fill="none" ${o('#B87238',3)} opacity=".6"/><path d="${PAN}" fill="${corteza}" ${o(D,3.5)}/><path d="${PAN}" transform="scale(.91 .88)" fill="${miga}"/><path d="${MIGA}" fill="none" ${o('#BF8238',3.4)} opacity=".75"/><path d="M-120 -8C-114 -30 -82 -44 -44 -50" fill="none" ${o('#FFE3B0',4)} opacity=".7"/>`;
 // Cremas: borde, sombra de las ondas y brillo. El relleno es el degradado con su nombre
-const TONOS={aguacate:['#4F7420','#5C8428','#fff'],hummus:['#8A5A22','#A8752C','#fff'],cacahuete:['#5E3210','#7A4314','#FFDDA8'],quesoCrema:['#A89468','#C9B78C','#fff']};
+export const TONOS={aguacate:['#4F7420','#5C8428','#fff'],hummus:['#8A5A22','#A8752C','#fff'],cacahuete:['#5E3210','#7A4314','#FFDDA8'],quesoCrema:['#A89468','#C9B78C','#fff'],tomate:['#7A160C','#9C1D10','#FFC2A8'],atun:['#7E5630','#A8784A','#fff']};
 const untado=tono=>{const [borde,som,luz]=TONOS[tono];return `<path d="${UNTADO}" transform="translate(1 4)" fill="${som}" opacity=".55"/><path d="${UNTADO}" fill="${G(tono)}" ${o(borde,2.5)}/><path d="M-88 6C-66 -26 -46 22 -20 -6S22 -22 34 2S74 -16 94 2M-70 28C-44 12 -26 36 2 22S48 14 78 22M-58 -26C-34 -38 -10 -22 14 -32S56 -34 78 -24" fill="none" ${o(som,4.5)} opacity=".5"/><path d="M-88 2C-66 -30 -46 18 -20 -10S22 -26 34 -2S74 -20 94 -2M-70 24C-44 8 -26 32 2 18S48 10 78 18M-58 -30C-34 -42 -10 -26 14 -36S56 -38 78 -28" fill="none" ${o(luz,3)} opacity=".6"/>`};
 
 /* ================= Lo que va encima ================= */
@@ -107,6 +109,9 @@ export const tarrina=(x,y,e=1,llena=1,tapa=0,dy=0,g=0)=>`<g transform="translate
 export const gajo=`<ellipse cx="2" cy="32" rx="46" ry="8" fill="#1E0C04" opacity=".3"/><path d="M0 -26L48 2A56 56 0 0 1 -48 2Z" fill="${G('piel')}" ${o('#24480F',3.5)}/><path d="M0 -19L40 4A48 48 0 0 1 -40 4Z" fill="#F4FAD8"/>${[-39,0,39].map(a=>`<path transform="translate(0 -20) rotate(${a})" d="M0 10L10 37Q0 44 -10 37Z" fill="${G('gajo')}" ${o('#9CC944',2)}/>`).join('')}<path d="M-26 4L-6 -9" ${o('#fff',3)} opacity=".8"/>`;
 export const tarroSal=`<ellipse cx="3" cy="38" rx="42" ry="9" fill="#1E0C04" opacity=".35"/><path d="M-40 -10L-32 30Q0 44 32 30L40 -10Z" fill="${G('loza')}" ${o(D,3.5)}/><ellipse cy="-10" rx="40" ry="16" fill="#fff" ${o(D,3.5)}/><ellipse cy="-9" rx="32" ry="11" fill="${G('salRosa')}" ${o('#A85A48',2)}/>${rep(15,i=>{const q=Math.sqrt((i+.5)/15);return `<rect x="-4" y="-4" width="8" height="8" transform="translate(${(Math.cos(i*2.4)*q*25).toFixed(1)} ${(-12+Math.sin(i*2.4)*q*8).toFixed(1)}) rotate(${i*33})" fill="${i%3?'#FFD3C7':'#F7B9A8'}" ${o('#C4705C',1.4)}/>`})}<path d="M-30 6L-27 22" ${o('#fff',4)} opacity=".9"/>`;
 
+// Reloj de cocina con (0,0) en su centro. k: cuánto ha corrido, de 0 a 1
+export const reloj=(k,seg)=>{const a=k*Math.PI*2,x=62*Math.sin(a),y=-62*Math.cos(a);return `<ellipse cx="4" cy="8" rx="84" ry="84" fill="#2A1206" opacity=".35"/><circle r="82" fill="${G('loza')}" ${o(D,6)}/><circle r="66" fill="#FFFDF6"/>${k>=1?'<circle r="62" fill="#F6C94A"/>':k>0?`<path d="M0 0V-62A62 62 0 ${k>.5?1:0} 1 ${x} ${y}Z" fill="#F6C94A"/>`:''}${txt(0,12,seg,50,'middle','#111')}${txt(0,38,'seg',24,'middle','#111')}`};
+
 /* ================= Platos ================= */
 // Plato visto algo de lado, centrado en (0,0). Mide 294 de ancho
 const plato=(n,canto,borde,filo,luz)=>`<ellipse cx="4" cy="17" rx="145" ry="68" fill="#1E0C04" opacity=".35"/><ellipse cy="7" rx="147" ry="70" fill="${canto}" ${o(borde,3)}/><ellipse rx="147" ry="70" fill="${G(n)}" ${o(borde,3)}/><ellipse cy="3" rx="122" ry="55" fill="${G(n+'Dentro')}" stroke="${filo}" stroke-width="2"/><path d="M-138 -14C-124 -42 -92 -56 -58 -62" fill="none" ${o('#fff',5)} opacity="${luz}"/>`;
@@ -126,16 +131,17 @@ export function abrir(t){
 }
 // Tostador de tipo salamandra: la parte de arriba baja con las resistencias encendidas y tuesta el pan de la rejilla
 const mezcla=(a,b,q)=>`rgb(${a.map((v,i)=>Math.round(mez(v,b[i],q)))})`;
-export const tostarCon=(cuantos,dibujo)=>(t,s)=>{
+// pan(q, i): la pieza de cada lado vista desde arriba, si no son rebanadas; lado(t): lo que se ve a la derecha
+export const tostarCon=(cuantos,dibujo,otro,lado=()=>`<g transform="translate(694 200) scale(1.5)">${dibujo}</g>${etiqueta(694,320,'x '+cuantos)}`)=>(t,s)=>{
   const cx=300,baja=tramo(t,.06,.2)*(1-tramo(t,.72,.84)),q=tramo(t,.22,.7),h=mez(0,58,baja),on=baja>.5,late=.5+.5*Math.sin(s*6);
-  const miga=mezcla([252,240,208],[232,178,98],q),corteza=mezcla([214,160,96],[168,98,42],q),pan=(x,ex,ey)=>`<g transform="translate(${x} 322) scale(${ex} ${ey})">${rebanada(miga,corteza)}</g>`;
+  const miga=mezcla([252,240,208],[232,178,98],q),corteza=mezcla([214,160,96],[168,98,42],q),pan=(x,ex,ey,i)=>`<g transform="translate(${x} 322) scale(${ex} ${ey})">${otro?otro(q,i):rebanada(miga,corteza)}</g>`;
   return `${DEGRADADOS}${apoyo(cx,452,262,20)}<rect x="${cx-226}" y="70" width="42" height="330" fill="${G('acero')}" ${o(D,6)}/><rect x="${cx+184}" y="70" width="42" height="330" fill="${G('acero')}" ${o(D,6)}/><rect x="${cx-184}" y="110" width="368" height="280" fill="#6E5648" ${o(D,6)}/><path d="M${cx-180} 114H${cx+180}V170H${cx-180}Z" fill="#2A1206" opacity=".35"/>
   <path d="M${cx-180} ${196+h}H${cx+180}V386H${cx-180}Z" fill="#FF8A3C" opacity="${on?.38+.1*late:0}"/>
   ${rep(12,i=>`<path d="M${cx-165+i*30} 346V362" ${o('#A9B2B7',5)}/>`)}<path d="M${cx-180} 346H${cx+180}" ${o('#D3DADD',7)}/>
-  ${cuantos===1?pan(cx,.95,.5):pan(cx-90,.64,.42)+pan(cx+90,.64,.42)}
+  ${cuantos===1?pan(cx,.95,.5):pan(cx-90,.64,otro?.24:.42,0)+pan(cx+90,.64,otro?.24:.42,1)}
   <path d="M${cx-206} 440V450M${cx+206} 440V450" ${o('#2A1206',18)}/><rect x="${cx-240}" y="390" width="480" height="48" rx="8" fill="${G('chapa')}" ${o(D,6)}/>
   <g transform="translate(0 ${h})"><path d="M${cx-150} 192H${cx+150}" ${o(D,20)}/><path d="M${cx-150} 192H${cx+150}" ${o(on?mezcla([240,80,20],[255,150,60],late):'#8A7A70',13)}/><rect x="${cx-240}" y="60" width="480" height="120" rx="18" fill="${G('chapa')}" ${o(D,6)}/><path d="M${cx-212} 82H${cx+60}" ${o('#fff',8)}/><path d="M${cx-90} 142H${cx+90}" ${o(D,20)}/><path d="M${cx-86} 139H${cx+60}" ${o('#8A5230',7)}/><circle cx="${cx-184}" cy="136" r="17" fill="${G('negro')}" ${o(D,4)}/><circle cx="${cx+184}" cy="136" r="15" fill="${on?'#FF5A2C':'#6E2A1C'}" ${o(D,4)}/><path d="M${cx+178} 130h.1" ${o('#fff',6)} opacity=".7"/></g>
-  <g transform="translate(694 200) scale(1.5)">${dibujo}</g>${etiqueta(694,320,'x '+cuantos)}${listo(lin(t,.88,.95))}`;
+  ${lado(t)}${listo(lin(t,.88,.95))}`;
 };
 export const tostar=tostarCon(2,T.pan);
 // Se unta la crema elegida en las dos. lado(gasto): lo que se ve a la derecha
