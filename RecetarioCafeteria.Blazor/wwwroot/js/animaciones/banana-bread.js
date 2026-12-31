@@ -5,7 +5,9 @@ import { TARTA, AZ, batir, conPausa, alHorno, moldeFrente } from './bizcocho.js'
 import { SERVICIO, servirEn } from './bandeja.js';
 import { MOLDE_ALARGADO, engrasarConAceite, plano, tumbada } from './bizcocho-alargado.js';
 import { dibujos as LIMON, cuencoCon, semilla, azar } from './juan-limon.js';
-import { dibujos as CARROT } from './carrot-cake.js';
+
+const nuez=(x,y,r=0,e=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${e})"><path d="M0 -21 C14 -26 28 -16 26 -2 C32 10 18 24 0 20 C-18 24 -32 10 -26 -2 C-28 -16 -14 -26 0 -21Z" fill="#C08A4E" ${st}/><path d="M0 -19 V18 M-15 -13 Q-6 -6 -14 1 Q-6 7 -13 13 M15 -13 Q6 -6 14 1 Q6 7 13 13" fill="none" stroke="#6b4420" stroke-width="3" stroke-linecap="round"/></g>`;
+const CANELA=`<g transform="rotate(-28)">${[-20,2,24].map(y=>`<path d="M-50 ${y-10} H46 V${y+10} H-50Z" fill="#A65A2A" ${st}/><path d="M46 ${y-10} q10 10 0 20 q-10 -10 0 -20" fill="#7a3d18" ${st}/><path d="M-38 ${y} H30" stroke="#7a3d18" stroke-width="3"/>`).join('')}<path d="M-6 -34 V38" stroke="#E9C98F" stroke-width="10"/></g>`, NUECES=nuez(-24,-16,-15)+nuez(26,-12,20)+nuez(0,26,0,1.1);
 
 const PURE=[242,218,150], MORENO=[214,170,108], ACEITADA=[210,162,94], MASA=[186,128,76], HECHO=[142,86,44];
 const LINO='#A5672A', AVENA='#F3E2BC', PULPA='#FBEBB8';
@@ -29,10 +31,10 @@ const IC={
  aceite:TARTA.aceite,
  vainilla:TARTA.vainilla,
  harina:TARTA.harina,
- canela:CARROT.canela,
+ canela:CANELA,
  levadura:TARTA.levadura,
  sal:TARTA.sal,
- nueces:CARROT.nueces,
+ nueces:NUECES,
  bol:PIEZAS.bol,
  plato:`<rect x="-50" y="-50" width="100" height="100" rx="13" fill="#fff" ${st}/><rect x="-35" y="-35" width="70" height="70" rx="8" fill="#F7F4EE" stroke="#CFC8BC" stroke-width="3"/>`,
  batidora:TARTA.batidora,
