@@ -465,7 +465,7 @@ public static class CatalogoAnimaciones
                 new("platanos", "platano"), new("moreno", "azucar moreno"), new("lino", "lino"),
                 new("aceite", "aceite"), new("vainilla", "vainilla"), new("harina", "harina"), new("canela", "canela"),
                 new("amapola", "amapola"), new("avena", "avena"), new("levadura", "levadura"), new("sal", "sal"),
-                new("nueces", "nueces"), new("mantequilla", "mantequilla")
+                new("nueces", "nueces")
             ],
             Utensilios:
             [

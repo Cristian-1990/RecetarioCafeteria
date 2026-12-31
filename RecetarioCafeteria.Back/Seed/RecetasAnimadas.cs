@@ -1025,7 +1025,7 @@ public static class RecetasAnimadas
         MinutosEspera = 10,
         Raciones = 8,
         // Por confirmar en las etiquetas
-        Alergenos = [Alergeno.Gluten, Alergeno.FrutosDeCascara, Alergeno.Lacteos],
+        Alergenos = [Alergeno.Gluten, Alergeno.FrutosDeCascara],
         Ingredientes =
         [
             new() { Nombre = "Plátanos muy maduros", Cantidad = 4, Unidad = UnidadMedida.Unidades },
@@ -1040,7 +1040,7 @@ public static class RecetasAnimadas
             new() { Nombre = "Levadura", Cantidad = 15, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Pizca de sal", Cantidad = 1, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Nueces partidas", Cantidad = 5, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Mantequilla para el molde", Cantidad = 10, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Aceite para el molde", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
             // Para decorar: sale abajo, en su propia sección
             new() { Nombre = "Amapola para decorar", Cantidad = 5, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Nueces para decorar, muy picadas", Cantidad = 30, Unidad = UnidadMedida.Gramos }
@@ -1052,7 +1052,7 @@ public static class RecetasAnimadas
         ],
         Pasos =
         [
-            Preparar(1, "banana-bread/engrasar", "Enciende el horno y prepara el molde", "Horno a 180 °C. Unta el molde rectangular con mantequilla y espolvorea harina."),
+            Preparar(1, "banana-bread/engrasar", "Enciende el horno y prepara el molde", "Horno a 180 °C. Unta el molde rectangular con aceite y espolvorea harina."),
             Preparar(2, "banana-bread/remojo", "Pon el lino en remojo", "30 g de semillas con agua del grifo. Déjalas unos 10 minutos."),
             Elaborar(1, "banana-bread/platanos", "Pisa los plátanos y déjalos reposar", "4 muy maduros, casi negros, en un plato cuadrado. Al bol con 220 g de azúcar moreno. Reposan 10 minutos: quedan más dulces."),
             Elaborar(2, "banana-bread/semillas", "Añade el lino y el aceite", "Escurre el lino y échalo sin el agua, con 180 ml de aceite y 30 ml de vainilla. Bate."),
@@ -1061,7 +1061,7 @@ public static class RecetasAnimadas
             Elaborar(5, "banana-bread/hornear", "Al horno 48 minutos", "A 180 °C."),
             Elaborar(6, "banana-bread/servir", "Sirve la rebanada", "Bandeja, servilleta, tenedor y cuchillo.")
         ],
-        NotaFinal = "Salen 8 raciones."
+        NotaFinal = "Es vegano. Salen 8 raciones."
     };
 
     private static Receta JuanDeLimon() => new()

@@ -118,6 +118,28 @@ public class TiemposTest
     }
 
     [Test]
+    public async Task BaseDeDatosAntigua_ElBananaBreadPasaASerVegano()
+    {
+        await using (var contexto = new AppDbContext(_connectionString))
+            await RecetaSeeder.SeedAsync(contexto);
+        await EjecutarAsync("""
+            UPDATE Ingredientes SET Nombre = 'Mantequilla para el molde', Unidad = 0 WHERE Nombre = 'Aceite para el molde';
+            UPDATE Recetas SET Alergenos = 'Gluten,FrutosDeCascara,Lacteos', NotaFinal = 'Salen 8 raciones.' WHERE Titulo = 'Banana bread';
+            UPDATE Pasos SET Consejo = replace(Consejo, 'con aceite y', 'con mantequilla y') WHERE Animacion = 'banana-bread/engrasar';
+            """);
+
+        var recetas = (await new RecetaEfRepository(_connectionString).GetAllAsync()).ToList();
+
+        var bananaBread = recetas.Single(r => r.Titulo == "Banana bread");
+        var esperada = RecetasAnimadas.Todas().Single(r => r.Titulo == "Banana bread");
+        bananaBread.Alergenos.Should().Equal(esperada.Alergenos).And.NotContain(Alergeno.Lacteos);
+        bananaBread.NotaFinal.Should().Be(esperada.NotaFinal);
+        bananaBread.Ingredientes.Select(i => (i.Nombre, i.Unidad)).Should().BeEquivalentTo(esperada.Ingredientes.Select(i => (i.Nombre, i.Unidad)));
+        bananaBread.Pasos.Select(p => p.Consejo).Should().BeEquivalentTo(esperada.Pasos.Select(p => p.Consejo));
+        recetas.Single(r => r.Titulo == "Juan de limón").Ingredientes.Should().Contain(i => i.Nombre == "Mantequilla para el molde");
+    }
+
+    [Test]
     public async Task BaseDeDatosAntigua_SeparaLosTiemposUnaSolaVez()
     {
         // Una base de antes: solo con el total, el cinnamon roll con sus textos viejos y una receta propia
