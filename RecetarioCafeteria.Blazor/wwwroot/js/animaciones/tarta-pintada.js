@@ -32,6 +32,11 @@ const mediaNuez=pieza(MEDIA,G('nuez'),3.5)+raya('M-9 -25Q-20 -28 -21 -18Q-31 -14
 // Media nuez vista por dentro
 export const NUEZ=`<ellipse cx="3" cy="7" rx="38" ry="35" fill="#2A1206" opacity=".3"/>${mediaNuez}<g transform="scale(-1 1)">${mediaNuez}</g>${raya('M0 -28V27','#5A2C0E',5)}`;
 export const nuez=(x,y,r=0,e=1)=>en(x,y,NUEZ,e,r);
+// Nuez picada: cada nuez se parte en 4 o 5 trozos. Es lo que llevan las masas y los bizcochos por dentro
+const TROZOS=[['M-20 -6L-9 -17L2 -13L13 -18L21 -4L15 10L3 9L-6 17L-18 9Z','M-11 -6Q-3 -10 1 -2T12 -4'],
+ ['M-17 -13L-3 -17L8 -11L18 -9L19 6L9 16L-4 12L-15 15L-20 2Z','M-10 -3Q-2 2 4 -4T13 1'],
+ ['M-19 2L-14 -12L-2 -10L7 -18L18 -8L14 4L18 12L4 17L-9 11Z','M-10 3Q-4 -4 3 0T11 -7']].map(([d,surco])=>pieza(d,G('nuez'),4)+raya(surco,'#7A4214',3.5));
+export const trozoNuez=(x,y,r=0,e=1)=>en(x,y,TROZOS[Math.floor(Math.abs(r))%3],e,r);
 export const pasa=(x,y,r=0,e=1)=>en(x,y,`${pieza('M-22 2Q-24 -14 -8 -15Q4 -20 14 -13Q26 -8 22 4Q20 16 4 15Q-10 19 -22 2Z',G('pasa'),3.5)}${raya('M-10 7Q2 1 12 6','#2C0F1C',3)}${raya('M-13 -5Q-6 -10 2 -9','#D9A6BC',3.5)}`,e,r);
 const cascara=l=>`<g transform="scale(${l} 1)">${pieza('M-40 26C-40 -14 -24 -44 0 -44C24 -44 40 -14 40 26L26 14L12 28L-2 14L-16 28L-28 14Z',G('cascara'),5)}${raya('M-24 -6Q-20 -26 -8 -32','#fff',5,.7)}</g>`;
 // Un huevo que se abre: ab va de 0 a 1

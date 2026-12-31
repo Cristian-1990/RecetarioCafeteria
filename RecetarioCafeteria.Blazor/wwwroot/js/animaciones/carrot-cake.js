@@ -3,7 +3,7 @@ import { dibujos as T } from './tostadas-pintadas.js';
 import { dibujos as A } from './alimentos-pintados.js';
 import { D, G, o, etiqueta, columna } from './tostada-pintada.js';
 import { RELLENO } from './relleno-pintado.js';
-import { P, suelto, TENEDOR, AZAR, MOLDE, pieza, raya, en, sombra, escena, lista, hebra, nuez, pasa, vapor, cuenco, colador, ralladorE,
+import { P, suelto, TENEDOR, AZAR, MOLDE, pieza, raya, en, sombra, escena, lista, hebra, nuez, trozoNuez, pasa, vapor, cuenco, colador, ralladorE,
   bolGrande, enBol, apagada, enCorte, moldeFrente, tablero, horno, rejaHorno, crono, encender, engrasar, batir, volcarBol, cara, servir, BOTELLA, TERRON } from './tarta-pintada.js';
 
 const MASA=[226,160,84];
@@ -11,7 +11,7 @@ const MASA=[226,160,84];
 const VASO=`${pieza('M-36 -44H36L29 50H-29Z','#EAF6FB')}<path d="M-33 -14H33L28.500 48H-28.500Z" fill="#F0B92B"/><path d="M-30 28H30L28.500 48H-28.500Z" fill="#5E3416"/>${raya('M-24 -34L-19 38','#fff',5,.8)}${raya('M-8 2h.1M8 -4h.1M16 12h.1M0 16h.1','#E8701A',5)}`;
 const IC={
  harina:A.harina, azucar:A.azucar, aceite:T.aceite, huevos:A.huevos, levadura:A.levadura, sal:A.sal, queso:A.quesoUntar,
- glas:suelto(cuenco()), vainilla:A.vainilla, naranja:A.naranja, zanahoria:A.zanahoria, canela:A.canela, nueces:A.nueces, pasas:A.pasas,
+ glas:suelto(cuenco()), vainilla:A.vainilla, naranja:A.naranja, zanahoria:A.zanahoria, canela:A.canela, nueces:A.nueces, mitades:suelto(nuez(-22,-14,-14,.72)+nuez(24,-4,16,.72)+nuez(-6,30,-6,.72)), pasas:A.pasas,
  bascula:suelto(P.bascula), bol:RELLENO.bol, batidora:suelto(P.batidora,0,.96), espatula:suelto(P.espatula,30,.95),
  ralladorE:suelto(P.ralladorE,0,.95), rallador:suelto(P.rallador,0,.95), colador:suelto(P.colador), molde:suelto(P.molde), pincel:suelto(P.pincel),
  guante:suelto(P.guante), palillos:suelto(P.palillos), cuchillo:RELLENO.sierra,
@@ -21,7 +21,7 @@ const IC={
 const E={...IC, vaso:VASO, mediaNuez:nuez(0,0,0,1.25)};
 
 // Capa de bizcocho vista de lado, con zanahoria, pasas y nuez
-const capa=(cx,y,w,h)=>`<rect x="${cx-w/2}" y="${y}" width="${w}" height="${h}" rx="13" fill="${G('bizcocho')}" ${o(D,5)}/>${raya(`M${cx-w/2+16} ${y+9}H${cx+w/2-16}`,'#F0B070',5,.6)}${AZAR.slice(0,Math.round(w*h/1500)).map((a,i)=>{const X=cx+a.x*(w-44),Y=y+18+a.y*(h-34);return i%5===1?nuez(X,Y,a.r,.22):i%5===3?pasa(X,Y,a.r,.36):hebra(X,Y,a.r,.72)}).join('')}`;
+const capa=(cx,y,w,h)=>`<rect x="${cx-w/2}" y="${y}" width="${w}" height="${h}" rx="13" fill="${G('bizcocho')}" ${o(D,5)}/>${raya(`M${cx-w/2+16} ${y+9}H${cx+w/2-16}`,'#F0B070',5,.6)}${AZAR.slice(0,Math.round(w*h/1500)).map((a,i)=>{const X=cx+a.x*(w-44),Y=y+18+a.y*(h-34);return i%5===1?trozoNuez(X,Y,a.r,.36):i%5===3?pasa(X,Y,a.r,.36):hebra(X,Y,a.r,.72)}).join('')}`;
 
 /* ================= Los 17 pasos ================= */
 function rallar(t,s){
@@ -43,7 +43,7 @@ function tamizar(t,s){
 // Cae algo en la masa y la batidora, ya encendida, lo reparte. frutos: pasas y nueces, con la zanahoria ya dentro
 const mezclar=frutos=>(t,s)=>{
   const cx=290,NIV=304,z=lin(t,.06,.38),g=tramo(t,.42,.5),m=tramo(t,.45,.86),mc=frutos?1:m;
-  const cosa=(i,x,y,r)=>!frutos?hebra(x,y,r):i%2?pasa(x,y,r,.52):nuez(x,y,r,.4);
+  const cosa=(i,x,y,r)=>!frutos?hebra(x,y,r):i%2?pasa(x,y,r,.52):trozoNuez(x,y,r,.56);
   const sitio=(a,mm,i)=>[cx+a.x*mez(210,250,mm)+Math.sin(s*2.4+i)*16*g,mez(NIV+8+a.y*20,NIV+16+a.y*100,mm)+Math.cos(s*2.4+i)*9*g];
   let den=AZAR.map((a,i)=>!frutos&&i/40>z?'':hebra(...sitio(a,mc,i),a.r)).join('');
   if(frutos)den+=AZAR.slice(0,18).map((a,i)=>i/18>=z?'':cosa(i,...sitio({x:(a.x+.81)%1-.5,y:(a.y+.43)%1},m,i),a.r)).join('');
@@ -51,7 +51,7 @@ const mezclar=frutos=>(t,s)=>{
   columna(E,frutos?[['pasas','20 g'],['nueces','25 g']]:[['zanahoria','500 g']]),lin(t,.92,.98));
 };
 function llenar(t,s){
-  const cx=310,sup=mez(442,360,lin(t,.2,.74)),mig=sup<441?AZAR.slice(0,26).map((a,i)=>{const y=sup+16+a.y*68,x=cx+a.x*290;return i%5===1?nuez(x,y,a.r,.3):i%5===3?pasa(x,y,a.r,.42):hebra(x,y,a.r)}).join(''):'';
+  const cx=310,sup=mez(442,360,lin(t,.2,.74)),mig=sup<441?AZAR.slice(0,26).map((a,i)=>{const y=sup+16+a.y*68,x=cx+a.x*290;return i%5===1?trozoNuez(x,y,a.r,.44):i%5===3?pasa(x,y,a.r,.42):hebra(x,y,a.r)}).join(''):'';
   return escena(`${volcarBol(cx,lin(t,0,.86),sup,MASA,mig)}${raya(`M${cx-156} 357H${cx+156}`,'#fff',9)}${raya(`M${cx-156} 357H${cx+156}`,D,4.5).replace('/>',' stroke-dasharray="14 12"/>')}`,etiqueta(74,393,'2/3'),lin(t,.88,.95));
 }
 function hornear(t,s){
@@ -111,13 +111,13 @@ export const pasos={
  'echar-vaso':{f:echarVaso,seg:10,quieto:.3,a:'El vaso con aceite, vainilla y ralladura se vierte en el bol y la batidora eléctrica lo mezcla.'},
  tamizar:{f:tamizar,seg:13,quieto:.85,a:'Un colador deja caer harina, levadura, canela y sal. Después se mezcla moviendo a mano la batidora apagada.'},
  zanahoria:{f:mezclar(0),seg:10,quieto:.75,a:'Cae la zanahoria rallada en la masa y la batidora encendida la mezcla.'},
- frutos:{f:mezclar(1),seg:10,quieto:.75,a:'Caen pasas y nueces en la masa y la batidora encendida las reparte.'},
+ frutos:{f:mezclar(1),seg:10,quieto:.75,a:'Caen pasas y nueces picadas en la masa y la batidora encendida las reparte.'},
  llenar:{f:llenar,seg:8,quieto:.5,a:'El bol se inclina y la masa llena el molde hasta la marca de dos tercios.'},
  hornear:{f:hornear,seg:9,quieto:.7,a:'La tarta sube y se dora dentro del horno mientras el reloj llega a 90 minutos.'},
  pinchar:{f:pinchar,seg:8,quieto:.8,a:'Dos tartas pinchadas: con el palillo manchado falta horno, con el palillo limpio está lista.'},
  enfriar:{f:enfriar,seg:10,quieto:.6,a:'El molde se levanta y la tarta se enfría durante una hora.'},
  'batir-crema':{f:batirCrema,seg:14,quieto:.88,a:'Caen al bol queso de untar, azúcar blanco y ralladura de naranja, y se baten con batidora eléctrica hasta formar una crema.'},
  cortar:{f:cortar,seg:8,quieto:.89,a:'Un cuchillo de sierra corta la tarta por la mitad en horizontal.'},
- montar:{f:montar,seg:12,quieto:.98,a:'Se extiende crema, se pone la segunda capa, se cubre con más crema y caen las nueces.'},
+ montar:{f:montar,seg:12,quieto:.98,a:'Se extiende crema, se pone la segunda capa, se cubre con más crema y caen 12 medias nueces.'},
  servir:{f:servir(porcion),seg:8,quieto:.97,a:'En una bandeja ovalada de madera clara se ponen un mantel de papel de periódico, una porción de carrot cake con una nuez, una servilleta y un tenedor.'}
 };
