@@ -1,4 +1,5 @@
-.inicio { display: grid; gap: 1.75rem; padding-bottom: 2rem; color: var(--text-primary); }
+/* La banda de arriba se adapta al ancho que deja libre el menú, no al de la ventana */
+.inicio { container: inicio / inline-size; display: grid; gap: 1.75rem; padding-bottom: 2rem; color: var(--text-primary); }
 .inicio h2 { margin: 0 0 .75rem; font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; color: var(--text-espresso); }
 .inicio section { min-width: 0; }
 .inicio a { color: inherit; text-decoration: none; }
@@ -6,8 +7,9 @@
 /* La banda de arriba: el logo, el buscador y el león, sobre granos de café */
 .bienvenida { position: relative; display: flex; align-items: center; gap: 1.5rem; min-height: 220px; padding: 1.5rem; overflow: hidden; border-radius: var(--radius-card); background: url('/images/local/granos.svg'), linear-gradient(120deg, var(--bg-espresso), var(--bg-espresso-soft)); color: var(--text-on-dark); box-shadow: var(--shadow-card); }
 .logo { flex: none; width: 150px; height: 150px; border: 3px solid var(--accent-gold); border-radius: 50%; background: url('/images/Logo-removebg-preview.png') 50% 48% / 126% no-repeat #FFFFFF; }
-.saludo { flex: 1; min-width: 0; max-width: 480px; }
-.saludo h1 { margin: 0; font-family: var(--font-display); font-size: clamp(1.7rem, 4.5vw, 2.6rem); font-weight: 600; line-height: 1.1; }
+/* El margen es el sitio del león */
+.saludo { flex: 1; min-width: 0; max-width: 480px; margin-right: 216px; }
+.saludo h1 { margin: 0; font-family: var(--font-display); font-size: clamp(1.7rem, 4.5cqi, 2.6rem); font-weight: 600; line-height: 1.1; }
 .saludo p { margin: .35rem 0 1rem; color: var(--texto-suave-sobre-oscuro); font-size: 1.05rem; }
 .leon { position: absolute; right: 1.5rem; bottom: -6px; width: 200px; }
 
@@ -53,17 +55,20 @@ a.tarjeta:active { transform: scale(.98); }
     .lista a:hover { background: var(--bg-sunken); }
 }
 
-@media (max-width: 959.98px) {
+@container inicio (max-width: 930px) {
     .leon { right: .5rem; width: 150px; }
-    .saludo { padding-right: 150px; }
+    .saludo { margin-right: 150px; }
     .logo { width: 110px; height: 110px; }
 }
 
-@media (max-width: 699.98px) {
+@container inicio (max-width: 680px) {
     .bienvenida { flex-wrap: wrap; gap: .75rem 1rem; min-height: 0; padding: 1.1rem; }
     .logo { width: 84px; height: 84px; }
     .leon { top: 8px; right: .4rem; bottom: auto; width: 82px; }
-    .saludo { flex: 1 0 100%; max-width: none; padding-right: 0; }
+    .saludo { flex: 1 0 100%; max-width: none; margin-right: 0; }
+}
+
+@media (max-width: 699.98px) {
     .categorias { gap: .6rem; }
     .categorias .tarjeta { padding: .9rem .25rem; }
     .categorias ::deep .icono-categoria { height: 3rem; }
