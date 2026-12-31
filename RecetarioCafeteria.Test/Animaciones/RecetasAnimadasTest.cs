@@ -233,6 +233,15 @@ public class RecetasAnimadasTest
         CatalogoAnimaciones.DibujoUtensilio(clave, "Cuchillo de punta redonda").Should().Be($"{clave}/untador");
     }
 
+    [Test]
+    public void RellenoDeYorkYQueso_NoLlevaTomate()
+    {
+        var relleno = RecetasAnimadas.Todas().Single(r => r.Titulo == "Relleno de york y queso");
+
+        relleno.Ingredientes.Should().NotContain(i => i.Nombre.Contains("omate"));
+        relleno.Pasos.Should().NotContain(p => p.Descripcion.Contains("omate") || p.Animacion!.Contains("tomate"));
+    }
+
     [TestCase("relleno-jamon-tomate")]
     [TestCase("relleno-york-queso")]
     [TestCase("relleno-pavo-queso")]
@@ -470,7 +479,6 @@ public class RecetasAnimadasTest
     [TestCase("relleno-jamon-tomate", "Toque de sal", "sal", false)]
     [TestCase("relleno-york-queso", "Lonchas de jamón york", "york", false)]
     [TestCase("relleno-york-queso", "Loncha de queso", "queso", false)]
-    [TestCase("relleno-york-queso", "Tomate rallado", "tomate", false)]
     [TestCase("relleno-pavo-queso", "Queso de untar", "crema", false)]
     [TestCase("relleno-pavo-queso", "Lonchas de pavo", "pavo", false)]
     [TestCase("relleno-pavo-queso", "Toque de sal", "sal", false)]
