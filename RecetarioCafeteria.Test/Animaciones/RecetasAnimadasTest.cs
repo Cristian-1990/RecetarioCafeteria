@@ -567,6 +567,20 @@ public class RecetasAnimadasTest
         }
     }
 
+    /// <summary>Un degradado que falta no da error: la pieza sale negra o transparente.</summary>
+    [Test]
+    public void TostadasPintadas_TodosSusDegradadosExisten()
+    {
+        var piezas = File.ReadAllText(Path.Combine(CarpetaJs(), "tostada-pintada.js"));
+        var definidos = Regex.Matches(piezas, @"(?:lineal|radial)\('(\w+)'").Select(m => m.Groups[1].Value).ToList();
+        var usados = Directory.GetFiles(CarpetaJs(), "tostada-*.js")
+            .SelectMany(f => Regex.Matches(File.ReadAllText(f), @"\bG\('(\w+)'\)"))
+            .Select(m => m.Groups[1].Value).ToList();
+
+        definidos.Should().NotBeEmpty().And.OnlyHaveUniqueItems();
+        usados.Should().NotBeEmpty().And.BeSubsetOf(definidos);
+    }
+
     [TestCase("Banana bread", 8)]
     [TestCase("Cookie bizcocho", 8)]
     [TestCase("Juan de limón", 8)]

@@ -2,7 +2,7 @@ import { lin, tramo, mez, rep, K, st, pieza, txt, sello } from './comun.js';
 import { reloj } from './reposteria.js';
 import { TOSTADA, TAJIN, mesa, plato, tarrina, columna } from './tostada.js';
 import { RELLENO } from './relleno.js';
-import { dibujos as BOMBAY, huevo, biberonSalsa, enSalsa, salsa, hacerHuevo } from './tostada-bombay.js';
+import { dibujos as BOMBAY, huevo, biberonSalsa, enSalsa, salsa, hacerHuevo } from './huevo-bombay.js';
 import { CROISSANT, LUNA, entero, mitad, abrirCon } from './croissant.js';
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */

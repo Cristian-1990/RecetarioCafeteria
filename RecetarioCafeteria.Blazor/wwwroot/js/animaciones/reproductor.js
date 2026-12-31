@@ -15,7 +15,7 @@ export function montar(caja) {
     const [svg, boton] = caja.children;
     let paso = null, claveActual = null, segundos = 0, antes = 0, marco = 0;
 
-    const pintar = () => { svg.innerHTML = (paso.caja ? '' : SUELO) + paso.f((segundos % paso.seg) / paso.seg, segundos); };
+    const pintar = () => { svg.innerHTML = (paso.caja || caja.dataset.fondo ? '' : SUELO) + paso.f((segundos % paso.seg) / paso.seg, segundos); };
 
     function bucle(ahora) {
         if (!caja.isConnected) return parar();
@@ -45,7 +45,7 @@ export function montar(caja) {
         async poner(clave) {
             claveActual = clave;
             const [receta, nombre] = clave.split('/');
-            const { pasos } = await cargar(receta);
+            const { pasos, fondo } = await cargar(receta);
             // Mientras cargaba se ha pasado a otro paso o se ha salido
             if (claveActual !== clave) return;
 
@@ -55,6 +55,10 @@ export function montar(caja) {
             }
             paso = pasos[nombre];
             segundos = anda ? 0 : paso.quieto * paso.seg;
+            // Las recetas pintadas van sobre la mesa de madera del local, sin suelo (AnimacionPaso.razor.css)
+            if (fondo) caja.dataset.fondo = fondo;
+            else delete caja.dataset.fondo;
+            svg.setAttribute('preserveAspectRatio', `xMidY${fondo ? 'Mid' : 'Max'} meet`);
             // Los dibujos vistos desde arriba traen su propia caja y no llevan suelo
             svg.setAttribute('viewBox', paso.caja ?? CAJA);
             svg.setAttribute('aria-label', paso.a);
