@@ -1,0 +1,75 @@
+@page "/alergenos/tabla"
+@inject IRecetaService RecetaService
+
+<PageTitle>Tabla de alérgenos</PageTitle>
+
+<div class="tabla-alergenos">
+    <a class="volver" href="/alergenos"><MudIcon Icon="@Icons.Material.Filled.ArrowBack"/>Volver a alérgenos</a>
+    <h1 class="titulo-pagina">Tabla de alérgenos</h1>
+
+    <p class="aviso">
+        <MudIcon Icon="@Icons.Material.Filled.WarningAmber"/>
+        <span>El ✓ indica que lo lleva. Sale lo apuntado en cada receta: si hay alergia, <b>mira también las etiquetas</b>.</span>
+    </p>
+
+    @if (_grupos.Count > 0)
+    {
+        @* Se mueve con el dedo dentro de su caja: los dibujos y el nombre de la receta se quedan siempre a la vista *@
+        <div class="caja" role="region" aria-label="Alérgenos de cada receta" tabindex="0">
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col" class="receta">Receta</th>
+                        @foreach (var alergeno in Todos)
+                        {
+                            <th scope="col" @key="alergeno">
+                                <span aria-hidden="true"><IconoAlergeno Alergeno="alergeno"/></span>
+                                <span class="nombre">@alergeno.Nombre()</span>
+                            </th>
+                        }
+                    </tr>
+                </thead>
+                @foreach (var grupo in _grupos)
+                {
+                    <tbody @key="grupo.Key">
+                        <tr class="grupo"><th colspan="@(Todos.Length + 1)" scope="rowgroup"><span>@grupo.Key.NombrePrincipal()</span></th></tr>
+                        @foreach (var receta in grupo)
+                        {
+                            <tr @key="receta.Id">
+                                <th scope="row" class="receta"><a href="@($"/recetas/{receta.Id}")">@receta.Titulo</a></th>
+                                @if (receta.AlergenosSinEspecificar())
+                                {
+                                    <td class="sin-apuntar" colspan="@Todos.Length"><span>Sin especificar. Compruébalo antes de responder.</span></td>
+                                }
+                                else
+                                {
+                                    @foreach (var alergeno in Todos)
+                                    {
+                                        <td @key="alergeno" class="@(receta.Alergenos.Contains(alergeno) ? "lleva" : null)">
+                                            @if (receta.Alergenos.Contains(alergeno))
+                                            {
+                                                <span role="img" aria-label="@($"Lleva {alergeno.Nombre().ToLower()}")" title="@alergeno.Nombre()">✓</span>
+                                            }
+                                        </td>
+                                    }
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                }
+            </table>
+        </div>
+    }
+</div>
+
+@code {
+    private static readonly Alergeno[] Todos = Enum.GetValues<Alergeno>();
+    private List<IGrouping<CategoriaReceta, Receta>> _grupos = [];
+
+    protected override async Task OnInitializedAsync() =>
+        _grupos = (await RecetaService.GetAllAsync())
+            .OrderBy(r => r.Titulo)
+            .GroupBy(r => r.Categoria.Principal())
+            .OrderBy(g => g.Key)
+            .ToList();
+}
