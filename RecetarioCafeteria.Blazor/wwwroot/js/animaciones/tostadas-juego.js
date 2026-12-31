@@ -1,7 +1,6 @@
 // Los dibujos del juego de tostadas. Casi todos son los mismos de las recetas, para que cada alimento sea igual en
 // toda la app; aquí solo se dibuja lo que no tiene ninguna receta.
-import { st } from './comun.js';
-import { TARTA } from './bizcocho.js';
+import { K, st } from './comun.js';
 import { TOSTADA_SUELTA } from './tostada.js';
 import { dibujos as AGUACATE } from './tostada-aguacate.js';
 import { dibujos as BOMBAY } from './tostada-bombay.js';
@@ -19,7 +18,7 @@ export const dibujos={
  queso:PINTADOS.queso,
  jamon:JAMON.jamon,
  tomate:CAPRESE.tomate,
- aceite:TARTA.aceite,
+ aceite:`<path d="M-9 -54 H9 V-30 Q26 -20 26 0 V46 Q26 54 18 54 H-18 Q-26 54 -26 46 V0 Q-26 -20 -9 -30Z" fill="#fff" ${st}/><path d="M-24 -4 H24 V46 Q24 52 18 52 H-18 Q-24 52 -24 46Z" fill="#F0B92B"/><path d="M-9 -54 H9 V-30 Q26 -20 26 0 V46 Q26 54 18 54 H-18 Q-26 54 -26 46 V0 Q-26 -20 -9 -30Z" fill="none" ${st}/><rect x="-12" y="-60" width="24" height="13" rx="4" fill="${K}"/><path d="M0 8 Q13 24 0 34 Q-13 24 0 8Z" fill="#fff"/>`,
  huevo:PINTADOS.huevo,
  mermelada:`<path d="M-36 -30 H36 Q46 -24 46 -12 V42 Q46 54 34 54 H-34 Q-46 54 -46 42 V-12 Q-46 -24 -36 -30Z" fill="#fff" ${st}/><path d="M-42 -14 Q-20 -22 0 -14 T42 -14 V41 Q42 50 33 50 H-33 Q-42 50 -42 41Z" fill="#C4213F"/><path d="M-40 -54 H40 V-30 H-40Z" fill="#E2452A" ${st}/><path d="M-24 -52 V-32 M-8 -52 V-32 M8 -52 V-32 M24 -52 V-32" stroke="#fff" stroke-width="5"/><path d="M-26 -4 H26 V40 H-26Z" fill="#FFF6DC" ${st}/><path d="M0 34 C-14 26 -18 12 -12 8 Q0 2 12 8 C18 12 14 26 0 34Z" fill="#E2452A" ${st} stroke-width="3"/><path d="M-10 8 Q0 -4 10 8 Q0 13 -10 8Z" fill="#4E9A3B"/><path d="M-5 17h.1M5 17h.1M0 25h.1" stroke="#FFE9B8" stroke-width="4" stroke-linecap="round"/><path d="M-37 -2 V30" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>`
 };
