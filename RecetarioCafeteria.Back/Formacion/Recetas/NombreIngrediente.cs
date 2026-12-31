@@ -17,8 +17,10 @@ public static partial class NombreIngrediente
             .Split(' ').Select(Raiz)
     ];
 
-    // "Sirope de chai" y "Sirope saborizante de chai" son el mismo: lo que haya escrito el encargado sigue valiendo
+    // "Saborizante de chai" se llamaba "Sirope de chai" y "Sirope saborizante de chai". Los tres dan la misma clave:
+    // lo que haya escrito el encargado sigue valiendo
     private static readonly string Saborizante = Raiz("saborizante");
+    private static readonly string Sirope = Raiz("sirope");
 
     // Con otro nombre, es lo mismo o casi: uno no puede ser intruso del otro
     private static readonly Dictionary<string, string> Iguales = new()
@@ -26,7 +28,8 @@ public static partial class NombreIngrediente
         [Raiz("espresso")] = Raiz("café"),
         [Raiz("colacao")] = Raiz("cacao"),
         [Raiz("chocolate")] = Raiz("cacao"),
-        [Raiz("panela")] = Raiz("azúcar")
+        [Raiz("panela")] = Raiz("azúcar"),
+        [Saborizante] = Sirope
     };
 
     public static bool EsOpcional(string nombre) => nombre.Contains("opcional", StringComparison.OrdinalIgnoreCase);
@@ -40,7 +43,7 @@ public static partial class NombreIngrediente
 
     /// <summary>Con lo que se reconoce un ingrediente: "Huevo para pintar" y "Huevos" dan la misma clave.</summary>
     public static string Clave(string nombre) =>
-        string.Join(' ', Trocear(Corto(nombre).Split(" en ")[0]).Where(p => p != Saborizante));
+        string.Join(' ', Trocear(Corto(nombre).Split(" en ")[0]).Select(p => p == Saborizante ? Sirope : p).Distinct());
 
     /// <summary>Las palabras que dicen de qué se habla, para buscar parecidos.</summary>
     public static IEnumerable<string> Palabras(string texto) =>

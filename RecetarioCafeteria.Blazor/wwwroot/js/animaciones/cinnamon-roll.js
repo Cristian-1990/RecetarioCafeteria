@@ -227,11 +227,11 @@ export const pasos={
  atemperar:{f:atemperar,seg:7,quieto:.98,a:'El bol sale de la nevera y espera dos horas fuera.'},
  manzanas:{f:manzanas,seg:9,quieto:.99,a:'Se rallan dos manzanas y se secan con papel.'},
  estirar:{f:estirar,seg:10,quieto:.99,a:'En la mesa con harina, la palma de la mano aplasta la masa para quitarle el aire. Después el rodillo la estira en forma de rectángulo.'},
- rellenar:{f:rellenar,seg:13,quieto:.99,a:'Sobre la masa se extienden con una brocha 150 gramos de mantequilla en pomada y 40 mililitros de sirope saborizante de chai. Se tamizan 220 gramos de panela con 30 de canela y se reparte la manzana rallada.'},
+ rellenar:{f:rellenar,seg:13,quieto:.99,a:'Sobre la masa se extienden con una brocha 150 gramos de mantequilla en pomada y 40 mililitros de saborizante de chai. Se tamizan 220 gramos de panela con 30 de canela y se reparte la manzana rallada.'},
  enrollar:{f:enrollar,seg:11,quieto:.99,a:'La masa se enrolla como un canelón y un cuchillo la corta en 16 trozos.'},
  congelar:{f:congelar,seg:11,quieto:.98,a:'Los 16 rollos se reparten en dos bandejas metálicas con papel de horno, se pintan con huevo, se tapan con film y van al congelador, donde se guardan para irlos usando.'},
  hornear:{f:hornear,seg:11,quieto:.93,a:'Uno o dos rollos salen del congelador y se descongelan unos minutos. Después suben y se doran en el horno a 180 grados durante 17 minutos.'},
- crema:{f:conPausa(crema),seg:9,quieto:.88,a:'Se baten 150 gramos de queso de untar, 90 de azúcar blanco y 20 mililitros de sirope saborizante de galleta.'},
+ crema:{f:conPausa(crema),seg:9,quieto:.88,a:'Se baten 150 gramos de queso de untar, 90 de azúcar blanco y 20 mililitros de saborizante de galleta.'},
  calentar:{f:calentar,seg:11,quieto:.7,a:'Se quita el film que envuelve un rollo y se calienta 30 segundos en el microondas a máxima potencia.'},
  servir:{f:servir,seg:15,quieto:.985,a:'Sobre el rollo se dibuja una rejilla de crema y cae un toque de canela. Se sirve en la bandeja ovalada de madera con mantel de papel de periódico, servilleta, tenedor y cuchillo.'}
 };

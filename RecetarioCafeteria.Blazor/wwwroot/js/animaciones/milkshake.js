@@ -99,8 +99,8 @@ function servir(t,s){
 export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
 export const pasos={
- helado:{f:helado,seg:7,quieto:.68,a:'Un octavo del bloque de helado cae en el vaso de acero. Después, un vasito medidor echa 20 mililitros de sirope saborizante de vainilla.'},
- batir:{f:batir,seg:6,quieto:.88,a:'El batidor de hélices mezcla el helado y el sirope mientras el reloj llega a 60 segundos.'},
+ helado:{f:helado,seg:7,quieto:.68,a:'Un octavo del bloque de helado cae en el vaso de acero. Después, un vasito medidor echa 20 mililitros de saborizante de vainilla.'},
+ batir:{f:batir,seg:6,quieto:.88,a:'El batidor de hélices mezcla el helado y el saborizante mientras el reloj llega a 60 segundos.'},
  llenar:{f:llenar,seg:7,quieto:.72,a:'Se pinta un vaso frío con sirope de chocolate y después se llena de batido hasta la línea de puntos.'},
  nata:{f:ponerNata,seg:6,quieto:.8,a:'Un espray pone nata en espiral y después cae cacao espolvoreado por encima.'},
  servir:{f:servir,seg:4,quieto:.95,a:'Una pajita y una cuchara larga entran en el batido terminado.'}

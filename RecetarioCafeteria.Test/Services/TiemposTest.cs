@@ -90,14 +90,16 @@ public class TiemposTest
         receta.TiempoMinutos.Should().Be(elaboracion + horneado, "la espera no suma");
     }
 
-    [Test]
-    public async Task BaseDeDatosAntigua_LosSiropesDeSaborPasanASaborizantes()
+    // Los dos nombres que han tenido antes
+    [TestCase("irope")]
+    [TestCase("irope saborizante")]
+    public async Task BaseDeDatosAntigua_LosSiropesDeSaborPasanASaborizantes(string antes)
     {
         await using (var contexto = new AppDbContext(_connectionString))
             await RecetaSeeder.SeedAsync(contexto);
-        await EjecutarAsync("""
-            UPDATE Ingredientes SET Nombre = replace(Nombre, 'Sirope saborizante', 'Sirope');
-            UPDATE Pasos SET Consejo = replace(Consejo, 'sirope saborizante', 'sirope');
+        await EjecutarAsync($"""
+            UPDATE Ingredientes SET Nombre = replace(Nombre, 'Saborizante', 'S{antes}');
+            UPDATE Pasos SET Consejo = replace(Consejo, 'saborizante', 's{antes}'), Descripcion = replace(Descripcion, 'el saborizante', 'el sirope');
             """);
 
         // Dos veces, como al volver a arrancar: no se repite la palabra
@@ -109,8 +111,10 @@ public class TiemposTest
             .BeEquivalentTo(esperadas.SelectMany(r => r.Ingredientes).Select(i => i.Nombre));
         recetas.SelectMany(r => r.Pasos).Select(p => p.Consejo).Should()
             .BeEquivalentTo(esperadas.SelectMany(r => r.Pasos).Select(p => p.Consejo));
+        recetas.SelectMany(r => r.Pasos).Select(p => p.Descripcion).Should()
+            .BeEquivalentTo(esperadas.SelectMany(r => r.Pasos).Select(p => p.Descripcion));
         recetas.Single(r => r.Titulo == "Milkshake").Ingredientes.Select(i => i.Nombre).Should()
-            .Contain(["Sirope de chocolate", "Sirope saborizante de vainilla"]);
+            .Contain(["Sirope de chocolate", "Saborizante de vainilla"]);
     }
 
     [Test]

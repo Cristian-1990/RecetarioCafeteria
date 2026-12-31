@@ -36,6 +36,6 @@ const servir=(v,s)=>servirFrio(v,s,`rgb(${BATIDO})`,'#DCE8B8');
 export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
 export const pasos={
- batir:{f:batir,seg:8,quieto:.47,a:'En la jarra de la Blendtec caen un trozo de helado de nata, 20 mililitros de sirope saborizante de matcha y 250 mililitros de leche. Baja la cúpula y bate a potencia 4.'},
+ batir:{f:batir,seg:8,quieto:.47,a:'En la jarra de la Blendtec caen un trozo de helado de nata, 20 mililitros de saborizante de matcha y 250 mililitros de leche. Baja la cúpula y bate a potencia 4.'},
  servir:{f:servir,seg:6,quieto:.98,a:'El batido de matcha llena un vaso frío y después entra una pajita.'}
 };
