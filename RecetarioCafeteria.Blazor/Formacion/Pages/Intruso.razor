@@ -124,9 +124,9 @@ else
                         var ingrediente = _partida.Cartas[i];
                         <button type="button" @key="posicion" class="@Estado(posicion)" aria-pressed="@(_partida.Elegido(posicion) ? "true" : "false")"
                                 style="--orden:@i" disabled="@_partida.Descartado(posicion)" @onclick="() => TocarAsync(posicion)">
-                            @if (ingrediente.Dibujo is not null)
+                            @if (AlimentoPintado.De(ingrediente) is { } dibujo)
                             {
-                                <svg data-dibujo="@ingrediente.Dibujo" viewBox="-64 -64 128 128" aria-hidden="true"></svg>
+                                <svg data-dibujo="@dibujo" viewBox="-64 -64 128 128" aria-hidden="true"></svg>
                             }
                             else
                             {

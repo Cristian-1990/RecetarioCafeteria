@@ -465,7 +465,7 @@ public static class CatalogoAnimaciones
                 new("platanos", "platano"), new("moreno", "azucar moreno"), new("lino", "lino"),
                 new("aceite", "aceite"), new("vainilla", "vainilla"), new("harina", "harina"), new("canela", "canela"),
                 new("amapola", "amapola"), new("avena", "avena"), new("levadura", "levadura"), new("sal", "sal"),
-                new("nueces", "nueces"), new("mantequilla", "mantequilla")
+                new("nueces", "nueces")
             ],
             Utensilios:
             [
@@ -523,7 +523,7 @@ public static class CatalogoAnimaciones
         new("milkshake", "Milkshake",
             Pasos:
             [
-                ("helado", "Echar el helado y el sirope"),
+                ("helado", "Echar el helado y el saborizante"),
                 ("batir", "Batir un minuto"),
                 ("llenar", "Pintar el vaso y llenarlo"),
                 ("nata", "Poner la nata y el cacao"),
@@ -531,7 +531,7 @@ public static class CatalogoAnimaciones
             ],
             Ingredientes:
             [
-                new("helado", "helado"), new("chocolate", "sirope de chocolate"), new("sirope", "sirope") { ConCantidad = true },
+                new("helado", "helado"), new("chocolate", "sirope de chocolate"), new("sirope", "sirope", "saborizante") { ConCantidad = true },
                 new("nata", "nata"), new("cacao", "cacao")
             ],
             Utensilios:
@@ -592,7 +592,7 @@ public static class CatalogoAnimaciones
             ],
             Ingredientes:
             [
-                new("hielo", "hielo"), new("azucar", "azucar"), new("sirope", "sirope"),
+                new("hielo", "hielo"), new("azucar", "azucar"), new("sirope", "sirope", "saborizante"),
                 new("leche", "leche") { ConCantidad = true }, new("canela", "canela")
             ],
             Utensilios:
@@ -633,7 +633,7 @@ public static class CatalogoAnimaciones
             ],
             Ingredientes:
             [
-                new("helado", "helado"), new("sirope", "sirope") { ConCantidad = true }, new("leche", "leche") { ConCantidad = true }
+                new("helado", "helado"), new("sirope", "sirope", "saborizante") { ConCantidad = true }, new("leche", "leche") { ConCantidad = true }
             ],
             Utensilios:
             [
@@ -643,13 +643,13 @@ public static class CatalogoAnimaciones
         new("ice-caramel-latte", "Ice caramel latte",
             Pasos:
             [
-                ("mezclar", "Mezclar la leche con el sirope"),
+                ("mezclar", "Mezclar la leche con el saborizante"),
                 ("servir", "Llenar el vaso y poner la pajita")
             ],
             Ingredientes:
             [
                 new("hielo", "hielo"), new("leche", "leche"),
-                new("sirope", "sirope") { ConCantidad = true }, new("cafe", "espresso", "cafe") { ConCantidad = true }
+                new("sirope", "sirope", "saborizante") { ConCantidad = true }, new("cafe", "espresso", "cafe") { ConCantidad = true }
             ],
             Utensilios:
             [

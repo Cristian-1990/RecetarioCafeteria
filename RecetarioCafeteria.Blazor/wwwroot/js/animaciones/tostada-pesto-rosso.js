@@ -1,44 +1,42 @@
-import { lin, tramo, mez, K, pieza, txt, sello } from './comun.js';
-import { TOSTADA, biberon, ZIGZAG, TAJIN, conSalYLima, frasco, lluvia, mesa, pareja, plato, abrir, tostar, untar } from './tostada.js';
+import { lin, tramo } from './comun.js';
+import { dibujos as T } from './tostadas-pintadas.js';
+import { dibujos as A } from './alimentos-pintados.js';
+import { UTENSILIOS, TARRINAS, X, E, ONDAS_PESTO, TAJIN, altura, tabla, listo, columna, enOnda, biberonPesto, grano, semilla, pareja, lluvia, conSalYLima, abrir, tostar, untar } from './tostada-pintada.js';
 
-/* ================= Dibujos sueltos (caja de 120 x 120) ================= */
+/* ================= Dibujos sueltos (caja de 128 x 128) ================= */
 const IC={
- pan:TOSTADA.pan,
- aguacate:TOSTADA.aguacate,
- pesto:`<g transform="translate(0 56) scale(.6)">${biberon}</g>`,
- tajin:frasco('tajín',TAJIN[1]),
- sesamo:TOSTADA.sesamo,
- sal:TOSTADA.sal,
- lima:TOSTADA.lima,
- tostador:TOSTADA.tostador,
- untador:TOSTADA.untador,
- plato:TOSTADA.plato
+ pan:T.pan,
+ aguacate:TARRINAS,
+ pesto:T.pesto,
+ tajin:T.tajin,
+ sesamo:T.sesamo,
+ sal:A.salHimalaya,
+ lima:A.lima,
+ tostador:UTENSILIOS.tostador,
+ untador:UTENSILIOS.untador,
+ plato:UTENSILIOS.plato
 };
-const ic=pieza(IC);
 export const LISTA={crema:1,pesto:1,tajin:1,sesamo:1};
 
 /* ================= Los pasos ================= */
 // El biberón recorre cada tostada de lado a lado y deja el zigzag
-function pesto(t,s){
-  const a=lin(t,.08,.42),b=lin(t,.5,.84),una=t<.46,k=una?a:b,o=tramo(t,.02,.07)*(1-tramo(t,.85,.9)),f=Math.min(15.999,k*16),i=Math.floor(f),u=f-i;
-  const x=343+1.24*mez(ZIGZAG[i][0],ZIGZAG[i+1][0],u),y=(una?182:352)+1.24*mez(ZIGZAG[i][1],ZIGZAG[i+1][1],u);
-  return `${mesa}${pareja({crema:1,pesto:a},{crema:1,pesto:b})}<g opacity="${o}" transform="translate(${x} ${y}) rotate(24) scale(.95)">${biberon}</g>
-  ${ic('pesto',714,150,1.5)}${txt(714,286,'Pesto',42,'middle')}${txt(714,328,'en zigzag',28,'middle')}${sello(714,404,lin(t,.9,.96))}`;
+function pesto(t){
+  const a=lin(t,.08,.42),b=lin(t,.5,.84),una=t<.46,op=tramo(t,.02,.07)*(1-tramo(t,.85,.9)),[x,y]=enOnda(ONDAS_PESTO,una?a:b,36);
+  return `${tabla}${pareja({crema:1,pesto:a},{crema:1,pesto:b})}<g opacity="${op}" transform="translate(${X+E*x} ${altura(una)+E*y}) rotate(24) scale(.95)">${biberonPesto}</g>
+  ${columna(IC,[['pesto','En zigzag']],t)}${listo(lin(t,.9,.96))}`;
 }
 // En la misma escena: primero se unta el aguacate y después va el pesto
-const untarConPesto=(t,s)=>t<.5?untar(t*1.75,s):pesto(t*2-1,s);
+const untarConPesto=(t,s)=>t<.5?untar(t*1.75,s):pesto(t*2-1);
 // Primero el tajín y después el sésamo, por encima de las dos
 function espolvorear(t,s){
-  const a=lin(t,.06,.42),b=lin(t,.5,.86);
-  const A={crema:1,pesto:1};
-  return `${mesa}${pareja({...A,tajin:lin(a,0,.5),sesamo:lin(b,0,.5)},{...A,tajin:lin(a,.5,1),sesamo:lin(b,.5,1)})}
-  ${lluvia(a,s,120,(x,y,r)=>`<circle cx="${x}" cy="${y}" r="2.2" fill="${TAJIN[Math.round(r)%4]}"/>`)}${lluvia(b,s,26,(x,y,r)=>`<ellipse transform="translate(${x} ${y}) rotate(${r})" rx="7" ry="4" fill="#111"/>`)}
-  ${ic('tajin',714,104,1.05)}${txt(714,200,'Tajín',36,'middle')}${ic('sesamo',714,272,1,0,mez(.28,1,tramo(t,.44,.5)))}${txt(714,356,'Sésamo',34,'middle',K,mez(.28,1,tramo(t,.44,.5)))}${sello(714,424,lin(t,.9,.96))}`;
+  const a=lin(t,.06,.42),b=lin(t,.5,.86),antes={crema:1,pesto:1};
+  return `${tabla}${pareja({...antes,tajin:lin(a,0,.5),sesamo:lin(b,0,.5)},{...antes,tajin:lin(a,.5,1),sesamo:lin(b,.5,1)})}
+  ${lluvia(a,s,90,grano(TAJIN))}${lluvia(b,s,26,semilla)}${columna(IC,[['tajin','Tajín',.01],['sesamo','Sésamo',.45]],t)}${listo(lin(t,.9,.96))}`;
 }
-const emplatar=(t,s)=>conSalYLima(LISTA,tramo(t,.06,.26),tramo(t,.22,.42),tramo(t,.46,.6),tramo(t,.64,.78),lin(t,.86,.93));
+const emplatar=t=>conSalYLima(LISTA,tramo(t,.06,.26),tramo(t,.22,.42),tramo(t,.46,.6),tramo(t,.64,.78),lin(t,.86,.93));
 
 /* ================= Lo que usa la app ================= */
-export const dibujos=IC;
+export const dibujos=IC, fondo='madera';
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
 export const pasos={
  abrir:{f:abrir,seg:3.5,quieto:.95,a:'Se abren las tapas de tres tarrinas redondas de crema de aguacate.'},

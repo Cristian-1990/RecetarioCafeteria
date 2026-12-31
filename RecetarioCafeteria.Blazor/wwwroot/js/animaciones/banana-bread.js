@@ -3,7 +3,7 @@ import { mesa } from './tostada.js';
 import { PIEZAS, bolGrande, reloj } from './reposteria.js';
 import { TARTA, AZ, batir, conPausa, alHorno, moldeFrente } from './bizcocho.js';
 import { SERVICIO, servirEn } from './bandeja.js';
-import { MOLDE_ALARGADO, engrasar, plano, tumbada } from './bizcocho-alargado.js';
+import { MOLDE_ALARGADO, engrasarConAceite, plano, tumbada } from './bizcocho-alargado.js';
 import { dibujos as LIMON, cuencoCon, semilla, azar } from './juan-limon.js';
 import { dibujos as CARROT } from './carrot-cake.js';
 
@@ -33,7 +33,6 @@ const IC={
  levadura:TARTA.levadura,
  sal:TARTA.sal,
  nueces:CARROT.nueces,
- mantequilla:TARTA.mantequilla,
  bol:PIEZAS.bol,
  plato:`<rect x="-50" y="-50" width="100" height="100" rx="13" fill="#fff" ${st}/><rect x="-35" y="-35" width="70" height="70" rx="8" fill="#F7F4EE" stroke="#CFC8BC" stroke-width="3"/>`,
  batidora:TARTA.batidora,
@@ -133,7 +132,7 @@ const servir=servirEn(tumbada({lado:'#6E3F1C',corteza:'#8E562C',miga:'#CC9558'},
 export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
 export const pasos={
- engrasar:{f:conPausa(engrasar),seg:7,quieto:.72,a:'Un pincel unta un molde rectangular y alargado con mantequilla y después se espolvorea harina.'},
+ engrasar:{f:conPausa(engrasarConAceite),seg:7,quieto:.72,a:'Un pincel unta un molde rectangular y alargado con aceite y después se espolvorea harina.'},
  remojo:{f:conPausa(remojo),seg:9,quieto:.92,a:'Cae agua del grifo en un bol y después 30 gramos de semillas de lino, que se quedan en remojo unos 10 minutos.'},
  platanos:{f:platanos,seg:14,quieto:.98,a:'Un tenedor aplasta cuatro plátanos pelados y muy maduros en un plato cuadrado. Se echan al bol con 220 gramos de azúcar moreno y reposan 10 minutos para que queden más dulces.'},
  semillas:{f:semillas,seg:12,quieto:.98,a:'Las semillas de lino se escurren en un colador y se echan al bol. Se añaden 180 mililitros de aceite y 30 mililitros de vainilla, y se bate.'},

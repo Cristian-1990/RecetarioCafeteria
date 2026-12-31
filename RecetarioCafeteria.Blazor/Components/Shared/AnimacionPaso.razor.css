@@ -7,6 +7,11 @@
     container-type: size;
 }
 
+/* La pone reproductor.js en las recetas pintadas */
+.animacion[data-fondo=madera] {
+    background: url(/images/local/madera.webp) center / cover;
+}
+
 /* Arriba se deja sitio para los botones, que si no tapan el dibujo en una tablet apaisada. */
 .animacion ::deep svg {
     position: absolute;

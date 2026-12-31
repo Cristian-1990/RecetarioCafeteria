@@ -90,14 +90,16 @@ public class TiemposTest
         receta.TiempoMinutos.Should().Be(elaboracion + horneado, "la espera no suma");
     }
 
-    [Test]
-    public async Task BaseDeDatosAntigua_LosSiropesDeSaborPasanASaborizantes()
+    // Los dos nombres que han tenido antes
+    [TestCase("irope")]
+    [TestCase("irope saborizante")]
+    public async Task BaseDeDatosAntigua_LosSiropesDeSaborPasanASaborizantes(string antes)
     {
         await using (var contexto = new AppDbContext(_connectionString))
             await RecetaSeeder.SeedAsync(contexto);
-        await EjecutarAsync("""
-            UPDATE Ingredientes SET Nombre = replace(Nombre, 'Sirope saborizante', 'Sirope');
-            UPDATE Pasos SET Consejo = replace(Consejo, 'sirope saborizante', 'sirope');
+        await EjecutarAsync($"""
+            UPDATE Ingredientes SET Nombre = replace(Nombre, 'Saborizante', 'S{antes}');
+            UPDATE Pasos SET Consejo = replace(Consejo, 'saborizante', 's{antes}'), Descripcion = replace(Descripcion, 'el saborizante', 'el sirope');
             """);
 
         // Dos veces, como al volver a arrancar: no se repite la palabra
@@ -109,8 +111,32 @@ public class TiemposTest
             .BeEquivalentTo(esperadas.SelectMany(r => r.Ingredientes).Select(i => i.Nombre));
         recetas.SelectMany(r => r.Pasos).Select(p => p.Consejo).Should()
             .BeEquivalentTo(esperadas.SelectMany(r => r.Pasos).Select(p => p.Consejo));
+        recetas.SelectMany(r => r.Pasos).Select(p => p.Descripcion).Should()
+            .BeEquivalentTo(esperadas.SelectMany(r => r.Pasos).Select(p => p.Descripcion));
         recetas.Single(r => r.Titulo == "Milkshake").Ingredientes.Select(i => i.Nombre).Should()
-            .Contain(["Sirope de chocolate", "Sirope saborizante de vainilla"]);
+            .Contain(["Sirope de chocolate", "Saborizante de vainilla"]);
+    }
+
+    [Test]
+    public async Task BaseDeDatosAntigua_ElBananaBreadPasaASerVegano()
+    {
+        await using (var contexto = new AppDbContext(_connectionString))
+            await RecetaSeeder.SeedAsync(contexto);
+        await EjecutarAsync("""
+            UPDATE Ingredientes SET Nombre = 'Mantequilla para el molde', Unidad = 0 WHERE Nombre = 'Aceite para el molde';
+            UPDATE Recetas SET Alergenos = 'Gluten,FrutosDeCascara,Lacteos', NotaFinal = 'Salen 8 raciones.' WHERE Titulo = 'Banana bread';
+            UPDATE Pasos SET Consejo = replace(Consejo, 'con aceite y', 'con mantequilla y') WHERE Animacion = 'banana-bread/engrasar';
+            """);
+
+        var recetas = (await new RecetaEfRepository(_connectionString).GetAllAsync()).ToList();
+
+        var bananaBread = recetas.Single(r => r.Titulo == "Banana bread");
+        var esperada = RecetasAnimadas.Todas().Single(r => r.Titulo == "Banana bread");
+        bananaBread.Alergenos.Should().Equal(esperada.Alergenos).And.NotContain(Alergeno.Lacteos);
+        bananaBread.NotaFinal.Should().Be(esperada.NotaFinal);
+        bananaBread.Ingredientes.Select(i => (i.Nombre, i.Unidad)).Should().BeEquivalentTo(esperada.Ingredientes.Select(i => (i.Nombre, i.Unidad)));
+        bananaBread.Pasos.Select(p => p.Consejo).Should().BeEquivalentTo(esperada.Pasos.Select(p => p.Consejo));
+        recetas.Single(r => r.Titulo == "Juan de limón").Ingredientes.Should().Contain(i => i.Nombre == "Mantequilla para el molde");
     }
 
     [Test]

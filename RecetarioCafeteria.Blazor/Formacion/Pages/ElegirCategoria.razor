@@ -41,11 +41,11 @@
     [
         .. Intruso.Categorias.Select(c => (c.Key, c.Value.Nombre(), c.Value switch
         {
-            TipoReceta.Bebida => new[] { "ice-matcha/leche", "ice-matcha/hielo" },
-            TipoReceta.Salado => ["tostada-aguacate/pan", "tostadas-juego/cherry"],
-            _ => ["carrot-cake/huevos", "carrot-cake/harina"]
+            TipoReceta.Bebida => new[] { "alimentos-pintados/leche", "alimentos-pintados/hielo" },
+            TipoReceta.Salado => ["tostadas-pintadas/pan", "tostadas-pintadas/cherry"],
+            _ => ["alimentos-pintados/huevos", "alimentos-pintados/harina"]
         })),
-        (Intruso.Experto, "Experto", ["tostada-hummus/arandanos", "tostadas-juego/aguacate"])
+        (Intruso.Experto, "Experto", ["tostadas-pintadas/arandanos", "tostadas-pintadas/aguacate"])
     ];
 
     private ElementReference _dibujos;

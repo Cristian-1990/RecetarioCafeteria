@@ -46,6 +46,6 @@ const servir=(t,s)=>t<.5?llenar(t/.5,s):acabarCopa((t-.5)/.5,s,{col:COL},ic,'can
 export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
 export const pasos={
- batir:{f:batir,seg:12,quieto:.6,a:'En la jarra de la Blendtec caen 9 hielos, 2 cucharadas de azúcar blanco, sirope saborizante de chai y 250 mililitros de leche. Baja la cúpula y bate a potencia 4 hasta que queda un granizado.'},
+ batir:{f:batir,seg:12,quieto:.6,a:'En la jarra de la Blendtec caen 9 hielos, 2 cucharadas de azúcar blanco, saborizante de chai y 250 mililitros de leche. Baja la cúpula y bate a potencia 4 hasta que queda un granizado.'},
  servir:{f:servir,seg:10,quieto:.97,a:'El granizado llena una copa de balón al ras del borde. Después cae canela y entra una pajita.'}
 };

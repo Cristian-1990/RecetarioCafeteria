@@ -6,6 +6,7 @@ import { TOSTADA_SUELTA } from './tostada.js';
 import { RELLENO } from './relleno.js';
 import { dibujos as AGUACATE } from './tostada-aguacate.js';
 import { dibujos as BOMBAY } from './tostada-bombay.js';
+import { huevo } from './huevo-bombay.js';
 import { dibujos as CAPRESE } from './relleno-caprese.js';
 import { dibujos as JAMON } from './relleno-jamon-tomate.js';
 
@@ -20,6 +21,6 @@ export const dibujos={
  jamon:JAMON.jamon,
  tomate:CAPRESE.tomate,
  aceite:TARTA.aceite,
- huevo:BOMBAY.huevoHecho,
+ huevo:`<g transform="scale(1.15)">${huevo}</g>`,
  mermelada:`<path d="M-36 -30 H36 Q46 -24 46 -12 V42 Q46 54 34 54 H-34 Q-46 54 -46 42 V-12 Q-46 -24 -36 -30Z" fill="#fff" ${st}/><path d="M-42 -14 Q-20 -22 0 -14 T42 -14 V41 Q42 50 33 50 H-33 Q-42 50 -42 41Z" fill="#C4213F"/><path d="M-40 -54 H40 V-30 H-40Z" fill="#E2452A" ${st}/><path d="M-24 -52 V-32 M-8 -52 V-32 M8 -52 V-32 M24 -52 V-32" stroke="#fff" stroke-width="5"/><path d="M-26 -4 H26 V40 H-26Z" fill="#FFF6DC" ${st}/><path d="M0 34 C-14 26 -18 12 -12 8 Q0 2 12 8 C18 12 14 26 0 34Z" fill="#E2452A" ${st} stroke-width="3"/><path d="M-10 8 Q0 -4 10 8 Q0 13 -10 8Z" fill="#4E9A3B"/><path d="M-5 17h.1M5 17h.1M0 25h.1" stroke="#FFE9B8" stroke-width="4" stroke-linecap="round"/><path d="M-37 -2 V30" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>`
 };

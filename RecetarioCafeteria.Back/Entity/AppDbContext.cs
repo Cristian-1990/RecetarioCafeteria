@@ -119,24 +119,55 @@ public class AppDbContext : DbContext
         await AñadirColumnaSiFaltaAsync("""ALTER TABLE "Recetas" ADD COLUMN "RacionesModificables" INTEGER NOT NULL DEFAULT 0;""");
         await EnsureColumnasTiemposAsync();
         await RenombrarSiropesAsync();
+        await BananaBreadVeganoAsync();
     }
 
     /// <summary>
-    /// Los siropes de dar sabor se llaman "sirope saborizante"; el de decorar vasos, solo "sirope". Pone al día
-    /// las bases que ya tenían recetas. Lo que ya está cambiado no se vuelve a tocar.
+    /// Los siropes de dar sabor se llaman "saborizante"; el de decorar vasos, "sirope". Pone al día las bases que
+    /// ya tenían recetas, con cualquiera de los dos nombres de antes. Lo que ya está cambiado no se vuelve a tocar.
     /// </summary>
     private async Task RenombrarSiropesAsync() => await Database.ExecuteSqlRawAsync("""
         UPDATE "Ingredientes"
-        SET "Nombre" = 'Sirope saborizante' || substr("Nombre", 7)
+        SET "Nombre" = 'Saborizante' || substr("Nombre", 7)
         WHERE "Nombre" IN ('Sirope de vainilla', 'Sirope de chai', 'Sirope de matcha', 'Sirope de galleta', 'Sirope salted caramel')
            OR ("Nombre" = 'Sirope de chocolate'
                AND "RecetaId" IN (SELECT "RecetaId" FROM "Pasos" WHERE "Animacion" = 'ice-capuchino/batir'));
+        UPDATE "Ingredientes"
+        SET "Nombre" = replace("Nombre", 'Sirope saborizante ', 'Saborizante ')
+        WHERE "Nombre" LIKE 'Sirope saborizante %';
         UPDATE "Pasos"
-        SET "Consejo" = replace("Consejo", 'sirope ', 'sirope saborizante ')
+        SET "Consejo" = replace(replace("Consejo", 'sirope saborizante ', 'saborizante '), 'sirope ', 'saborizante ')
         WHERE "Animacion" IN ('milkshake/helado', 'ice-capuchino/batir', 'chai-latte-frio/batir', 'matchashake/batir',
                               'ice-caramel-latte/mezclar', 'cinnamon-roll/rellenar', 'cinnamon-roll/crema')
-          AND "Consejo" LIKE '%sirope %' AND "Consejo" NOT LIKE '%saborizante%';
+          AND "Consejo" LIKE '%sirope %';
+        UPDATE "Pasos"
+        SET "Descripcion" = 'Echa el helado y el saborizante'
+        WHERE "Animacion" = 'milkshake/helado' AND "Descripcion" = 'Echa el helado y el sirope';
         """);
+
+    /// <summary>
+    /// El molde del banana bread se unta con aceite y no con mantequilla: así es vegano. Pone al día las bases que
+    /// ya tenían la receta, solo si ese paso sigue como venía. El paso cambia el último, así que pasa una única vez.
+    /// </summary>
+    private async Task BananaBreadVeganoAsync()
+    {
+        const string deAntes = """
+            (SELECT "RecetaId" FROM "Pasos"
+             WHERE "Animacion" = 'banana-bread/engrasar'
+               AND "Consejo" = 'Horno a 180 °C. Unta el molde rectangular con mantequilla y espolvorea harina.')
+            """;
+        // El paso va al final: si se corta a medias, el próximo arranque lo completa
+        await Database.ExecuteSqlRawAsync($$"""
+            UPDATE "Recetas" SET "Alergenos" = 'Gluten,FrutosDeCascara'
+            WHERE "Alergenos" = 'Gluten,FrutosDeCascara,Lacteos' AND "Id" IN {{deAntes}};
+            UPDATE "Recetas" SET "NotaFinal" = 'Es vegano. Salen 8 raciones.'
+            WHERE "NotaFinal" = 'Salen 8 raciones.' AND "Id" IN {{deAntes}};
+            UPDATE "Ingredientes" SET "Nombre" = 'Aceite para el molde', "Unidad" = {0}
+            WHERE "Nombre" = 'Mantequilla para el molde' AND "RecetaId" IN {{deAntes}};
+            UPDATE "Pasos" SET "Consejo" = 'Horno a 180 °C. Unta el molde rectangular con aceite y espolvorea harina.'
+            WHERE "Animacion" = 'banana-bread/engrasar' AND "RecetaId" IN {{deAntes}};
+            """, (int)UnidadMedida.Mililitros);
+    }
 
     /// <summary>
     /// Separa el tiempo en elaboración, horneado y espera en las bases que solo tenían el total.

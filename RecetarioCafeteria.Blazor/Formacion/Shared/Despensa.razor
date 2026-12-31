@@ -1,5 +1,5 @@
-@* Primera parte de "Elabora la receta": tocar lo que lleva entre los intrusos. Los dibujos son los del
-   recetario y los pone JavaScript dentro del <svg>, que Blazor deja vacío. *@
+@* Primera parte de "Elabora la receta": tocar lo que lleva entre los intrusos. Los dibujos son los
+   pintados y los pone JavaScript dentro del <svg>, que Blazor deja vacío. *@
 @using RecetarioCafeteria.Back.Formacion.Recetas
 @inject IJSRuntime JS
 @inject ILogger<Despensa> Logger
@@ -14,11 +14,11 @@
         var ingrediente = Partida.Receta.Despensa[i];
         <button type="button" @key="posicion" class="@Clase(posicion)" aria-pressed="@(Partida.Elegido(posicion) ? "true" : "false")"
                 disabled="@Partida.DespensaLista" @onclick="() => Partida.Tocar(posicion)">
-            @if (ingrediente.Dibujo is not null)
+            @if (AlimentoPintado.De(ingrediente) is { } dibujo)
             {
-                <svg data-dibujo="@ingrediente.Dibujo" viewBox="-64 -64 128 128" aria-hidden="true"></svg>
+                <svg data-dibujo="@dibujo" viewBox="-64 -64 128 128" aria-hidden="true"></svg>
             }
-            <span>@ingrediente.Nombre</span>
+            <span>@NombreEnMesa.Texto(ingrediente.Nombre)</span>
             @if (Simbolo(posicion) is { } simbolo)
             {
                 <b>@simbolo</b>

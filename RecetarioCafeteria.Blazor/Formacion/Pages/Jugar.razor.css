@@ -125,15 +125,9 @@ a.enlace.salir { align-self: flex-start; }
     height: 32px;
     border: 2px solid var(--tinta);
     border-radius: 50%;
-    background: var(--mantequilla);
+    background: #F6D77A;
     font-weight: 800;
 }
-
-/* Un color por letra, como los sabores de la carta */
-.opcion:nth-child(4n+1) .letra { background: #F6B9A6; }
-.opcion:nth-child(4n+2) .letra { background: #F6D77A; }
-.opcion:nth-child(4n+3) .letra { background: #B9DBA6; }
-.opcion:nth-child(4n) .letra { background: #B4D6E4; }
 
 .correcta { border-color: var(--bien); background: var(--bien-suave); }
 .opcion.opcion.correcta .letra { border-color: var(--bien); background: var(--bien); color: var(--papel); }
