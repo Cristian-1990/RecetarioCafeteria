@@ -3,10 +3,9 @@
 import { st } from './comun.js';
 import { TARTA } from './bizcocho.js';
 import { TOSTADA_SUELTA } from './tostada.js';
-import { RELLENO } from './relleno.js';
 import { dibujos as AGUACATE } from './tostada-aguacate.js';
 import { dibujos as BOMBAY } from './tostada-bombay.js';
-import { huevo } from './huevo-bombay.js';
+import { dibujos as PINTADOS } from './tostadas-pintadas.js';
 import { dibujos as CAPRESE } from './relleno-caprese.js';
 import { dibujos as JAMON } from './relleno-jamon-tomate.js';
 
@@ -17,10 +16,10 @@ export const dibujos={
  mantequilla:`<path d="M-54 26 H54 L46 42 H-46Z" fill="#E8F1F4" ${st}/><path d="M-40 -8 L-22 -26 H46 L30 -8Z" fill="#FFF0A8" ${st}/><path d="M-40 -8 H30 V26 H-40Z" fill="#FBD95F" ${st}/><path d="M30 -8 L46 -26 V8 L30 26Z" fill="#E5B530" ${st}/><path d="M12 -8 V26 M12 -8 L29 -26" fill="none" ${st}/><path d="M-30 2 H-6" fill="none" stroke="#FFF6CF" stroke-width="6" stroke-linecap="round"/>`,
  aguacate:BOMBAY.aguacate,
  cherry:AGUACATE.cherry,
- queso:RELLENO.queso,
+ queso:PINTADOS.queso,
  jamon:JAMON.jamon,
  tomate:CAPRESE.tomate,
  aceite:TARTA.aceite,
- huevo:`<g transform="scale(1.15)">${huevo}</g>`,
+ huevo:PINTADOS.huevo,
  mermelada:`<path d="M-36 -30 H36 Q46 -24 46 -12 V42 Q46 54 34 54 H-34 Q-46 54 -46 42 V-12 Q-46 -24 -36 -30Z" fill="#fff" ${st}/><path d="M-42 -14 Q-20 -22 0 -14 T42 -14 V41 Q42 50 33 50 H-33 Q-42 50 -42 41Z" fill="#C4213F"/><path d="M-40 -54 H40 V-30 H-40Z" fill="#E2452A" ${st}/><path d="M-24 -52 V-32 M-8 -52 V-32 M8 -52 V-32 M24 -52 V-32" stroke="#fff" stroke-width="5"/><path d="M-26 -4 H26 V40 H-26Z" fill="#FFF6DC" ${st}/><path d="M0 34 C-14 26 -18 12 -12 8 Q0 2 12 8 C18 12 14 26 0 34Z" fill="#E2452A" ${st} stroke-width="3"/><path d="M-10 8 Q0 -4 10 8 Q0 13 -10 8Z" fill="#4E9A3B"/><path d="M-5 17h.1M5 17h.1M0 25h.1" stroke="#FFE9B8" stroke-width="4" stroke-linecap="round"/><path d="M-37 -2 V30" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>`
 };
