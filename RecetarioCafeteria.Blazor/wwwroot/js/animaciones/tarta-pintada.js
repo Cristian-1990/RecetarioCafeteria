@@ -90,6 +90,12 @@ export const rejaHorno=y=>raya(`M94 ${y}H426`,D,9)+raya(`M94 ${y}H426`,'#C9D1D5'
 // Reloj de cocina. k: cuánto ha corrido, de 0 a 1; num y un: lo que marca
 export const crono=(x,y,k,num,un,op=1,e=1.1)=>{const a=Math.min(k,.9999)*Math.PI*2;return en(x,y,`<ellipse cx="5" cy="9" rx="84" ry="84" fill="#2A1206" opacity=".35"/><rect x="-13" y="-104" width="26" height="22" rx="6" fill="${G('acero')}" ${o(D,4)}/><circle r="82" fill="${G('loza')}" ${o(D,6)}/><circle r="67" fill="#FFFDF6"/>${k<=0?'':k>=1?'<circle r="63" fill="#A9CF7C"/>':`<path d="M0 0V-63A63 63 0 ${k>.5?1:0} 1 ${63*Math.sin(a)} ${-63*Math.cos(a)}Z" fill="#F6C94A"/>`}${txt(0,14,num,String(num).length>3?38:52,'middle','#111')}${txt(0,40,un,25,'middle','#111')}`,e,0,op)};
 
+/* ================= La nevera ================= */
+// Abierta, con dos baldas (y=190 y y=376). dentro: lo que hay en ella
+export const nevera=dentro=>`<g transform="translate(66 0)">${sombra(268,452,206,16)}${pieza('M96 40H424Q440 40 440 56V448H80V56Q80 40 96 40Z',G('loza'),6)}<rect x="106" y="66" width="308" height="356" rx="12" fill="#DDEEF5" ${o(D,5)}/>${raya('M122 84V400','#fff',7,.7)}<rect x="212" y="78" width="96" height="14" rx="7" fill="#FFFDF0" ${o('#A9CBDA',3)}/>${[190,376].map(y=>raya(`M110 ${y}H410`,D,10)+raya(`M110 ${y}H410`,'#F4FBFD',5)).join('')}
+  ${dentro}</g>`;
+export const EN_FRIO=`<circle r="92" fill="${G('blancoDentro')}" ${o(D,5)}/><g transform="scale(1.1)">${[0,60,120].map(g=>`<g transform="rotate(${g})">${raya('M0 -62V62M-16 -50L0 -34L16 -50M-16 50L0 34L16 50','#2F86B0',10)}</g>`).join('')}</g>`;
+
 /* ================= Moldes ================= */
 // Molde alto en corte, para ver lo que lleva: borde en cy-66 y fondo en cy+66
 export const MOLDE='M-165 -66H165L154 66H-154Z';

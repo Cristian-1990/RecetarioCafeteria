@@ -3,7 +3,7 @@ import { dibujos as T } from './tostadas-pintadas.js';
 import { dibujos as A } from './alimentos-pintados.js';
 import { D, G, o, etiqueta, columna, enVuelo } from './tostada-pintada.js';
 import { RELLENO } from './relleno-pintado.js';
-import { P, suelto, TENEDOR, pieza, raya, sombra, piel, cuenco, escena, conPausa, alHorno, tablero, servir } from './tarta-pintada.js';
+import { P, suelto, TENEDOR, pieza, raya, en, sombra, nevera, EN_FRIO, piel, cuenco, escena, conPausa, alHorno, tablero, servir } from './tarta-pintada.js';
 import { MOLDE_LARGO, azar, batirCon, enElHorno, engrasar, plano, semilla, tumbada } from './bizcocho-pintado.js';
 import { limones as rallarYExprimir } from './lemon-pie.js';
 
@@ -22,13 +22,12 @@ const E={...IC, ralladura:suelto(RALLADURA)};
 
 /* ================= Los pasos ================= */
 // El zumo y la ralladura esperan en la nevera
-function nevera(t){
+function enfriar(t){
   const a=tramo(t,.06,.36),b=tramo(t,.24,.54),p=tramo(t,.6,.7),pon=(d,x,k)=>k<=0?'':`<g opacity="${Math.min(1,k*5)}" transform="translate(${mez(620,x,k)} ${318-Math.sin(k*Math.PI)*24}) scale(.98)">${d}</g>`;
-  return escena(`<g transform="translate(66 0)">${sombra(268,452,206,16)}${pieza('M96 40H424Q440 40 440 56V448H80V56Q80 40 96 40Z',G('loza'),6)}<rect x="106" y="66" width="308" height="356" rx="12" fill="#DDEEF5" ${o(D,5)}/>${raya('M122 84V400','#fff',7,.7)}<rect x="212" y="78" width="96" height="14" rx="7" fill="#FFFDF0" ${o('#A9CBDA',3)}/>${[190,376].map(y=>raya(`M110 ${y}H410`,D,10)+raya(`M110 ${y}H410`,'#F4FBFD',5)).join('')}
-  ${pon(E.zumo,186,a)}${pon(E.ralladura,326,b)}</g>`,
-  `<g opacity="${p}"><circle cx="676" cy="206" r="92" fill="${G('blancoDentro')}" ${o(D,5)}/><g transform="translate(676 206) scale(1.1)">${[0,60,120].map(g=>`<g transform="rotate(${g})">${raya('M0 -62V62M-16 -50L0 -34L16 -50M-16 50L0 34L16 50','#2F86B0',10)}</g>`).join('')}</g>${etiqueta(676,342,'En frío')}</g>`,lin(t,.82,.92));
+  return escena(nevera(pon(E.zumo,186,a)+pon(E.ralladura,326,b)),
+  `<g opacity="${p}">${en(676,206,EN_FRIO)}${etiqueta(676,342,'En frío')}</g>`,lin(t,.82,.92));
 }
-const limones=(t,s)=>t<.66?rallarYExprimir(Math.min(.88,t/.62*.88),s)+etiqueta(400,150,'x 2'):nevera((t-.66)/.34);
+const limones=(t,s)=>t<.66?rallarYExprimir(Math.min(.88,t/.62*.88),s)+etiqueta(400,150,'x 2'):enfriar((t-.66)/.34);
 const huevos=batirCon(E,[{k:'huevo',num:4,n:'huevos',q:'4',alto:34,c:[252,226,140]},{k:'polvo',d:cuenco(),n:'azucar',q:'250 g',alto:32,c:[253,232,165]}],{c:HUEVO,sube:46,sigue:1});
 const aceite=batirCon(E,[{k:'chorro',d:T.aceite,n:'aceite',q:'180 ml',alto:14,c:[249,222,124]},{k:'chorro',d:T.condensada,col:'#FFF1CF',gr:22,n:'leche',q:'100 g',alto:12,c:[252,230,150]}],{base:{n:328,c:HUEVO},c:AMARILLA,sube:0});
 // Primero se baten los huevos y el azúcar; después se añade lo líquido y se sigue batiendo
