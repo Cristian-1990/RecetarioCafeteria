@@ -1,5 +1,5 @@
 // Los seis rellenos en estilo pintado: el mollete, lo que lleva dentro, las patatas, la bandeja y los pasos iguales.
-// Los colores, la tabla y el tostador son los de las tostadas (tostada-pintada.js).
+// Los colores, la tabla y el tostador son los de las tostadas (tostada-pintada.js). Los croissants usan lo de dentro y la bandeja.
 import { lin, tramo, mez, color, rep } from './comun.js';
 import { caida, tumbado } from './bandeja.js';
 import { dibujos as T } from './tostadas-pintadas.js';
@@ -66,15 +66,17 @@ const bandeja=`<ellipse cx="6" cy="28" rx="314" ry="84" fill="#1E0C04" opacity="
 const renglones=(x,y,w,n)=>rep(n,i=>`M${x} ${y+i*11}h${i===n-1?w*.6:w-(i*7)%9}`);
 const periodico=`<path d="M-150 -105H150V105H-150Z" fill="${G('papel')}" ${o(D,5)}/><text x="-134" y="-68" font-size="36" fill="#34302B">El Diario</text><path d="M-138 -56H138" ${o('#34302B',3)}/><path d="${renglones(-138,-38,62,13)}${renglones(-66,-38,62,13)}${renglones(8,30,60,7)}${renglones(78,30,60,7)}" ${o('#A89A80',4)}/><rect x="8" y="-42" width="130" height="58" fill="#D3C6AC" ${o('#A89A80',3)}/><path d="M14 12L48 -20L74 4L96 -14L132 12Z" fill="#8F8468"/>`;
 const servilleta=`<path d="M-42 -94H52V106H-42Z" fill="#1E0C04" opacity=".25"/><path d="M-46 -100H46V100H-46Z" fill="${G('tela')}" ${o(D,5)}/><path d="M-34 -88H34V88H-34Z" fill="none" stroke="#D2404F" stroke-width="5"/>`;
+const tenedor=`<path d="M-31 -90Q-31 -97 -25.5 -97Q-20 -97 -20 -90V-54H-5.500V-90Q-5.500 -97 0 -97Q5.500 -97 5.500 -90V-54H20V-90Q20 -97 25.500 -97Q31 -97 31 -90V-46Q31 -16 9 -8L10 82Q10 94 0 94Q-10 94 -10 82L-9 -8Q-31 -16 -31 -46Z" fill="${G('acero')}" ${o(D,4.5)}/><path d="M-22 -42Q-21 -22 -5 -16M-3 0V80" fill="none" ${o('#fff',4)}/>`;
 const cuchillo=`<path d="M-13 0V-84Q-11 -100 4 -96Q17 -70 14 0L9 2V84Q9 94 0 94Q-9 94 -9 84V2Z" fill="${G('acero')}" ${o(D,4.5)}/><path d="M-5 -10V-78M-3 14V80" fill="none" ${o('#fff',4)}/>`;
 // Bandeja con el mantel en el centro y el mollete encima, que se cierra allí. A un lado van las patatas y al otro la
 // servilleta con el cuchillo. Todo va de 0 a 1: b la bandeja, m el mantel, p la base, c la tapa, k las patatas,
-// n la servilleta y q el cuchillo; (0,0) es el centro de la bandeja
+// n la servilleta y q los cubiertos; (0,0) es el centro de la bandeja
+// pan: su dibujo de lado; junto: lo que va en vez de las patatas; conTenedor: lleva también tenedor
 const YA=[1,1];
-export const enBandeja=(dentro,{b=1,m=YA,p=YA,c=1,k=1,n=YA,q=YA}={})=>`<g transform="translate(${mez(-800,0,b)} 0)">${bandeja}</g>${tumbado(0,1,...m,`<g transform="scale(.94 1.14)">${periodico}</g>`)}
-  ${k>0?`<g transform="translate(-222 24) scale(.94)">${patatas(k)}</g>`:''}${tumbado(222,2,...n,servilleta,.98)}${tumbado(222,2,...q,cuchillo,.96,4)}
-  ${p[1]>0?`<g opacity="${p[1]}"><ellipse cx="5" cy="30" rx="${mez(60,134,p[0])}" ry="17" fill="#1E0C04" opacity="${.38*p[0]}"/><g transform="translate(0 ${mez(-392,30,p[0])}) scale(1.22)">${deLado(dentro,(1-c*c)*230,0,Math.min(1,c*5))}</g></g>`:''}`;
-export const servirRelleno=dentro=>t=>`${DEGRADADOS}<g transform="translate(400 330) scale(1.16)">${enBandeja(dentro,{b:tramo(t,.02,.12),m:caida(t,.14,.24),p:caida(t,.27,.38),c:lin(t,.4,.51),k:lin(t,.54,.7),n:caida(t,.71,.79),q:caida(t,.79,.87)})}</g>${listo(lin(t,.9,.96))}`;
+export const enBandeja=(dentro,{b=1,m=YA,p=YA,c=1,k=1,n=YA,q=YA,pan=deLado,junto=patatas,conTenedor}={})=>`<g transform="translate(${mez(-800,0,b)} 0)">${bandeja}</g>${tumbado(0,1,...m,`<g transform="scale(.94 1.14)">${periodico}</g>`)}
+  ${k>0?`<g transform="translate(-222 24) scale(.94)">${junto(k)}</g>`:''}${tumbado(222,2,...n,conTenedor?`<g transform="scale(1.24 1)">${servilleta}</g>`:servilleta,.98)}${conTenedor?tumbado(200,2,...q,tenedor,.86,4):''}${tumbado(conTenedor?248:222,2,...q,cuchillo,conTenedor?.88:.96,4)}
+  ${p[1]>0?`<g opacity="${p[1]}"><ellipse cx="5" cy="30" rx="${mez(60,134,p[0])}" ry="17" fill="#1E0C04" opacity="${.38*p[0]}"/><g transform="translate(0 ${mez(-392,30,p[0])}) scale(1.22)">${pan(dentro,(1-c*c)*230,0,Math.min(1,c*5))}</g></g>`:''}`;
+export const servirRelleno=(dentro,extra)=>t=>`${DEGRADADOS}<g transform="translate(400 330) scale(1.16)">${enBandeja(dentro,{b:tramo(t,.02,.12),m:caida(t,.14,.24),p:caida(t,.27,.38),c:lin(t,.4,.51),k:lin(t,.54,.7),n:caida(t,.71,.79),q:caida(t,.79,.87),...extra})}</g>${listo(lin(t,.9,.96))}`;
 
 /* ================= Dibujos sueltos (caja de 128 x 128) ================= */
 const suelo='<ellipse cx="3" cy="54" rx="46" ry="7" fill="#5A2E0C" opacity=".28"/>', util=d=>DEGRADADOS+d;
@@ -97,17 +99,20 @@ export const RELLENO={
  bandeja:util(`<g transform="translate(0 0) scale(.19 .27)">${bandeja}</g>`),
  mantel:util(`<g transform="rotate(-6) scale(.37)">${periodico}</g>`),
  servilleta:util(`<g transform="rotate(8) scale(.54)">${servilleta}</g>`),
+ tenedor:util(`<g transform="rotate(18) scale(.6)">${tenedor}</g>`),
  cuchilloMesa:util(`<g transform="rotate(35) scale(.62)">${cuchillo}</g>`)
 };
 
 /* ================= Los pasos comunes ================= */
-// El cuchillo de sierra corta el mollete por el medio y se levanta la tapa
-export function abrir(t,s){
-  const k=lin(t,.1,.56),q=tramo(t,.64,.82),va=k>0&&k<1?Math.sin(s*14)*16:0,op=tramo(t,.02,.08)*(1-tramo(t,.58,.64)),cx=400,x=mez(700,330,k)+va;
+// El cuchillo de sierra corta el pan por el medio y se levanta la tapa. pan: su dibujo de lado; cx y e: dónde va y su
+// tamaño; lado(t): lo que se ve a la derecha
+export const abrirCon=(pan,cx=400,e=1.95,lado=()=>'')=>(t,s)=>{
+  const k=lin(t,.1,.56),q=tramo(t,.64,.82),va=k>0&&k<1?Math.sin(s*14)*16:0,op=tramo(t,.02,.08)*(1-tramo(t,.58,.64)),x=mez(cx+300,cx-70,k)+va;
   return `${DEGRADADOS}<path d="M120 420H680L742 482V500Q742 510 730 510H70Q58 510 58 500V482Z" transform="translate(6 10)" fill="#2A1206" opacity=".4"/><path d="M58 482H742V500Q742 510 730 510H70Q58 510 58 500Z" fill="${G('bandejaCanto')}" ${o(D,5)}/><path d="M120 420H680L742 482H58Z" fill="${G('tabla')}" ${o(D,5)}/><path d="M150 436H640M124 462H690" ${o('#CF9C58',4)}/>
-  <ellipse cx="${cx+6}" cy="455" rx="222" ry="17" fill="#2A1206" opacity=".4"/><g transform="translate(${cx} 455) scale(1.95)">${deLado('',q*52,q*-8)}</g>
-  ${k<1?`<path d="M${cx-210} 352H${cx+210}" ${o(D,5)} stroke-dasharray="14 14" opacity="${1-k}"/>`:''}${op>0?`<g opacity="${op}" transform="translate(${x} 352) scale(1.1)">${sierra}</g>`:''}${listo(lin(t,.86,.94))}`;
-}
+  <ellipse cx="${cx+6}" cy="455" rx="222" ry="17" fill="#2A1206" opacity=".4"/><g transform="translate(${cx} 455) scale(${e})">${pan('',q*52,q*-8)}</g>
+  ${k<1?`<path d="M${cx-210} 352H${cx+210}" ${o(D,5)} stroke-dasharray="14 14" opacity="${1-k}"/>`:''}${op>0?`<g opacity="${op}" transform="translate(${x} 352) scale(1.1)">${sierra}</g>`:''}${lado(t)}${listo(lin(t,.86,.94))}`;
+};
+export const abrir=abrirCon(deLado);
 // Chorro de aceite en ondas por la miga. k va de 0 a 1; v: cuánto se ve
 const onda=u=>[-86+172*u,50*Math.sin(u*6*Math.PI)];
 const chorro=(k,v)=>{if(k<=0||v<=0)return '';const d=rep(Math.ceil(k*90)+1,i=>`${i?'L':'M'}${onda(Math.min(k,i/90)).map(n=>n.toFixed(1)).join(' ')}`);return `<g opacity="${v}"><path d="${d}" fill="none" ${o('#A8780E',7)}/><path d="${d}" fill="none" ${o('#F2C530',4)}/></g>`};

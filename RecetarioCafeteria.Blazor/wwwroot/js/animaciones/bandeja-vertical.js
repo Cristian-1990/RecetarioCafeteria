@@ -7,7 +7,7 @@ export const TINTA='#2A1A12';
 export const borde=(g=5)=>`stroke="${TINTA}" stroke-width="${g}" stroke-linejoin="round" stroke-linecap="round"`;
 
 const vetas=[[-150,190],[-118,250],[-84,290],[-48,318],[-14,326],[22,324],[58,312],[92,284],[124,240],[154,184]];
-// Colores de la mesa puesta. Los rellenos la pintan con degradados (relleno-pintado.js)
+// Colores de la mesa puesta. Rellenos y croissants la pintan con degradados (presentacion-bandejas.js)
 const LISA={canto:'#A9602B',madera:'#E2A05C',dentro:'#DB9450',papel:'#EBDCC6',tela:'#FFFCF6',acero:'#C6C0BA'};
 const bandejaDe=c=>`<ellipse cx="300" cy="409" rx="226" ry="369" fill="${c.canto}" ${borde(6)}/><ellipse cx="300" cy="400" rx="226" ry="369" fill="${c.madera}" ${borde(6)}/>
  <ellipse cx="300" cy="400" rx="203" ry="344" fill="${c.dentro}" stroke="#B87033" stroke-width="5"/><path d="M104 470 A203 344 0 0 0 496 470" fill="none" stroke="#EDB677" stroke-width="5" stroke-linecap="round"/>
@@ -26,14 +26,13 @@ const servilletaDe=c=>`<path d="M300 34 L449 167 L300 302 L151 167Z" fill="#7A43
 
 // Tenedor recto, con las puntas arriba
 const tenedor=`<path d="M393 152 Q393 146 398 146 Q402 146 403 152 L404 222 H411 L412 152 Q412 146 416.5 146 Q421 146 421 152 V222 H429 V152 Q429 146 433.5 146 Q438 146 438 152 L439 222 H446 L447 152 Q448 146 452 146 Q457 146 457 152 L458 238 Q458 268 440 281 Q433 288 434 304 L444 604 Q444 632 425 632 Q406 632 406 604 L416 304 Q417 288 410 281 Q392 268 392 238Z"`;
-const cubierto=`<g transform="translate(9 9)" opacity=".28">${tenedor} fill="#4A2A12"/></g>${tenedor} fill="#C6C0BA" ${borde()}/><path d="M402 236 Q403 258 417 269 M424 306 L417 604" fill="none" stroke="#F4F1ED" stroke-width="6" stroke-linecap="round"/><path d="M448 240 Q447 258 437 268 M431 330 L435 602" fill="none" stroke="#98918B" stroke-width="5" stroke-linecap="round"/>`;
+const tenedorDe=c=>`<g transform="translate(9 9)" opacity=".28">${tenedor} fill="#4A2A12"/></g>${tenedor} fill="${c.acero}" ${borde()}/><path d="M402 236 Q403 258 417 269 M424 306 L417 604" fill="none" stroke="#F4F1ED" stroke-width="6" stroke-linecap="round"/><path d="M448 240 Q447 258 437 268 M431 330 L435 602" fill="none" stroke="#98918B" stroke-width="5" stroke-linecap="round"/>`;
 
 const cuchillo=`<path d="M437 330 V204 Q440 176 456 174 Q470 206 468 330 Q467 338 463 342 L470 606 Q470 630 453 630 Q436 630 436 606 L442 342 Q437 338 437 330Z"`;
 const cuchilloDe=c=>`<g transform="translate(8 9)" opacity=".28">${cuchillo} fill="#4A2A12"/></g>${cuchillo} fill="${c.acero}" ${borde()}/><path d="M446 210 V322 M448 356 L445 604" fill="none" stroke="#F4F1ED" stroke-width="6" stroke-linecap="round"/><path d="M461 356 L463 602" fill="none" stroke="#98918B" stroke-width="5" stroke-linecap="round"/>`;
-export const mesaDe=c=>({bandeja:bandejaDe(c),mantel:mantelDe(c),servilleta:servilletaDe(c),cuchilloMesa:cuchilloDe(c)});
-const MESA=mesaDe(LISA), {bandeja,mantel,servilleta,cuchilloMesa}=MESA;
-// Con cuchillo, el tenedor se aparta un poco para que quepan los dos
-const tenedorJunto=`<g transform="translate(395 404) scale(.86 .96) translate(-425 -390)">${cubierto}</g>`;
+// tenedorJunto: con cuchillo, el tenedor se aparta un poco para que quepan los dos
+export const mesaDe=c=>({bandeja:bandejaDe(c),mantel:mantelDe(c),servilleta:servilletaDe(c),cuchilloMesa:cuchilloDe(c),tenedorJunto:`<g transform="translate(395 404) scale(.86 .96) translate(-425 -390)">${tenedorDe(c)}</g>`});
+const {bandeja,mantel,servilleta,cuchilloMesa,tenedorJunto}=mesaDe(LISA), cubierto=tenedorDe(LISA);
 
 // Baja hasta la bandeja: llega más grande y se queda en su sitio. v: de 0 a 1; (x,y): su centro
 const posar=(v,x,y,d)=>v<=0?'':`<g opacity="${Math.min(1,v*3)}" transform="translate(${x} ${mez(y-70,y,v)}) scale(${mez(1.18,1,v)}) translate(${-x} ${-y})">${d}</g>`;
@@ -73,8 +72,8 @@ export const presentar=({entero,racion,rotulo,remate,centro:[X,Y],conCuchillo,ri
 /* La misma bandeja para lo que ya sale hecho: primero la mesa puesta, después la comida y al final el toque.
    comida(cae,cierra): de 0 a 1, cuánto ha llegado y cuánto se ha cerrado. junto(k): lo que va al lado
    remate(k): lo último, como el palillo
-   conTenedor: lleva también tenedor. mesa: la bandeja y lo de alrededor, si no van con los colores de siempre */
-export const emplatar=({comida,junto,remate,conTenedor,mesa:{bandeja,mantel,servilleta,cuchilloMesa}=MESA})=>t=>{
+   conTenedor: lleva también tenedor. mesa: la bandeja y lo de alrededor, con sus colores (mesaDe) */
+export const emplatar=({comida,junto,remate,conTenedor,mesa:{bandeja,mantel,servilleta,cuchilloMesa,tenedorJunto}})=>t=>{
   const v=(a,b)=>tramo(t,a,b),b=v(.01,.09);
   return `<g opacity="${Math.min(1,b*2)}" transform="translate(0 ${mez(200,0,b)})">${bandeja}</g>
   ${posar(v(.09,.16),300,400,mantel)}${posar(v(.15,.22),300,160,servilleta)}${conTenedor?posar(v(.21,.28),395,404,tenedorJunto)+posar(v(.25,.32),453,404,cuchilloMesa):posar(v(.21,.28),430,404,`<g transform="translate(-23 0)">${cuchilloMesa}</g>`)}
