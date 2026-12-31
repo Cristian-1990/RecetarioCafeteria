@@ -177,7 +177,7 @@ public class RecetasAnimadasTest
     [TestCase("Piel de naranja, masa", "carrot-cake/naranja", false)]
     [TestCase("Piel de naranja, crema", "carrot-cake/naranja", true)]
     [TestCase("Nueces para la masa", "carrot-cake/nueces", false)]
-    [TestCase("Nueces para decorar", "carrot-cake/nueces", true)]
+    [TestCase("Nueces para decorar", "carrot-cake/mitades", true)]
     public void CarrotCake_DistingueLaMasaDeLaCrema(string nombre, string dibujo, bool aparte)
     {
         CatalogoAnimaciones.DibujoIngrediente("carrot-cake", nombre).Should().Be(dibujo);

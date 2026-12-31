@@ -284,7 +284,7 @@ public static class CatalogoAnimaciones
                 new("queso", "queso") { Aparte = true },
                 new("glas", "azucar para la crema", "azucar glas") { Aparte = true },
                 new("naranja", "naranja crema", "naranja para la crema") { Aparte = true },
-                new("nueces", "nueces para decorar") { Aparte = true },
+                new("mitades", "nueces para decorar") { Aparte = true },
                 new("zanahoria", "zanahoria"), new("harina", "harina"), new("azucar", "azucar"),
                 new("huevos", "huevo"), new("aceite", "aceite"), new("vainilla", "vainilla"),
                 new("naranja", "naranja"), new("levadura", "levadura"), new("canela", "canela"),

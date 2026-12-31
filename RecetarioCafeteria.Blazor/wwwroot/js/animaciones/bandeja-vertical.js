@@ -58,15 +58,16 @@ export const volcar=(k,a,b,eje)=>{const e=Math.max(.02,Math.abs(1-2*k));return `
    racion({saca,viaje},t): la ración, que va de su hueco (viaje=0) a la bandeja (viaje=1)
    rotulo: lo que se lee debajo de la pieza; si cambia, una función de t. remate(k,t): lo que se echa al final
    centro: dónde queda la ración. conCuchillo: lleva también cuchillo
-   ritmo: para dar más tiempo a una parte, [[momento del bucle, momento de la escena],...] */
-export const presentar=({entero,racion,rotulo,remate,centro:[X,Y],conCuchillo,ritmo=[[0,0],[1,1]]})=>real=>{
+   ritmo: para dar más tiempo a una parte, [[momento del bucle, momento de la escena],...]
+   puesta: la mesa con otros colores (mesaDe), con el de los cubiertos en acero */
+export const presentar=({entero,racion,rotulo,remate,centro:[X,Y],conCuchillo,ritmo=[[0,0],[1,1]],puesta})=>real=>{
   const n=Math.max(1,ritmo.findIndex(([r])=>r>=real)),[r0,e0]=ritmo[n-1],[r1,e1]=ritmo[n],t=mez(e0,e1,lin(real,r0,r1));
   const v=(a,b)=>tramo(t,a,b);
   const marca=lin(t,.05,.15),corte=lin(t,.17,.33),saca=v(.33,.38),viaje=v(.42,.53),posa=v(.65,.7),fuera=v(.38,.44),b=v(.41,.48);
-  const alza=viaje*(1-posa),e=1+.09*alza;
+  const alza=viaje*(1-posa),e=1+.09*alza,mesa=puesta||{bandeja,mantel,servilleta,cuchilloMesa},pinta=d=>puesta?d.replace('#C6C0BA',puesta.acero):d;
   return `${fuera<1?`<g opacity="${lin(t,0,.03)*(1-fuera)}" transform="translate(0 ${fuera*110})">${entero({marca,corte,saca},t)}${txt(300,780,typeof rotulo==='function'?rotulo(t):rotulo,40,'middle',TINTA,lin(t,.05,.1))}</g>`:''}
-  ${b>0?`<g opacity="${Math.min(1,b*2)}" transform="translate(0 ${mez(200,0,b)})">${bandeja}</g>`:''}
-  ${posar(v(.48,.53),300,400,mantel)}${posar(v(.53,.58),300,160,servilleta)}${conCuchillo?posar(v(.57,.62),395,404,tenedorJunto)+posar(v(.6,.65),453,404,cuchilloMesa):posar(v(.58,.64),425,390,cubierto)}
+  ${b>0?`<g opacity="${Math.min(1,b*2)}" transform="translate(0 ${mez(200,0,b)})">${mesa.bandeja}</g>`:''}
+  ${posar(v(.48,.53),300,400,mesa.mantel)}${posar(v(.53,.58),300,160,mesa.servilleta)}${conCuchillo?posar(v(.57,.62),395,404,pinta(tenedorJunto))+posar(v(.6,.65),453,404,mesa.cuchilloMesa):posar(v(.58,.64),425,390,pinta(cubierto))}
   ${saca>0?`<g transform="translate(${X} ${Y-16*alza}) scale(${e}) translate(${-X} ${-Y})">${racion({saca,viaje},t)}</g>`:''}${remate?remate(lin(t,.72,.8),t):''}${sello(536,74,v(.81,.85))}`;
 };
 

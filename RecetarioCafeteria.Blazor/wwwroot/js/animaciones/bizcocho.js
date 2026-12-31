@@ -36,10 +36,6 @@ export const MOLDE='M-165 -66 H165 L154 66 H-154Z';
 export const moldeFrente=(cx,by,e,alto,col,h=72)=>`<g transform="translate(${cx} ${by}) scale(${e})"><path d="M-136 ${12-h} V${6-h-alto*.35} Q-120 ${-h-2-alto} 0 ${-h-6-alto} Q120 ${-h-2-alto} 136 ${6-h-alto*.35} V${12-h}Z" fill="${col}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><path d="M-146 ${-h} H146 L136 0 H-136Z" fill="#B9B1A8" stroke="${K}" stroke-width="8" stroke-linejoin="round"/><path d="M-120 ${18-h} L-114 -18" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".7"/></g>`;
 export const tabla=(cx,w)=>`<rect x="${cx-w/2}" y="430" width="${w}" height="20" rx="8" fill="#fff" stroke="${K}" stroke-width="7"/>`;
 
-export function encender(t,s){
-  const k=tramo(t,.15,.7);
-  return horno(170,k,'',Math.round(180*k/5)*5,k*230)+vapor(370,54,0,s)+sello(660,250,lin(t,.74,.82));
-}
 export function engrasar(t,s){
   const k=lin(t,.05,.42), h=lin(t,.52,.84), cx=330, cy=290, va=tramo(t,.42,.49), so=tramo(t,.46,.52)*(1-tramo(t,.84,.9));
   const P=q=>[cx+150*Math.cos(q),cy+22+38*Math.sin(q)], [px,py]=P((k*400-200)*Math.PI/180);

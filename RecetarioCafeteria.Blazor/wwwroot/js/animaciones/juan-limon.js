@@ -1,9 +1,29 @@
-import { lin, tramo, mez, rep, K, st, pieza, txt, sello } from './comun.js';
-import { PIEZAS } from './reposteria.js';
+import { lin, tramo, mez, rep, K, st, pieza, txt, sello, rec } from './comun.js';
+import { PIEZAS, piel, BOL } from './reposteria.js';
 import { TARTA, batir, conPausa, alHorno, tabla } from './bizcocho.js';
 import { SERVICIO, servirEn } from './bandeja.js';
 import { MOLDE_ALARGADO, GRUESO, engrasar, plano, tumbada } from './bizcocho-alargado.js';
-import { dibujos as LIMON, limones as rallarYExprimir } from './lemon-pie.js';
+
+// Los limones, el exprimidor y el paso de rallarlos y exprimirlos
+const LIMON={
+ limones:`<path d="M-50 10 Q-60 4 -48 -4 C-40 -34 10 -42 32 -14 Q46 -10 46 2 Q44 12 34 14 C14 44 -36 40 -50 10Z" fill="#FFD21F" ${st}/><path d="M-26 -8h.1M-10 6h.1M8 -10h.1M16 10h.1M-20 18h.1" ${st} stroke="#C99A00" stroke-width="5"/><path d="M34 -20 Q28 -48 56 -52 Q58 -26 34 -20Z" fill="#5E9438" ${st}/>`,
+ exprimidor:`<path d="M-54 4 H54 L42 48 H-42Z" fill="#fff" ${st}/><path d="M-22 4 Q-18 -44 0 -50 Q18 -44 22 4Z" fill="#FFE27A" ${st}/><path d="M0 -44 V2 M-10 -30 L-12 2 M10 -30 L12 2" ${st} stroke-width="3"/><path d="M-60 4 H60" ${st} stroke-width="8"/>`
+};
+const PUNTOS=[...Array(40)].map((_,i)=>({x:(i*.57+.2)%1-.5,y:(i*.755+.1)%1,r:(i*67)%180}));
+const gota=(x,y,e,col)=>`<path transform="translate(${x} ${y}) scale(${e})" d="M0 -14 Q12 4 0 12 Q-12 4 0 -14Z" fill="${col}" stroke="${K}" stroke-width="3"/>`;
+const medioLimon=`<path d="M-44 6 C-46 -34 -18 -46 -8 -46 Q0 -58 8 -46 C18 -46 46 -34 44 6Z" fill="#FFD21F" ${st}/><ellipse cy="6" rx="44" ry="10" fill="#FFF3A6" ${st}/>`;
+function rallarYExprimir(t,s){
+  const a=lin(t,.06,.44),b=lin(t,.54,.86),ra=a>0&&a<1,ex=b>0&&b<1,mx=ra?Math.sin(s*9)*26:0,gira=ex?Math.sin(s*5)*16:0;
+  const n=Math.round(a*34),nivel=mez(440,352,b);
+  return `${rec(BOL,205,390,0,.76,null,'',PUNTOS.slice(0,n).map((p,i)=>piel(205+p.x*mez(90,150,i/34),440-Math.max(0,1-Math.abs(p.x)*2)*p.y*58,p.r)).join(''),'l1')}
+  ${ra?rep(8,i=>{const v=(s*1.5+i/8)%1;return piel(175+(i*37)%60,mez(230,430,v),v*200+i*50)}):''}
+  <g transform="translate(205 206) rotate(72) scale(1.35)">${PIEZAS.rallador}</g>${pieza(LIMON)('limones',205+mx,122,1,0,mez(1,.35,tramo(t,.44,.5)))}
+  ${rec('M-92 -50 H92 L78 60 H-78Z',580,386,0,1,b>0?nivel:null,'#FFE873','','l2')}
+  ${ex?rep(4,i=>{const v=(s*1.3+i/4)%1;return gota(530+i*33,mez(322,nivel,v),.8,'#FFE873')}):''}
+  <path d="M480 330 H680" stroke="${K}" stroke-width="13" stroke-linecap="round"/><path d="M542 326 Q548 250 580 240 Q612 250 618 326Z" fill="#FFF3D6" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+  <g transform="translate(580 ${mez(150,238,tramo(t,.46,.54))+(ex?Math.sin(s*5)*5:0)}) rotate(${gira}) scale(1.55)">${medioLimon}</g>
+  ${sello(393,300,lin(t,.9,.96))}`;
+}
 
 const HUEVO=[250,226,142], AMARILLA=[250,226,132], MASA=[250,230,146], HECHO=[222,166,78], ZUMO='#FFE25A', SEMILLA='#2B2F3A';
 
