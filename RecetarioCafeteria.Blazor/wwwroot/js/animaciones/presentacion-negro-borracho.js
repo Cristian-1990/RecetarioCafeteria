@@ -1,6 +1,6 @@
 import { lin, mez, rep } from './comun.js';
 import { CAJA, TINTA, borde, cortar, marcas, presentar, volcar } from './bandeja-vertical.js';
-import { azar } from './barra.js';
+import { CAJA_MOSTRADOR, TABLA, azar } from './barra.js';
 
 const RACIONES=10, PASO=360/RACIONES, CX=300, CY=430, R=214, HUECO=58, GAJOS=16, RAD=Math.PI/180;
 const HECHO='#46261A', GAJO='#6B3C26', MIGA='#84502F', DULCE='#D9893B';
@@ -38,7 +38,12 @@ const sirope=(k,t)=>{
    +(k<1?`<path d="M${x} ${y} V${y-34}" stroke="${DULCE}" stroke-width="8"/><g transform="translate(${x} ${y-30}) rotate(14)"><path d="M-5 0 L-13 -30 H13 L5 0Z" fill="#fff" ${borde()}/><path d="M-30 -30 H30 V-138 Q30 -150 18 -150 H-18 Q-30 -150 -30 -138Z" fill="${DULCE}" ${borde()}/><path d="M-17 -46 V-130" stroke="#F6C27C" stroke-width="7" stroke-linecap="round"/></g>`:'');
 };
 
+// Para el mostrador: la corona entera, vista de lado, y delante su rebanada con el sirope
+const mostrador=()=>`${TABLA}${rep(24,i=>`<path transform="translate(178 ${246-i*3}) scale(.76 .46)" d="${sector(-180,180)}" fill="#2E1609" fill-rule="evenodd" ${borde(i?0:20)}/>`)}
+ <g transform="translate(178 174) scale(.76 .46)">${trozo(-180,180)}</g><g transform="translate(306 262) scale(.86)">${cara}<g transform="translate(-250 -426)">${sirope(1)}</g></g>`;
+
 /* ================= Lo que usa la app ================= */
 export const pasos={
- montar:{f:presentar({entero,racion,remate:sirope,rotulo:`${RACIONES} rebanadas`,centro:[250,426],conCuchillo:true}),seg:13,quieto:.95,caja:CAJA,a:'Un negro borracho entero, con su forma de corona, se marca en 10 rebanadas. Un cuchillo corta una y pasa tumbada a la bandeja ovalada de madera, en vertical, con el mantel, la servilleta blanca en rombo arriba y, a la derecha, el tenedor y el cuchillo rectos. Al final cae un chorrito de sirope de dulce de leche por la parte de arriba.'}
+ montar:{f:presentar({entero,racion,remate:sirope,rotulo:`${RACIONES} rebanadas`,centro:[250,426],conCuchillo:true}),seg:13,quieto:.95,caja:CAJA,a:'Un negro borracho entero, con su forma de corona, se marca en 10 rebanadas. Un cuchillo corta una y pasa tumbada a la bandeja ovalada de madera, en vertical, con el mantel, la servilleta blanca en rombo arriba y, a la derecha, el tenedor y el cuchillo rectos. Al final cae un chorrito de sirope de dulce de leche por la parte de arriba.'},
+ mostrador:{f:mostrador,seg:1,quieto:0,caja:CAJA_MOSTRADOR}
 };

@@ -1,0 +1,84 @@
+@page "/formacion/perfil"
+@attribute [Authorize(Policy = AccesoFormacion.Politica)]
+@inject IServiceScopeFactory Scopes
+
+<PageTitle>Perfil</PageTitle>
+
+<MenuTrabajador/>
+
+@if (_perfil is not null)
+{
+    <div class="portada cabecera">
+        <div class="taza"><V60 Paso="_perfil.MasAciertos" ConHervidor="false" ConNombre="false"/></div>
+        <div class="quien">
+            <h1>@_perfil.Trabajador.Alias</h1>
+            <span class="nivel">@_perfil.Trabajador.Nivel.Nombre()</span>
+        </div>
+    </div>
+
+    <dl class="cifras">
+        <div><dt>Tests</dt><dd>@_perfil.Tests</dd></div>
+        <div><dt>Mejor marca</dt><dd>@_perfil.MejorMarca</dd></div>
+        <div><dt>Mejor racha</dt><dd>@_perfil.MejorRacha</dd></div>
+    </dl>
+
+    @if (_perfil.MejorTostadas > 0)
+    {
+        <dl class="lista">
+            <div><dt>Récord en tostadas</dt><dd>@_perfil.MejorTostadas puntos</dd></div>
+        </dl>
+    }
+
+    <h2>Insignias</h2>
+    <ul class="insignias">
+        @foreach (var insignia in _perfil.Insignias)
+        {
+            <li class="@(insignia.Conseguida ? "conseguida" : null)">
+                <b>@insignia.Nombre</b>
+                <span>@(insignia.Conseguida ? "✓ Conseguida" : insignia.Descripcion)</span>
+            </li>
+        }
+    </ul>
+
+    <h2>Lo que más fallas</h2>
+    @if (_perfil.MasFalladas.Count == 0)
+    {
+        <p class="nota">Todavía nada. Aquí saldrán las preguntas que más te cuestan, con su explicación.</p>
+    }
+    @foreach (var fallo in _perfil.MasFalladas)
+    {
+        <article class="fallo">
+            <h3>@fallo.Pregunta</h3>
+            <p><strong>@fallo.Correcta.</strong> @fallo.Explicacion</p>
+            <p class="nota">Fallada @(fallo.Veces == 1 ? "1 vez" : $"{fallo.Veces} veces")</p>
+        </article>
+    }
+}
+else if (_error is not null)
+{
+    <p class="aviso" role="alert">@_error</p>
+}
+else
+{
+    <p class="nota">Cargando…</p>
+}
+
+@code {
+    [CascadingParameter] private Task<AuthenticationState> Estado { get; set; } = null!;
+
+    private PerfilResponse? _perfil;
+    private string? _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var id = (await Estado).User.TrabajadorId();
+        if (id is null)
+            return;
+
+        var resultado = await Scopes.ConAsync((IProgresoService s) => s.GetPerfilAsync(id));
+        if (resultado.IsSuccess)
+            _perfil = resultado.Value;
+        else
+            _error = resultado.Error.Message;
+    }
+}

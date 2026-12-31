@@ -1,14 +1,14 @@
 import { lin, pieza, txt, sello } from './comun.js';
 import { columna, tostarCon } from './tostada.js';
 import { SERVICIO } from './bandeja.js';
-import { RELLENO, lonchas, fiambre, queso, asoma, servirRelleno } from './relleno.js';
+import { RELLENO, lonchas, fiambre, abanico, queso, asoma, servirRelleno } from './relleno.js';
 import { CROISSANT, deLado, mitad, abrirCon, dosMitades } from './croissant.js';
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
 const york=fiambre('#F4AEA6','#D9776F','#FBD3CD');
 const IC={
  croissant:CROISSANT,
- york:`<g transform="translate(-2 -21) rotate(-10) scale(.52)">${york}</g><g transform="translate(2 21) rotate(-10) scale(.52)">${york}</g>`,
+ york:abanico('#F4AEA6','#D9776F','#FBD3CD'),
  queso:RELLENO.queso,
  patatas:RELLENO.patatas,
  sierra:RELLENO.sierra,

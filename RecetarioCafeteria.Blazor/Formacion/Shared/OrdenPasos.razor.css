@@ -1,0 +1,62 @@
+/* Fija bajo la barra de la app: la animación y la pista tienen que verse al tocar los pasos */
+.escena {
+    position: sticky;
+    z-index: 1;
+    top: 72px;
+    overflow: hidden;
+    border: 2px solid var(--tinta);
+    border-radius: 16px;
+    background: var(--papel);
+    box-shadow: 4px 4px 0 var(--tinta);
+}
+
+/* Más ancho que 9/4: así el dibujo usa todo el alto (AnimacionPaso) */
+.dibujo { position: relative; aspect-ratio: 2.4; border-bottom: 2px solid var(--tinta); }
+.dibujo img { width: 100%; height: 100%; object-fit: cover; }
+.escena h1 { scroll-margin-top: 400px; padding: 10px 14px; font-size: 21px; }
+.escena p { padding: 0 14px 10px; font-size: 16px; line-height: 1.35; }
+.escena .mal { padding: 8px 14px; background: var(--mal-suave); }
+.escena .mal strong { color: var(--mal); }
+
+.pasos { display: grid; gap: 10px; }
+
+.pasos button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 56px;
+    padding: 10px 16px;
+    border: 2px solid var(--tinta);
+    border-radius: 14px;
+    background: var(--papel);
+    color: var(--tinta);
+    box-shadow: 3px 3px 0 var(--tinta);
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: left;
+    cursor: pointer;
+    transition: transform .1s ease-out, box-shadow .1s ease-out;
+}
+
+.pasos button:active { transform: translate(3px, 3px); box-shadow: none; }
+.pasos button:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.pasos :is(.fallado-0, .fallado-1) { border-color: var(--mal); background: var(--mal-suave); }
+
+/* En pantallas bajas (un móvil tumbado) taparía los pasos */
+@media (max-height: 640px) {
+    .escena { position: static; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Dos nombres para lo mismo: al fallar otra vez en el mismo paso, vuelve a temblar */
+    .pasos .fallado-0 { animation: tiembla-0 .4s ease-out; }
+    .pasos .fallado-1 { animation: tiembla-1 .4s ease-out; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pasos button { transition: none; }
+}
+
+@keyframes tiembla-0 { 20% { transform: translateX(-4px); } 50% { transform: translateX(5px); } 80% { transform: translateX(-2px); } }
+@keyframes tiembla-1 { 20% { transform: translateX(-4px); } 50% { transform: translateX(5px); } 80% { transform: translateX(-2px); } }

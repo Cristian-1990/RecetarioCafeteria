@@ -1,0 +1,104 @@
+@* Dibujo de un alérgeno: blanco sobre un círculo de su color, siempre el mismo en todos los temas.
+   Sin ConNombre, el nombre lo dice el lector de pantalla (y el ratón al pasar por encima). *@
+<span class="alergeno">
+    <svg class="@Alergeno.ToString().ToLowerInvariant()" viewBox="0 0 48 48" role="img" aria-label="@(ConNombre ? null : Alergeno.Nombre())" aria-hidden="@(ConNombre ? "true" : null)">
+        @if (!ConNombre)
+        {
+            <title>@Alergeno.Nombre()</title>
+        }
+        <circle cx="24" cy="24" r="24" fill="currentColor"/>
+        <g fill="#FFFFFF">
+            @switch (Alergeno)
+            {
+                case Alergeno.Gluten:
+                    <path d="M23 24H25V41H23Z"/>
+                    <path d="M24 6Q29 11 24 17Q19 11 24 6Z"/>
+                    @foreach (var y in Espigas)
+                    {
+                        <path d="@($"M25 {y + 8}Q25 {y} 34 {y - 1}Q34 {y + 8} 25 {y + 8}ZM23 {y + 8}Q23 {y} 14 {y - 1}Q14 {y + 8} 23 {y + 8}Z")"/>
+                    }
+                    break;
+                case Alergeno.Crustaceos:
+                    <path d="M24 20C33 20 37 25 36 29C35 34 30 37 24 37S13 34 12 29C11 25 15 20 24 20Z"/>
+                    <path d="M13 24Q6 21 8 14Q9 9 15 8L13 13L18 12Q19 18 13 19L15 23ZM35 24Q42 21 40 14Q39 9 33 8L35 13L30 12Q29 18 35 19L33 23Z"/>
+                    <path d="M12 30L6 31M13 34L8 38M36 30L42 31M35 34L40 38M20 21V16M28 21V16" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+                    <circle cx="20" cy="16" r="2.2"/><circle cx="28" cy="16" r="2.2"/>
+                    <path d="M19 30Q24 34 29 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    break;
+                case Alergeno.Huevos:
+                    <path d="M23 9C30 7 34 13 38 18C43 25 38 30 36 34C33 40 25 37 20 38C12 40 7 33 9 26C11 20 13 12 23 9Z"/>
+                    <circle cx="24" cy="24" r="7.500" fill="#F6B21B"/>
+                    <path d="M20 23Q21 20 24 19.500" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                    break;
+                case Alergeno.Pescado:
+                    <path d="M6 24Q15 12 27 14Q33 15 36 21L43 15Q41 24 43 33L36 27Q33 33 27 34Q15 36 6 24Z"/>
+                    <circle cx="14.500" cy="22" r="2" fill="currentColor"/>
+                    <path d="M21 17Q25 24 21 31M27 20Q29 24 27 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    break;
+                case Alergeno.Cacahuetes:
+                    <path transform="rotate(35 24 24)" d="M24 6C31 6 34 11 33 16C32 20 30 21 30 24S34 28 34 33C34 39 30 42 24 42S14 39 14 33C14 28 18 27 18 24S16 20 15 16C14 11 17 6 24 6Z"/>
+                    <path transform="rotate(35 24 24)" d="M21 11V16M27 11V16M24 18V22M20 30V35M28 30V35M24 32V38M24 26V28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    break;
+                case Alergeno.Soja:
+                    <path transform="rotate(-40 24 24)" d="M4 24Q8 15 15 16Q19.500 13 24 16Q28.500 13 33 16Q40 15 45 22Q40 33 33 32Q28.500 35 24 32Q19.500 35 15 32Q8 33 4 24Z"/>
+                    <g transform="rotate(-40 24 24)" fill="currentColor"><circle cx="14.500" cy="24" r="4"/><circle cx="24" cy="24" r="4.300"/><circle cx="33.500" cy="24" r="4"/></g>
+                    break;
+                case Alergeno.Lacteos:
+                    <path d="M19 7H29V11H28V16Q34 20 34 26V38Q34 41 31 41H17Q14 41 14 38V26Q14 20 20 16V11H19Z"/>
+                    <path d="M17 27Q20.500 24 24 27T31 27V37Q31 38 30 38H18Q17 38 17 37Z" fill="currentColor"/>
+                    break;
+                case Alergeno.FrutosDeCascara:
+                    <path d="M10 21Q24 27 38 21Q38 34 24 42Q10 34 10 21Z"/>
+                    <path d="M8 18Q10 9 22 9Q22 6 25 5L27 6Q26 8 26 9Q38 9 40 18Q24 24 8 18Z"/>
+                    <path d="M17 28Q18 33 22 36" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/>
+                    break;
+                case Alergeno.Apio:
+                    <path d="M16 41Q19 30 15 19H20Q23 28 22 41ZM32 41Q29 30 33 19H28Q25 28 26 41ZM22.700 41V18H25.300V41Z"/>
+                    <path d="M17 20Q9 20 9 14Q11 10 15 11Q17 6 21 8Q24 4 27 8Q31 6 33 11Q37 10 39 14Q39 20 31 20Q27 17 24 20Q21 17 17 20Z"/>
+                    break;
+                case Alergeno.Mostaza:
+                    <path d="M22.500 5H25.500L27 13H21ZM18 14H30V18H18ZM17 19.500H31Q34 23 34 27V38Q34 42 30 42H18Q14 42 14 38V27Q14 23 17 19.500Z"/>
+                    <path d="M19 34V27L24 31L29 27V34" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/>
+                    break;
+                case Alergeno.Sesamo:
+                    @foreach (var (x, y, giro) in Semillas)
+                    {
+                        <path transform="@($"translate({x} {y}) rotate({giro})")" d="M0 -7Q5 0 3.500 3.500Q0 7 -3.500 3.500Q-5 0 0 -7Z"/>
+                    }
+                    break;
+                case Alergeno.Sulfitos:
+                    <path d="M15 6H33Q36 24 26 27V37Q32 37 33 41H15Q16 37 22 37V27Q12 24 15 6Z"/>
+                    <path d="M16.800 14H31.200Q31 23 24 24Q17 23 16.800 14Z" fill="currentColor"/>
+                    <circle cx="21.500" cy="18" r="1.500"/><circle cx="26" cy="20" r="1.500"/><circle cx="27" cy="16" r="1.200"/>
+                    break;
+                case Alergeno.Altramuces:
+                    <path d="M23 28H25V42H23Z"/>
+                    <path d="M24 5Q28 9 24 13Q20 9 24 5Z"/>
+                    @foreach (var y in Flores)
+                    {
+                        <ellipse cx="18.500" cy="@y" rx="4.600" ry="3" transform="@($"rotate(25 18.500 {y})")"/>
+                        <ellipse cx="29.500" cy="@y" rx="4.600" ry="3" transform="@($"rotate(-25 29.500 {y})")"/>
+                    }
+                    <path d="M24 39Q15 40 12 33Q21 31 24 39ZM24 39Q33 40 36 33Q27 31 24 39Z"/>
+                    break;
+                case Alergeno.Moluscos:
+                    <path d="M24 9Q29 8 32 12Q37 12 38 17Q42 20 40 25L28 37V41H20V37L8 25Q6 20 10 17Q11 12 16 12Q19 8 24 9Z"/>
+                    <path d="M24 34V14M21.500 34L15 17M26.500 34L33 17M19.500 34L10.500 23M28.500 34L37.500 23" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round"/>
+                    break;
+            }
+        </g>
+    </svg>
+    @if (ConNombre)
+    {
+        @Alergeno.Nombre()
+    }
+</span>
+
+@code {
+    private static readonly int[] Espigas = [14, 21, 28];
+    private static readonly int[] Flores = [15, 21, 27];
+    private static readonly (int X, int Y, int Giro)[] Semillas = [(24, 13, 10), (13, 22, -35), (34, 23, 40), (24, 27, -15), (16, 35, 25), (32, 36, -30)];
+
+    [Parameter, EditorRequired] public Alergeno Alergeno { get; set; }
+    [Parameter] public bool ConNombre { get; set; }
+}

@@ -103,6 +103,17 @@ public class PresentacionesDibujadasTest
         }
     }
 
+    /// <summary>En la barra de El intruso se ven enteros y con una porción delante, no solo la ración.</summary>
+    [TestCase("banana-bread")]
+    [TestCase("cookie-bizcocho")]
+    [TestCase("juan-limon")]
+    [TestCase("negro-borracho")]
+    [TestCase("carrot-cake")]
+    [TestCase("cheesecake")]
+    [TestCase("lemon-pie")]
+    public void BizcochosYTartas_TienenSuDibujoParaLaBarra(string clave) =>
+        File.ReadAllText(Path.Combine(CarpetaJs(), $"presentacion-{clave}.js")).Should().Contain(" mostrador:");
+
     private static string CarpetaJs([CallerFilePath] string esteArchivo = "") =>
         Path.Combine(Path.GetDirectoryName(esteArchivo)!, "..", "..", "RecetarioCafeteria.Blazor", "wwwroot", "js", "animaciones");
 }

@@ -1,0 +1,61 @@
+@* Cómo queda el producto servido, para que se quede en la memoria: el dibujo, el nombre y 3 líneas como mucho. *@
+@inject IJSRuntime JS
+@inject ILogger<ProductoFinal> Logger
+@inject FotosLigeras Fotos
+
+<section @ref="_caja" class="producto @(ConTitulo ? null : "en-la-mesa")">
+    @if (ConTitulo)
+    {
+        <p class="bien">✓ ¡Correcto!</p>
+        <h1 @ref="_titulo" tabindex="-1">@Receta.Titulo</h1>
+    }
+    @if (Receta.Presentacion is null || _sinDibujo)
+    {
+        <img src="@Fotos.Ruta(Receta.FotoUrl)" alt="@Receta.Titulo"/>
+    }
+    else
+    {
+        <svg data-presentacion="@Receta.Presentacion.Clave" preserveAspectRatio="xMidYMid meet" role="img" aria-label="@($"{Receta.Titulo}, como se sirve")"></svg>
+    }
+    @if (Receta.Presentacion is not null)
+    {
+        <ul>
+            @foreach (var linea in Receta.Presentacion.Pasos)
+            {
+                <li>@linea</li>
+            }
+        </ul>
+    }
+</section>
+
+@code {
+    [Parameter, EditorRequired] public RecetaParaJugar Receta { get; set; } = null!;
+
+    /// <summary>Sin título cuando la página ya lo dice de otra forma.</summary>
+    [Parameter] public bool ConTitulo { get; set; } = true;
+
+    private ElementReference _caja;
+    private ElementReference _titulo;
+    private bool _sinDibujo;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+
+        try
+        {
+            if (ConTitulo)
+                await _titulo.FocusAsync(preventScroll: true);
+            await using var modulo = await JS.InvokeAsync<IJSObjectReference>("import", "./js/producto.js");
+            await modulo.InvokeVoidAsync("presentar", _caja);
+        }
+        catch (Exception ex) when (ex is JSException or JSDisconnectedException or OperationCanceledException)
+        {
+            // Sin dibujo queda la foto
+            Logger.LogWarning(ex, "No se pudo dibujar la presentación de {Receta}", Receta.Titulo);
+            _sinDibujo = true;
+            StateHasChanged();
+        }
+    }
+}

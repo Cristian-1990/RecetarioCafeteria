@@ -1,6 +1,6 @@
 import { K, st, pieza } from './comun.js';
 import { TARTA } from './bizcocho.js';
-import { RELLENO, QUESO_CREMA, abrir, tostar, untarBase, poner, servirRelleno, quesoCrema, sal, lonchas, fiambre, asoma } from './relleno.js';
+import { RELLENO, QUESO_CREMA, abrir, tostar, untarBase, poner, servirRelleno, quesoCrema, sal, lonchas, fiambre, abanico, asoma } from './relleno.js';
 
 /* ================= Dibujos sueltos (caja de 120 x 120) ================= */
 const pavo=fiambre('#F8E0CC','#CF9A68','#FFF3E6');
@@ -8,7 +8,7 @@ const IC={
  mollete:RELLENO.mollete,
  crema:`<path d="M-50 -14 L-42 40 Q0 54 42 40 L50 -14Z" fill="#7FB2DC" ${st}/><ellipse cy="-16" rx="50" ry="17" fill="#fff" ${st}/><ellipse cy="-15" rx="40" ry="11" fill="#FFFDF5"/><path d="M-24 -16 Q-8 -24 4 -16 T28 -17" fill="none" stroke="#D9CEAE" stroke-width="4" stroke-linecap="round"/><path d="M-32 4 L32 4 L28 32 Q0 40 -28 32Z" fill="#fff" ${st}/><text y="26" font-size="19" text-anchor="middle" fill="${K}">queso</text>`,
  sal:RELLENO.sal,
- pavo:`<g transform="translate(-2 -21) rotate(-10) scale(.52)">${pavo}</g><g transform="translate(2 21) rotate(-10) scale(.52)">${pavo}</g>`,
+ pavo:abanico('#F8E0CC','#CF9A68','#FFF3E6'),
  aceite:TARTA.aceite,
  patatas:RELLENO.patatas,
  untador:RELLENO.untador,

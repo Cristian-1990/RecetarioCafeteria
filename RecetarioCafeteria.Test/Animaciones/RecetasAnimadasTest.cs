@@ -233,6 +233,15 @@ public class RecetasAnimadasTest
         CatalogoAnimaciones.DibujoUtensilio(clave, "Cuchillo de punta redonda").Should().Be($"{clave}/untador");
     }
 
+    [Test]
+    public void RellenoDeYorkYQueso_NoLlevaTomate()
+    {
+        var relleno = RecetasAnimadas.Todas().Single(r => r.Titulo == "Relleno de york y queso");
+
+        relleno.Ingredientes.Should().NotContain(i => i.Nombre.Contains("omate"));
+        relleno.Pasos.Should().NotContain(p => p.Descripcion.Contains("omate") || p.Animacion!.Contains("tomate"));
+    }
+
     [TestCase("relleno-jamon-tomate")]
     [TestCase("relleno-york-queso")]
     [TestCase("relleno-pavo-queso")]
@@ -297,7 +306,7 @@ public class RecetasAnimadasTest
     [TestCase("Bloque de helado de nata", "milkshake/helado", false)]
     [TestCase("Nata en spray", "milkshake/nata", false)]
     [TestCase("Sirope de chocolate", "milkshake/chocolate", false)]
-    [TestCase("Sirope de vainilla", "milkshake/sirope", true)]
+    [TestCase("Sirope saborizante de vainilla", "milkshake/sirope", true)]
     public void Milkshake_DistingueLosSiropesYSoloEnseñaLosMlDelSabor(string nombre, string dibujo, bool enseñaCantidad)
     {
         CatalogoAnimaciones.DibujoIngrediente("milkshake", nombre).Should().Be(dibujo);
@@ -309,7 +318,7 @@ public class RecetasAnimadasTest
     public void Smoothie_DistingueLaBlendtecDeSuJarra(string nombre, string dibujo) =>
         CatalogoAnimaciones.DibujoUtensilio("smoothie", nombre).Should().Be(dibujo);
 
-    [TestCase("Sirope de chocolate", "ice-capuchino/chocolate", true)]
+    [TestCase("Sirope saborizante de chocolate", "ice-capuchino/chocolate", true)]
     [TestCase("Café", "ice-capuchino/cafe", true)]
     [TestCase("Leche", "ice-capuchino/leche", true)]
     [TestCase("Cacao en polvo", "ice-capuchino/cacao", false)]
@@ -328,7 +337,7 @@ public class RecetasAnimadasTest
         CatalogoAnimaciones.EnseñaCantidad("frappe-latte", nombre).Should().Be(enseñaCantidad);
     }
 
-    [TestCase("Sirope de chai", "chai-latte-frio/sirope", false)]
+    [TestCase("Sirope saborizante de chai", "chai-latte-frio/sirope", false)]
     [TestCase("Leche", "chai-latte-frio/leche", true)]
     [TestCase("Canela en polvo", "chai-latte-frio/canela", false)]
     public void ChaiLatteFrio_SoloEnseñaLosMlDeLaLeche(string nombre, string dibujo, bool enseñaCantidad)
@@ -365,7 +374,7 @@ public class RecetasAnimadasTest
     }
 
     [TestCase("Trozo de helado de nata", "matchashake/helado", false)]
-    [TestCase("Sirope de matcha", "matchashake/sirope", true)]
+    [TestCase("Sirope saborizante de matcha", "matchashake/sirope", true)]
     [TestCase("Leche", "matchashake/leche", true)]
     public void Matchashake_EnseñaLosMl(string nombre, string dibujo, bool enseñaCantidad)
     {
@@ -374,7 +383,7 @@ public class RecetasAnimadasTest
     }
 
     [TestCase("Leche, hasta 4/5 del vaso", "ice-caramel-latte/leche", false)]
-    [TestCase("Sirope salted caramel", "ice-caramel-latte/sirope", true)]
+    [TestCase("Sirope saborizante salted caramel", "ice-caramel-latte/sirope", true)]
     [TestCase("Doble espresso", "ice-caramel-latte/cafe", true)]
     public void IceCaramelLatte_EnseñaLosMl(string nombre, string dibujo, bool enseñaCantidad)
     {
@@ -470,7 +479,6 @@ public class RecetasAnimadasTest
     [TestCase("relleno-jamon-tomate", "Toque de sal", "sal", false)]
     [TestCase("relleno-york-queso", "Lonchas de jamón york", "york", false)]
     [TestCase("relleno-york-queso", "Loncha de queso", "queso", false)]
-    [TestCase("relleno-york-queso", "Tomate rallado", "tomate", false)]
     [TestCase("relleno-pavo-queso", "Queso de untar", "crema", false)]
     [TestCase("relleno-pavo-queso", "Lonchas de pavo", "pavo", false)]
     [TestCase("relleno-pavo-queso", "Toque de sal", "sal", false)]
@@ -532,14 +540,14 @@ public class RecetasAnimadasTest
     [TestCase("cinnamon-roll", "Huevos", "huevos", false)]
     [TestCase("cinnamon-roll", "Aceite para el bol", "aceite", false)]
     [TestCase("cinnamon-roll", "Mantequilla para el relleno, en pomada", "pomada", true)]
-    [TestCase("cinnamon-roll", "Sirope de chai", "chai", true)]
+    [TestCase("cinnamon-roll", "Sirope saborizante de chai", "chai", true)]
     [TestCase("cinnamon-roll", "Panela", "panela", true)]
     [TestCase("cinnamon-roll", "Canela, y un toque al servir", "canela", true)]
     [TestCase("cinnamon-roll", "Manzanas", "manzanas", true)]
     [TestCase("cinnamon-roll", "Huevo para pintar", "huevo", true)]
     [TestCase("cinnamon-roll", "Queso de untar", "queso", true)]
     [TestCase("cinnamon-roll", "Azúcar para la crema", "azucar", true)]
-    [TestCase("cinnamon-roll", "Sirope de galleta", "galleta", true)]
+    [TestCase("cinnamon-roll", "Sirope saborizante de galleta", "galleta", true)]
     public void Tartas_CadaIngredienteTieneSuDibujo(string receta, string nombre, string dibujo, bool aparte)
     {
         CatalogoAnimaciones.DibujoIngrediente(receta, nombre).Should().Be($"{receta}/{dibujo}");

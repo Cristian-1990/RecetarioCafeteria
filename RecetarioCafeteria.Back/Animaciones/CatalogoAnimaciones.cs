@@ -166,13 +166,12 @@ public static class CatalogoAnimaciones
             [
                 ("abrir", "Abrir el mollete"),
                 ("tostar", "Tostar el pan y echar el aceite"),
-                ("tomate", "Poner el tomate y la sal"),
                 ("poner", "Poner el york y el queso"),
                 ("fundir", "Fundir el queso en el tostador"),
                 ("servir", "Servir en la bandeja con patatas")
             ],
-            Ingredientes: [new("mollete", "mollete"), new("tomate", "tomate"), new("sal", "sal"), new("york", "york"), new("queso", "queso"), new("aceite", "aceite"), new("patatas", "patatas")],
-            Utensilios: [new("cuchilloMesa", "cuchillo de mesa"), new("sierra", "cuchillo de sierra"), new("tostador", "tostador"), new("bandeja", "bandeja"), new("mantel", "mantel"), new("servilleta", "servilleta"), new("cuchara", "cuchara")]),
+            Ingredientes: [new("mollete", "mollete"), new("york", "york"), new("queso", "queso"), new("aceite", "aceite"), new("patatas", "patatas")],
+            Utensilios: [new("cuchilloMesa", "cuchillo de mesa"), new("sierra", "cuchillo de sierra"), new("tostador", "tostador"), new("bandeja", "bandeja"), new("mantel", "mantel"), new("servilleta", "servilleta")]),
         new("relleno-pavo-queso", "Relleno de pavo y queso crema",
             Pasos:
             [
@@ -500,11 +499,11 @@ public static class CatalogoAnimaciones
             ],
             Ingredientes:
             [
-                new("pomada", "mantequilla para el relleno") { Aparte = true }, new("chai", "sirope de chai") { Aparte = true },
+                new("pomada", "mantequilla para el relleno") { Aparte = true }, new("chai", "sirope de chai", "saborizante de chai") { Aparte = true },
                 new("panela", "panela") { Aparte = true }, new("canela", "canela") { Aparte = true },
                 new("manzanas", "manzana") { Aparte = true }, new("huevo", "huevo para pintar") { Aparte = true },
                 new("queso", "queso") { Aparte = true }, new("azucar", "azucar para la crema") { Aparte = true },
-                new("galleta", "sirope de galleta") { Aparte = true },
+                new("galleta", "sirope de galleta", "saborizante de galleta") { Aparte = true },
                 new("fuerza", "harina de fuerza"), new("trigo", "harina"), new("azucar", "azucar"), new("sal", "sal"),
                 new("leche", "leche"), new("vainilla", "vainilla"), new("levadura", "levadura"),
                 new("pomada", "mantequilla"), new("huevos", "huevo"), new("aceite", "aceite")
@@ -560,7 +559,7 @@ public static class CatalogoAnimaciones
             ],
             Ingredientes:
             [
-                new("hielo", "hielo"), new("azucar", "azucar"), new("chocolate", "sirope de chocolate") { ConCantidad = true },
+                new("hielo", "hielo"), new("azucar", "azucar"), new("chocolate", "sirope de chocolate", "saborizante de chocolate") { ConCantidad = true },
                 new("cafe", "cafe") { ConCantidad = true },
                 new("leche", "leche") { ConCantidad = true }, new("cacao", "cacao")
             ],

@@ -1,0 +1,60 @@
+@* Final de una partida de tostadas: lo conseguido y, de cada fallo, la regla correcta. *@
+@using RecetarioCafeteria.Back.Formacion.Puntos
+@using RecetarioCafeteria.Back.Formacion.Tostadas
+
+<div class="final-juego">
+    <h1 @ref="_sello" class="sello" tabindex="-1">@(Partida.Fin is FinPartida.PanQuemado ? "¡Se quemó!" : "Servicio terminado")</h1>
+    <p>@(Partida.Fin is FinPartida.PanQuemado
+           ? "El pan se pasó en la salamandra y ahí acaba la partida."
+           : "Tus puntos ya cuentan. ¡Buen servicio!")</p>
+</div>
+
+<dl class="cifras">
+    <div><dt>Servidas</dt><dd>@Partida.Servidas</dd></div>
+    <div><dt>Puntos</dt><dd>@Partida.Puntos</dd></div>
+    <div><dt>Tu récord</dt><dd>@(Resultado?.Mejor.ToString() ?? "…")</dd></div>
+</dl>
+
+@if (Error is not null)
+{
+    <p class="aviso" role="alert">@Error</p>
+}
+else if (Resultado is not null)
+{
+    <p class="aviso @(Resultado.EsRecord ? "bueno" : "neutro")">
+        @(Resultado.EsRecord ? "¡Nuevo récord! " : null)Hoy llevas @Resultado.RankingHoy de @ReglasTostadas.MaximoRankingPorDia puntos para el ranking.
+    </p>
+}
+
+@if (Partida.Lecciones.Count > 0)
+{
+    <h2>Para la próxima</h2>
+    <ul class="lecciones">
+        @foreach (var leccion in Partida.Lecciones)
+        {
+            <li>@leccion</li>
+        }
+    </ul>
+}
+
+<button class="boton" type="button" @onclick="OtraVez">Otro servicio</button>
+<a class="boton claro" href="/formacion/ranking">Ver el ranking</a>
+<a class="boton claro" href="/formacion">Volver al menú</a>
+
+@code {
+    [Parameter, EditorRequired] public PartidaTostadas Partida { get; set; } = null!;
+
+    /// <summary>Null mientras se guarda.</summary>
+    [Parameter] public FinTostadasResponse? Resultado { get; set; }
+
+    [Parameter] public string? Error { get; set; }
+    [Parameter] public EventCallback OtraVez { get; set; }
+
+    private ElementReference _sello;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+            await _sello.FocusAsync();
+    }
+}

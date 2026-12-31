@@ -7,12 +7,14 @@
 
 <div class="d-flex flex-wrap align-center justify-space-between mb-5" style="gap:0.75rem 1.5rem;">
     <h1 class="titulo-pagina" style="margin:0;">Recetas</h1>
-    <MudButton Variant="Variant.Filled"
-               Color="Color.Primary"
-               StartIcon="@Icons.Material.Filled.Add"
-               Href="/recetas/nueva">
-        Nueva receta
-    </MudButton>
+    <AuthorizeView Policy="@Politicas.Encargado">
+        <MudButton Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   StartIcon="@Icons.Material.Filled.Add"
+                   Href="/recetas/nueva">
+            Nueva receta
+        </MudButton>
+    </AuthorizeView>
 </div>
 
 <MudGrid Class="mb-4" Spacing="3">
@@ -176,6 +178,10 @@ else
 }
 
 @code {
+    /// <summary>Desde el inicio se llega con una categoría elegida o una búsqueda hecha.</summary>
+    [SupplyParameterFromQuery] private string? Categoria { get; set; }
+    [SupplyParameterFromQuery] private string? Buscar { get; set; }
+
     private IEnumerable<Receta> _recetas = [];
     private CategoriaReceta? _categoriaSeleccionada;
     private GrupoRecetas? _grupo;
@@ -233,6 +239,9 @@ else
 
     protected override async Task OnInitializedAsync()
     {
+        _busqueda = Buscar ?? string.Empty;
+        if (Enum.TryParse<CategoriaReceta>(Categoria, ignoreCase: true, out var categoria) && Enum.IsDefined(categoria))
+            _categoriaSeleccionada = categoria.Principal();
         await CargarAsync();
     }
 

@@ -1,0 +1,86 @@
+@page "/formacion/tostadas/editar"
+@attribute [Authorize(Policy = Politicas.Encargado)]
+@inject IServiceScopeFactory Scopes
+
+<PageTitle>Tostadas del juego</PageTitle>
+
+<MenuEncargado/>
+<h1>Tostadas del juego</h1>
+<p class="nota">Las que marques salen en «Servicio de tostadas». El recetario no cambia.</p>
+
+@if (_error is not null)
+{
+    <p class="aviso" role="alert">@_error</p>
+}
+
+@if (_tostadas is null || _resumen is null)
+{
+    <p class="nota">Cargando…</p>
+}
+else
+{
+    @if (_tostadas.All(t => !t.Activa))
+    {
+        <p class="aviso neutro">No hay ninguna activa: ahora no se puede jugar.</p>
+    }
+    @foreach (var tostada in _tostadas)
+    {
+        <section class="ficha" @key="tostada.Id">
+            <h2>@tostada.Nombre</h2>
+            <p>@string.Join(" → ", tostada.Capas.Select(c => c.Nombre).Prepend(tostada.Pan))</p>
+            <div class="pie">
+                <label class="casilla">
+                    <input type="checkbox" checked="@tostada.Activa" @onchange="e => ActivarAsync(tostada.Id, e.Value is true)"/> Sale en el juego
+                </label>
+                <a class="enlace" href="@($"/formacion/tostadas/editar/{tostada.Id}")" aria-label="@($"Editar {tostada.Nombre}")">Editar</a>
+            </div>
+        </section>
+    }
+    <a class="boton" href="/formacion/tostadas/editar/nueva">Añadir tostada</a>
+
+    <h2>Cómo se está jugando</h2>
+    @if (_resumen.Partidas == 0)
+    {
+        <p class="nota">Todavía no ha jugado nadie.</p>
+    }
+    else
+    {
+        <p class="nota">Entre todos y sin nombres.</p>
+        <dl class="lista">
+            <div><dt>Partidas</dt><dd>@_resumen.Partidas</dd></div>
+            <div><dt>Puntuación media</dt><dd>@_resumen.PuntuacionMedia</dd></div>
+            <div><dt>Mejor racha de servidas sin fallos</dt><dd>@_resumen.MejorRacha</dd></div>
+            <div><dt>Panes quemados</dt><dd>@_resumen.PanesQuemados</dd></div>
+            <div><dt>Panes sacados pálidos</dt><dd>@_resumen.PanesPalidos</dd></div>
+        </dl>
+        @if (_resumen.Errores.Count > 0)
+        {
+            <h2>Lo que más se falla</h2>
+            <dl class="lista">
+                @foreach (var error in _resumen.Errores)
+                {
+                    <div><dt>@error.Ingrediente, en «@error.Receta»</dt><dd>@(error.Veces == 1 ? "1 vez" : $"{error.Veces} veces")</dd></div>
+                }
+            </dl>
+        }
+    }
+}
+
+@code {
+    private IReadOnlyList<TostadaEditableResponse>? _tostadas;
+    private ResumenTostadasResponse? _resumen;
+    private string? _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _tostadas = await Scopes.ConAsync((ITostadasEditorService s) => s.GetAllAsync());
+        _resumen = await Scopes.ConAsync((ITostadasEditorService s) => s.GetResumenAsync());
+    }
+
+    private async Task ActivarAsync(int id, bool activa)
+    {
+        var resultado = await Scopes.ConAsync((ITostadasEditorService s) => s.ActivarAsync(id, activa));
+        _error = resultado.IsFailure ? resultado.Error.Message : null;
+        _tostadas = await Scopes.ConAsync((ITostadasEditorService s) => s.GetAllAsync());
+    }
+}

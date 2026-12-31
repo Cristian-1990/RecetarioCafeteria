@@ -34,6 +34,8 @@ export const sal=k=>rep(26,i=>k*26>i?`<rect x="${suelto(i)[0]}" y="${suelto(i)[1
 export const lonchas=(dibujo,n,sitios=[[-3,-37,-3],[3,35,3]])=>sitios.map(([x,y,r],i)=>{const u=lin(n,i,i+1);return u>0?`<g opacity="${Math.min(1,u*3)}" transform="translate(${x} ${mez(y-190,y,u*u)}) rotate(${r}) scale(${mez(1.15,1,u)})">${dibujo}</g>`:''}).join('');
 // Loncha de fiambre (york, pavo): lisa y ovalada, con su borde
 export const fiambre=(col,borde,brillo)=>`<path d="M-100 2 C-102 -26 -60 -40 0 -40 C60 -40 102 -26 100 2 C98 28 56 40 -2 40 C-60 40 -98 28 -100 2Z" fill="${borde}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><path d="M-92 1 C-92 -22 -54 -33 0 -33 C54 -33 92 -22 92 1 C90 22 50 33 -2 33 C-54 33 -90 22 -92 1Z" fill="${col}"/><path d="M-66 -10 Q-40 -22 -12 -18 M20 14 Q44 18 64 6 M-44 14 Q-30 20 -14 17" fill="none" stroke="${brillo}" stroke-width="5" stroke-linecap="round"/>`;
+// Las lonchas sueltas para la lista: tres en abanico, con su borde y sus vetas
+export const abanico=(col,borde,brillo)=>[[20,-20,12],[2,-2,4],[-16,16,-6]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-36 2 C-38 -22 -20 -36 2 -35 C26 -34 38 -18 36 4 C34 26 18 36 -4 35 C-24 34 -35 22 -36 2Z" fill="${borde}" ${st}/><path d="M-30 2 C-31 -18 -16 -29 2 -29 C22 -28 31 -15 30 4 C28 21 15 29 -4 29 C-20 28 -29 18 -30 2Z" fill="${col}"/><path d="M-20 -6 Q-10 -20 6 -18 M-14 14 Q0 22 14 10 M4 -4 Q12 -6 18 0" fill="none" stroke="${brillo}" stroke-width="4.5" stroke-linecap="round"/></g>`).join('');
 // Loncha de queso. q: cuánto se ha fundido, de 0 (recta) a 1 (blanda, con las puntas caídas)
 export const queso=(q=0)=>{const v=(a,b)=>mez(a,b,q);return `<g transform="scale(1 1.45)"><path d="M${v(-84,-98)} ${v(-44,-34)} Q0 ${v(-44,-56)} ${v(84,96)} ${v(-44,-36)} Q${v(84,112)} 0 ${v(84,98)} ${v(44,40)} Q${v(42,60)} ${v(44,70)} ${v(30,30)} ${v(44,46)} Q0 ${v(44,38)} ${v(-30,-26)} ${v(44,50)} Q${v(-50,-58)} ${v(44,72)} ${v(-84,-96)} ${v(44,38)} Q${v(-84,-114)} 0 ${v(-84,-98)} ${v(-44,-34)}Z" fill="${color([250,212,92],[255,196,58],q)}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><path d="M-62 -24 Q-20 -34 20 -28 M-50 18 Q-10 10 30 20" fill="none" stroke="#FFEFB0" stroke-width="6" stroke-linecap="round"/>${q>.3?[[-40,-6,7],[14,2,9],[56,-10,6],[-8,28,6]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r*(q-.3)/.7}" fill="#FFE07A" stroke="#D9921F" stroke-width="3"/>`).join(''):''}</g>`};
 
@@ -47,7 +49,7 @@ export const RELLENO={
  mollete:`<g transform="translate(0 36) scale(.5)">${deLado()}</g>`,
  patatas:`<path d="M-36 -50 L-28 -44 L-20 -50 L-12 -44 L-4 -50 L4 -44 L12 -50 L20 -44 L28 -50 L36 -44 V46 L28 52 L20 46 L12 52 L4 46 L-4 52 L-12 46 L-20 52 L-28 46 L-36 52Z" fill="#E2452A" ${st}/><ellipse cy="0" rx="30" ry="27" fill="#FFF6DC" ${st}/>${patata(-6,6,-14,.6)}${patata(9,-6,24,.6)}`,
  sal:TARTA.sal,
- queso:`<g transform="rotate(-8) scale(.6)">${queso()}</g>`,
+ queso:`<path d="M-26 -44 L52 -34 L42 34 L-36 24Z" fill="#E9B22E" ${st}/><path d="M-46 -30 L34 -26 L30 46 L-50 42Z" fill="#FFD65C" ${st}/><path d="M34 -26 L30 46 L-50 42 L-49.5 34 Q8 40 20 26 Q28 6 26 -26.4Z" fill="#F4BE3A"/>${[[-28,-10,8],[2,-14,5],[-10,10,10],[-34,22,5],[14,14,6]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#E9A92A"/><path d="M${x-r*.7} ${y+r*.7} A${r} ${r} 0 0 0 ${x+r*.95} ${y+r*.3}" fill="none" stroke="#FFF0B8" stroke-width="2.5" stroke-linecap="round"/>`).join('')}`,
  cuchara:CUCHARA,
  untador:TOSTADA.untador,
  tostador:TOSTADA.tostador,

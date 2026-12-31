@@ -1,0 +1,75 @@
+@page "/formacion"
+@attribute [Authorize(Policy = AccesoFormacion.Politica)]
+@inject IServiceScopeFactory Scopes
+
+<PageTitle>Formación</PageTitle>
+
+<MenuTrabajador/>
+
+@if (_yo is not null)
+{
+    <div class="portada con-dibujo">
+        <div>
+            <h1>Hola, <em>@_yo.Alias</em></h1>
+            <p>@_yo.Nivel.Nombre()</p>
+        </div>
+        <ClienteLeon/>
+    </div>
+    <a class="boton modo" href="/formacion/jugar/test">
+        <span class="dibujo"><V60 Paso="7" ConHervidor="false" ConNombre="false"/></span>
+        <span class="titulo">Test con puntos</span>
+        <small>10 preguntas, 20 segundos cada una.</small>
+    </a>
+    <a class="boton claro modo" href="/formacion/intruso">
+        <svg class="dibujo" viewBox="0 0 100 92" aria-hidden="true">
+            <path d="M4 78H96V86H4Z" fill="#D9A768" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M12 40H38V72Q38 78 32 78H18Q12 78 12 72Z" fill="#F2C94C" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M10 30H40V41H10Z" fill="#B2452A" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M60 40Q46 44 48 60Q50 78 66 78T84 60Q86 44 72 40Q66 38 60 40Z" fill="#D8362B" stroke="#111111" stroke-width="4"/>
+            <path d="M66 40Q66 32 72 28M66 38Q58 30 52 34" fill="none" stroke="#2F6B1F" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="66" cy="50" r="25" fill="#CFE9F2" fill-opacity=".45" stroke="#111111" stroke-width="6"/>
+            <path d="M48 68L32 86" stroke="#111111" stroke-width="10" stroke-linecap="round"/>
+        </svg>
+        <span class="titulo">El intruso</span>
+        <small>¿Qué lleva cada receta? Todas las que puedas en 100 segundos.</small>
+    </a>
+    <a class="boton claro modo" href="/formacion/tostadas">
+        <span class="dibujo"><Salamandra Punto="RecetarioCafeteria.Back.Formacion.Tostadas.PuntoPan.Dorado"/></span>
+        <span class="titulo">Servicio de tostadas</span>
+        <small>Tuesta, monta y sirve. ¡Que no se queme el pan!</small>
+    </a>
+    <a class="boton claro modo" href="/formacion/jugar/repaso">
+        <span class="dibujo"><V60 Paso="10" ConHervidor="false" ConNombre="false"/></span>
+        <span class="titulo">Repaso libre</span>
+        <small>Preguntas sin tiempo ni puntos, con calma.</small>
+    </a>
+}
+else if (_error is not null)
+{
+    <p class="aviso" role="alert">@_error</p>
+}
+
+<form method="post" action="/formacion/sesion/salir">
+    <AntiforgeryToken/>
+    <button class="enlace" type="submit">Cerrar sesión</button>
+</form>
+
+@code {
+    [CascadingParameter] private Task<AuthenticationState> Estado { get; set; } = null!;
+
+    private TrabajadorResponse? _yo;
+    private string? _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var id = (await Estado).User.TrabajadorId();
+        if (id is null)
+            return;
+
+        var resultado = await Scopes.ConAsync((ITrabajadorService s) => s.GetByIdAsync(id));
+        if (resultado.IsSuccess)
+            _yo = resultado.Value;
+        else
+            _error = resultado.Error.Message;
+    }
+}

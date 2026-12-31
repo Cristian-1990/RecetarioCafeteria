@@ -1,0 +1,126 @@
+using RecetarioCafeteria.Back.Formacion.Dto;
+using RecetarioCafeteria.Back.Formacion.Puntos;
+
+namespace RecetarioCafeteria.Back.Formacion.Recetas;
+
+/// <param name="Fallos">Cartas erróneas que se han tocado.</param>
+public record RecetaResuelta(RecetaParaJugar Receta, int Fallos);
+
+/// <summary>
+/// Una ronda de "El intruso": recetas sin parar hasta que se acaba el tiempo. Fallar resta puntos y
+/// tiempo, pero deja seguir mientras quede. No guarda nada ni sabe de pantallas: quien la usa le dice cuánto tiempo ha pasado.
+/// </summary>
+public class PartidaIntruso
+{
+    private readonly IReadOnlyList<RecetaParaJugar> _recetas;
+    private readonly List<RecetaResuelta> _resueltas = [];
+    private readonly HashSet<int> _elegidos = [];
+    private readonly HashSet<int> _descartados = [];
+    private int _indice;
+
+    /// <param name="recetas">Ya mezcladas. Si se acaban, vuelve a empezar por la primera.</param>
+    public PartidaIntruso(IReadOnlyList<RecetaParaJugar> recetas)
+    {
+        if (recetas.Count == 0)
+            throw new ArgumentException("Hace falta al menos una receta.", nameof(recetas));
+        _recetas = recetas;
+        Repartir();
+    }
+
+    public RecetaParaJugar Receta => _recetas[_indice % _recetas.Count];
+
+    /// <summary>Las cartas de este nivel: las de la receta y las erróneas, mezcladas.</summary>
+    public IReadOnlyList<IngredienteJuego> Cartas { get; private set; } = [];
+
+    /// <summary>Sube con cada receta acertada.</summary>
+    public int Nivel => _indice + 1;
+
+    /// <summary>Cambia con cada receta, aunque salga otra vez la misma.</summary>
+    public int Numero => _indice;
+
+    public TimeSpan Queda { get; private set; } = ReglasIntruso.Duracion;
+    public int Puntos { get; private set; }
+
+    /// <summary>Fallos en la receta que se está haciendo.</summary>
+    public int Fallos { get; private set; }
+
+    public int FallosTotales { get; private set; }
+
+    /// <summary>Está completa y se enseña cómo se presenta. Mientras, el tiempo no corre.</summary>
+    public bool Acertada { get; private set; }
+
+    public bool Terminada => Queda <= TimeSpan.Zero;
+    public IReadOnlyList<RecetaResuelta> Resueltas => _resueltas;
+
+    public bool Elegido(int ingrediente) => _elegidos.Contains(ingrediente);
+
+    /// <summary>Se tocó, no iba en la receta y está boca abajo.</summary>
+    public bool Descartado(int ingrediente) => _descartados.Contains(ingrediente);
+
+    /// <summary>Pasa el tiempo. Devuelve si ha cambiado algo que se vea: el segundo o el final.</summary>
+    public bool Avanzar(TimeSpan tiempo)
+    {
+        if (Terminada || Acertada || tiempo <= TimeSpan.Zero)
+            return false;
+
+        var antes = Math.Ceiling(Queda.TotalSeconds);
+        Quitar(tiempo);
+        return Math.Ceiling(Queda.TotalSeconds) != antes;
+    }
+
+    /// <summary>
+    /// Se toca una carta. Si va en la receta, se queda elegida, y con la última la receta está hecha: el orden da
+    /// igual. Si no va, es un fallo y se descarta.
+    /// </summary>
+    /// <returns>Si iba en la receta. Null si esa carta ya no se puede tocar.</returns>
+    public bool? Tocar(int ingrediente)
+    {
+        if (Terminada || Acertada || Elegido(ingrediente) || Descartado(ingrediente))
+            return null;
+
+        if (Cartas[ingrediente].Intruso)
+        {
+            Fallos++;
+            FallosTotales++;
+            Puntos -= ReglasIntruso.PorFallo;
+            Quitar(ReglasIntruso.TiempoPorFallo);
+            _descartados.Add(ingrediente);
+            return false;
+        }
+
+        _elegidos.Add(ingrediente);
+        if (_elegidos.Count == Cartas.Count(i => !i.Intruso))
+        {
+            Acertada = true;
+            Puntos += ReglasIntruso.PorReceta;
+            _resueltas.Add(new RecetaResuelta(Receta, Fallos));
+        }
+
+        return true;
+    }
+
+    /// <summary>Pasa a la receta siguiente y vuelve a correr el tiempo.</summary>
+    public void Seguir()
+    {
+        if (!Acertada)
+            return;
+
+        Acertada = false;
+        Fallos = 0;
+        _elegidos.Clear();
+        _descartados.Clear();
+        _indice++;
+        Repartir();
+    }
+
+    private void Quitar(TimeSpan tiempo) => Queda = tiempo >= Queda ? TimeSpan.Zero : Queda - tiempo;
+
+    private void Repartir()
+    {
+        var suyas = Receta.Despensa.Where(i => !i.Intruso).ToList();
+        var erroneas = Receta.Despensa.Where(i => i.Intruso).Take(ReglasIntruso.Intrusos(Nivel, suyas.Count));
+        var cartas = suyas.Concat(erroneas).ToArray();
+        Random.Shared.Shuffle(cartas);
+        Cartas = cartas;
+    }
+}

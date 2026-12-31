@@ -30,7 +30,7 @@ function batir(t,s){
   const antes=1-tramo(t,.665,.7),luego=tramo(t,.7,.745),fila=(i,d,c,de)=>{const o=mez(.3,1,tramo(t,de,de+.03))*antes;return ic(d,440,70+i*98,.68,0,o)+txt(494,84+i*98,c,37,'start',K,o)};
   return `${licuadora(x,baja*330,niv,col,(m>0?masa(x,64,niv+6,316,on?0:12,col,tramo(m,.25,.8)):'')+dib(h=>h[1]>150)+montonAzucar(x,208,az*1.4*(1-le)*(1-m))+(m<.9?ola(x,niv,s,on):''),'c3',vib,t>.67,4)}${dib(h=>h[1]<=150)}${granosAzucar(x,196,az,2,s)}
   ${cucharada(x,az,2,tramo(t,.215,.24)*(1-tramo(t,.34,.365)))}${echar(x,t,IC.sirope,.37,.475,si,hasta,`rgb(${SIROPE})`,9)}${echar(x,t,BRIK_LECHE,.495,.65,le,hasta,'#FFFDF7',15)}
-  ${antes>0?fila(0,'hielo','9 hielos',0)+fila(1,'azucar','2 cucharadas',.215)+fila(2,'sirope','Sirope chai',.37)+fila(3,'leche','250 ml',.495):''}
+  ${antes>0?fila(0,'hielo','9 hielos',0)+fila(1,'azucar','2 cucharadas',.215)+fila(2,'sirope','Saborizante chai',.37)+fila(3,'leche','250 ml',.495):''}
   ${cartel('4',luego)}${sello(580,396,lin(t,.945,.98))}`;
 }
 // Primera mitad de servir: el granizado llena la copa al ras
@@ -46,6 +46,6 @@ const servir=(t,s)=>t<.5?llenar(t/.5,s):acabarCopa((t-.5)/.5,s,{col:COL},ic,'can
 export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
 export const pasos={
- batir:{f:batir,seg:12,quieto:.6,a:'En la jarra de la Blendtec caen 9 hielos, 2 cucharadas de azúcar blanco, sirope de chai y 250 mililitros de leche. Baja la cúpula y bate a potencia 4 hasta que queda un granizado.'},
+ batir:{f:batir,seg:12,quieto:.6,a:'En la jarra de la Blendtec caen 9 hielos, 2 cucharadas de azúcar blanco, sirope saborizante de chai y 250 mililitros de leche. Baja la cúpula y bate a potencia 4 hasta que queda un granizado.'},
  servir:{f:servir,seg:10,quieto:.97,a:'El granizado llena una copa de balón al ras del borde. Después cae canela y entra una pajita.'}
 };

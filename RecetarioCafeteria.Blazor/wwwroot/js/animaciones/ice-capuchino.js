@@ -59,6 +59,6 @@ const servir=(t,s)=>t<.6?copaLlena(t/.6,s):acabar((t-.6)/.4,s);
 export const dibujos=IC;
 // seg: duración del bucle. quieto: momento de la imagen fija. a: lo que oye el lector de pantalla
 export const pasos={
- batir:{f:batir,seg:13,quieto:.635,a:'En la jarra de la Blendtec caen 7 hielos, 3 cucharadas de azúcar, 20 mililitros de sirope de chocolate, 30 mililitros de café y 250 mililitros de leche. Baja la cúpula y bate a potencia 4 mientras el reloj llega a 45 segundos, hasta que queda un granizado.'},
+ batir:{f:batir,seg:13,quieto:.635,a:'En la jarra de la Blendtec caen 7 hielos, 3 cucharadas de azúcar, 20 mililitros de sirope saborizante de chocolate, 30 mililitros de café y 250 mililitros de leche. Baja la cúpula y bate a potencia 4 mientras el reloj llega a 45 segundos, hasta que queda un granizado.'},
  servir:{f:servir,seg:11,quieto:.97,a:'Se pinta una copa de balón con sirope de chocolate y se llena con un granizado espeso, al ras del borde. Después cae el cacao y entra una pajita.'}
 };

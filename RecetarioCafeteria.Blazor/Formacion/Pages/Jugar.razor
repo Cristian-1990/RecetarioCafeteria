@@ -1,0 +1,271 @@
+@page "/formacion/jugar/{Partida}"
+@using System.Diagnostics
+@using RecetarioCafeteria.Back.Formacion.Puntos
+@attribute [Authorize(Policy = AccesoFormacion.Politica)]
+@implements IDisposable
+@inject IServiceScopeFactory Scopes
+
+<PageTitle>@(_repaso ? "Repaso libre" : "Test con puntos")</PageTitle>
+
+@if (_error is not null)
+{
+    <p class="aviso" role="alert">@_error</p>
+    <a class="boton claro" href="/formacion">Volver al menú</a>
+}
+else if (_partida is null)
+{
+    <p class="nota">Preparando la barra…</p>
+}
+else if (_verResultado)
+{
+    <ResultadoTest Marcador="_marcador" Repaso="_repaso" Fallos="_fallos" OtraVez="EmpezarAsync"/>
+}
+else
+{
+    <a class="enlace salir" href="/formacion">← Salir al menú</a>
+
+    <div class="marcador @(_repaso ? "sin-datos" : _fuego)">
+        @if (!_repaso)
+        {
+            <Local/>
+        }
+        <div class="taza @(_repaso ? "sola" : null)"><V60 Paso="_marcador.Aciertos" ConNombre="!_repaso"/></div>
+        @* En el repaso, el V60 va solo: nada que distraiga de leer *@
+        @if (!_repaso)
+        {
+            <dl class="datos">
+                <div><dt>Comanda</dt><dd>@(_indice + 1)/@_partida.Preguntas.Count</dd></div>
+                <div><dt>Aciertos</dt><dd>@_marcador.Aciertos</dd></div>
+                <div><dt>Puntos</dt><dd>@_marcador.Puntos</dd></div>
+                <div class="racha @_fuego">
+                    <dt>Racha</dt>
+                    <dd @key="_marcador.Racha">
+                        <svg viewBox="0 0 40 48" aria-hidden="true"><path class="llama" d="M21 2C24 13 36 17 36 31C36 41 29 46 20 46S4 41 4 31C4 23 9 20 11 12C15 14 16 17 16 20C20 16 22 9 21 2Z"/><path class="centro" d="M20 25C22 30 28 31 28 37C28 42 24 44 20 44S12 42 12 37C12 32 18 31 20 25Z"/></svg>
+                        <b>@_marcador.Racha</b><span>×@ReglasPuntos.Multiplicador(_marcador.Racha).ToString("0.#", Espanol)</span>
+                    </dd>
+                </div>
+                @if (_respondida && _marcador.Ganados > 0)
+                {
+                    <span class="ganados" aria-hidden="true">+@_marcador.Ganados</span>
+                }
+            </dl>
+        }
+    </div>
+
+    @if (!_repaso)
+    {
+        <div @key="@($"reloj-{_indice}")" class="reloj @(_respondida ? "parado" : null)" role="img"
+             aria-label="@ReglasPuntos.TiempoPorPregunta.TotalSeconds segundos por pregunta"><i style="animation-duration:@(ReglasPuntos.TiempoPorPregunta.TotalSeconds)s"></i></div>
+    }
+
+    <section @key="@($"comanda-{_indice}")" class="comanda">
+        <div class="cabecera">
+            <span>@(_repaso ? $"Pregunta {_indice + 1} de {_partida.Preguntas.Count}" : $"Comanda {_indice + 1:00}")</span><span>@_pregunta.Categoria.Nombre</span>
+        </div>
+        <h1 @ref="_titulo" tabindex="-1">@_pregunta.Texto</h1>
+    </section>
+
+    <div class="opciones">
+        @foreach (var (opcion, posicion) in _orden.Select((o, i) => (o, i)))
+        {
+            <button @key="@($"{_indice}-{opcion}")" type="button" class="opcion @Estado(opcion)" disabled="@(_respondida || _guardando)"
+                    @onclick="() => ResponderAsync(opcion)">
+                <span class="letra" aria-hidden="true">@("ABCD"[posicion])</span><span>@_pregunta.Opciones[opcion]</span>
+            </button>
+        }
+    </div>
+
+    <div aria-live="polite">
+        @if (_respondida)
+        {
+            <div class="correccion @(_marcador.Acierto ? "bien" : "mal")">
+                @if (!_repaso)
+                {
+                    <ClienteLeon Animo="@(_marcador.Acierto ? ClienteLeon.AnimoLeon.Encantado : ClienteLeon.AnimoLeon.Enfadado)"/>
+                }
+                <div>
+                    <h2>@_titular</h2>
+                    <p>@_pregunta.Explicacion</p>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (_respondida)
+    {
+        <button @ref="_siguiente" class="boton" type="button" @onclick="Seguir">
+            @(_marcador.Terminado ? "Ver mi resultado" : _repaso ? "Siguiente pregunta" : "Siguiente comanda")
+        </button>
+    }
+}
+
+@code {
+    /// <summary>"repaso", o cualquier otra cosa para el test con puntos.</summary>
+    [Parameter] public string Partida { get; set; } = string.Empty;
+
+    [CascadingParameter] private Task<AuthenticationState> Usuario { get; set; } = null!;
+
+    private static readonly System.Globalization.CultureInfo Espanol = System.Globalization.CultureInfo.GetCultureInfo("es-ES");
+    private static readonly string[] Bien = ["¡Marchando!", "¡Perfecto!", "Eso es barra", "¡Clavado!", "Al punto"];
+    private static readonly string[] Mal = ["Casi", "Se te escapó", "Otra vez será", "Ojo con esta"];
+    private static readonly MarcadorResponse Vacio = new(false, 0, 0, 0, 0, 0, false, NivelMaestria.Aprendiz);
+
+    private string _trabajadorId = string.Empty;
+    private PartidaResponse? _partida;
+    private MarcadorResponse _marcador = Vacio;
+    private readonly List<PreguntaResponse> _fallos = [];
+    private int _indice;
+    private int[] _orden = [];
+    private int? _elegida;
+    private bool _respondida;
+    private bool _guardando;
+    private bool _verResultado;
+    private string _titular = string.Empty;
+    private string? _error;
+
+    private long _empieza;
+    private CancellationTokenSource? _cuentaAtras;
+    private ElementReference _titulo;
+    private ElementReference _siguiente;
+    private bool _enfocarTitulo;
+    private bool _enfocarSiguiente;
+
+    private bool _repaso => Partida.Equals("repaso", StringComparison.OrdinalIgnoreCase);
+
+    // Sube con el premio: apagada, ×1,5 y ×2
+    private string? _fuego => ReglasPuntos.Multiplicador(_marcador.Racha) switch { >= 2 => "ardiendo", > 1 => "encendida", _ => null };
+    private PreguntaResponse _pregunta => _partida!.Preguntas[_indice];
+
+    // Aquí y no en OnInitializedAsync, que se ejecuta dos veces (al pintar la página y al conectarse): se
+    // guardarían dos tests y el reloj correría antes de poder tocar nada.
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _trabajadorId = (await Usuario).User.TrabajadorId() ?? string.Empty;
+            await EmpezarAsync();
+            StateHasChanged();
+        }
+        else if (_enfocarTitulo)
+        {
+            _enfocarTitulo = false;
+            await _titulo.FocusAsync();
+        }
+        else if (_enfocarSiguiente)
+        {
+            _enfocarSiguiente = false;
+            await _siguiente.FocusAsync();
+        }
+    }
+
+    private async Task EmpezarAsync()
+    {
+        var resultado = await Scopes.ConAsync((ITestService s) =>
+            s.EmpezarAsync(_trabajadorId, _repaso ? ModoJuego.Repaso : ModoJuego.Test));
+        if (resultado.IsFailure)
+        {
+            _error = resultado.Error.Message;
+            return;
+        }
+
+        _partida = resultado.Value;
+        _marcador = Vacio;
+        _fallos.Clear();
+        _verResultado = false;
+        Preguntar(0);
+    }
+
+    private void Preguntar(int indice)
+    {
+        _indice = indice;
+        _orden = Enumerable.Range(0, _pregunta.Opciones.Count).ToArray();
+        Random.Shared.Shuffle(_orden);
+        _elegida = null;
+        _respondida = false;
+        _enfocarTitulo = true;
+        _empieza = Stopwatch.GetTimestamp();
+        if (!_repaso)
+            _ = AvisarAlAcabarElTiempoAsync();
+    }
+
+    private async Task AvisarAlAcabarElTiempoAsync()
+    {
+        PararReloj();
+        var cuenta = _cuentaAtras = new CancellationTokenSource();
+        try
+        {
+            await Task.Delay(ReglasPuntos.TiempoPorPregunta, cuenta.Token);
+            await InvokeAsync(async () =>
+            {
+                if (cuenta.IsCancellationRequested)
+                    return;
+                await ResponderAsync(null);
+                StateHasChanged();
+            });
+        }
+        catch (OperationCanceledException)
+        {
+            // Ha respondido a tiempo o ha salido de la página
+        }
+    }
+
+    private async Task ResponderAsync(int? opcion)
+    {
+        if (_respondida || _guardando)
+            return;
+
+        _guardando = true;
+        PararReloj();
+        var tiempo = Stopwatch.GetElapsedTime(_empieza);
+        if (!_repaso && tiempo > ReglasPuntos.TiempoPorPregunta)
+            tiempo = ReglasPuntos.TiempoPorPregunta;
+
+        var resultado = await Scopes.ConAsync((ITestService s) =>
+            s.ResponderAsync(_trabajadorId, new ResponderRequest(_partida!.IntentoId, _pregunta.Id, opcion, tiempo)));
+        _guardando = false;
+        if (resultado.IsFailure)
+        {
+            _error = resultado.Error.Message;
+            return;
+        }
+
+        _marcador = resultado.Value;
+        _elegida = opcion;
+        _respondida = true;
+        _enfocarSiguiente = true;
+        if (_marcador.Acierto)
+        {
+            _titular = AlAzar(Bien) + (_repaso ? "" : $" +{_marcador.Ganados}") + (_fuego is null ? "" : $" ¡Racha de {_marcador.Racha}!");
+        }
+        else
+        {
+            _titular = opcion is null ? "Se enfrió el café" : AlAzar(Mal);
+            _fallos.Add(_pregunta);
+        }
+    }
+
+    private void Seguir()
+    {
+        if (_marcador.Terminado)
+            _verResultado = true;
+        else
+            Preguntar(_indice + 1);
+    }
+
+    private string? Estado(int opcion) =>
+        !_respondida ? null
+        : opcion == _pregunta.Correcta ? "correcta"
+        : opcion == _elegida ? "fallada"
+        : "apagada";
+
+    private static string AlAzar(string[] frases) => frases[Random.Shared.Next(frases.Length)];
+
+    private void PararReloj()
+    {
+        _cuentaAtras?.Cancel();
+        _cuentaAtras?.Dispose();
+        _cuentaAtras = null;
+    }
+
+    public void Dispose() => PararReloj();
+}

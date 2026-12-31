@@ -2,20 +2,20 @@
 @inject PinEdicion PinEdicion
 @inject NavigationManager Navigation
 
-<PageTitle>Acceso a la edición</PageTitle>
+<PageTitle>PIN de emergencia</PageTitle>
 
 <MudPaper Class="pa-6 mx-auto mt-8" Elevation="2" MaxWidth="420px">
-    <MudText Typo="Typo.h5" Class="mb-2">Acceso a la edición</MudText>
+    <MudText Typo="Typo.h5" Class="mb-2">PIN de emergencia</MudText>
 
     @if (!PinEdicion.Configurado)
     {
         <MudAlert Severity="Severity.Warning">
-            La edición está cerrada porque todavía no se ha configurado un PIN de al menos @PinEdicion.LongitudMinima caracteres.
+            Esta entrada está cerrada porque todavía no se ha configurado un PIN de al menos @PinEdicion.LongitudMinima caracteres.
         </MudAlert>
     }
     else
     {
-        <MudText Class="mb-4">Escribe el PIN para crear, cambiar o borrar recetas.</MudText>
+        <MudText Class="mb-4">Solo abre la gestión de usuarios: sirve para nombrar al primer Admin o para cambiar una contraseña olvidada.</MudText>
 
         @if (Error is "pin")
         {
@@ -37,7 +37,7 @@
 
         <form method="post" action="/acceso/entrar">
             <AntiforgeryToken/>
-            <input type="hidden" name="volver" value="@PinEdicion.RutaSegura(Volver)"/>
+            <input type="hidden" name="volver" value="@PinEdicion.RutaSegura(Volver ?? "/formacion/trabajadores")"/>
             <MudTextField T="string" Label="PIN" Variant="Variant.Outlined" InputType="InputType.Password"
                           InputMode="InputMode.numeric" name="pin" autocomplete="off" Class="mb-4"/>
             <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary"

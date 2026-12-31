@@ -91,6 +91,29 @@ public class TiemposTest
     }
 
     [Test]
+    public async Task BaseDeDatosAntigua_LosSiropesDeSaborPasanASaborizantes()
+    {
+        await using (var contexto = new AppDbContext(_connectionString))
+            await RecetaSeeder.SeedAsync(contexto);
+        await EjecutarAsync("""
+            UPDATE Ingredientes SET Nombre = replace(Nombre, 'Sirope saborizante', 'Sirope');
+            UPDATE Pasos SET Consejo = replace(Consejo, 'sirope saborizante', 'sirope');
+            """);
+
+        // Dos veces, como al volver a arrancar: no se repite la palabra
+        await new RecetaEfRepository(_connectionString).GetAllAsync();
+        var recetas = (await new RecetaEfRepository(_connectionString).GetAllAsync()).ToList();
+
+        var esperadas = RecetasAnimadas.Todas();
+        recetas.SelectMany(r => r.Ingredientes).Select(i => i.Nombre).Should()
+            .BeEquivalentTo(esperadas.SelectMany(r => r.Ingredientes).Select(i => i.Nombre));
+        recetas.SelectMany(r => r.Pasos).Select(p => p.Consejo).Should()
+            .BeEquivalentTo(esperadas.SelectMany(r => r.Pasos).Select(p => p.Consejo));
+        recetas.Single(r => r.Titulo == "Milkshake").Ingredientes.Select(i => i.Nombre).Should()
+            .Contain(["Sirope de chocolate", "Sirope saborizante de vainilla"]);
+    }
+
+    [Test]
     public async Task BaseDeDatosAntigua_SeparaLosTiemposUnaSolaVez()
     {
         // Una base de antes: solo con el total, el cinnamon roll con sus textos viejos y una receta propia
