@@ -31,7 +31,7 @@ public class PresentacionesDibujadasTest
     {
         var claves = RecetasAnimadas.Todas().Select(r => PresentacionesDibujadas.De(r)?.Clave).ToList();
 
-        claves.Should().HaveCount(36).And.OnlyHaveUniqueItems().And.NotContainNulls();
+        claves.Should().HaveCount(42).And.OnlyHaveUniqueItems().And.NotContainNulls();
     }
 
     [Test]
@@ -44,12 +44,18 @@ public class PresentacionesDibujadasTest
         bebidas.Should().OnlyContain(r => PresentacionesDibujadas.De(r)!.Pasos.Last().ToLower().Contains("pajita"));
     }
 
-    [Test]
-    public void MatchaLatte_VaEnSuPlatoYSinPajita()
+    [TestCase("Matcha latte", "matchalatte")]
+    [TestCase("Roibos latte", "roiboslatte")]
+    [TestCase("Chai latte", "chailatte")]
+    [TestCase("Capuchino canela", "capuchinocanela")]
+    [TestCase("Capuchino chocolate", "capuchinochocolate")]
+    [TestCase("Capuchino sappore", "capuchinosappore")]
+    [TestCase("Chocolate caliente", "chocolatecaliente")]
+    public void BebidasCalientes_VanEnSuPlatoYSinPajita(string titulo, string dibujo)
     {
-        var presentacion = PresentacionesDibujadas.De(RecetasAnimadas.Todas().Single(r => r.Titulo == "Matcha latte"));
+        var presentacion = PresentacionesDibujadas.De(RecetasAnimadas.Todas().Single(r => r.Titulo == titulo));
 
-        presentacion!.Clave.Should().Be("presentacion-bebidas/matchalatte");
+        presentacion!.Clave.Should().Be($"presentacion-bebidas/{dibujo}");
         presentacion.Pasos.Should().Contain(p => p.Contains("plato")).And.NotContain(p => p.Contains("ajita"));
     }
 
