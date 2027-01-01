@@ -12,6 +12,12 @@ import { pasos as colacao } from './colacao-frio.js';
 import { pasos as capuchino } from './ice-capuchino.js';
 import { pasos as chai } from './chai-latte-frio.js';
 import { presentacion as matchaLatte } from './matcha-latte.js';
+import { presentacion as roibosLatte } from './roibos-latte.js';
+import { presentacion as chaiLatte } from './chai-latte.js';
+import { presentacion as capuchinoCanela } from './capuchino-canela.js';
+import { presentacion as capuchinoChocolate } from './capuchino-chocolate.js';
+import { presentacion as capuchinoSappore } from './capuchino-sappore.js';
+import { presentacion as chocolateCaliente } from './chocolate-caliente.js';
 import { pasos as milkshake } from './milkshake.js';
 import { servir as smoothie } from './smoothie.js';
 
@@ -54,6 +60,12 @@ export const pasos={
  shakerato:solo(shakerato,1),
  frappe:solo(frappe,1),
  matchalatte:matchaLatte,
+ roiboslatte:roibosLatte,
+ chailatte:chaiLatte,
+ capuchinocanela:capuchinoCanela,
+ capuchinochocolate:capuchinoChocolate,
+ capuchinosappore:capuchinoSappore,
+ chocolatecaliente:chocolateCaliente,
  matchashake:solo(matchashake,1),
  colacao:solo(colacao,1),
  capuchino:solo(capuchino,.6),
