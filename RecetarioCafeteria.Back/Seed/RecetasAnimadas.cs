@@ -8,7 +8,8 @@ namespace RecetarioCafeteria.Back.Seed;
 /// </summary>
 public static class RecetasAnimadas
 {
-    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), TostadaDePestoRosso(), TostadaDeHummus(), TostadaDeCacahuete(), TostadaBombay(), RellenoDeJamonConTomate(), RellenoDeYorkYQueso(),
+    public static List<Receta> Todas() => [IceMatcha(), MatchaLatte(), RoibosLatte(), ChaiLatte(), CapuchinoCanela(), CapuchinoChocolate(), CapuchinoSappore(), ChocolateCaliente(),
+        TostadaDeAguacate(), TostadaDePestoRosso(), TostadaDeHummus(), TostadaDeCacahuete(), TostadaBombay(), TostadaConTomate(), RellenoDeJamonConTomate(), RellenoDeYorkYQueso(),
         RellenoDePavoYQueso(), RellenoDeSalmonYQueso(), RellenoCaprese(), RellenoDeAtunConMayonesa(), CroissantMixto(), CroissantALaPlancha(), Cheesegg(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake(), NegroBorracho(), CookieBizcocho(), JuanDeLimon(), BananaBread(), CinnamonRoll()];
 
     private static Receta IceMatcha() => new()
@@ -35,6 +36,193 @@ public static class RecetasAnimadas
         [
             Preparar(1, "ice-matcha/batir", "Bate el matcha en el bol", "1,2 g colado y 20 ml de agua caliente. Bate rápido con el bambú hasta tener una crema fina."),
             Elaborar(1, "ice-matcha/servir", "Monta el vaso y listo", "4 hielos hasta el ras, leche hasta cuatro quintos, el matcha encima y la pajita.")
+        ]
+    };
+
+    private static Receta MatchaLatte() => new()
+    {
+        Titulo = "Matcha latte",
+        Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/matcha-latte.webp",
+        MinutosElaboracion = 4,
+        Raciones = 1,
+        Alergenos = [Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Matcha ceremonial", Cantidad = 1.2m, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Agua caliente", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Leche (fresca)", Cantidad = 250, Unidad = UnidadMedida.Mililitros }
+        ],
+        Utensilios =
+        [
+            "Taza grande amarilla de porcelana", "Plato amarillo", "Báscula negra", "Colador fino",
+            "Palito de bambú para el matcha", "Batidor de bambú (chasen)", "Jarra para la leche"
+        ],
+        Pasos =
+        [
+            Preparar(1, "matcha-latte/remojar", "Remoja el batidor", "El de bambú (chasen), en agua caliente."),
+            Preparar(2, "matcha-latte/pesar", "Pesa y cuela el matcha", "Taza y colador en la báscula, y tara. Echa 1,2 g con el palito y cuélalo."),
+            Elaborar(1, "matcha-latte/agua", "Añade el agua y mezcla suave", "Quita el colador y echa 20 ml de agua bien caliente. Mezcla hasta que quede homogéneo."),
+            Elaborar(2, "matcha-latte/batir", "Bate 30 segundos rápido y 30 suave", "Toca el fondo de la taza sin apretar. Al final, suave, para deshacer las burbujas: queda una crema espesa."),
+            Elaborar(3, "matcha-latte/cremar", "Crema la leche fresca", "250 ml, hasta que la jarra queme en la mano: entre 60 y 70 °C."),
+            Elaborar(4, "matcha-latte/integrar", "Vierte la leche en círculos", "El primer chorro, desde arriba, para romper la crema y que todo se integre."),
+            Elaborar(5, "matcha-latte/servir", "Sirve y listo", "En su plato amarillo.")
+        ]
+    };
+
+    private static Receta RoibosLatte() => new()
+    {
+        Titulo = "Roibos latte",
+        Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/roibos-latte.webp",
+        MinutosElaboracion = 3,
+        Raciones = 1,
+        Alergenos = [Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Cucharadas de roibos, colmadas", Cantidad = 2, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Leche (fresca)", Cantidad = 300, Unidad = UnidadMedida.Mililitros }
+        ],
+        Utensilios = ["Portafiltros", "Cuchara", "Taza grande amarilla de porcelana", "Plato amarillo", "Jarra para la leche"],
+        Pasos =
+        [
+            Preparar(1, "roibos-latte/cargar", "Pon el roibos en el portafiltros", "2 cucharadas colmadas del roibos especial para la cafetera."),
+            Preparar(2, "roibos-latte/extraer", "Extrae el roibos en la taza", "Unos 40 ml."),
+            Elaborar(1, "roibos-latte/cremar", "Crema la leche fresca", "300 ml, hasta que la jarra queme en la mano: entre 60 y 70 °C."),
+            Elaborar(2, "roibos-latte/integrar", "Vierte la leche en círculos", "El primer chorro, desde arriba, para que todo se integre."),
+            Elaborar(3, "roibos-latte/servir", "Sirve y listo", "En su plato amarillo.")
+        ]
+    };
+
+    private static Receta ChaiLatte() => new()
+    {
+        Titulo = "Chai latte",
+        Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/chai-latte.webp",
+        MinutosElaboracion = 3,
+        Raciones = 1,
+        // Falta mirar la etiqueta del saborizante de chai, por si lleva algo más. La canela va a ojo
+        Alergenos = [Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Saborizante de chai", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Canela en polvo", Cantidad = 1, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Leche (fresca)", Cantidad = 300, Unidad = UnidadMedida.Mililitros }
+        ],
+        Utensilios = ["Taza grande amarilla de porcelana", "Plato amarillo", "Jarra para la leche"],
+        Pasos =
+        [
+            Preparar(1, "chai-latte/sirope", "Echa el chai en la taza", "20 ml, lo primero de todo."),
+            Preparar(2, "chai-latte/canela", "Añade un toque de canela", "Solo un poco, antes de la leche."),
+            Elaborar(1, "chai-latte/cremar", "Crema la leche fresca", "300 ml, hasta que la jarra queme en la mano: entre 60 y 70 °C."),
+            Elaborar(2, "chai-latte/integrar", "Vierte la leche en círculos", "El primer chorro, desde arriba, para que todo se integre."),
+            Elaborar(3, "chai-latte/servir", "Sirve y listo", "En su plato amarillo.")
+        ]
+    };
+
+    private static Receta CapuchinoCanela() => new()
+    {
+        Titulo = "Capuchino canela",
+        Categoria = CategoriaReceta.Cafe,
+        FotoUrl = "/images/capuchino-canela.webp",
+        MinutosElaboracion = 3,
+        Raciones = 1,
+        // Las cantidades son las del tamaño grande. El simple lleva la mitad. La canela va a ojo
+        Alergenos = [Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Doble espresso (para el grande)", Cantidad = 30, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Canela en polvo", Cantidad = 1, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Leche (para el grande)", Cantidad = 300, Unidad = UnidadMedida.Mililitros }
+        ],
+        Utensilios = ["Portafiltros", "Taza grande amarilla de porcelana", "Plato amarillo", "Jarra para la leche"],
+        Pasos =
+        [
+            Preparar(1, "capuchino-canela/cafe", "Extrae el café en la taza", "Simple, 1 espresso. Grande, 2 espressos."),
+            Preparar(2, "capuchino-canela/canela", "Añade un toque de canela", "Dentro de la taza, sobre el café."),
+            Elaborar(1, "capuchino-canela/cremar", "Crema la leche fresca", "Simple, 150 ml. Grande, 300 ml. Hasta que la jarra queme en la mano: entre 60 y 70 °C."),
+            Elaborar(2, "capuchino-canela/integrar", "Vierte la leche en círculos", "El primer chorro, desde arriba, para que todo se integre."),
+            Elaborar(3, "capuchino-canela/servir", "Sirve y listo", "En su plato amarillo.")
+        ]
+    };
+
+    private static Receta CapuchinoChocolate() => new()
+    {
+        Titulo = "Capuchino chocolate",
+        Categoria = CategoriaReceta.Cafe,
+        FotoUrl = "/images/capuchino-chocolate.webp",
+        MinutosElaboracion = 3,
+        Raciones = 1,
+        // Las cantidades son las del tamaño grande. El simple lleva la mitad. Los gramos de chocolate son aproximados: van a ojo y no se enseñan
+        // El ColaCao lleva trigo y cebada, y puede tener trazas de soja y mostaza. Falta mirar la etiqueta del chocolate del 70 %
+        Alergenos = [Alergeno.Gluten, Alergeno.Lacteos],
+        Trazas = [Alergeno.Soja, Alergeno.Mostaza],
+        Ingredientes =
+        [
+            new() { Nombre = "Doble espresso (para el grande)", Cantidad = 30, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Chocolate 70 %", Cantidad = 2, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Colacao", Cantidad = 2, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Leche (para el grande)", Cantidad = 300, Unidad = UnidadMedida.Mililitros }
+        ],
+        Utensilios = ["Portafiltros", "Taza grande amarilla de porcelana", "Plato amarillo", "Jarra para la leche"],
+        Pasos =
+        [
+            Preparar(1, "capuchino-chocolate/cafe", "Extrae el café en la taza", "Simple, 1 espresso. Grande, 2 espressos."),
+            Preparar(2, "capuchino-chocolate/chocolate", "Espolvorea bastante chocolate", "Mitad chocolate negro del 70 % y mitad ColaCao. Sobre el café y por el borde de la taza."),
+            Elaborar(1, "capuchino-chocolate/cremar", "Crema la leche fresca", "Simple, 150 ml. Grande, 300 ml. Hasta que la jarra queme en la mano: entre 60 y 70 °C."),
+            Elaborar(2, "capuchino-chocolate/integrar", "Vierte la leche en un punto fijo", "Sin moverte, para que el chocolate se quede arriba y no se mezcle."),
+            Elaborar(3, "capuchino-chocolate/servir", "Sirve y listo", "En su plato amarillo.")
+        ]
+    };
+
+    private static Receta CapuchinoSappore() => new()
+    {
+        Titulo = "Capuchino sappore",
+        Categoria = CategoriaReceta.Cafe,
+        FotoUrl = "/images/capuchino-sappore.webp",
+        MinutosElaboracion = 3,
+        Raciones = 1,
+        // Las cantidades son las del tamaño grande. El simple lleva la mitad
+        // Falta mirar las etiquetas de los saborizantes, por si llevan algo más
+        Alergenos = [Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Doble espresso (para el grande)", Cantidad = 30, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Saborizante al gusto (para el grande)", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Leche (para el grande)", Cantidad = 300, Unidad = UnidadMedida.Mililitros }
+        ],
+        Utensilios = ["Portafiltros", "Taza grande amarilla de porcelana", "Plato amarillo", "Jarra para la leche"],
+        Pasos =
+        [
+            Preparar(1, "capuchino-sappore/cafe", "Extrae el café en la taza", "Simple, 1 espresso. Grande, 2 espressos."),
+            Preparar(2, "capuchino-sappore/sirope", "Echa el sabor elegido", "Vainilla, caramelo, galleta… Simple, 10 ml. Grande, 20 ml."),
+            Elaborar(1, "capuchino-sappore/cremar", "Crema la leche fresca", "Simple, 150 ml. Grande, 300 ml. Hasta que la jarra queme en la mano: entre 60 y 70 °C."),
+            Elaborar(2, "capuchino-sappore/integrar", "Vierte la leche en círculos", "El primer chorro, desde arriba, para que todo se integre."),
+            Elaborar(3, "capuchino-sappore/servir", "Sirve y listo", "En su plato amarillo.")
+        ]
+    };
+
+    private static Receta ChocolateCaliente() => new()
+    {
+        Titulo = "Chocolate caliente",
+        Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/chocolate-caliente.webp",
+        MinutosElaboracion = 3,
+        Raciones = 1,
+        // Falta mirar la etiqueta del chocolate: suele llevar soja y trazas de frutos secos
+        Alergenos = [Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Chocolate rallado, y un poco para decorar", Cantidad = 30, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Leche", Cantidad = 180, Unidad = UnidadMedida.Mililitros }
+        ],
+        Utensilios = ["Báscula negra", "Taza grande amarilla de porcelana", "Plato amarillo", "Jarra para la leche"],
+        Pasos =
+        [
+            Preparar(1, "chocolate-caliente/pesar", "Pesa el chocolate rallado", "Jarra en la báscula, y tara. Echa 30 g."),
+            Elaborar(1, "chocolate-caliente/fundir", "Añade la leche y funde todo", "180 ml. Con el vaporizador, hasta que esté bien caliente y sin trozos."),
+            Elaborar(2, "chocolate-caliente/verter", "Llena la taza amarilla", "Todo el chocolate de la jarra."),
+            Elaborar(3, "chocolate-caliente/servir", "Decora y sirve", "Unas líneas de chocolate rallado por encima. En su plato amarillo.")
         ]
     };
 
@@ -199,6 +387,33 @@ public static class RecetasAnimadas
             Elaborar(2, "tostada-bombay/montar", "Pon el aguacate y el huevo", "Primero las láminas de aguacate y el huevo encima."),
             Elaborar(3, "tostada-bombay/alinar", "Salsa Bombay, tajín y sésamo", "La salsa, solo encima del huevo. Después, una línea fina de tajín y sésamo negro por toda la tostada."),
             Elaborar(4, "tostada-bombay/emplatar", "Aceite, tostada y brotes", "Riega un poco de aceite en el plato, pon la tostada encima y coloca los brotes alrededor.")
+        ]
+    };
+
+    private static Receta TostadaConTomate() => new()
+    {
+        Titulo = "Tostada con tomate",
+        FotoUrl = "/images/tostada-tomate.webp",
+        Categoria = CategoriaReceta.Salados,
+        MinutosElaboracion = 5,
+        Raciones = 1,
+        // Por confirmar en la etiqueta del pan. Los gramos de tomate son los del relleno de jamón
+        Alergenos = [Alergeno.Gluten],
+        Ingredientes =
+        [
+            new() { Nombre = "Mollete", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Tomate rallado", Cantidad = 40, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Aceite (monodosis)", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Sal (monodosis)", Cantidad = 1, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Tarro pequeño de sal del Himalaya", Cantidad = 1, Unidad = UnidadMedida.Unidades }
+        ],
+        Utensilios = ["Cuchillo de sierra", "Tostador", "Bol pequeño", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"],
+        Pasos =
+        [
+            Preparar(1, "tostada-tomate/abrir", "Abre el mollete por la mitad", "Con el cuchillo de sierra."),
+            Preparar(2, "tostada-tomate/tostar", "Tuesta el pan", "En el tostador, hasta que esté dorado."),
+            Elaborar(1, "tostada-tomate/preparar", "Prepara lo que va al lado", "Tomate en un bol pequeño, 1 monodosis de aceite, 1 de sal y un poco de sal del Himalaya."),
+            Elaborar(2, "tostada-tomate/servir", "Sírvela en la bandeja", "El mollete abierto, encima del mantel de periódico. A un lado, el tomate, el aceite y la sal; al otro, la servilleta y el cuchillo.")
         ]
     };
 

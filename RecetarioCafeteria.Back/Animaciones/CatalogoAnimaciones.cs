@@ -48,6 +48,140 @@ public static class CatalogoAnimaciones
                 new("vaso", "vaso"), new("bol", "bol"), new("colador", "colador"),
                 new("batidor", "batidor"), new("bascula", "bascula"), new("pajita", "pajita")
             ]),
+        new("matcha-latte", "Matcha latte",
+            Pasos:
+            [
+                ("remojar", "Remojar el batidor de bambú"),
+                ("pesar", "Pesar y colar el matcha"),
+                ("agua", "Añadir el agua y mezclar suave"),
+                ("batir", "Batir hasta tener una crema espesa"),
+                ("cremar", "Cremar la leche"),
+                ("integrar", "Verter la leche en círculos"),
+                ("servir", "Taza terminada con su dibujo")
+            ],
+            Ingredientes:
+            [
+                new("matcha", "matcha") { ConCantidad = true }, new("agua", "agua") { ConCantidad = true },
+                new("leche", "leche") { ConCantidad = true }
+            ],
+            Utensilios:
+            [
+                new("taza", "taza"), new("plato", "plato"), new("bascula", "bascula"), new("colador", "colador"),
+                new("palito", "palito"), new("batidor", "batidor"), new("jarra", "jarra")
+            ]),
+        new("roibos-latte", "Roibos latte",
+            Pasos:
+            [
+                ("cargar", "Poner el roibos en el portafiltros"),
+                ("extraer", "Extraer el roibos en la cafetera"),
+                ("cremar", "Cremar la leche"),
+                ("integrar", "Verter la leche en círculos"),
+                ("servir", "Taza terminada con su dibujo")
+            ],
+            Ingredientes:
+            [
+                new("roibos", "roibos"),
+                new("leche", "leche") { ConCantidad = true }
+            ],
+            Utensilios:
+            [
+                new("taza", "taza"), new("plato", "plato"), new("jarra", "jarra"), new("portafiltros", "portafiltros"),
+                new("cuchara", "cuchara")
+            ]),
+        new("chai-latte", "Chai latte",
+            Pasos:
+            [
+                ("sirope", "Echar el saborizante de chai"),
+                ("canela", "Añadir un toque de canela"),
+                ("cremar", "Cremar la leche"),
+                ("integrar", "Verter la leche en círculos"),
+                ("servir", "Taza terminada con su dibujo")
+            ],
+            Ingredientes:
+            [
+                new("sirope", "chai") { ConCantidad = true },
+                new("canela", "canela"),
+                new("leche", "leche") { ConCantidad = true }
+            ],
+            Utensilios:
+            [
+                new("taza", "taza"), new("plato", "plato"), new("jarra", "jarra")
+            ]),
+        new("capuchino-canela", "Capuchino canela",
+            Pasos:
+            [
+                ("cafe", "Extraer el café: simple o grande"),
+                ("canela", "Añadir un toque de canela al café"),
+                ("cremar", "Cremar la leche: simple o grande"),
+                ("integrar", "Verter la leche en círculos"),
+                ("servir", "Taza terminada con su dibujo")
+            ],
+            Ingredientes:
+            [
+                new("cafe", "espresso") { ConCantidad = true },
+                new("canela", "canela"),
+                new("leche", "leche") { ConCantidad = true }
+            ],
+            Utensilios:
+            [
+                new("taza", "taza"), new("plato", "plato"), new("jarra", "jarra"), new("portafiltros", "portafiltros")
+            ]),
+        new("capuchino-chocolate", "Capuchino chocolate",
+            Pasos:
+            [
+                ("cafe", "Extraer el café: simple o grande"),
+                ("chocolate", "Espolvorear el chocolate y el borde"),
+                ("cremar", "Cremar la leche: simple o grande"),
+                ("integrar", "Verter la leche en un punto fijo"),
+                ("servir", "Taza terminada con su dibujo")
+            ],
+            Ingredientes:
+            [
+                new("cafe", "espresso") { ConCantidad = true },
+                new("chocolate", "chocolate"),
+                new("colacao", "colacao"),
+                new("leche", "leche") { ConCantidad = true }
+            ],
+            Utensilios:
+            [
+                new("taza", "taza"), new("plato", "plato"), new("jarra", "jarra"), new("portafiltros", "portafiltros")
+            ]),
+        new("capuchino-sappore", "Capuchino sappore",
+            Pasos:
+            [
+                ("cafe", "Extraer el café: simple o grande"),
+                ("sirope", "Echar el saborizante: simple o grande"),
+                ("cremar", "Cremar la leche: simple o grande"),
+                ("integrar", "Verter la leche en círculos"),
+                ("servir", "Taza terminada con su dibujo")
+            ],
+            Ingredientes:
+            [
+                new("cafe", "espresso") { ConCantidad = true },
+                new("sirope", "saborizante") { ConCantidad = true },
+                new("leche", "leche") { ConCantidad = true }
+            ],
+            Utensilios:
+            [
+                new("taza", "taza"), new("plato", "plato"), new("jarra", "jarra"), new("portafiltros", "portafiltros")
+            ]),
+        new("chocolate-caliente", "Chocolate caliente",
+            Pasos:
+            [
+                ("pesar", "Pesar el chocolate rallado"),
+                ("fundir", "Fundir el chocolate con la leche"),
+                ("verter", "Llenar la taza"),
+                ("servir", "Decorar con líneas de chocolate")
+            ],
+            Ingredientes:
+            [
+                new("chocolate", "chocolate") { ConCantidad = true },
+                new("leche", "leche") { ConCantidad = true }
+            ],
+            Utensilios:
+            [
+                new("taza", "taza"), new("plato", "plato"), new("jarra", "jarra"), new("bascula", "bascula")
+            ]),
         new("tostada-aguacate", "Tostada de aguacate",
             Pasos:
             [
@@ -141,6 +275,24 @@ public static class CatalogoAnimaciones
             [
                 new("recipiente", "recipiente"), new("microondas", "microondas"), new("tostador", "tostador"),
                 new("untador", "punta redonda"), new("cuchillo", "cuchillo"), new("plato", "plato")
+            ]),
+        new("tostada-tomate", "Tostada con tomate",
+            Pasos:
+            [
+                ("abrir", "Abrir el mollete"),
+                ("tostar", "Tostar el pan"),
+                ("preparar", "Preparar el tomate, el aceite y la sal"),
+                ("servir", "Servir en la bandeja")
+            ],
+            Ingredientes:
+            [
+                new("mollete", "mollete"), new("tomate", "tomate"), new("aceite", "aceite"),
+                new("himalaya", "himalaya"), new("sal", "sal")
+            ],
+            Utensilios:
+            [
+                new("cuchilloMesa", "cuchillo de mesa"), new("sierra", "cuchillo de sierra"), new("tostador", "tostador"),
+                new("bol", "bol"), new("bandeja", "bandeja"), new("mantel", "mantel"), new("servilleta", "servilleta")
             ]),
         new("relleno-jamon-tomate", "Relleno de jamón con tomate",
             Pasos:

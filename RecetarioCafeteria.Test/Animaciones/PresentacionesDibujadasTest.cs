@@ -31,17 +31,32 @@ public class PresentacionesDibujadasTest
     {
         var claves = RecetasAnimadas.Todas().Select(r => PresentacionesDibujadas.De(r)?.Clave).ToList();
 
-        claves.Should().HaveCount(35).And.OnlyHaveUniqueItems().And.NotContainNulls();
+        claves.Should().HaveCount(43).And.OnlyHaveUniqueItems().And.NotContainNulls();
     }
 
     [Test]
-    public void Bebidas_TodasAcabanConPajita()
+    public void BebidasFrias_TodasAcabanConPajita()
     {
         var bebidas = RecetasAnimadas.Todas()
-            .Where(r => r.Categoria is CategoriaReceta.Cafe or CategoriaReceta.Bebidas).ToList();
+            .Where(r => r.Categoria.EsBebida() && r.Temperatura() == TemperaturaBebida.Frio).ToList();
 
         bebidas.Should().HaveCount(13);
         bebidas.Should().OnlyContain(r => PresentacionesDibujadas.De(r)!.Pasos.Last().ToLower().Contains("pajita"));
+    }
+
+    [TestCase("Matcha latte", "matchalatte")]
+    [TestCase("Roibos latte", "roiboslatte")]
+    [TestCase("Chai latte", "chailatte")]
+    [TestCase("Capuchino canela", "capuchinocanela")]
+    [TestCase("Capuchino chocolate", "capuchinochocolate")]
+    [TestCase("Capuchino sappore", "capuchinosappore")]
+    [TestCase("Chocolate caliente", "chocolatecaliente")]
+    public void BebidasCalientes_VanEnSuPlatoYSinPajita(string titulo, string dibujo)
+    {
+        var presentacion = PresentacionesDibujadas.De(RecetasAnimadas.Todas().Single(r => r.Titulo == titulo));
+
+        presentacion!.Clave.Should().Be($"presentacion-bebidas/{dibujo}");
+        presentacion.Pasos.Should().Contain(p => p.Contains("plato")).And.NotContain(p => p.Contains("ajita"));
     }
 
     [Test]
@@ -51,11 +66,12 @@ public class PresentacionesDibujadasTest
 
         var claves = salados.Select(r => PresentacionesDibujadas.De(r)?.Clave).ToList();
 
-        claves.Should().HaveCount(14).And.OnlyHaveUniqueItems().And.NotContainNulls();
+        claves.Should().HaveCount(15).And.OnlyHaveUniqueItems().And.NotContainNulls();
     }
 
     [TestCase("Tostada de hummus", "presentacion-platos/hummus", "lima")]
     [TestCase("Tostada Bombay", "presentacion-platos/bombay", "Brotes")]
+    [TestCase("Tostada con tomate", "presentacion-bandejas/tomate", "sal del Himalaya")]
     [TestCase("Relleno caprese", "presentacion-bandejas/caprese", "palillo largo")]
     [TestCase("Croissant mixto", "presentacion-bandejas/mixto", "palillo largo")]
     [TestCase("Croissant a la plancha", "presentacion-bandejas/plancha", "mermelada")]

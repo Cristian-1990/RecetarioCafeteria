@@ -116,7 +116,7 @@ export const abrir=abrirCon(deLado);
 // Chorro de aceite en ondas por la miga. k va de 0 a 1; v: cuánto se ve
 const onda=u=>[-86+172*u,50*Math.sin(u*6*Math.PI)];
 const chorro=(k,v)=>{if(k<=0||v<=0)return '';const d=rep(Math.ceil(k*90)+1,i=>`${i?'L':'M'}${onda(Math.min(k,i/90)).map(n=>n.toFixed(1)).join(' ')}`);return `<g opacity="${v}"><path d="${d}" fill="none" ${o('#A8780E',7)}/><path d="${d}" fill="none" ${o('#F2C530',4)}/></g>`};
-const tostarPan=tostarCon(2,'',q=>mitad('',q),()=>`<g transform="translate(694 200) scale(1.4)">${A.mollete}</g>${etiqueta(694,310,'Abierto')}`);
+export const tostarPan=tostarCon(2,'',q=>mitad('',q),()=>`<g transform="translate(694 200) scale(1.4)">${A.mollete}</g>${etiqueta(694,310,'Abierto')}`);
 // Aceite en las dos caras interiores, con el pan ya tostado: se empapa y deja de verse
 function echarAceite(t){
   const a=lin(t,.1,.4),b=lin(t,.48,.78),una=t<.44,[x,y]=onda(una?a:b),[px,py]=una?BASE:TAPA,op=tramo(t,.04,.1)*(1-tramo(t,.79,.85));

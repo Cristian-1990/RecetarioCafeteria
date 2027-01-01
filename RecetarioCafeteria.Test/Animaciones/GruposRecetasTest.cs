@@ -17,12 +17,13 @@ public class GruposRecetasTest
             .And.BeEquivalentTo(RecetasAnimadas.Todas().Where(r => r.Titulo.StartsWith("Relleno")).Select(r => r.Titulo));
 
     [Test]
-    public void TostadasEspeciales_TieneLasCincoTostadas() =>
-        TitulosDe("Tostadas especiales").Should().HaveCount(5)
-            .And.Contain(t => t.Contains("aguacate")).And.Contain(t => t.Contains("pesto rosso")).And.Contain(t => t.Contains("hummus")).And.Contain(t => t.Contains("cacahuete")).And.Contain("Tostada Bombay");
+    public void TostadasEspeciales_TieneLasSeisTostadas() =>
+        TitulosDe("Tostadas especiales").Should().HaveCount(6)
+            .And.Contain(t => t.Contains("aguacate")).And.Contain(t => t.Contains("pesto rosso")).And.Contain(t => t.Contains("hummus")).And.Contain(t => t.Contains("cacahuete")).And.Contain("Tostada Bombay").And.Contain("Tostada con tomate");
 
     [TestCase("Tostadas especiales", "Tostada de pesto rosso", "Pesto rosso")]
     [TestCase("Tostadas especiales", "Tostada Bombay", "Bombay")]
+    [TestCase("Tostadas especiales", "Tostada con tomate", "Con tomate")]
     [TestCase("Rellenos", "Relleno caprese", "Caprese")]
     [TestCase("Croissants", "Croissant a la plancha", "A la plancha")]
     [TestCase("Croissants", "Cheesegg", "Cheesegg")]

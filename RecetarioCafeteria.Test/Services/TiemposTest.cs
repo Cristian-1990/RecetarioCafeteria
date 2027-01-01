@@ -60,9 +60,17 @@ public class TiemposTest
     [TestCase("Tostada de hummus", 5, 0, 0)]
     [TestCase("Tostada de crema de cacahuete", 5, 0, 0)]
     [TestCase("Tostada Bombay", 8, 0, 0)]
+    [TestCase("Tostada con tomate", 5, 0, 0)]
     [TestCase("Cheesegg", 10, 0, 0)]
     [TestCase("Milkshake", 4, 0, 0)]
     [TestCase("Ice matcha", 3, 0, 0)]
+    [TestCase("Matcha latte", 4, 0, 0)]
+    [TestCase("Roibos latte", 3, 0, 0)]
+    [TestCase("Chai latte", 3, 0, 0)]
+    [TestCase("Capuchino canela", 3, 0, 0)]
+    [TestCase("Capuchino chocolate", 3, 0, 0)]
+    [TestCase("Capuchino sappore", 3, 0, 0)]
+    [TestCase("Chocolate caliente", 3, 0, 0)]
     [TestCase("Ice capuchino", 3, 0, 0)]
     [TestCase("Ice choco", 2, 0, 0)]
     [TestCase("Ice latte", 2, 0, 0)]
@@ -90,7 +98,7 @@ public class TiemposTest
         receta.TiempoMinutos.Should().Be(elaboracion + horneado, "la espera no suma");
     }
 
-    // Los dos nombres que han tenido antes
+    // Los dos nombres que han tenido antes. El que es al gusto es nuevo: nunca se ha llamado de otra forma
     [TestCase("irope")]
     [TestCase("irope saborizante")]
     public async Task BaseDeDatosAntigua_LosSiropesDeSaborPasanASaborizantes(string antes)
@@ -98,7 +106,7 @@ public class TiemposTest
         await using (var contexto = new AppDbContext(_connectionString))
             await RecetaSeeder.SeedAsync(contexto);
         await EjecutarAsync($"""
-            UPDATE Ingredientes SET Nombre = replace(Nombre, 'Saborizante', 'S{antes}');
+            UPDATE Ingredientes SET Nombre = replace(Nombre, 'Saborizante', 'S{antes}') WHERE Nombre NOT LIKE 'Saborizante al gusto%';
             UPDATE Pasos SET Consejo = replace(Consejo, 'saborizante', 's{antes}'), Descripcion = replace(Descripcion, 'el saborizante', 'el sirope');
             """);
 

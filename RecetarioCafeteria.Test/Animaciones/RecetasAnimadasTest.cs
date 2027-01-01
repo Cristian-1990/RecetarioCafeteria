@@ -238,7 +238,7 @@ public class RecetasAnimadasTest
         var relleno = RecetasAnimadas.Todas().Single(r => r.Titulo == "Relleno de york y queso");
 
         relleno.Ingredientes.Should().NotContain(i => i.Nombre.Contains("omate"));
-        relleno.Pasos.Should().NotContain(p => p.Descripcion.Contains("omate") || p.Animacion!.Contains("tomate"));
+        relleno.Pasos.Should().NotContain(p => p.Consejo!.Contains("omate") || p.Animacion!.Contains("tomate"));
     }
 
     [TestCase("relleno-jamon-tomate")]
@@ -372,6 +372,45 @@ public class RecetasAnimadasTest
         CatalogoAnimaciones.EnseñaCantidad("colacao-frio", nombre).Should().Be(enseñaCantidad);
     }
 
+    [TestCase("Matcha ceremonial", "matcha-latte/matcha")]
+    [TestCase("Agua caliente", "matcha-latte/agua")]
+    [TestCase("Leche (fresca)", "matcha-latte/leche")]
+    public void MatchaLatte_EnseñaLasCantidades(string nombre, string dibujo)
+    {
+        CatalogoAnimaciones.DibujoIngrediente("matcha-latte", nombre).Should().Be(dibujo);
+        CatalogoAnimaciones.EnseñaCantidad("matcha-latte", nombre).Should().BeTrue();
+    }
+
+    [TestCase("roibos-latte", "Cucharadas de roibos, colmadas", "roibos", false)]
+    [TestCase("roibos-latte", "Leche (fresca)", "leche", true)]
+    [TestCase("chai-latte", "Saborizante de chai", "sirope", true)]
+    [TestCase("chai-latte", "Canela en polvo", "canela", false)]
+    [TestCase("capuchino-canela", "Doble espresso (para el grande)", "cafe", true)]
+    [TestCase("capuchino-canela", "Leche (para el grande)", "leche", true)]
+    [TestCase("capuchino-chocolate", "Chocolate 70 %", "chocolate", false)]
+    [TestCase("capuchino-chocolate", "Colacao", "colacao", false)]
+    [TestCase("capuchino-sappore", "Saborizante al gusto (para el grande)", "sirope", true)]
+    [TestCase("chocolate-caliente", "Chocolate rallado, y un poco para decorar", "chocolate", true)]
+    [TestCase("chocolate-caliente", "Leche", "leche", true)]
+    public void BebidasCalientes_EnseñanSoloLoQueSeMide(string receta, string nombre, string dibujo, bool enseñaCantidad)
+    {
+        CatalogoAnimaciones.DibujoIngrediente(receta, nombre).Should().Be($"{receta}/{dibujo}");
+        CatalogoAnimaciones.EnseñaCantidad(receta, nombre).Should().Be(enseñaCantidad);
+    }
+
+    /// <summary>Los capuchinos se hacen en dos tamaños: se guarda el grande y los pasos dicen los dos.</summary>
+    [TestCase("Capuchino canela")]
+    [TestCase("Capuchino chocolate")]
+    [TestCase("Capuchino sappore")]
+    public void Capuchinos_DicenLasCantidadesDelSimpleYDelGrande(string titulo)
+    {
+        var receta = RecetasAnimadas.Todas().Single(r => r.Titulo == titulo);
+
+        receta.Ingredientes.Single(i => i.Nombre.StartsWith("Leche")).Cantidad.Should().Be(300);
+        receta.Pasos.Should().Contain(p => p.Animacion!.EndsWith("/cafe") && p.Consejo!.Contains("1 espresso") && p.Consejo!.Contains("2 espressos"));
+        receta.Pasos.Should().Contain(p => p.Animacion!.EndsWith("/cremar") && p.Consejo!.Contains("150 ml") && p.Consejo!.Contains("300 ml"));
+    }
+
     [TestCase("Trozo de helado de nata", "matchashake/helado", false)]
     [TestCase("Saborizante de matcha", "matchashake/sirope", true)]
     [TestCase("Leche", "matchashake/leche", true)]
@@ -436,6 +475,11 @@ public class RecetasAnimadasTest
     [TestCase("tostada-pesto-rosso", "Sésamo negro", "sesamo", false)]
     [TestCase("tostada-pesto-rosso", "Tarro pequeño de sal del Himalaya", "sal", false)]
     [TestCase("tostada-pesto-rosso", "Trozo de lima", "lima", false)]
+    [TestCase("tostada-tomate", "Mollete", "mollete", false)]
+    [TestCase("tostada-tomate", "Tomate rallado", "tomate", false)]
+    [TestCase("tostada-tomate", "Aceite (monodosis)", "aceite", false)]
+    [TestCase("tostada-tomate", "Sal (monodosis)", "sal", false)]
+    [TestCase("tostada-tomate", "Tarro pequeño de sal del Himalaya", "himalaya", false)]
     [TestCase("tostada-hummus", "Hummus", "hummus", false)]
     [TestCase("tostada-hummus", "Rúcula", "rucula", false)]
     [TestCase("tostada-hummus", "Arándanos", "arandanos", false)]
