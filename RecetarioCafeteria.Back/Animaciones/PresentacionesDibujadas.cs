@@ -42,6 +42,7 @@ public static class PresentacionesDibujadas
         ["tostada-cacahuete"] = EnPlato("cacahuete", PlatoNegro, "Una junto a la otra"),
         ["tostada-bombay"] = EnPlato("bombay", "Aceite en el plato blanco", "La tostada encima", "Brotes alrededor"),
         ["croissant-cheesegg"] = EnPlato("cheesegg", PlatoNegro),
+        ["tostada-tomate"] = EnBandeja("tomate", "Abierto, con la miga hacia arriba", "Tomate en un bol pequeño", "Aceite, sal y sal del Himalaya"),
         ["relleno-jamon-tomate"] = EnBandeja("jamon", CerrarMollete, Patatas, Palillo),
         ["relleno-york-queso"] = EnBandeja("york", CerrarMollete, Patatas, Palillo),
         ["relleno-pavo-queso"] = EnBandeja("pavo", CerrarMollete, Patatas, Palillo),

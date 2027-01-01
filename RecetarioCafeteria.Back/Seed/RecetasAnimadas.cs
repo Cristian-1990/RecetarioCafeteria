@@ -9,7 +9,7 @@ namespace RecetarioCafeteria.Back.Seed;
 public static class RecetasAnimadas
 {
     public static List<Receta> Todas() => [IceMatcha(), MatchaLatte(), RoibosLatte(), ChaiLatte(), CapuchinoCanela(), CapuchinoChocolate(), CapuchinoSappore(), ChocolateCaliente(),
-        TostadaDeAguacate(), TostadaDePestoRosso(), TostadaDeHummus(), TostadaDeCacahuete(), TostadaBombay(), RellenoDeJamonConTomate(), RellenoDeYorkYQueso(),
+        TostadaDeAguacate(), TostadaDePestoRosso(), TostadaDeHummus(), TostadaDeCacahuete(), TostadaBombay(), TostadaConTomate(), RellenoDeJamonConTomate(), RellenoDeYorkYQueso(),
         RellenoDePavoYQueso(), RellenoDeSalmonYQueso(), RellenoCaprese(), RellenoDeAtunConMayonesa(), CroissantMixto(), CroissantALaPlancha(), Cheesegg(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake(), NegroBorracho(), CookieBizcocho(), JuanDeLimon(), BananaBread(), CinnamonRoll()];
 
     private static Receta IceMatcha() => new()
@@ -387,6 +387,33 @@ public static class RecetasAnimadas
             Elaborar(2, "tostada-bombay/montar", "Pon el aguacate y el huevo", "Primero las láminas de aguacate y el huevo encima."),
             Elaborar(3, "tostada-bombay/alinar", "Salsa Bombay, tajín y sésamo", "La salsa, solo encima del huevo. Después, una línea fina de tajín y sésamo negro por toda la tostada."),
             Elaborar(4, "tostada-bombay/emplatar", "Aceite, tostada y brotes", "Riega un poco de aceite en el plato, pon la tostada encima y coloca los brotes alrededor.")
+        ]
+    };
+
+    private static Receta TostadaConTomate() => new()
+    {
+        Titulo = "Tostada con tomate",
+        FotoUrl = "/images/tostada-tomate.webp",
+        Categoria = CategoriaReceta.Salados,
+        MinutosElaboracion = 5,
+        Raciones = 1,
+        // Por confirmar en la etiqueta del pan. Los gramos de tomate son los del relleno de jamón
+        Alergenos = [Alergeno.Gluten],
+        Ingredientes =
+        [
+            new() { Nombre = "Mollete", Cantidad = 1, Unidad = UnidadMedida.Unidades },
+            new() { Nombre = "Tomate rallado", Cantidad = 40, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Aceite (monodosis)", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Sal (monodosis)", Cantidad = 1, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Tarro pequeño de sal del Himalaya", Cantidad = 1, Unidad = UnidadMedida.Unidades }
+        ],
+        Utensilios = ["Cuchillo de sierra", "Tostador", "Bol pequeño", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"],
+        Pasos =
+        [
+            Preparar(1, "tostada-tomate/abrir", "Abre el mollete por la mitad", "Con el cuchillo de sierra."),
+            Preparar(2, "tostada-tomate/tostar", "Tuesta el pan", "En el tostador, hasta que esté dorado."),
+            Elaborar(1, "tostada-tomate/preparar", "Prepara lo que va al lado", "Tomate en un bol pequeño, 1 monodosis de aceite, 1 de sal y un poco de sal del Himalaya."),
+            Elaborar(2, "tostada-tomate/servir", "Sírvela en la bandeja", "El mollete abierto, encima del mantel de periódico. A un lado, el tomate, el aceite y la sal; al otro, la servilleta y el cuchillo.")
         ]
     };
 

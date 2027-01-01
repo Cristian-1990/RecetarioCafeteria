@@ -58,7 +58,7 @@ public static class ExplicacionesIniciales
         [TipoReceta.Salado] = PorClave(new()
         {
             ["Pan de masa madre"] = "Es la base de la tostada.",
-            ["Mollete"] = "Es el pan de los rellenos.",
+            ["Mollete"] = "Es el pan de los rellenos y de la tostada con tomate.",
             ["Croissant"] = "Es la base: sustituye al pan.",
             ["Aguacate"] = "Da cremosidad y sujeta lo que va encima.",
             ["Hummus"] = "Es la crema de base y el sabor principal.",
@@ -160,6 +160,8 @@ public static class ExplicacionesIniciales
         ["servir"] = "Es lo último: se sirve cuando todo lo demás está terminado.",
         ["huevo"] = "Se deja hecho justo antes de montar, para ponerlo caliente.",
         ["tostada-aguacate/abrir"] = "Con el aguacate a mano, montas en cuanto el pan esté listo.",
+        ["tostada-tomate/abrir"] = "Con el pan abierto se tuesta también por dentro.",
+        ["tostada-tomate/preparar"] = "Va aparte, para que el cliente lo ponga a su gusto y el pan no se ablande.",
         ["tostada-pesto-rosso/abrir"] = "Con el aguacate a mano, montas en cuanto el pan esté listo.",
         ["tostada/cortar"] = "Se deja cortado antes de tostar, para montar con el pan recién hecho.",
         ["tostada-bombay/cortar"] = "El aguacate se corta justo antes de usarlo, porque se oscurece.",

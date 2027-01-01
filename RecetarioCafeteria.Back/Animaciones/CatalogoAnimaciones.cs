@@ -276,6 +276,24 @@ public static class CatalogoAnimaciones
                 new("recipiente", "recipiente"), new("microondas", "microondas"), new("tostador", "tostador"),
                 new("untador", "punta redonda"), new("cuchillo", "cuchillo"), new("plato", "plato")
             ]),
+        new("tostada-tomate", "Tostada con tomate",
+            Pasos:
+            [
+                ("abrir", "Abrir el mollete"),
+                ("tostar", "Tostar el pan"),
+                ("preparar", "Preparar el tomate, el aceite y la sal"),
+                ("servir", "Servir en la bandeja")
+            ],
+            Ingredientes:
+            [
+                new("mollete", "mollete"), new("tomate", "tomate"), new("aceite", "aceite"),
+                new("himalaya", "himalaya"), new("sal", "sal")
+            ],
+            Utensilios:
+            [
+                new("cuchilloMesa", "cuchillo de mesa"), new("sierra", "cuchillo de sierra"), new("tostador", "tostador"),
+                new("bol", "bol"), new("bandeja", "bandeja"), new("mantel", "mantel"), new("servilleta", "servilleta")
+            ]),
         new("relleno-jamon-tomate", "Relleno de jamón con tomate",
             Pasos:
             [

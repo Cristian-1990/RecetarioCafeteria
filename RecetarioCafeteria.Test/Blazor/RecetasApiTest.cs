@@ -92,7 +92,7 @@ public class RecetasApiTest
         De("Ice latte").Should().Be("Bebidas con café");
         De("Banana bread").Should().Be("Bizcochos");
         De("Cinnamon roll").Should().BeNull("en el Recetario tampoco está en ningún grupo");
-        json.Count(r => (string?)r!["subgrupo"] == "Tostadas especiales").Should().Be(5);
+        json.Count(r => (string?)r!["subgrupo"] == "Tostadas especiales").Should().Be(6);
     }
 
     [Test]

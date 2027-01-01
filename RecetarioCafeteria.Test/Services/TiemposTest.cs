@@ -60,6 +60,7 @@ public class TiemposTest
     [TestCase("Tostada de hummus", 5, 0, 0)]
     [TestCase("Tostada de crema de cacahuete", 5, 0, 0)]
     [TestCase("Tostada Bombay", 8, 0, 0)]
+    [TestCase("Tostada con tomate", 5, 0, 0)]
     [TestCase("Cheesegg", 10, 0, 0)]
     [TestCase("Milkshake", 4, 0, 0)]
     [TestCase("Ice matcha", 3, 0, 0)]

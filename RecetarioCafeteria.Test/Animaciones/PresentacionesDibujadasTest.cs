@@ -31,7 +31,7 @@ public class PresentacionesDibujadasTest
     {
         var claves = RecetasAnimadas.Todas().Select(r => PresentacionesDibujadas.De(r)?.Clave).ToList();
 
-        claves.Should().HaveCount(42).And.OnlyHaveUniqueItems().And.NotContainNulls();
+        claves.Should().HaveCount(43).And.OnlyHaveUniqueItems().And.NotContainNulls();
     }
 
     [Test]
@@ -66,11 +66,12 @@ public class PresentacionesDibujadasTest
 
         var claves = salados.Select(r => PresentacionesDibujadas.De(r)?.Clave).ToList();
 
-        claves.Should().HaveCount(14).And.OnlyHaveUniqueItems().And.NotContainNulls();
+        claves.Should().HaveCount(15).And.OnlyHaveUniqueItems().And.NotContainNulls();
     }
 
     [TestCase("Tostada de hummus", "presentacion-platos/hummus", "lima")]
     [TestCase("Tostada Bombay", "presentacion-platos/bombay", "Brotes")]
+    [TestCase("Tostada con tomate", "presentacion-bandejas/tomate", "sal del Himalaya")]
     [TestCase("Relleno caprese", "presentacion-bandejas/caprese", "palillo largo")]
     [TestCase("Croissant mixto", "presentacion-bandejas/mixto", "palillo largo")]
     [TestCase("Croissant a la plancha", "presentacion-bandejas/plancha", "mermelada")]
