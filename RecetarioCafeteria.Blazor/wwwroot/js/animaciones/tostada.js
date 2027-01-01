@@ -1,6 +1,5 @@
 // Piezas que nacieron con las tostadas y siguen usando otras recetas. Las tostadas de ahora están en tostada-pintada.js.
 import { st } from './comun.js';
 
-export const mesa='<rect x="-2000" y="-2000" width="5000" height="5000" fill="var(--animacion-fondo)"/>';           // vista desde arriba
 // La rebanada de masa madre de frente: corteza tostada con harina y miga con sus agujeros
 export const TOSTADA_SUELTA=`<path d="M-40 52 Q-50 52 -50 42 V2 C-66 -12 -56 -40 -34 -46 C-14 -54 14 -54 34 -46 C56 -40 66 -12 50 2 V42 Q50 52 40 52Z" fill="#A4602A" ${st}/><path d="M-41 38 V-3 C-54 -13 -46 -33 -30 -37 C-12 -44 12 -44 30 -37 C46 -33 54 -13 41 -3 V38 Q41 44 35 44 H-35 Q-41 44 -41 38Z" fill="#F4D9A4"/><path d="M41 -3 V38 Q41 44 35 44 H-35 Q-41 44 -41 38 V32 Q0 40 28 28 Q36 10 41 -3Z" fill="#E8C382"/>${[[-26,-20,7,5,-20],[4,-28,6,4,10],[28,-16,7,5,30],[-10,-6,9,6,15],[18,4,6,5,-10],[-30,10,5,6,0],[-4,20,8,5,-15],[24,24,5,4,20],[-24,30,6,4,10]].map(([x,y,a,b,r])=>`<ellipse transform="translate(${x} ${y}) rotate(${r})" rx="${a}" ry="${b}" fill="#D9AE68"/><ellipse transform="translate(${x+1} ${y+1.5}) rotate(${r})" rx="${a*.7}" ry="${b*.6}" fill="#FBEBC8"/>`).join('')}<path d="M-46 -28 Q-40 -38 -30 -41 M-8 -47 H6 M34 -40 Q44 -35 48 -26" fill="none" stroke="#F6E3C4" stroke-width="4" stroke-linecap="round"/>`;

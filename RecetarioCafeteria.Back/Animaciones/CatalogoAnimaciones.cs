@@ -461,7 +461,7 @@ public static class CatalogoAnimaciones
             ],
             Ingredientes:
             [
-                new("amapola", "amapola para decorar") { Aparte = true }, new("nueces", "nueces para decorar") { Aparte = true },
+                new("amapola", "amapola para decorar") { Aparte = true }, new("picadas", "nueces para decorar") { Aparte = true },
                 new("platanos", "platano"), new("moreno", "azucar moreno"), new("lino", "lino"),
                 new("aceite", "aceite"), new("vainilla", "vainilla"), new("harina", "harina"), new("canela", "canela"),
                 new("amapola", "amapola"), new("avena", "avena"), new("levadura", "levadura"), new("sal", "sal"),

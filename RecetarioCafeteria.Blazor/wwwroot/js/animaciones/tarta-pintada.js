@@ -1,6 +1,6 @@
 // Las tartas en estilo pintado: horno, reloj, boles, batidora, moldes, utensilios y los pasos que comparten.
 // Los colores son los de las tostadas (tostada-pintada.js) y la bandeja, la de los rellenos (relleno-pintado.js).
-// Los bizcochos y las bebidas siguen con sus dibujos de bizcocho.js y reposteria.js.
+// Los bizcochos usan también estas piezas (bizcocho-pintado.js). Las bebidas siguen con las suyas.
 import { lin, tramo, mez, color, rep, txt } from './comun.js';
 import { caida, tumbado } from './bandeja.js';
 import { TABLA } from './barra.js';
@@ -68,10 +68,12 @@ const metal=(d,w=3)=>raya(d,D,w+2.6)+raya(d,'#EEF2F4',w);
 export const batidora=g=>[-24,8].map((x,i)=>{const a=Math.abs(Math.cos(g+i*1.57))*8+3;return metal(`M${x} -16V6`,4)+metal(`M${x} 4C${x-17} 14 ${x-15} 54 ${x} 54C${x+15} 54 ${x+17} 14 ${x} 4M${x} 4C${x-a} 16 ${x-a} 54 ${x} 54C${x+a} 54 ${x+a} 16 ${x} 4`,2)}).join('')
  +raya('M-32 -40Q-28 -60 -5 -60H26Q44 -60 45 -38',D,13)+raya('M-32 -40Q-28 -60 -5 -60H26Q44 -60 45 -38','#6A625C',8)+pieza('M-52 -32Q-52 -44 -40 -44H40Q54 -44 54 -29Q54 -12 37 -12H-40Q-52 -12 -52 -24Z',G('loza'))+pieza('M-52 -29H-34V-12H-40Q-52 -12 -52 -24Z',G('tomate'))+raya('M-26 -36H28','#fff',5)+`<circle cx="30" cy="-27" r="6" fill="${G('tomate')}" ${o(D,2.5)}/>`;
 // Batidora metida en el bol. g: cuánto ha bajado; on: si está encendida
-export const enBol=(cx,s,g,on)=>g<=0?'':`<g transform="translate(${cx+Math.sin(s*(on?2.6:3.4))*(on?30:44)*g} ${mez(-240,286,g)}) scale(2.7)">${raya('M50 -30C90 -30 70 -80 90 -150',D,5)}${raya('M50 -30C90 -30 70 -80 90 -150','#6A625C',2.4)}${batidora(on?s*17:.6)}</g>`;
+export const enBol=(cx,s,g,on)=>g<=0?'':`<g transform="translate(${cx+(on>0&&on<1?mez(Math.sin(s*3.4)*44,Math.sin(s*2.6)*30,on):Math.sin(s*(on?2.6:3.4))*(on?30:44))*g} ${mez(-240,286,g)}) scale(2.7)">${raya('M50 -30C90 -30 70 -80 90 -150',D,5)}${raya('M50 -30C90 -30 70 -80 90 -150','#6A625C',2.4)}${batidora(on?s*17:.6)}</g>`;
 const VARILLAS=metal('M-3 2C-34 22 -26 56 0 56C26 56 34 22 3 2M-2 2C-15 22 -13 56 0 56C13 56 15 22 2 2M0 2V56',2.4)+pieza('M-7 -56Q0 -62 7 -56V4H-7Z',G('mango'))+raya('M-2 -48V-10','#E9C79A',2.5,.8);
 export const aMano=(cx,s,g,mueve)=>g<=0?'':`<g transform="translate(${cx+(mueve?Math.sin(s*9)*74:0)} ${mez(-240,268,g)+(mueve?Math.cos(s*9)*8:0)}) rotate(${mueve?Math.sin(s*9)*-9:0}) scale(2.7)">${VARILLAS}</g>`;
 export const apagada=(cx,op)=>op<=0?'':`<g transform="translate(${cx-10} 24)" opacity="${op}"><rect x="-128" y="-29" width="256" height="58" rx="29" fill="#A32D2D" ${o('#fff',4)}/>${raya('M-104 -8A16 16 0 1 0 -83 -8M-93.500 -17V-2','#fff',5.5)}${txt(-60,11,'Apagada',31,'start','#fff')}</g>`;
+
+export const encendida=(cx,op)=>op<=0?'':`<g transform="translate(${cx-10} 24)" opacity="${op}"><rect x="-136" y="-29" width="272" height="58" rx="29" fill="#0E7A32" ${o('#fff',4)}/>${raya('M-111 -8A16 16 0 1 0 -90 -8M-100.500 -17V-2','#fff',5.5)}${txt(-68,11,'Encendida',31,'start','#fff')}</g>`;
 
 /* ================= Horno y reloj ================= */
 export function horno(x,calor,dentro,temp,giro=230){
@@ -87,6 +89,12 @@ export function horno(x,calor,dentro,temp,giro=230){
 export const rejaHorno=y=>raya(`M94 ${y}H426`,D,9)+raya(`M94 ${y}H426`,'#C9D1D5',4);
 // Reloj de cocina. k: cuánto ha corrido, de 0 a 1; num y un: lo que marca
 export const crono=(x,y,k,num,un,op=1,e=1.1)=>{const a=Math.min(k,.9999)*Math.PI*2;return en(x,y,`<ellipse cx="5" cy="9" rx="84" ry="84" fill="#2A1206" opacity=".35"/><rect x="-13" y="-104" width="26" height="22" rx="6" fill="${G('acero')}" ${o(D,4)}/><circle r="82" fill="${G('loza')}" ${o(D,6)}/><circle r="67" fill="#FFFDF6"/>${k<=0?'':k>=1?'<circle r="63" fill="#A9CF7C"/>':`<path d="M0 0V-63A63 63 0 ${k>.5?1:0} 1 ${63*Math.sin(a)} ${-63*Math.cos(a)}Z" fill="#F6C94A"/>`}${txt(0,14,num,String(num).length>3?38:52,'middle','#111')}${txt(0,40,un,25,'middle','#111')}`,e,0,op)};
+
+/* ================= La nevera ================= */
+// Abierta, con dos baldas (y=190 y y=376). dentro: lo que hay en ella
+export const nevera=dentro=>`<g transform="translate(66 0)">${sombra(268,452,206,16)}${pieza('M96 40H424Q440 40 440 56V448H80V56Q80 40 96 40Z',G('loza'),6)}<rect x="106" y="66" width="308" height="356" rx="12" fill="#DDEEF5" ${o(D,5)}/>${raya('M122 84V400','#fff',7,.7)}<rect x="212" y="78" width="96" height="14" rx="7" fill="#FFFDF0" ${o('#A9CBDA',3)}/>${[190,376].map(y=>raya(`M110 ${y}H410`,D,10)+raya(`M110 ${y}H410`,'#F4FBFD',5)).join('')}
+  ${dentro}</g>`;
+export const EN_FRIO=`<circle r="92" fill="${G('blancoDentro')}" ${o(D,5)}/><g transform="scale(1.1)">${[0,60,120].map(g=>`<g transform="rotate(${g})">${raya('M0 -62V62M-16 -50L0 -34L16 -50M-16 50L0 34L16 50','#2F86B0',10)}</g>`).join('')}</g>`;
 
 /* ================= Moldes ================= */
 // Molde alto en corte, para ver lo que lleva: borde en cy-66 y fondo en cy+66
@@ -155,37 +163,40 @@ export function engrasar(t,s){
 }
 
 /* Echar cosas en un bol y batir. cosas: k (cómo cae: huevo, polvo, chorro, pieza, ralla o vaso), alto (cuánto sube el
-   nivel), c (color que queda), d (su dibujo) y, si es un chorro, col y gr. final: c y sube (color y lo que crece al batir),
+   nivel), c (color que queda), d (su dibujo), pc (color del polvo) y, si es un chorro, col y gr. final: c y sube (color y lo que crece al batir),
    base {n,c} (lo que ya había), vaso (se echa en un vaso alto), varillas (a mano), doble (marca que dobla), sigue (al
-   final se saca la batidora), motas (ralladura a la vista). filas: las de la derecha */
+   final se saca la batidora), motas (ralladura a la vista), mano (primero
+   con la batidora apagada), trozo (lo que se ve dentro; desde: cuándo, o negativo si ya venía mezclado). lluvia: caen trozos sueltos. filas: las de la derecha */
 export const enElBol=(cosas,final)=>(t,s)=>{
-  const cx=290,n=cosas.length,HU=cosas[0].num||4,V=final.vaso,fin=V?.9:.56,g=V?0:tramo(t,.58,.66)*(final.sigue?1-tramo(t,.92,.99):1),mix=V?0:tramo(t,.6,.88),rep1=V?tramo(t,.68,1):mix;
+  const cx=290,n=cosas.length,HU=cosas[0].num||4,V=final.vaso,fin=V?.9:.56,g=V?0:tramo(t,.58,.66)*(final.sigue?1-tramo(t,.92,.99):1),mix=V?0:final.mano?tramo(t,.64,.95):tramo(t,.6,.88),rep1=V?tramo(t,.68,1):mix;
   let nivel=final.base?final.base.n:440,col=final.base?final.base.c:cosas[0].c,arriba='',medio='',hay=!!final.base;
   cosas.forEach((c,i)=>{const u=lin(t,i*fin/n,(i+1)*fin/n);if(u<=0)return;
     const cae=lin(u,.28,.9);if(cae>0)hay=true;nivel-=c.alto*cae;if(i||final.base)col=col.map((v,j)=>mez(v,c.c[j],cae));
     if(u>=1)return;const op=tramo(u,0,.15)*(1-tramo(u,.88,1)),echando=cae>0&&cae<1;
     if(c.k==='huevo'){const j=Math.min(HU-1,Math.floor(cae*HU)),v=cae*HU-j,ab=echando?tramo(v,0,.25)*(1-tramo(v,.8,1)):0;
       arriba+=(v>.15&&v<.8&&cae<1?yema(cx,mez(100,420,(v-.15)/.65),22,op):'')+huevoAbierto(cx,90,ab,1,op)}
+    else if(c.k==='lluvia')arriba+=echando?rep(12,p=>{const w=(s*1.3+p*.137)%1;return c.trozo(cx+((p*53)%190)-95,mez(20,nivel,w),w*240+p*40)}):'';
     else if(c.k==='pieza')medio+=en(cx,mez(100,430,cae*cae),c.d,1.5,cae*25,op*(1-lin(cae,.85,1)));
     else if(c.k==='vaso'){const an=tramo(u,.12,.28)*42+lin(u,.28,.88)*50,X=cx+66,Y=96,q=an*Math.PI/180,px=X-53*Math.cos(q)-58*Math.sin(q),py=Y+53*Math.sin(q)-58*Math.cos(q),nv=Math.max(Y-30,py),osc=lin(u,.66,.76),ve=py>Y-30&&u<.9;
       arriba+=`<g opacity="${op}">${ve?`${raya(`M${px+3} ${py}Q${px-6} ${py+8} ${px-6} ${py+30}V${nivel+10}`,color([240,185,43],[96,54,24],osc),16)}${rep(4,p=>{const w=(s*1.4+p/4)%1;return piel(px-6,mez(py+14,nivel,w),p*50,'#E8701A')})}`:''}${cristal(VASO,X,Y,an,1,u<.9?nv:null,'#F0B92B',u<.8?AZAR.slice(0,14).map(a=>piel(X+a.x*80,nv+10+a.y*60,a.r,'#E8701A')).join(''):'','bv')}</g>`}
     else if(c.k==='ralla'){const v=echando?Math.sin(s*9)*20:0;arriba+=`<g opacity="${op}">${echando?rep(12,p=>{const q=(s*1.3+p*.137)%1;return piel(cx+((p*29)%70)-35,mez(170,nivel,q),q*200+p*40,'#F58A1E')}):''}${en(cx,118,RALLA,1.25,72)}${en(cx+v,48,c.d,.95)}</g>`}
-    else{const liq=c.k==='chorro',gi=tramo(u,.12,.3)*(liq?-112:-100);arriba+=`<g opacity="${op}">${cae>0&&cae<.98?(liq?raya(`M${cx} 124V${nivel+8}`,c.col||'#F0B92B',c.gr||18)+raya(`M${cx-(c.gr||18)*.2} 130V${nivel}`,'#fff',3,.5):rep(26,p=>{const v=(s*1.6+p*.137)%1;return `<circle cx="${cx+((p*29)%46)-23}" cy="${mez(130,nivel,v)}" r="${4+p%3}" fill="#fff" ${o('#CBB89F',1.5)}/>`})):''}${en(cx+(liq?92:74),90,enVuelo(c.d),1.6,gi)}</g>`}
+    else{const liq=c.k==='chorro',gi=tramo(u,.12,.3)*(liq?-112:-100);arriba+=`<g opacity="${op}">${cae>0&&cae<.98?(liq?raya(`M${cx} 124V${nivel+8}`,c.col||'#F0B92B',c.gr||18)+raya(`M${cx-(c.gr||18)*.2} 130V${nivel}`,'#fff',3,.5):rep(26,p=>{const v=(s*1.6+p*.137)%1;return `<circle cx="${cx+((p*29)%46)-23}" cy="${mez(130,nivel,v)}" r="${4+p%3}" fill="${c.pc||'#fff'}" ${o(c.pc?'#7A5430':'#CBB89F',1.5)}/>`})):''}${en(cx+(liq?92:74),90,enVuelo(c.d),1.6,gi)}</g>`}
   });
   const yemas=cosas[0].k==='huevo'?rep(HU,i=>{const c=lin(lin(t,0,fin/n),.28,.9);return c*HU>i+.8?yema(cx-(HU-1)*22+i*44,(final.base?nivel+30:418)-(i%2)*8,22,1-tramo(t,.6,.7)):''}):'';
   let fondo='';if(V){const cv=lin(lin(t,fin/3,2*fin/3),.28,.9),h=cv*46;if(cv>0)fondo=`<path d="M${cx-120} ${450-h}q30 -9 60 0t60 0t60 0t60 0V470H${cx-120}Z" fill="#5E3416"/>${cv<1?rep(9,i=>{const v=(s*.9+i/9)%1;return `<circle cx="${cx+Math.sin(i*4+v*5)*13}" cy="${mez(nivel+6,440-h,v)}" r="${5+i%3*2}" fill="#5E3416"/>`}):''}`}
-  const sup=nivel-mix*final.sube,dentro=fondo+yemas+(final.motas?AZAR.slice(0,Math.round(24*lin(t,fin*(n-1)/n+.08,fin))).map(a=>piel(cx+a.x*(V?150:mez(200,250,mix)),sup+14+a.y*mez(12,V?112:96,rep1),a.r,'#F58A1E')).join(''):'')+(g>0?rep(5,i=>`<circle cx="${cx-120+i*60+Math.sin(s*5+i)*12}" cy="${nivel+34+(i%3)*22}" r="${7+i%3*3}" fill="#fff" opacity="${.5*g}"/>`):'');
-  return `${medio}${final.varillas?aMano(cx,s,g,mix<1):enBol(cx,s,g,1)}${V?sombra(cx+5,448,96)+cristal(VASO,cx,331,0,1.98,hay?sup:null,color(col,final.c,mix),dentro,'vt')+raya(`M${cx-84} 240L${cx-72} 420`,'#fff',8,.7):bolGrande(cx,hay?sup:null,color(col,final.c,mix),dentro,'bb')}${arriba}
+  const sup=nivel-mix*final.sube,dentro=fondo+yemas+(final.trozo?AZAR.slice(0,Math.round(24*lin(t,final.desde??.1,fin))).map(a=>final.trozo(cx+a.x*mez(200,250,final.desde<0?1:mix),sup+18+a.y*mez(12,96,final.desde<0?1:mix),a.r,t)).join(''):'')+(final.motas?AZAR.slice(0,Math.round(24*lin(t,fin*(n-1)/n+.08,fin))).map(a=>piel(cx+a.x*(V?150:mez(200,250,mix)),sup+14+a.y*mez(12,V?112:96,rep1),a.r,'#F58A1E')).join(''):'')+(g>0?rep(5,i=>`<circle cx="${cx-120+i*60+Math.sin(s*5+i)*12}" cy="${nivel+34+(i%3)*22}" r="${7+i%3*3}" fill="#fff" opacity="${.5*g}"/>`):'');
+  return `${medio}${final.varillas?aMano(cx,s,g,mix<1):enBol(cx,s,g,final.mano?tramo(t,.79,.82):1)}${V?sombra(cx+5,448,96)+cristal(VASO,cx,331,0,1.98,hay?sup:null,color(col,final.c,mix),dentro,'vt')+raya(`M${cx-84} 240L${cx-72} 420`,'#fff',8,.7):bolGrande(cx,hay?sup:null,color(col,final.c,mix),dentro,'bb')}${arriba}${final.mano?apagada(cx,tramo(g,.8,1)*(1-tramo(t,.78,.8)))+encendida(cx,tramo(t,.8,.82)*(1-tramo(t,.97,.99))):''}
   ${final.doble&&t>fin?`${raya(`M${cx-150} ${nivel}H${cx+186}`,D,5)}<g opacity="${tramo(mix,.05,.3)}">${raya(`M${cx+212} ${nivel+4}V${nivel-mix*final.sube}m-13 15l13 -15l13 15`,'#fff',15)}${raya(`M${cx+212} ${nivel+4}V${nivel-mix*final.sube}m-13 15l13 -15l13 15`,D,8)}${etiqueta(cx+240,nivel-110,'x 2')}</g>`:''}`;
 };
 export const batir=(cosas,final,filas)=>{const f=enElBol(cosas,final);return (t,s)=>escena(f(t,s),columna(filas.dibujos,filas.filas,t),lin(t,.94,.985))};
 
 /* La masa pasa del bol al molde y va al horno. masa y hecho: colores antes y después; alto: cuánto sube; lleno: hasta dónde
-   llega; base: lo que ya hay en el molde; altoMolde: el del molde en el horno */
-export const alHorno=({min,masa,hecho,alto,lleno,base='',forma=MOLDE,altoMolde})=>conPausa((t,s)=>{
+   llega; base: lo que ya hay en el molde; altoMolde: el del molde en el horno; trozo: lo que lleva la masa; enHorno: dibujo
+   propio dentro del horno, según lo hecho que está (k) */
+export const alHorno=({min,masa,hecho,alto,lleno,base='',forma=MOLDE,altoMolde,trozo,enHorno})=>conPausa((t,s)=>{
   const u=lin(t,0,.42),d=tramo(t,.42,.48),k=lin(t,.5,.9);let dentro;
-  if(d<.5)dentro=`<g opacity="${1-d*2}">${volcarBol(300,u,mez(442,lleno,lin(u,.2,.86)),masa,base,forma)}</g>`;
-  else dentro=`<g opacity="${d*2-1}">${horno(60,1,`${rejaHorno(390)}${moldeFrente(260,386,.86,mez(0,alto,tramo(k,.05,.75)),color(masa,hecho,k),altoMolde)}${vapor(260,264,.5*k,s)}`,180)}</g>`;
+  if(d<.5)dentro=`<g opacity="${1-d*2}">${volcarBol(300,u,mez(442,lleno,lin(u,.2,.86)),masa,(trozo&&u>.22?AZAR.slice(0,22).map(a=>trozo(300+a.x*290,mez(442,lleno,lin(u,.2,.86))+16+a.y*66,a.r)).join(''):'')+base,forma)}</g>`;
+  else dentro=`<g opacity="${d*2-1}">${horno(60,1,`${rejaHorno(390)}${enHorno?enHorno(k):moldeFrente(260,386,.86,mez(0,alto,tramo(k,.05,.75)),color(masa,hecho,k),altoMolde)}${vapor(260,264,.5*k,s)}`,180)}</g>`;
   return escena(dentro,d<.5?'':crono(660,270,k,Math.round(min*k),'min',d*2-1,1.25),lin(t,.92,.97));
 });
 // El bol se inclina y la masa cae en el molde, en corte. u: de 0 a 1

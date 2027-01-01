@@ -4,6 +4,8 @@
 .aviso { display: flex; gap: .75rem; margin: 0 0 1.25rem; padding: .9rem 1.1rem; border-left: 5px solid var(--accent-terracota); border-radius: 12px; background: var(--accent-terracota-soft); }
 .aviso ::deep .mud-icon-root { flex: none; }
 
+.alergenos .ver-tabla { display: flex; align-items: center; justify-content: center; gap: .6rem; width: fit-content; min-height: 52px; margin: 0 auto 1.25rem; padding: .4rem 1.5rem; border-radius: var(--radius-pill); background: var(--boton-destacado); color: var(--texto-sobre-boton, #FFFFFF); font-size: 1.1rem; font-weight: 700; text-align: center; text-decoration: none; }
+
 .grupos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
 .grupos button { --mud-palette-surface: var(--bg-surface); display: flex; flex-direction: column; align-items: center; padding: .9rem; border: 2px solid rgba(var(--rgb-borde), .35); border-radius: var(--radius-card); background: var(--bg-surface); box-shadow: var(--shadow-card); color: var(--text-espresso); font: inherit; font-size: 1.25rem; font-weight: 700; cursor: pointer; }
 .grupos button[aria-pressed="true"] { --mud-palette-surface: var(--boton-destacado); border-color: var(--boton-destacado); background: var(--boton-destacado); color: var(--texto-sobre-boton, #FFFFFF); }
