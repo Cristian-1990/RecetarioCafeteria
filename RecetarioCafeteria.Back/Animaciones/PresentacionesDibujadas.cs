@@ -63,6 +63,7 @@ public static class PresentacionesDibujadas
         ["colacao-frio"] = EnVaso("colacao", VasoFrio, Pajita),
         ["ice-capuchino"] = EnVaso("capuchino", "Pinta la copa con chocolate", "Llena hasta el borde", "Cacao y pajita"),
         ["chai-latte-frio"] = EnVaso("chai", "Llena la copa hasta el borde", "Canela y pajita"),
+        ["matcha-latte"] = EnVaso("matchalatte", "En su plato amarillo"),
         ["milkshake"] = EnVaso("milkshake", "Pinta el vaso con chocolate", "Nata y cacao encima", "Pajita y cuchara larga"),
         ["smoothie"] = EnVaso("smoothie", "Vaso muy frío", "Tiene que quedar espeso", Pajita)
     };

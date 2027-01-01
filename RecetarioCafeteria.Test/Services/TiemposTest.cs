@@ -63,6 +63,7 @@ public class TiemposTest
     [TestCase("Cheesegg", 10, 0, 0)]
     [TestCase("Milkshake", 4, 0, 0)]
     [TestCase("Ice matcha", 3, 0, 0)]
+    [TestCase("Matcha latte", 4, 0, 0)]
     [TestCase("Ice capuchino", 3, 0, 0)]
     [TestCase("Ice choco", 2, 0, 0)]
     [TestCase("Ice latte", 2, 0, 0)]

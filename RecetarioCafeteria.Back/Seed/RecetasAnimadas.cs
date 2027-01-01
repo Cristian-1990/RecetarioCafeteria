@@ -8,7 +8,7 @@ namespace RecetarioCafeteria.Back.Seed;
 /// </summary>
 public static class RecetasAnimadas
 {
-    public static List<Receta> Todas() => [IceMatcha(), TostadaDeAguacate(), TostadaDePestoRosso(), TostadaDeHummus(), TostadaDeCacahuete(), TostadaBombay(), RellenoDeJamonConTomate(), RellenoDeYorkYQueso(),
+    public static List<Receta> Todas() => [IceMatcha(), MatchaLatte(), TostadaDeAguacate(), TostadaDePestoRosso(), TostadaDeHummus(), TostadaDeCacahuete(), TostadaBombay(), RellenoDeJamonConTomate(), RellenoDeYorkYQueso(),
         RellenoDePavoYQueso(), RellenoDeSalmonYQueso(), RellenoCaprese(), RellenoDeAtunConMayonesa(), CroissantMixto(), CroissantALaPlancha(), Cheesegg(), CarrotCake(), LemonPie(), Milkshake(), Smoothie(), IceCapuchino(), FrappeLatte(), ChaiLatteFrio(), IceLatte(), IceChoco(), ColacaoFrio(), Matchashake(), IceCaramelLatte(), EspressoTonic(), Shakerato(), Cheesecake(), NegroBorracho(), CookieBizcocho(), JuanDeLimon(), BananaBread(), CinnamonRoll()];
 
     private static Receta IceMatcha() => new()
@@ -35,6 +35,37 @@ public static class RecetasAnimadas
         [
             Preparar(1, "ice-matcha/batir", "Bate el matcha en el bol", "1,2 g colado y 20 ml de agua caliente. Bate rápido con el bambú hasta tener una crema fina."),
             Elaborar(1, "ice-matcha/servir", "Monta el vaso y listo", "4 hielos hasta el ras, leche hasta cuatro quintos, el matcha encima y la pajita.")
+        ]
+    };
+
+    private static Receta MatchaLatte() => new()
+    {
+        Titulo = "Matcha latte",
+        Categoria = CategoriaReceta.Bebidas,
+        FotoUrl = "/images/matcha-latte.webp",
+        MinutosElaboracion = 4,
+        Raciones = 1,
+        Alergenos = [Alergeno.Lacteos],
+        Ingredientes =
+        [
+            new() { Nombre = "Matcha ceremonial", Cantidad = 1.2m, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Agua caliente", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Leche (fresca)", Cantidad = 250, Unidad = UnidadMedida.Mililitros }
+        ],
+        Utensilios =
+        [
+            "Taza grande amarilla de porcelana", "Plato amarillo", "Báscula negra", "Colador fino",
+            "Palito de bambú para el matcha", "Batidor de bambú (chasen)", "Jarra para la leche"
+        ],
+        Pasos =
+        [
+            Preparar(1, "matcha-latte/remojar", "Remoja el batidor", "El de bambú (chasen), en agua caliente."),
+            Preparar(2, "matcha-latte/pesar", "Pesa y cuela el matcha", "Taza y colador en la báscula, y tara. Echa 1,2 g con el palito y cuélalo."),
+            Elaborar(1, "matcha-latte/agua", "Añade el agua y mezcla suave", "Quita el colador y echa 20 ml de agua bien caliente. Mezcla hasta que quede homogéneo."),
+            Elaborar(2, "matcha-latte/batir", "Bate 30 segundos rápido y 30 suave", "Toca el fondo de la taza sin apretar. Al final, suave, para deshacer las burbujas: queda una crema espesa."),
+            Elaborar(3, "matcha-latte/cremar", "Crema la leche fresca", "250 ml, hasta que la jarra queme en la mano: entre 60 y 70 °C."),
+            Elaborar(4, "matcha-latte/integrar", "Vierte la leche en círculos", "El primer chorro, desde arriba, para romper la crema y que todo se integre."),
+            Elaborar(5, "matcha-latte/servir", "Sirve y listo", "En su plato amarillo.")
         ]
     };
 

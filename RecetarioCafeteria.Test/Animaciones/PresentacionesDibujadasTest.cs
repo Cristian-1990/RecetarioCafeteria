@@ -31,17 +31,26 @@ public class PresentacionesDibujadasTest
     {
         var claves = RecetasAnimadas.Todas().Select(r => PresentacionesDibujadas.De(r)?.Clave).ToList();
 
-        claves.Should().HaveCount(35).And.OnlyHaveUniqueItems().And.NotContainNulls();
+        claves.Should().HaveCount(36).And.OnlyHaveUniqueItems().And.NotContainNulls();
     }
 
     [Test]
-    public void Bebidas_TodasAcabanConPajita()
+    public void BebidasFrias_TodasAcabanConPajita()
     {
         var bebidas = RecetasAnimadas.Todas()
-            .Where(r => r.Categoria is CategoriaReceta.Cafe or CategoriaReceta.Bebidas).ToList();
+            .Where(r => r.Categoria.EsBebida() && r.Temperatura() == TemperaturaBebida.Frio).ToList();
 
         bebidas.Should().HaveCount(13);
         bebidas.Should().OnlyContain(r => PresentacionesDibujadas.De(r)!.Pasos.Last().ToLower().Contains("pajita"));
+    }
+
+    [Test]
+    public void MatchaLatte_VaEnSuPlatoYSinPajita()
+    {
+        var presentacion = PresentacionesDibujadas.De(RecetasAnimadas.Todas().Single(r => r.Titulo == "Matcha latte"));
+
+        presentacion!.Clave.Should().Be("presentacion-bebidas/matchalatte");
+        presentacion.Pasos.Should().Contain(p => p.Contains("plato")).And.NotContain(p => p.Contains("ajita"));
     }
 
     [Test]

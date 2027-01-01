@@ -48,6 +48,27 @@ public static class CatalogoAnimaciones
                 new("vaso", "vaso"), new("bol", "bol"), new("colador", "colador"),
                 new("batidor", "batidor"), new("bascula", "bascula"), new("pajita", "pajita")
             ]),
+        new("matcha-latte", "Matcha latte",
+            Pasos:
+            [
+                ("remojar", "Remojar el batidor de bambú"),
+                ("pesar", "Pesar y colar el matcha"),
+                ("agua", "Añadir el agua y mezclar suave"),
+                ("batir", "Batir hasta tener una crema espesa"),
+                ("cremar", "Cremar la leche"),
+                ("integrar", "Verter la leche en círculos"),
+                ("servir", "Taza terminada con su dibujo")
+            ],
+            Ingredientes:
+            [
+                new("matcha", "matcha") { ConCantidad = true }, new("agua", "agua") { ConCantidad = true },
+                new("leche", "leche") { ConCantidad = true }
+            ],
+            Utensilios:
+            [
+                new("taza", "taza"), new("plato", "plato"), new("bascula", "bascula"), new("colador", "colador"),
+                new("palito", "palito"), new("batidor", "batidor"), new("jarra", "jarra")
+            ]),
         new("tostada-aguacate", "Tostada de aguacate",
             Pasos:
             [

@@ -372,6 +372,15 @@ public class RecetasAnimadasTest
         CatalogoAnimaciones.EnseñaCantidad("colacao-frio", nombre).Should().Be(enseñaCantidad);
     }
 
+    [TestCase("Matcha ceremonial", "matcha-latte/matcha")]
+    [TestCase("Agua caliente", "matcha-latte/agua")]
+    [TestCase("Leche (fresca)", "matcha-latte/leche")]
+    public void MatchaLatte_EnseñaLasCantidades(string nombre, string dibujo)
+    {
+        CatalogoAnimaciones.DibujoIngrediente("matcha-latte", nombre).Should().Be(dibujo);
+        CatalogoAnimaciones.EnseñaCantidad("matcha-latte", nombre).Should().BeTrue();
+    }
+
     [TestCase("Trozo de helado de nata", "matchashake/helado", false)]
     [TestCase("Saborizante de matcha", "matchashake/sirope", true)]
     [TestCase("Leche", "matchashake/leche", true)]

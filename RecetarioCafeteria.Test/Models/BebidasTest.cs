@@ -21,7 +21,7 @@ public class BebidasTest
     {
         var recetas = RecetasAnimadas.Todas().Where(r => r.Categoria == CategoriaReceta.Bebidas).ToArray();
 
-        recetas.Should().HaveCount(7);
+        recetas.Should().HaveCount(8);
         recetas.SelectMany(r => r.Ingredientes).Should().NotContain(i => i.Nombre.Contains("espresso") || i.Nombre.Contains("Café"));
     }
 
@@ -41,8 +41,9 @@ public class BebidasTest
         GruposRecetas.Todos.Single(g => g.Contiene(new Receta { Titulo = "Manchado", Categoria = categoria })).Titulo.Should().Be(grupo);
 
     [Test]
-    public void BebidasAnimadas_SonTodasFrias() =>
-        RecetasAnimadas.Todas().Where(r => r.Categoria.EsBebida()).Should().OnlyContain(r => r.Temperatura() == TemperaturaBebida.Frio);
+    public void BebidasAnimadas_SoloElMatchaLatteEsCaliente() =>
+        RecetasAnimadas.Todas().Where(r => r.Categoria.EsBebida() && r.Temperatura() == TemperaturaBebida.Caliente)
+            .Select(r => r.Titulo).Should().Equal("Matcha latte");
 
     [TestCase("Colacao frío", TemperaturaBebida.Frio)]
     [TestCase("CAFÉ CON HIELO", TemperaturaBebida.Frio)]

@@ -185,6 +185,13 @@ public static class ExplicacionesIniciales
         ["milkshake/llenar"] = "El vaso se pinta antes de echar el batido.",
         ["milkshake/nata"] = "La nata va sobre el batido, y el cacao sobre la nata.",
         ["milkshake/servir"] = "La pajita y la cuchara van lo último.",
+        // Bebidas calientes
+        ["matcha-latte/remojar"] = "El batidor se pone en remojo antes de usarlo.",
+        ["matcha-latte/pesar"] = "El matcha se pesa y se cuela antes de echar el agua, para que no queden grumos.",
+        ["matcha-latte/agua"] = "El matcha se mezcla suave con el agua antes de batir rápido.",
+        ["matcha-latte/batir"] = "La crema tiene que estar hecha antes de echar la leche.",
+        ["matcha-latte/cremar"] = "Se crema justo antes de echarla en la taza.",
+        ["matcha-latte/integrar"] = "La leche se echa recién cremada, con la crema del matcha ya hecha.",
         // Repostería
         ["encender"] = "El horno tarda en calentarse. Si lo enciendes al final, la masa espera.",
         ["engrasar"] = "El horno y el molde tienen que estar listos cuando acabes la masa.",
