@@ -1,0 +1,153 @@
+.caja { display: flex; flex-direction: column; gap: 16px; }
+.caja > .salir { align-self: flex-start; }
+
+/* Cabe entera sin desplazarse, como el juego de tostadas */
+.juego { position: relative; display: flex; flex-direction: column; gap: 8px; height: calc(100dvh - var(--fuera-del-juego)); min-height: 480px; max-height: 820px; user-select: none; -webkit-user-select: none; }
+
+.marcador { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 2px solid var(--tinta); border-radius: 14px; background: var(--pizarra); color: var(--crema); font-size: 15px; font-weight: 700; white-space: nowrap; }
+.marcador b { color: var(--oro); font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.marcador :is(a, button) { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--crema); font-size: 18px; text-decoration: none; cursor: pointer; }
+.marcador button:disabled { opacity: .4; cursor: default; }
+.marcador svg { width: 24px; height: 24px; }
+.marcador :is(a, button):focus-visible { outline: 3px solid var(--oro); outline-offset: -4px; }
+.marcador .poco b { color: #FF8A73; }
+
+.reloj { flex: none; position: relative; height: 12px; overflow: hidden; border: 2px solid var(--tinta); border-radius: 99px; background: var(--papel); }
+.reloj i { display: block; height: 100%; background: var(--teja); transform-origin: 0 50%; transition: transform 1s linear; }
+/* El tiempo que quita un fallo: el trozo de barra se enciende y se va, y el reloj dice cuánto ha sido */
+.reloj b { position: absolute; top: 0; height: 100%; background: var(--oro); opacity: 0; animation: perdido 1s ease-in; }
+.tiempo { position: relative; }
+.menos { position: absolute; top: 100%; right: 0; z-index: 3; padding: 2px 9px; border-radius: 99px; background: var(--mal); color: var(--papel); font-size: 15px; font-style: normal; line-height: 1.3; opacity: 0; animation: perdido 1s ease-in; }
+@keyframes perdido { 0%, 60% { opacity: 1; } to { opacity: 0; } }
+
+/* Por capas: el local, el león detrás de la barra y, delante, la mesa de quien trabaja */
+.escena { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; border: 2px solid var(--tinta); border-radius: 16px; }
+
+.visita { --barra: 44px; flex: none; position: relative; display: flex; align-items: flex-end; gap: 14px; padding: 8px 10px 31px 6px; pointer-events: none; }
+.quien { flex: none; position: relative; width: 154px; }
+
+.bocadillo { position: relative; flex: 1; align-self: flex-start; min-width: 0; margin-top: 4px; padding: 6px 10px 8px; border: 2px solid var(--tinta); border-radius: 16px; background: #FFFDF6; text-align: center; }
+.bocadillo::before { content: ''; position: absolute; top: 56px; left: -10px; width: 16px; height: 16px; border: solid var(--tinta); border-width: 0 0 2px 2px; background: inherit; transform: rotate(45deg); }
+.bocadillo small { display: block; color: var(--teja); font-size: 13px; font-weight: 800; line-height: 1.2; }
+.bocadillo h1 { font-size: 20px; outline: none; }
+.bocadillo p { display: grid; place-items: center; min-height: 34px; margin-top: 2px; font-size: 14px; font-weight: 700; line-height: 1.15; }
+.bocadillo.mal { background: var(--mal-suave); }
+.bocadillo.mal p { color: var(--mal); }
+.bocadillo.bien { background: var(--bien-suave); }
+.bocadillo.bien p { color: var(--bien); font-size: 17px; }
+
+/* La receta ya hecha, de pie en la barra: se ve lo que hay que preparar */
+.terminada { flex: none; align-self: flex-end; width: 92px; height: 150px; margin: 0 2px 5px -4px; object-fit: contain; filter: drop-shadow(0 3px 3px rgba(40, 18, 2, .45)); }
+/* Ni el sello de acabado, ni la raya de la mesa de la receta, ni rótulos que ahí no se leen */
+.terminada ::deep :is(.sello, text, path[d$="446 H450"]) { display: none; }
+
+.mesa { flex: 1; position: relative; min-height: 0; padding: 14px 8px 20px; border-top: 2px solid var(--tinta); background: var(--mesa); }
+/* Una carta por alimento, todas del mismo tamaño: gruesas, con su canto y su sombra en la mesa */
+.tablero { --canto: 5px; display: grid; grid-auto-rows: minmax(0, 1fr); gap: calc(var(--canto) + 7px) 8px; height: 100%; }
+.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.c5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+.mesa button { --claro: #FFF6DF; --oscuro: #F0D5A0; --lado: #B98243; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 44px; min-height: 44px; padding: 4px 1px; border: 2px solid var(--tinta); border-radius: 12px; background: radial-gradient(75% 60% at 50% 34%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0)), linear-gradient(var(--claro), var(--oscuro)); color: var(--tinta); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .9), inset 0 0 0 2px rgba(255, 255, 255, .35), 0 var(--canto) 0 var(--lado), 0 calc(var(--canto) + 2px) 0 var(--tinta), 0 calc(var(--canto) + 7px) 9px rgba(30, 12, 0, .5); font: inherit; cursor: pointer; touch-action: manipulation; transition: transform .1s ease-out, box-shadow .1s ease-out; }
+.mesa svg { flex: 1; min-height: 0; width: 100%; max-height: 120px; pointer-events: none; filter: drop-shadow(0 3px 2px rgba(70, 35, 5, .35)); }
+.mesa svg ::deep text { font-family: 'Inter Dibujos', Helvetica, Arial, sans-serif; font-weight: 800; }
+.mesa span { flex: none; max-width: 100%; font-size: 14px; font-weight: 700; line-height: 1.05; text-align: center; }
+.mesa button:active { transform: translateY(var(--canto)); box-shadow: inset 0 2px 4px rgba(70, 35, 5, .4), 0 2px 0 var(--tinta); }
+.mesa button:focus-visible { outline: 3px solid var(--papel); outline-offset: 1px; }
+
+.mesa b { position: absolute; top: 2px; right: 2px; padding: 0 6px; border-radius: 99px; background: var(--bien); color: var(--papel); font-size: 13px; line-height: 20px; white-space: nowrap; }
+.mesa .elegido { --claro: #F6DC83; --oscuro: #D9AC35; --lado: #8F6A14; }
+.mesa .descartado { border-color: var(--mal); background: var(--mal-suave); box-shadow: inset 0 2px 4px rgba(120, 30, 20, .3); transform: translateY(var(--canto)); cursor: default; }
+.mesa .descartado b { z-index: 1; background: var(--mal); }
+
+/* La errónea se marca en rojo y se da la vuelta. El reverso de la baraja: granos de café, marco dorado y nuestro león */
+.dorso { position: absolute; inset: 0; container-type: size; display: grid; place-content: center; justify-items: center; gap: 3px; border-radius: 9px; background: url('/images/local/reverso.svg') 50% 50% / 28px; box-shadow: inset 0 0 0 3px #3B2015, inset 0 0 0 5px var(--oro), inset 0 0 0 8px #3B2015, inset 0 0 0 9px #8F6A14; }
+.medalla { width: min(58cqw, 62cqh); aspect-ratio: 1; border: 2px solid var(--oro); border-radius: 50%; background: url('/images/clientes/leon-contento.webp') 52% 6% / 143% auto no-repeat #F6E7B4; box-shadow: 0 0 0 3px #24110A, 0 3px 5px 2px rgba(0, 0, 0, .5); }
+@container (min-width: 84px) and (min-height: 92px) {
+    .medalla { width: min(58cqw, 54cqh); }
+    .medalla::after { content: 'Café by Nero'; position: absolute; bottom: 11px; left: 50%; padding: 1px 6px; border-radius: 99px; background: #24110A; color: var(--oro); font-size: 11px; font-style: normal; font-weight: 800; line-height: 1.3; white-space: nowrap; transform: translateX(-50%); }
+    .dorso { padding-bottom: 14px; }
+}
+
+/* Con sitio, el estante se ve al lado del bocadillo */
+@media (min-width: 560px) {
+    .bocadillo { flex: none; width: 176px; }
+}
+
+@media (max-width: 480px) {
+    .marcador { gap: 4px; }
+    .marcador span:not(.tiempo, .vidas) { display: grid; justify-items: center; font-size: 13px; line-height: 1; }
+    .quien { width: 116px; }
+    .visita { gap: 10px; }
+    .bocadillo { padding-inline: 6px; }
+    .bocadillo h1 { font-size: 18px; }
+    .terminada { width: 78px; height: 124px; margin-inline: -6px 0; }
+    /* Cuantas más cartas, más pequeña la letra */
+    .mesa { padding-inline: 4px; }
+    .tablero { --canto: 4px; column-gap: 5px; }
+    .mesa .larga { font-size: 13px; letter-spacing: -.03em; }
+    .c4 span { font-size: 13px; letter-spacing: -.02em; }
+    .c4 .larga { font-size: 12px; }
+    .c5 span { font-size: 12px; letter-spacing: -.02em; }
+    .c5 .larga { font-size: 11px; letter-spacing: -.06em; }
+}
+
+.boton { flex: none; }
+/* Sale donde estaban las cartas: el último toque, si es doble, no debe pulsarlo */
+.siguiente { animation: espera .5s step-end; }
+
+.servidas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.servidas li { overflow: hidden; border: 2px solid var(--tinta); border-radius: 12px; background: var(--papel); font-size: 14px; font-weight: 700; line-height: 1.2; text-align: center; }
+.servidas img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-bottom: 2px solid var(--tinta); }
+.servidas span { display: block; padding: 6px 2px; }
+@media (max-width: 480px) { .servidas li { font-size: 13px; } }
+
+.repasar { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.repasar a { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 6px 14px; border: 2px solid var(--tinta); border-radius: 12px; background: var(--papel); color: var(--tinta); font-weight: 700; text-decoration: none; }
+.repasar a:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+
+.pausa { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; border: 2px solid var(--tinta); border-radius: 14px; background: var(--crema); text-align: center; }
+
+@media (max-height: 760px) {
+    .juego { gap: 6px; }
+    .visita { --barra: 28px; padding: 4px 10px 17px 6px; }
+    .quien { width: 84px; }
+    .terminada { width: 66px; height: 94px; margin-bottom: 4px; }
+    .tablero { --canto: 3px; row-gap: 7px; }
+    :is(.c4, .c5) { --canto: 2px; row-gap: 5px; }
+    .bocadillo { margin-top: 0; padding: 3px 8px 4px; }
+    .bocadillo::before { top: 40px; }
+    .bocadillo small { display: none; }
+    .bocadillo h1 { font-size: 16px; }
+    .bocadillo p { min-height: 30px; margin-top: 0; font-size: 13px; }
+    .mesa { padding: 6px 4px 15px; }
+    .mesa button { gap: 1px; padding-block: 2px; }
+}
+
+@media (min-width: 481px) and (max-height: 760px) { .mesa span { font-size: 13px; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .mesa button { transition: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .bocadillo { animation: habla .3s cubic-bezier(.3, 1.4, .5, 1) backwards; transform-origin: 0 50%; }
+    .bocadillo.mal span { animation: tiembla .4s ease-out; }
+    .mesa button { animation: reparte .2s ease-out backwards; animation-delay: calc(var(--orden) * 20ms); }
+    .mesa .descartado { animation: voltea 1s ease-out; }
+    .dorso { animation: asoma 1s linear; }
+    .poco b { animation: late 1s ease-in-out infinite; }
+}
+
+@keyframes espera { from { pointer-events: none; } }
+@keyframes voltea {
+    10% { transform: translateX(-5px); } 20% { transform: translateX(5px); } 30% { transform: translateX(-3px); }
+    50% { transform: perspective(500px) rotateY(0); }
+    70% { transform: perspective(500px) rotateY(90deg); }
+    70.1% { transform: perspective(500px) rotateY(-90deg); }
+}
+@keyframes asoma { 0%, 70% { opacity: 0; } 70.1% { opacity: 1; } }
+@keyframes habla { from { opacity: 0; transform: scale(.6); } }
+@keyframes reparte { from { opacity: 0; transform: translateY(8px); } }
+@keyframes tiembla { 20% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 80% { transform: translateX(-3px); } }
+@keyframes late { 50% { opacity: .55; } }

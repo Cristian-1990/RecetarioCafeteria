@@ -1,0 +1,17 @@
+.copa { display: block; position: relative; width: 100%; aspect-ratio: 120 / 126; }
+.copa svg { position: relative; display: block; width: 100%; height: 100%; overflow: visible; }
+.rayos { position: absolute; inset: -22%; border-radius: 50%; background: conic-gradient(#FF8FB8, #FFD35C, #8DF0B0, #6FD6FF, #C09BFF, #FF8FB8); -webkit-mask: radial-gradient(closest-side, #000 30%, transparent); mask: radial-gradient(closest-side, #000 30%, transparent); }
+
+@media (prefers-reduced-motion: no-preference) {
+    .brillo { animation: pasa 3s ease-in-out infinite; }
+    .diamante .brillo { animation-duration: 1.7s; }
+    .rayos { animation: gira 6s linear infinite; }
+    .destello { animation: destella 1.3s ease-in-out infinite; }
+    g:nth-child(2) > .destello { animation-delay: -.4s; }
+    g:nth-child(3) > .destello { animation-delay: -.8s; }
+    g:nth-child(4) > .destello { animation-delay: -1.1s; }
+}
+
+@keyframes pasa { 0%, 45% { transform: translateX(0); } 100% { transform: translateX(170px); } }
+@keyframes gira { to { transform: rotate(1turn); } }
+@keyframes destella { 50% { transform: scale(.25) rotate(45deg); } }

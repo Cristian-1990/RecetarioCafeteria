@@ -1,0 +1,122 @@
+@* Un V60 que se prepara paso a paso: Paso va de 0 (vacío) a 10 (servido). Al cambiar de paso, las piezas se
+   mueven solas con CSS; si el paso lleva agua, antes entra el hervidor y vierte. *@
+@using System.Globalization
+
+<div class="caja">
+    <svg viewBox="0 -20 140 182" role="img" aria-label="V60: @_etapa.Nombre" class="@_clases">
+        <defs>
+            <clipPath id="@($"cono{_id}")"><path d="@Cono"/></clipPath>
+            <clipPath id="@($"jarra{_id}")"><path d="@Jarra"/></clipPath>
+        </defs>
+        <g class="vapor"><path d="M52 28q-6-7 0-13t0-12"/><path d="M70 28q-6-7 0-13t0-12"/><path d="M88 28q-6-7 0-13t0-12"/></g>
+
+        <g class="servidor">
+            <path d="M102 113h6a11 11 0 0 1 0 28h-5" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+            <path d="@Jarra" fill="#fff" fill-opacity=".45"/>
+            <g clip-path="@($"url(#jarra{_id})")">
+                <g class="mueve" style="transform:translateY(@Px(51 * (1 - _etapa.Servido)))">
+                    <rect x="30" y="105" width="80" height="60" fill="#2b1a0f"/>
+                    <rect x="30" y="105" width="80" height="3" fill="#E0BC4F"/>
+                </g>
+            </g>
+            @* Reflejo y medidas: aunque esté vacía, que se vea que es una jarra de cristal *@
+            <path d="M50 113L46 141" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M88 119h7M89 129h7M91 139h7" stroke="#8a7a4a" stroke-width="2" stroke-linecap="round"/>
+            <path d="@Jarra" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="38" y="100" width="64" height="6" rx="3" fill="#111"/>
+        </g>
+
+        <path d="M18 47h-9a6 6 0 0 0 0 13h14" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+        <path d="@Cono" fill="#E4D6A8"/>
+        <path d="M40 50L64 88M70 46V90M100 50L76 88" stroke="rgba(17,17,17,.3)" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <g class="mueve" opacity="@(_etapa.Filtro ? 1 : 0)">
+            <path class="papel" d="M27 28Q34 24 42 28T58 28T74 28T90 28T106 28T113 28L79 91H61Z" fill="@(_etapa.Mojado ? "#EBD9A4" : "#fff")"
+                  stroke="#8a7a4a" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M46 44L64 87M62 44L68 87M78 44L72 87M94 44L76 87" stroke="#8a7a4a" stroke-opacity=".45" stroke-width="1.5" fill="none"/>
+        </g>
+        <g clip-path="@($"url(#cono{_id})")">
+            <g class="mueve cafe" opacity="@(_etapa.Cafe ? 1 : 0)">
+                <path d="M30 94Q50 71 70 71Q90 71 110 94Z" fill="#2b1a0f"/>
+            </g>
+            <g class="mueve" style="transform:translateY(@Px(52 * (1 - _etapa.Agua)))">
+                <rect x="20" y="42" width="100" height="60" fill="#7a4d27" opacity=".92"/>
+            </g>
+            <g class="burbujas"><circle cx="60" cy="77" r="2.4"/><circle cx="72" cy="75" r="2.4"/><circle cx="83" cy="78" r="2.4"/></g>
+        </g>
+        <path d="@Cono" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="16" y="36" width="108" height="7" rx="3.5" fill="#111"/>
+        <rect x="54" y="90" width="32" height="10" rx="2" fill="#E0BC4F" stroke="#111" stroke-width="3.5"/>
+        <g class="gotas"><circle cx="70" cy="103" r="2.3"/><circle cx="70" cy="103" r="2.3"/><circle cx="70" cy="103" r="2.3"/></g>
+
+        @if (_vierte)
+        {
+            @* Con @key, la animación empieza de nuevo en cada paso *@
+            <g @key="Paso">
+                <rect class="chorro" x="68.75" y="24" width="2.5" height="@Numero(_etapa.Enjuaga ? 64 : 70 - 52 * _etapa.Agua)" rx="1.25"
+                      fill="@(_etapa.Enjuaga ? "#d9c7a6" : "#7a4d27")"/>
+                <g class="hervidor">
+                    <path d="M72 23Q82 22 84 12" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M82 20Q80 4 94 2Q110 2 110 18Q110 22 106 22H86Q82 22 82 20Z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M108 8q12-2 12 8q0 8-10 8" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="95" cy="-1" r="2.5" fill="#111"/>
+                </g>
+            </g>
+        }
+    </svg>
+    @if (ConNombre)
+    {
+        <div class="rotulo">@_etapa.Nombre</div>
+    }
+</div>
+
+@code {
+    private const string Cono = "M22 40L60 94H80L118 40Z";
+    private const string Jarra = "M44 105L36 150Q35 156 41 156H99Q105 156 104 150L96 105Z";
+
+    /// <summary>Agua y Servido van de 0 (vacío) a 1 (lleno).</summary>
+    private sealed record Etapa(string Nombre, double Agua = 0, double Servido = 0, bool Filtro = true, bool Cafe = true,
+        bool Mojado = true, bool Enjuaga = false, bool Vierte = false, bool Burbujas = false, bool Flor = false, bool Vapor = false, bool Fin = false);
+
+    private static readonly Etapa[] Etapas =
+    [
+        new("Prepara el V60", Filtro: false, Cafe: false, Mojado: false),
+        new("Filtro en su sitio", Cafe: false, Mojado: false),
+        new("Enjuague", Cafe: false, Enjuaga: true, Vierte: true),
+        new("Café molido"),
+        new("Pre-infusión", Agua: .36, Vierte: true),
+        new("Floración", Agua: .3, Servido: .1, Burbujas: true, Flor: true),
+        new("1.ª vertida", Agua: .6, Servido: .26, Vierte: true, Burbujas: true),
+        new("2.ª vertida", Agua: .85, Servido: .48, Vierte: true),
+        new("Escurrido", Agua: .12, Servido: .74),
+        new("Remover", Servido: .88, Vapor: true),
+        new("¡Servido!", Servido: .92, Vapor: true, Fin: true)
+    ];
+
+    public static int UltimoPaso => Etapas.Length - 1;
+
+    [Parameter, EditorRequired] public int Paso { get; set; }
+
+    /// <summary>Si entra el hervidor en los pasos que llevan agua.</summary>
+    [Parameter] public bool ConHervidor { get; set; } = true;
+
+    /// <summary>Si se escribe debajo el nombre del paso.</summary>
+    [Parameter] public bool ConNombre { get; set; } = true;
+
+    // Los recortes del SVG necesitan un nombre único en la página
+    private readonly string _id = Guid.NewGuid().ToString("N")[..8];
+    private Etapa _etapa = Etapas[0];
+
+    private bool _vierte => ConHervidor && _etapa.Vierte;
+
+    private string _clases => string.Join(' ', new[]
+    {
+        "v60", _vierte ? "vierte" : null, _etapa.Agua > .1 ? "gotea" : null, _etapa.Burbujas ? "burbujea" : null,
+        _etapa.Flor ? "florece" : null, _etapa.Vapor ? "humea" : null, _etapa.Fin ? "listo" : null
+    }.Where(c => c is not null));
+
+    protected override void OnParametersSet() => _etapa = Etapas[Math.Clamp(Paso, 0, UltimoPaso)];
+
+    // Con punto decimal siempre: en español saldría "12,5" y el navegador no lo entiende
+    private static string Numero(double valor) => valor.ToString("0.##", CultureInfo.InvariantCulture);
+    private static string Px(double valor) => Numero(valor) + "px";
+}

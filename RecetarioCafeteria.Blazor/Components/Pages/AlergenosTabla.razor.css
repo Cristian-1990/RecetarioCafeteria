@@ -1,0 +1,31 @@
+.tabla-alergenos { padding-bottom: 2rem; color: var(--text-primary); }
+.tabla-alergenos a { color: var(--text-espresso); font-weight: 600; text-underline-offset: 3px; }
+.volver { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; text-decoration: none; }
+
+.aviso { display: flex; gap: .75rem; margin: 0 0 1.25rem; padding: .9rem 1.1rem; border-left: 5px solid var(--accent-terracota); border-radius: 12px; background: var(--accent-terracota-soft); }
+.aviso ::deep .mud-icon-root { flex: none; }
+
+.caja { overflow: auto; max-height: calc(100dvh - 5.5rem); border: 1px solid rgba(var(--rgb-borde), .3); border-radius: var(--radius-card); background: var(--bg-surface); box-shadow: var(--shadow-card); }
+.caja:focus-visible { outline: 3px solid var(--text-espresso); outline-offset: 2px; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; }
+th, td { padding: 0; border-right: 1px solid rgba(var(--rgb-borde), .2); border-bottom: 1px solid rgba(var(--rgb-borde), .2); text-align: center; }
+th:last-child, td:last-child { border-right: 0; }
+
+/* La cabecera y el nombre de la receta no se mueven al desplazar la tabla */
+thead th { position: sticky; top: 0; z-index: 2; min-width: 2.35rem; padding: .5rem .1rem; background: var(--bg-surface); vertical-align: top; }
+thead ::deep svg { width: 2rem; height: 2rem; }
+.nombre { display: block; margin: .4rem auto 0; writing-mode: vertical-rl; color: var(--text-espresso); font-size: .95rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.receta { position: sticky; left: 0; z-index: 1; width: 26%; min-width: 10.5rem; padding: 0 .8rem; background: var(--bg-surface); text-align: left; }
+thead .receta { z-index: 3; padding-block: .7rem; color: var(--text-espresso); vertical-align: bottom; }
+.receta a { display: flex; align-items: center; min-height: 48px; line-height: 1.25; }
+
+.grupo th { padding: .5rem .8rem; background: var(--bg-sunken); color: var(--text-espresso); font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; text-align: left; }
+.grupo span, .sin-apuntar span { position: sticky; left: .8rem; }
+.lleva { background: var(--accent-terracota-soft); color: var(--text-espresso); font-size: 1.5rem; font-weight: 800; line-height: 1; }
+.sin-apuntar { padding: 0 .8rem; text-align: left; font-weight: 600; }
+.sin-apuntar span { left: 11.5rem; }
+
+@media (max-width: 599.98px) {
+    .receta { min-width: 7.5rem; padding-inline: .6rem; font-size: .95rem; }
+    .sin-apuntar span { display: inline-block; max-width: 11.5rem; padding-block: .3rem; left: 8.3rem; line-height: 1.25; }
+}

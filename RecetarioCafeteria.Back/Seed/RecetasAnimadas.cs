@@ -243,22 +243,19 @@ public static class RecetasAnimadas
         Ingredientes =
         [
             new() { Nombre = "Mollete", Cantidad = 1, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Tomate rallado", Cantidad = 40, Unidad = UnidadMedida.Gramos },
-            new() { Nombre = "Toque de sal", Cantidad = 1, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Lonchas de jamón york", Cantidad = 2, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Loncha de queso", Cantidad = 1, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Aceite", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Patatas fritas de bolsa", Cantidad = 30, Unidad = UnidadMedida.Gramos }
         ],
-        Utensilios = ["Cuchillo de sierra", "Tostador", "Cuchara", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"],
+        Utensilios = ["Cuchillo de sierra", "Tostador", "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Cuchillo de mesa"],
         Pasos =
         [
             Preparar(1, "relleno-york-queso/abrir", "Abre el mollete por la mitad", "Con el cuchillo de sierra."),
             Preparar(2, "relleno-york-queso/tostar", "Tuesta el pan y échale aceite", "En el tostador, hasta que esté dorado. Después, un chorro de aceite en las dos caras interiores."),
-            Elaborar(1, "relleno-york-queso/tomate", "Tomate y un toque de sal", "Extiéndelo en la base con la cuchara y échale la sal por encima."),
-            Elaborar(2, "relleno-york-queso/poner", "Jamón york y queso", "2 lonchas de york y, encima, 1 de queso."),
-            Elaborar(3, "relleno-york-queso/fundir", "Otra vez al tostador, 30 segundos", "Hasta que el queso esté fundido y elástico."),
-            Elaborar(4, "relleno-york-queso/servir", "Ciérralo y sírvelo", "Encima del mantel de periódico. A un lado, las patatas; al otro, la servilleta y el cuchillo.")
+            Elaborar(1, "relleno-york-queso/poner", "Jamón york y queso", "2 lonchas de york y, encima, 1 de queso."),
+            Elaborar(2, "relleno-york-queso/fundir", "Otra vez al tostador, 30 segundos", "Hasta que el queso esté fundido y elástico."),
+            Elaborar(3, "relleno-york-queso/servir", "Ciérralo y sírvelo", "Encima del mantel de periódico. A un lado, las patatas; al otro, la servilleta y el cuchillo.")
         ]
     };
 
@@ -577,7 +574,7 @@ public static class RecetasAnimadas
         Ingredientes =
         [
             new() { Nombre = "Bloque de helado de nata", Cantidad = 0.125m, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Sirope de vainilla", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Saborizante de vainilla", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Sirope de chocolate", Cantidad = 15, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Nata en spray", Cantidad = 20, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Cacao en polvo", Cantidad = 1, Unidad = UnidadMedida.Gramos }
@@ -585,7 +582,7 @@ public static class RecetasAnimadas
         Utensilios = ["Batidor de hélices", "Vaso del batidor", "Vasito medidor de ml", "Vaso XL frío de 400 ml", "Pajita", "Cuchara larga"],
         Pasos =
         [
-            Preparar(1, "milkshake/helado", "Echa el helado y el sirope", "1/8 del bloque de helado y 20 ml de sirope de vainilla."),
+            Preparar(1, "milkshake/helado", "Echa el helado y el saborizante", "1/8 del bloque de helado y 20 ml de saborizante de vainilla."),
             Elaborar(1, "milkshake/batir", "Bate un minuto", "Mientras se bate, prepara el vaso de servir."),
             Elaborar(2, "milkshake/llenar", "Pinta el vaso y llénalo", "Chocolate en un vaso frío de 400 ml. Después, el batido hasta la línea."),
             Elaborar(3, "milkshake/nata", "Añade la nata y el cacao", "Primero la nata en spray y después el cacao espolvoreado."),
@@ -629,7 +626,7 @@ public static class RecetasAnimadas
         [
             new() { Nombre = "Hielos", Cantidad = 7, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Cucharadas de azúcar blanco", Cantidad = 3, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Sirope de chocolate", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Saborizante de chocolate", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Café", Cantidad = 30, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Leche", Cantidad = 250, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Cacao en polvo", Cantidad = 1, Unidad = UnidadMedida.Gramos }
@@ -637,7 +634,7 @@ public static class RecetasAnimadas
         Utensilios = ["Blendtec", "Jarra de la Blendtec", "Vasito medidor de ml", "Cuchara", "Copa de balón", "Pajita"],
         Pasos =
         [
-            Preparar(1, "ice-capuchino/batir", "Echa todo y bate 45 segundos", "7 hielos, 3 cucharadas de azúcar, 20 ml de sirope de chocolate, 30 ml de café y 250 ml de leche. Potencia 4."),
+            Preparar(1, "ice-capuchino/batir", "Echa todo y bate 45 segundos", "7 hielos, 3 cucharadas de azúcar, 20 ml de saborizante de chocolate, 30 ml de café y 250 ml de leche. Potencia 4."),
             Elaborar(1, "ice-capuchino/servir", "Pinta la copa, llena y decora", "Copa de balón con sirope de chocolate, granizado espeso, cacao y pajita.")
         ]
     };
@@ -679,14 +676,14 @@ public static class RecetasAnimadas
         [
             new() { Nombre = "Hielos", Cantidad = 9, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Cucharadas de azúcar blanco", Cantidad = 2, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Sirope de chai", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Saborizante de chai", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Leche", Cantidad = 250, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Canela en polvo", Cantidad = 1, Unidad = UnidadMedida.Gramos }
         ],
         Utensilios = ["Blendtec", "Jarra de la Blendtec", "Cuchara", "Copa de balón", "Pajita"],
         Pasos =
         [
-            Preparar(1, "chai-latte-frio/batir", "Echa todo y bate a potencia 4", "9 hielos, 2 cucharadas de azúcar, sirope de chai y 250 ml de leche."),
+            Preparar(1, "chai-latte-frio/batir", "Echa todo y bate a potencia 4", "9 hielos, 2 cucharadas de azúcar, saborizante de chai y 250 ml de leche."),
             Elaborar(1, "chai-latte-frio/servir", "Llena la copa y decora", "Granizado espeso en copa de balón, con canela y pajita.")
         ]
     };
@@ -777,13 +774,13 @@ public static class RecetasAnimadas
         Ingredientes =
         [
             new() { Nombre = "Trozo de helado de nata", Cantidad = 1, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Sirope de matcha", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Saborizante de matcha", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Leche", Cantidad = 250, Unidad = UnidadMedida.Mililitros }
         ],
         Utensilios = ["Blendtec", "Jarra de la Blendtec", "Vasito medidor de ml", "Vaso frío", "Pajita"],
         Pasos =
         [
-            Preparar(1, "matchashake/batir", "Echa todo y bate a potencia 4", "Un trozo de helado de nata, 20 ml de sirope de matcha y 250 ml de leche."),
+            Preparar(1, "matchashake/batir", "Echa todo y bate a potencia 4", "Un trozo de helado de nata, 20 ml de saborizante de matcha y 250 ml de leche."),
             Elaborar(1, "matchashake/servir", "Sirve en vaso frío", "Con pajita y nada más.")
         ]
     };
@@ -801,13 +798,13 @@ public static class RecetasAnimadas
         [
             new() { Nombre = "Hielos", Cantidad = 4, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Leche, hasta 4/5 del vaso", Cantidad = 240, Unidad = UnidadMedida.Mililitros },
-            new() { Nombre = "Sirope salted caramel", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Saborizante salted caramel", Cantidad = 20, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Doble espresso", Cantidad = 30, Unidad = UnidadMedida.Mililitros }
         ],
         Utensilios = ["Vaso para mezclar", "Vasito medidor de ml", "Cuchara", "Vaso XL alargado de 400 ml", "Pajita"],
         Pasos =
         [
-            Preparar(1, "ice-caramel-latte/mezclar", "Mezcla la leche y el caramelo", "La leche con 20 ml de sirope salted caramel. Remueve bien."),
+            Preparar(1, "ice-caramel-latte/mezclar", "Mezcla la leche y el caramelo", "La leche con 20 ml de saborizante salted caramel. Remueve bien."),
             Elaborar(1, "ice-caramel-latte/servir", "Monta el vaso y listo", "4 hielos hasta el ras, la mezcla hasta cuatro quintos, el doble espresso encima y la pajita.")
         ]
     };
@@ -912,7 +909,7 @@ public static class RecetasAnimadas
         MinutosElaboracion = 12,
         MinutosHorneado = 38,
         MinutosEspera = 120,
-        Raciones = 12,
+        Raciones = 10,
         // Falta mirar las etiquetas del chocolate y del dulce de leche, por si llevan algo más
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
         Ingredientes =
@@ -981,19 +978,19 @@ public static class RecetasAnimadas
             new() { Nombre = "Aceite para el bol", Cantidad = 5, Unidad = UnidadMedida.Mililitros },
             // Relleno y crema: sale abajo, en su propia sección
             new() { Nombre = "Mantequilla para el relleno, en pomada", Cantidad = 150, Unidad = UnidadMedida.Gramos },
-            new() { Nombre = "Sirope de chai", Cantidad = 40, Unidad = UnidadMedida.Mililitros },
+            new() { Nombre = "Saborizante de chai", Cantidad = 40, Unidad = UnidadMedida.Mililitros },
             new() { Nombre = "Panela", Cantidad = 220, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Canela, y un toque al servir", Cantidad = 30, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Manzanas", Cantidad = 2, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Huevo para pintar", Cantidad = 1, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Queso de untar", Cantidad = 150, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Azúcar para la crema", Cantidad = 90, Unidad = UnidadMedida.Gramos },
-            new() { Nombre = "Sirope de galleta", Cantidad = 20, Unidad = UnidadMedida.Mililitros }
+            new() { Nombre = "Saborizante de galleta", Cantidad = 20, Unidad = UnidadMedida.Mililitros }
         ],
         Utensilios =
         [
             "Báscula digital", "Bol grande", "Jarra", "Espátula", "Rodillo", "Film transparente", "Rallador", "Papel de cocina",
-            "Brocha de silicona", "Colador", "Cuchillo", "2 bandejas metálicas con papel de horno", "Batidora de varillas", "Manga pastelera",
+            "Brocha de silicona", "Colador", "Cuchillo", "2 bandejas metálicas con papel de horno", "Batidora de varillas", "Manga pastelera", "Microondas",
             "Bandeja ovalada de madera", "Mantel de papel de periódico", "Servilleta", "Tenedor", "Cuchillo de mesa"
         ],
         Pasos =
@@ -1007,12 +1004,13 @@ public static class RecetasAnimadas
             Elaborar(1, "cinnamon-roll/atemperar", "Al día siguiente, saca la masa", "2 horas antes de usarla, para que se atempere."),
             Elaborar(2, "cinnamon-roll/manzanas", "Ralla 2 manzanas", "Sécalas con papel y resérvalas."),
             Elaborar(3, "cinnamon-roll/estirar", "Quita el aire y estira la masa", "Aplástala con la palma. Con el rodillo, haz un rectángulo: si queda muy fina, se quiebra."),
-            Elaborar(4, "cinnamon-roll/rellenar", "Pon el relleno", "150 g de mantequilla en pomada y 40 ml de sirope de chai. Tamiza 220 g de panela y 30 g de canela. Encima, la manzana."),
+            Elaborar(4, "cinnamon-roll/rellenar", "Pon el relleno", "150 g de mantequilla en pomada y 40 ml de saborizante de chai. Tamiza 220 g de panela y 30 g de canela. Encima, la manzana."),
             Elaborar(5, "cinnamon-roll/enrollar", "Enrolla y corta", "Como un canelón. Mínimo 16 trozos."),
             Elaborar(6, "cinnamon-roll/congelar", "Pinta con huevo y congela", "En 2 bandejas metálicas con papel de horno. Tapa con film. Se quedan congelados y se usan poco a poco."),
             Elaborar(7, "cinnamon-roll/hornear", "Al horno 15 minutos", "Saca solo 1 o 2 al día, según se pidan. Descongélalos media hora antes y al horno, a 180 °C."),
-            Elaborar(8, "cinnamon-roll/crema", "Bate la crema", "150 g de queso de untar, 90 g de azúcar blanco y 20 ml de sirope de galleta."),
-            Elaborar(9, "cinnamon-roll/servir", "Decora y sirve", "La crema en forma de rejilla y un toque de canela.")
+            Elaborar(8, "cinnamon-roll/crema", "Bate la crema", "150 g de queso de untar, 90 g de azúcar blanco y 20 ml de saborizante de galleta."),
+            Elaborar(9, "cinnamon-roll/calentar", "Quita el film y caliéntalo", "30 segundos en el microondas, al máximo."),
+            Elaborar(10, "cinnamon-roll/servir", "Decora y sirve", "La crema en forma de rejilla y un toque de canela.")
         ],
         NotaFinal = "Salen 16. La masa se empieza el día antes."
     };
@@ -1027,7 +1025,7 @@ public static class RecetasAnimadas
         MinutosEspera = 10,
         Raciones = 8,
         // Por confirmar en las etiquetas
-        Alergenos = [Alergeno.Gluten, Alergeno.FrutosDeCascara, Alergeno.Lacteos],
+        Alergenos = [Alergeno.Gluten, Alergeno.FrutosDeCascara],
         Ingredientes =
         [
             new() { Nombre = "Plátanos muy maduros", Cantidad = 4, Unidad = UnidadMedida.Unidades },
@@ -1042,7 +1040,7 @@ public static class RecetasAnimadas
             new() { Nombre = "Levadura", Cantidad = 15, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Pizca de sal", Cantidad = 1, Unidad = UnidadMedida.Unidades },
             new() { Nombre = "Nueces partidas", Cantidad = 5, Unidad = UnidadMedida.Unidades },
-            new() { Nombre = "Mantequilla para el molde", Cantidad = 10, Unidad = UnidadMedida.Gramos },
+            new() { Nombre = "Aceite para el molde", Cantidad = 10, Unidad = UnidadMedida.Mililitros },
             // Para decorar: sale abajo, en su propia sección
             new() { Nombre = "Amapola para decorar", Cantidad = 5, Unidad = UnidadMedida.Gramos },
             new() { Nombre = "Nueces para decorar, muy picadas", Cantidad = 30, Unidad = UnidadMedida.Gramos }
@@ -1054,7 +1052,7 @@ public static class RecetasAnimadas
         ],
         Pasos =
         [
-            Preparar(1, "banana-bread/engrasar", "Enciende el horno y prepara el molde", "Horno a 180 °C. Unta el molde rectangular con mantequilla y espolvorea harina."),
+            Preparar(1, "banana-bread/engrasar", "Enciende el horno y prepara el molde", "Horno a 180 °C. Unta el molde rectangular con aceite y espolvorea harina."),
             Preparar(2, "banana-bread/remojo", "Pon el lino en remojo", "30 g de semillas con agua del grifo. Déjalas unos 10 minutos."),
             Elaborar(1, "banana-bread/platanos", "Pisa los plátanos y déjalos reposar", "4 muy maduros, casi negros, en un plato cuadrado. Al bol con 220 g de azúcar moreno. Reposan 10 minutos: quedan más dulces."),
             Elaborar(2, "banana-bread/semillas", "Añade el lino y el aceite", "Escurre el lino y échalo sin el agua, con 180 ml de aceite y 30 ml de vainilla. Bate."),
@@ -1063,7 +1061,7 @@ public static class RecetasAnimadas
             Elaborar(5, "banana-bread/hornear", "Al horno 48 minutos", "A 180 °C."),
             Elaborar(6, "banana-bread/servir", "Sirve la rebanada", "Bandeja, servilleta, tenedor y cuchillo.")
         ],
-        NotaFinal = "Salen 8 raciones."
+        NotaFinal = "Es vegano. Salen 8 raciones."
     };
 
     private static Receta JuanDeLimon() => new()
@@ -1074,7 +1072,7 @@ public static class RecetasAnimadas
         MinutosElaboracion = 12,
         MinutosHorneado = 48,
         MinutosEspera = 120,
-        Raciones = 10,
+        Raciones = 8,
         // Por confirmar en las etiquetas
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
         Ingredientes =
@@ -1110,7 +1108,7 @@ public static class RecetasAnimadas
             Elaborar(5, "juan-limon/cubrir", "Cúbrelo y decóralo", "Con el bizcocho ya frío, echa el glaseado por encima. Para acabar, semillas de amapola."),
             Elaborar(6, "juan-limon/servir", "Sirve la rebanada", "Bandeja, servilleta, tenedor y cuchillo.")
         ],
-        NotaFinal = "Salen 10 raciones."
+        NotaFinal = "Salen 8 raciones."
     };
 
     private static Receta CookieBizcocho() => new()
@@ -1121,7 +1119,7 @@ public static class RecetasAnimadas
         MinutosElaboracion = 12,
         MinutosHorneado = 48,
         MinutosEspera = 120,
-        Raciones = 10,
+        Raciones = 8,
         // Falta mirar la etiqueta del chocolate, por si lleva algo más
         Alergenos = [Alergeno.Gluten, Alergeno.Huevos, Alergeno.Lacteos],
         Ingredientes =
@@ -1152,7 +1150,7 @@ public static class RecetasAnimadas
             Elaborar(5, "cookie-bizcocho/hornear", "Al molde y al horno 48 minutos", "A 180 °C."),
             Elaborar(6, "cookie-bizcocho/servir", "Sirve la rebanada", "Bandeja, servilleta, tenedor y cuchillo.")
         ],
-        NotaFinal = "Salen 10 raciones."
+        NotaFinal = "Salen 8 raciones."
     };
 
     private static Paso Preparar(int orden, string animacion, string titulo, string apoyo) =>

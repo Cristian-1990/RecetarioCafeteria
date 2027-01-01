@@ -1,0 +1,111 @@
+@page "/formacion/recetas/{Id:int}"
+@using RecetarioCafeteria.Back.Formacion.Recetas
+@attribute [Authorize(Policy = AccesoFormacion.Politica)]
+@inject IServiceScopeFactory Scopes
+
+<PageTitle>@(_partida?.Receta.Titulo ?? "Elabora la receta")</PageTitle>
+
+<a class="enlace salir" href="/formacion/intruso">← Volver a El intruso</a>
+
+@if (_partida is null)
+{
+    if (_error is null)
+    {
+        <p class="nota">Preparando la despensa…</p>
+    }
+    else
+    {
+        <p class="aviso" role="alert">@_error</p>
+    }
+}
+else if (_fase is Fase.Despensa)
+{
+    <Despensa @key="_partida" Partida="_partida" Seguir="SeguirAsync"/>
+}
+else if (_fase is Fase.Pasos)
+{
+    <OrdenPasos @key="_partida" Partida="_partida" Terminada="TerminarAsync"/>
+}
+else
+{
+    <div class="final-juego">
+        <h1 @ref="_sello" class="sello" tabindex="-1">@(_partida.Fallos == 0 ? "Sin fallos" : "Receta hecha")</h1>
+        <p>@_mensaje</p>
+    </div>
+    @if (_error is not null)
+    {
+        <p class="aviso" role="alert">@_error</p>
+    }
+    <button class="boton" type="button" @onclick="EmpezarAsync">Repetir la receta</button>
+    <a class="boton claro" href="/formacion/intruso">Volver a El intruso</a>
+}
+
+@code {
+    private enum Fase { Despensa, Pasos, Final }
+
+    [Parameter] public int Id { get; set; }
+
+    [CascadingParameter] private Task<AuthenticationState> Usuario { get; set; } = null!;
+
+    private PartidaReceta? _partida;
+    private Fase _fase;
+    private string? _error;
+    private ElementReference _sello;
+    private bool _enfocarSello;
+
+    private string _mensaje => _partida!.Fallos switch
+    {
+        0 => $"{_partida.Receta.Titulo}: te la sabes a la primera.",
+        1 => "Has tenido 1 fallo. Repítela y a por el pleno.",
+        _ => $"Has tenido {_partida.Fallos} fallos. Repítela y a por el pleno."
+    };
+
+    // Aquí y no en OnInitializedAsync, que se ejecuta dos veces: la despensa se mezclaría otra vez a la vista
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await EmpezarAsync();
+            StateHasChanged();
+        }
+        else if (_enfocarSello)
+        {
+            _enfocarSello = false;
+            await _sello.FocusAsync();
+        }
+    }
+
+    private async Task EmpezarAsync()
+    {
+        _error = null;
+        _fase = Fase.Despensa;
+        _partida = null;
+        var resultado = await Scopes.ConAsync((IElaboraService s) => s.EmpezarAsync(Id));
+        if (resultado.IsSuccess)
+            _partida = new PartidaReceta(resultado.Value);
+        else
+            _error = resultado.Error.Message;
+    }
+
+    private Task SeguirAsync()
+    {
+        if (_partida!.Terminada)
+            return TerminarAsync();
+
+        _fase = Fase.Pasos;
+        return Task.CompletedTask;
+    }
+
+    private async Task TerminarAsync()
+    {
+        if (_fase is Fase.Final)
+            return;
+
+        _fase = Fase.Final;
+        _enfocarSello = true;
+        var trabajadorId = (await Usuario).User.TrabajadorId() ?? string.Empty;
+        var resultado = await Scopes.ConAsync((IElaboraService s) => s.TerminarAsync(trabajadorId, Id, _partida!.Fallos));
+        if (resultado.IsFailure)
+            _error = resultado.Error.Message;
+    }
+}

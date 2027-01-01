@@ -1,0 +1,41 @@
+@* El león, la mascota de la cafetería, que en los juegos hace de cliente. Está quieto: solo cambia de cara. Las tres posturas están siempre cargadas,
+   una encima de otra, para que al cambiar no parpadee. Contento y encantado son la misma, con los ojos cerrados. *@
+@if (Espera is null)
+{
+    <div class="leon @Animo.ToString().ToLowerInvariant()" aria-hidden="true">
+        <img class="@Ve(AnimoLeon.Contento, AnimoLeon.Encantado)" src="@Contento" alt="" width="560" height="660"/>
+        <img class="@Ve(AnimoLeon.Impaciente)" src="@Impaciente" alt="" width="560" height="660"/>
+        <img class="@Ve(AnimoLeon.Enfadado)" src="@Enfadado" alt="" width="560" height="660"/>
+        @if (Animo == AnimoLeon.Encantado)
+        {
+            @* En las medidas de la imagen original *@
+            <svg viewBox="92 30 840 990" fill="none" stroke="#111111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+                <g stroke="none" fill="#E8A44B"><ellipse cx="446" cy="283" rx="37" ry="29" transform="rotate(10 446 283)"/><ellipse cx="580" cy="276" rx="34" ry="28" transform="rotate(-8 580 276)"/></g>
+                <path d="M416 292Q444 254 474 292M554 286Q580 248 608 282"/>
+            </svg>
+        }
+    </div>
+}
+else
+{
+    <div class="leon" style="--espera:@Espera" aria-hidden="true">
+        <img class="contento" src="@Contento" alt="" width="560" height="660"/>
+        <img class="serio" src="@Impaciente" alt="" width="560" height="660"/>
+        <img class="enfadado" src="@Enfadado" alt="" width="560" height="660"/>
+    </div>
+}
+
+@code {
+    private const string Contento = "/images/clientes/leon-contento.webp";
+    private const string Impaciente = "/images/clientes/leon-impaciente.webp";
+    private const string Enfadado = "/images/clientes/leon-enfadado.webp";
+
+    [Parameter] public AnimoLeon Animo { get; set; }
+
+    /// <summary>Lo que aguanta antes de irse, por ejemplo "42s". Si se pone, la cara cambia sola mientras tanto.</summary>
+    [Parameter] public string? Espera { get; set; }
+
+    public enum AnimoLeon { Contento, Impaciente, Enfadado, Encantado }
+
+    private string? Ve(params AnimoLeon[] animos) => animos.Contains(Animo) ? "visible" : null;
+}

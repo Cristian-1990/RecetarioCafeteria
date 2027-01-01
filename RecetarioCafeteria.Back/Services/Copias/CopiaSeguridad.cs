@@ -6,11 +6,10 @@ namespace RecetarioCafeteria.Back.Services.Copias;
 /// <summary>
 /// Guarda una copia de la base de datos por día y conserva las más recientes.
 /// </summary>
-public class CopiaSeguridad(string connectionString, string? carpeta = null)
+public class CopiaSeguridad(string connectionString, string? carpeta = null, string prefijo = "recetario-")
 {
     public const int CopiasGuardadas = 14;
 
-    private const string Prefijo = "recetario-";
     private const string FormatoFecha = "yyyy-MM-dd";
 
     private readonly string _origen = Path.GetFullPath(new SqliteConnectionStringBuilder(connectionString).DataSource);
@@ -25,7 +24,7 @@ public class CopiaSeguridad(string connectionString, string? carpeta = null)
     /// </summary>
     public async Task<string?> CopiarSiFaltaAsync(DateOnly dia, CancellationToken cancelacion = default)
     {
-        var destino = Path.Combine(Carpeta, $"{Prefijo}{dia.ToString(FormatoFecha, CultureInfo.InvariantCulture)}.db");
+        var destino = Path.Combine(Carpeta, $"{prefijo}{dia.ToString(FormatoFecha, CultureInfo.InvariantCulture)}.db");
         if (File.Exists(destino))
             return null;
 
@@ -77,7 +76,7 @@ public class CopiaSeguridad(string connectionString, string? carpeta = null)
     /// <summary>Solo toca archivos con el nombre exacto de una copia; cualquier otro se respeta.</summary>
     private void BorrarAntiguas()
     {
-        var antiguas = Directory.GetFiles(Carpeta, $"{Prefijo}*.db")
+        var antiguas = Directory.GetFiles(Carpeta, $"{prefijo}*.db")
             .Where(EsCopia)
             .OrderByDescending(Path.GetFileName, StringComparer.Ordinal)
             .Skip(CopiasGuardadas)
@@ -87,7 +86,7 @@ public class CopiaSeguridad(string connectionString, string? carpeta = null)
             File.Delete(copia);
     }
 
-    private static bool EsCopia(string ruta) => DateOnly.TryParseExact(
-        Path.GetFileNameWithoutExtension(ruta)[Prefijo.Length..], FormatoFecha,
+    private bool EsCopia(string ruta) => DateOnly.TryParseExact(
+        Path.GetFileNameWithoutExtension(ruta)[prefijo.Length..], FormatoFecha,
         CultureInfo.InvariantCulture, DateTimeStyles.None, out _);
 }

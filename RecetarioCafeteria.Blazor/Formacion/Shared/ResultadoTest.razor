@@ -1,0 +1,96 @@
+@* Final de un test o de un repaso: el V60 llega hasta donde se acertó, la copa y el sello del nivel, y lo que hay que repasar. *@
+@implements IDisposable
+@inject IJSRuntime JS
+
+<div @ref="_final" class="final">
+    <div class="taza"><V60 Paso="_paso" ConHervidor="false" ConNombre="!Repaso"/></div>
+    <div class="nivel">
+        @if (!Repaso)
+        {
+            <div class="premio"><Copa Nivel="Marcador.Nivel"/></div>
+        }
+        <h1 @ref="_sello" class="sello" tabindex="-1">@(Repaso ? "Repaso hecho" : Marcador.Nivel.Nombre())</h1>
+        <p>@_mensaje</p>
+    </div>
+</div>
+
+@if (!Repaso)
+{
+    <dl class="cifras">
+        <div><dt>Puntos</dt><dd>@Marcador.Puntos</dd></div>
+        <div><dt>Aciertos</dt><dd>@Marcador.Aciertos/@V60.UltimoPaso</dd></div>
+        <div><dt>Racha</dt><dd>@Marcador.MejorRacha</dd></div>
+    </dl>
+}
+
+@if (Fallos.Count > 0)
+{
+    <h2>Para repasar</h2>
+    @foreach (var pregunta in Fallos)
+    {
+        <article class="fallo">
+            <h3>@pregunta.Texto</h3>
+            <p><strong>@pregunta.Opciones[pregunta.Correcta].</strong> @pregunta.Explicacion</p>
+        </article>
+    }
+}
+
+<button class="boton" type="button" @onclick="OtraVez">@(Repaso ? "Otro repaso" : "Jugar otra vez")</button>
+@if (!Repaso)
+{
+    <a class="boton claro" href="/formacion/ranking">Ver el ranking</a>
+}
+<a class="boton claro" href="/formacion">Volver al menú</a>
+
+@code {
+    [Parameter, EditorRequired] public MarcadorResponse Marcador { get; set; } = null!;
+    [Parameter, EditorRequired] public bool Repaso { get; set; }
+    [Parameter, EditorRequired] public IReadOnlyList<PreguntaResponse> Fallos { get; set; } = [];
+    [Parameter] public EventCallback OtraVez { get; set; }
+
+    private readonly CancellationTokenSource _salida = new();
+    private ElementReference _final;
+    private ElementReference _sello;
+    private int _paso;
+
+    private string _mensaje => Repaso
+        ? $"{Marcador.Aciertos} de {V60.UltimoPaso} bien, sin puntos ni ranking."
+        : Marcador.Nivel switch
+        {
+            NivelMaestria.MaestroDeBarra => "Sin un fallo. Estás listo para enseñar a los nuevos.",
+            NivelMaestria.BaristaExperto => "Dominas casi todo. Muy buen nivel.",
+            NivelMaestria.Barista => "Ya te defiendes en barra. Pule los detalles de abajo.",
+            _ => "Buen comienzo. Repasa lo de abajo y vuelve a intentarlo."
+        };
+
+    // Repite la preparación, paso a paso, hasta donde llegó
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+
+        try
+        {
+            // La página venía de abajo, del último botón: se sube hasta que se vea la copa
+            await _sello.FocusAsync(preventScroll: true);
+            await using var modulo = await JS.InvokeAsync<IJSObjectReference>("import", "./js/animaciones/reproductor.js");
+            await modulo.InvokeVoidAsync("alinear", _final);
+            while (_paso < Marcador.Aciertos)
+            {
+                await Task.Delay(420, _salida.Token);
+                _paso++;
+                StateHasChanged();
+            }
+        }
+        catch (Exception ex) when (ex is OperationCanceledException or JSDisconnectedException)
+        {
+            // Ha salido antes de que acabara
+        }
+    }
+
+    public void Dispose()
+    {
+        _salida.Cancel();
+        _salida.Dispose();
+    }
+}

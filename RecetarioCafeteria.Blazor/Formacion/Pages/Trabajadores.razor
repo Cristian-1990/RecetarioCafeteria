@@ -1,0 +1,239 @@
+@page "/formacion/trabajadores"
+@using RecetarioCafeteria.Back.Services.Copias
+@attribute [Authorize(Policy = Politicas.Admin)]
+@inject IServiceScopeFactory Scopes
+
+<PageTitle>Usuarios</PageTitle>
+
+<MenuEncargado/>
+<h1>Usuarios</h1>
+
+@if (_hecho is not null)
+{
+    <p class="aviso bueno" role="status">@_hecho</p>
+}
+
+@if (_abierto == Nuevo)
+{
+    <form class="ficha" @onsubmit="CrearAsync">
+        <h2>Añadir usuario</h2>
+        @CamposFicha
+        @CampoContrasena
+        @Acciones("Añadir")
+    </form>
+}
+else
+{
+    <button class="boton" type="button" @onclick="AbrirNuevo">Añadir usuario</button>
+}
+
+@if (_trabajadores is null)
+{
+    <p class="nota">Cargando…</p>
+}
+else if (_trabajadores.Count == 0)
+{
+    <p class="nota">Todavía no hay nadie. Añade al primero y dale su nombre y su contraseña para que entre.</p>
+}
+else
+{
+    @foreach (var trabajador in _trabajadores)
+    {
+        <section class="ficha" @key="trabajador.Id">
+            <h2>@trabajador.Alias</h2>
+            <div class="etiquetas">
+                <span class="etiqueta">@trabajador.Rol</span>
+                <span class="etiqueta">@trabajador.Nivel.Nombre()</span>
+                @if (!trabajador.Activo)
+                {
+                    <span class="etiqueta apagada">Desactivado</span>
+                }
+                @if (trabajador.Bloqueado)
+                {
+                    <span class="etiqueta mala">Bloqueado por intentos</span>
+                }
+            </div>
+
+            @if (_abierto == trabajador.Id && _formulario is Formulario.Contrasena)
+            {
+                <form class="campo" @onsubmit="() => CambiarContrasenaAsync(trabajador)">
+                    @CampoContrasena
+                    <p class="nota">La anterior dejará de valer y se cerrará su sesión.</p>
+                    @Acciones("Cambiar")
+                </form>
+            }
+            else if (_abierto == trabajador.Id && _formulario is Formulario.Baja)
+            {
+                <form class="campo baja" @onsubmit="() => DarDeBajaAsync(trabajador)">
+                    <h3>¿Dar de baja a @trabajador.Alias?</h3>
+                    <p><strong>Se borra para siempre:</strong> su nombre, su contraseña, sus tests, sus recetas, sus partidas de tostadas y su puesto en el ranking.</p>
+                    <p><strong>Se conserva:</strong> cuántas veces se acierta cada pregunta, cada receta y cada tostada, sin decir quién fue.</p>
+                    <p class="nota">En las copias de seguridad ya hechas seguirá hasta que se renueven: se guardan las @CopiaSeguridad.CopiasGuardadas últimas. Si solo quieres que no entre por un tiempo, desmarca «Puede entrar» en Editar.</p>
+                    @Acciones("Dar de baja")
+                </form>
+            }
+            else if (_abierto == trabajador.Id)
+            {
+                <form class="campo" @onsubmit="() => EditarAsync(trabajador)">
+                    @CamposFicha
+                    <label class="casilla"><input type="checkbox" @bind="_activo"/> Puede entrar</label>
+                    <p class="nota">Si cambias el rol, se cerrará su sesión y tendrá que volver a entrar.</p>
+                    @Acciones("Guardar")
+                </form>
+            }
+            else
+            {
+                <div class="botones">
+                    <button class="boton claro" type="button" @onclick="() => AbrirEditar(trabajador)">Editar</button>
+                    <button class="boton claro" type="button" @onclick="() => AbrirContrasena(trabajador)">Contraseña</button>
+                </div>
+                <button class="enlace" type="button" @onclick="() => AbrirBaja(trabajador)">Dar de baja</button>
+            }
+        </section>
+    }
+}
+
+@code {
+    private const string Nuevo = "nuevo";
+
+    private enum Formulario { Datos, Contrasena, Baja }
+
+    private IReadOnlyList<TrabajadorResponse>? _trabajadores;
+
+    // Solo hay un formulario abierto a la vez: el de alta, o el del trabajador con este Id
+    private string? _abierto;
+    private Formulario _formulario;
+    private bool _guardando;
+    private string? _error;
+    private string? _hecho;
+
+    private string _alias = string.Empty;
+    private Rol _rol;
+    private bool _activo;
+    private string _contrasena = string.Empty;
+    private bool _verContrasena;
+
+    private RenderFragment CamposFicha => @<text>
+        <label class="campo">
+            Nombre para entrar
+            <input @bind="_alias" autocomplete="off" maxlength="30" required/>
+        </label>
+        <label class="campo">
+            Rol
+            <select @bind="_rol">
+                @foreach (var rol in Enum.GetValues<Rol>())
+                {
+                    <option value="@rol">@rol</option>
+                }
+            </select>
+        </label>
+        <p class="nota">@(_rol switch
+        {
+            Rol.Trabajador => "Consulta recetas y juega en la formación.",
+            Rol.Encargado => "Además, cambia recetas, presentaciones y el contenido de la formación.",
+            _ => "Además, gestiona los usuarios."
+        })</p>
+    </text>;
+
+    private RenderFragment CampoContrasena => @<text>
+        <label class="campo">
+            Contraseña nueva
+            <input @bind="_contrasena" type="@(_verContrasena ? "text" : "password")" autocomplete="new-password" maxlength="100" required/>
+        </label>
+        <label class="casilla"><input type="checkbox" @bind="_verContrasena"/> Ver la contraseña</label>
+        <p class="nota">Al menos 8 caracteres, con alguna mayúscula, minúscula y número.</p>
+    </text>;
+
+    private RenderFragment Acciones(string guardar) => @<text>
+        @if (_error is not null)
+        {
+            <p class="aviso" role="alert">@_error</p>
+        }
+        <div class="botones">
+            <button class="boton claro" type="button" @onclick="Cerrar">Cancelar</button>
+            <button class="boton" type="submit" disabled="@_guardando">@guardar</button>
+        </div>
+    </text>;
+
+    protected override Task OnInitializedAsync() => CargarAsync();
+
+    private async Task CargarAsync() => _trabajadores = await Scopes.ConAsync((ITrabajadorService s) => s.GetAllAsync());
+
+    private void AbrirNuevo() => Abrir(Nuevo);
+
+    private void AbrirEditar(TrabajadorResponse trabajador)
+    {
+        Abrir(trabajador.Id);
+        _alias = trabajador.Alias;
+        _rol = trabajador.Rol;
+        _activo = trabajador.Activo;
+    }
+
+    private void AbrirContrasena(TrabajadorResponse trabajador)
+    {
+        Abrir(trabajador.Id);
+        _formulario = Formulario.Contrasena;
+    }
+
+    private void AbrirBaja(TrabajadorResponse trabajador)
+    {
+        Abrir(trabajador.Id);
+        _formulario = Formulario.Baja;
+    }
+
+    private void Abrir(string id)
+    {
+        Cerrar();
+        _hecho = null;
+        _abierto = id;
+    }
+
+    private void Cerrar()
+    {
+        _abierto = null;
+        _formulario = Formulario.Datos;
+        _error = null;
+        _alias = string.Empty;
+        _rol = Rol.Trabajador;
+        _contrasena = string.Empty;
+        _verContrasena = false;
+    }
+
+    private Task CrearAsync() => GuardarAsync(
+        s => s.CreateAsync(new CrearTrabajadorRequest(_alias, _contrasena, _rol)),
+        t => $"{t.Alias} ya puede entrar con su contraseña.");
+
+    private Task EditarAsync(TrabajadorResponse trabajador) => GuardarAsync(
+        s => s.UpdateAsync(trabajador.Id, new EditarTrabajadorRequest(_alias, _rol, _activo)),
+        t => $"Cambios de {t.Alias} guardados.");
+
+    private Task CambiarContrasenaAsync(TrabajadorResponse trabajador) => GuardarAsync(
+        s => s.ResetPasswordAsync(trabajador.Id, _contrasena),
+        t => $"Contraseña de {t.Alias} cambiada.");
+
+    private Task DarDeBajaAsync(TrabajadorResponse trabajador) => GuardarAsync(
+        s => s.DeleteAsync(trabajador.Id),
+        t => $"{t.Alias} ya no está. Su historial se ha borrado.");
+
+    private async Task GuardarAsync(
+        Func<ITrabajadorService, Task<Result<TrabajadorResponse, DomainError>>> accion, Func<TrabajadorResponse, string> mensaje)
+    {
+        if (_guardando)
+            return;
+
+        _guardando = true;
+        _error = null;
+        var resultado = await Scopes.ConAsync(accion);
+        _guardando = false;
+
+        if (resultado.IsFailure)
+        {
+            _error = resultado.Error.Message;
+            return;
+        }
+
+        Cerrar();
+        _hecho = mensaje(resultado.Value);
+        await CargarAsync();
+    }
+}

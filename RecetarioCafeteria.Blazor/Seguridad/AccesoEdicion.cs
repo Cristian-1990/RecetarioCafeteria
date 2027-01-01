@@ -3,15 +3,18 @@ using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using RecetarioCafeteria.Back.Formacion.Models;
 using RecetarioCafeteria.Back.Seguridad;
 using Serilog;
 
 namespace RecetarioCafeteria.Blazor.Seguridad;
 
 /// <summary>
-/// Entrada con PIN a las páginas de edición. Consultar recetas sigue abierto a todos.
+/// Entrada con el PIN de emergencia: solo abre la gestión de usuarios (ver <see cref="Politicas"/>).
+/// Consultar recetas sigue abierto a todos.
 /// </summary>
 public static class AccesoEdicion
 {
@@ -33,7 +36,14 @@ public static class AccesoEdicion
                 options.ExpireTimeSpan = Duracion;
                 options.SlidingExpiration = false;
             });
-        builder.Services.AddAuthorization();
+        builder.Services.AddAuthorization(options =>
+        {
+            options.AddPolicy(Politicas.Encargado, p => p.RequireAssertion(c => c.User.EsAlMenos(Rol.Encargado)));
+            options.AddPolicy(Politicas.Admin, p => p.RequireAssertion(c => c.User.EsAlMenos(Rol.Admin) || c.User.TienePin()));
+            options.AddPolicy(Politicas.Pin, p => p.RequireAssertion(c => c.User.TienePin()));
+            // Un [Authorize] a secas no puede bastar con "haber entrado": un trabajador no edita recetas
+            options.DefaultPolicy = options.GetPolicy(Politicas.Encargado)!;
+        });
         builder.Services.AddCascadingAuthenticationState();
         builder.Services.AddScoped<AuthenticationStateProvider, CaducidadEdicion>();
 

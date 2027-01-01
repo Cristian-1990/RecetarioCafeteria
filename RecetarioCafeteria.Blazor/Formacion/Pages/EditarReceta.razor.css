@@ -1,0 +1,4 @@
+.partes { display: flex; flex-direction: column; gap: 16px; }
+.intruso, .paso { display: flex; flex-direction: column; gap: 6px; padding-bottom: 12px; border-bottom: 2px solid var(--crema); }
+.intruso .enlace { align-self: flex-start; }
+.casilla { font-weight: 400; }

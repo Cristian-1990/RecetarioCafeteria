@@ -1,4 +1,7 @@
+using Microsoft.EntityFrameworkCore;
 using RecetarioCafeteria.Back.Entity;
+using RecetarioCafeteria.Back.Formacion.Entity;
+using RecetarioCafeteria.Back.Formacion.Seed;
 using RecetarioCafeteria.Back.Infrastructure;
 using RecetarioCafeteria.Back.Models;
 using RecetarioCafeteria.Back.Repositories.Presentaciones.Base;
@@ -12,6 +15,7 @@ using RecetarioCafeteria.Back.Validators.Presentaciones;
 using RecetarioCafeteria.Back.Validators.Recetas;
 using RecetarioCafeteria.Blazor.Components;
 using RecetarioCafeteria.Blazor.Endpoints;
+using RecetarioCafeteria.Blazor.Formacion.Seguridad;
 using RecetarioCafeteria.Blazor.Seguridad;
 using MudBlazor.Services;
 using Serilog;
@@ -64,6 +68,13 @@ try
     builder.Services.AddSingleton(new CopiaSeguridad(connectionString, builder.Configuration["Copias:Carpeta"]));
     builder.Services.AddHostedService<CopiaDiaria>();
 
+    // Formación: el juego de los trabajadores, con su propia base de datos
+    var conexionFormacion = builder.Configuration.GetConnectionString("FormacionDb") is { Length: > 0 } otra
+        ? Environment.ExpandEnvironmentVariables(otra)
+        : FormacionDbContext.ConexionJuntoA(connectionString);
+    builder.AddFormacion(conexionFormacion);
+    builder.Services.AddSingleton(new CopiaSeguridad(conexionFormacion, builder.Configuration["Copias:Carpeta"], "formacion-"));
+
     var app = builder.Build();
 
     // Sembrar recetas de ejemplo si la base está vacía (no debe tumbar el arranque si falla)
@@ -81,6 +92,20 @@ try
         app.Logger.LogError(ex, "No se pudo sembrar las recetas de ejemplo");
     }
 
+    // Crear o poner al día la base de la formación. Si falla, el recetario tiene que arrancar igual
+    try
+    {
+        await using var scope = app.Services.CreateAsyncScope();
+        var formacion = scope.ServiceProvider.GetRequiredService<FormacionDbContext>();
+        await formacion.Database.MigrateAsync();
+        await BancoInicial.SembrarAsync(formacion);
+        await TostadasIniciales.SembrarAsync(formacion);
+    }
+    catch (Exception ex)
+    {
+        app.Logger.LogError(ex, "No se pudo preparar la base de datos de la formación");
+    }
+
     // Configure the HTTP request pipeline.
     if (!app.Environment.IsDevelopment())
     {
@@ -93,12 +118,14 @@ try
     app.AvisarSiFaltaHttps();
 
     app.UseAuthentication();
+    app.UseTrabajador();
     app.UseAuthorization();
     app.UseRateLimiter();
     app.UseAntiforgery();
 
     app.MapStaticAssets();
     app.MapAccesoEdicion();
+    app.MapAccesoFormacion();
     app.MapRecetasApi();
     app.MapRazorComponents<App>()
         .AddInteractiveServerRenderMode();

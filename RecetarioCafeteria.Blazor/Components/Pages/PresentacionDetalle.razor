@@ -2,6 +2,7 @@
 @inject IRecetaService RecetaService
 @inject IPresentacionService PresentacionService
 @inject FotosLigeras Fotos
+@using RecetarioCafeteria.Back.Animaciones
 
 <PageTitle>Presentación@(_receta is null ? "" : $" — {_receta.Titulo}")</PageTitle>
 
@@ -9,7 +10,7 @@
 {
     <MudProgressCircular Color="Color.Primary" Indeterminate="true"/>
 }
-else if (_receta is null || _presentacion is null)
+else if (_receta is null || (_presentacion is null && _dibujada is null))
 {
     <MudAlert Severity="Severity.Error" Class="mb-4">No se ha encontrado esta presentación.</MudAlert>
     <MudButton Variant="Variant.Filled"
@@ -24,17 +25,17 @@ else
     <MudButton Variant="Variant.Text"
                Color="Color.Primary"
                StartIcon="@Icons.Material.Filled.ArrowBack"
-               Href="@($"/recetas/{RecetaId}")"
+               Href="/presentaciones"
                Class="mb-4">
-        Volver a la receta
+        Volver a las presentaciones
     </MudButton>
 
     <PantallaEncendida/>
 
     <div class="d-flex align-center mb-6" style="gap:1.5rem;">
-        @if (RutaFoto.EsValida(_presentacion.FotoUrl))
+        @if (RutaFoto.EsValida(_foto))
         {
-            <MudImage Src="@Fotos.Ruta(_presentacion.FotoUrl)"
+            <MudImage Src="@Fotos.Ruta(_foto!)"
                       Alt="@_receta.Titulo"
                       ObjectFit="ObjectFit.Cover"
                       Style="width:clamp(104px, 28vw, 160px); height:clamp(104px, 28vw, 160px); border-radius:var(--radius-card, 12px); flex-shrink:0;"/>
@@ -51,62 +52,75 @@ else
             <div>
                 <MudText Typo="Typo.h4" Style="color:var(--text-espresso, #3E2723); margin:0;">@_receta.Titulo</MudText>
             </div>
-            <MudButton Variant="Variant.Outlined"
-                       Color="Color.Primary"
-                       StartIcon="@Icons.Material.Filled.Edit"
-                       Class="mt-3"
-                       Href="@($"/recetas/{RecetaId}/presentacion/editar")">
-                Editar presentación
-            </MudButton>
+            @if (_presentacion is not null)
+            {
+                <AuthorizeView Policy="@Politicas.Encargado">
+                    <MudButton Variant="Variant.Outlined"
+                               Color="Color.Primary"
+                               StartIcon="@Icons.Material.Filled.Edit"
+                               Class="mt-3"
+                               Href="@($"/recetas/{RecetaId}/presentacion/editar")">
+                        Editar presentación
+                    </MudButton>
+                </AuthorizeView>
+            }
         </div>
     </div>
 
-    <MudPaper Class="pa-4" Elevation="3">
-        <MudStepper @bind-ActiveIndex="_activeIndex" CurrentStepColor="Color.Primary" CompletedStepColor="Color.Dark" NavClass="d-none">
-            <ChildContent>
-                @for (var i = 0; i < _pasosOrdenados.Count; i++)
-                {
-                    var paso = _pasosOrdenados[i];
-                    var numeroPaso = i + 1;
-                    <MudStep Title="@($"Paso {numeroPaso}")">
-                        <MudText Typo="Typo.h4" Align="Align.Center" Class="mb-2" Style="color:var(--text-espresso, #3E2723); line-height:1.6;">@paso.Descripcion</MudText>
-                        @if (!string.IsNullOrWhiteSpace(paso.Consejo))
-                        {
-                            <MudPaper Class="pa-3 mt-1 mb-2 d-inline-flex align-center" Elevation="3" Style="gap:0.5rem; max-width:fit-content;">
-                                <MudIcon Icon="@Icons.Material.Filled.Lightbulb" Size="Size.Small" Style="color:var(--accent-gold, #B8956A);"/>
-                                <MudText Typo="Typo.body2" Style="font-style:italic; color:var(--text-muted, #6D4C41);">@paso.Consejo</MudText>
-                            </MudPaper>
-                        }
-                    </MudStep>
-                }
-            </ChildContent>
-            <ActionContent>
-                <div class="mt-4 pasos-nav">
-                    <MudButton Variant="Variant.Outlined"
-                               Color="Color.Primary"
-                               Size="Size.Large"
-                               StartIcon="@Icons.Material.Filled.ArrowBack"
-                               Class="pasos-nav-anterior"
-                               Disabled="@(_activeIndex == 0)"
-                               OnClick="@(() => _activeIndex--)">
-                        Anterior
-                    </MudButton>
-                    <MudText Typo="Typo.subtitle1" Class="pasos-nav-cuenta">
-                        Paso @(_activeIndex + 1) de @_pasosOrdenados.Count
-                    </MudText>
-                    <MudButton Variant="Variant.Filled"
-                               Color="Color.Primary"
-                               Size="Size.Large"
-                               EndIcon="@Icons.Material.Filled.ArrowForward"
-                               Class="pasos-nav-siguiente"
-                               Disabled="@(_activeIndex >= _pasosOrdenados.Count - 1)"
-                               OnClick="@(() => _activeIndex++)">
-                        Siguiente
-                    </MudButton>
-                </div>
-            </ActionContent>
-        </MudStepper>
-    </MudPaper>
+    @if (_dibujada is not null)
+    {
+        <PresentacionVisual Presentacion="_dibujada"/>
+    }
+
+    @if (_pasosOrdenados.Count > 0)
+    {
+        <MudPaper Class="pa-4" Elevation="3">
+            <MudStepper @bind-ActiveIndex="_activeIndex" CurrentStepColor="Color.Primary" CompletedStepColor="Color.Dark" NavClass="d-none">
+                <ChildContent>
+                    @for (var i = 0; i < _pasosOrdenados.Count; i++)
+                    {
+                        var paso = _pasosOrdenados[i];
+                        var numeroPaso = i + 1;
+                        <MudStep Title="@($"Paso {numeroPaso}")">
+                            <MudText Typo="Typo.h4" Align="Align.Center" Class="mb-2" Style="color:var(--text-espresso, #3E2723); line-height:1.6;">@paso.Descripcion</MudText>
+                            @if (!string.IsNullOrWhiteSpace(paso.Consejo))
+                            {
+                                <MudPaper Class="pa-3 mt-1 mb-2 d-inline-flex align-center" Elevation="3" Style="gap:0.5rem; max-width:fit-content;">
+                                    <MudIcon Icon="@Icons.Material.Filled.Lightbulb" Size="Size.Small" Style="color:var(--accent-gold, #B8956A);"/>
+                                    <MudText Typo="Typo.body2" Style="font-style:italic; color:var(--text-muted, #6D4C41);">@paso.Consejo</MudText>
+                                </MudPaper>
+                            }
+                        </MudStep>
+                    }
+                </ChildContent>
+                <ActionContent>
+                    <div class="mt-4 pasos-nav">
+                        <MudButton Variant="Variant.Outlined"
+                                   Color="Color.Primary"
+                                   Size="Size.Large"
+                                   StartIcon="@Icons.Material.Filled.ArrowBack"
+                                   Class="pasos-nav-anterior"
+                                   Disabled="@(_activeIndex == 0)"
+                                   OnClick="@(() => _activeIndex--)">
+                            Anterior
+                        </MudButton>
+                        <MudText Typo="Typo.subtitle1" Class="pasos-nav-cuenta">
+                            Paso @(_activeIndex + 1) de @_pasosOrdenados.Count
+                        </MudText>
+                        <MudButton Variant="Variant.Filled"
+                                   Color="Color.Primary"
+                                   Size="Size.Large"
+                                   EndIcon="@Icons.Material.Filled.ArrowForward"
+                                   Class="pasos-nav-siguiente"
+                                   Disabled="@(_activeIndex >= _pasosOrdenados.Count - 1)"
+                                   OnClick="@(() => _activeIndex++)">
+                            Siguiente
+                        </MudButton>
+                    </div>
+                </ActionContent>
+            </MudStepper>
+        </MudPaper>
+    }
 }
 
 @code {
@@ -114,6 +128,8 @@ else
 
     private Receta? _receta;
     private Presentacion? _presentacion;
+    private PresentacionDibujada? _dibujada;
+    private string? _foto;
     private List<PasoPresentacion> _pasosOrdenados = [];
     private bool _cargando = true;
     private int _activeIndex;
@@ -123,12 +139,20 @@ else
         var receta = await RecetaService.GetByIdAsync(RecetaId);
         var presentacion = await PresentacionService.GetByRecetaIdAsync(RecetaId);
 
-        if (receta.IsSuccess && presentacion.IsSuccess)
+        if (receta.IsSuccess)
         {
             _receta = receta.Value;
+            _dibujada = PresentacionesDibujadas.De(_receta);
+        }
+
+        if (presentacion.IsSuccess)
+        {
             _presentacion = presentacion.Value;
             _pasosOrdenados = _presentacion.Pasos.OrderBy(p => p.Orden).ToList();
         }
+
+        // Una presentación que solo tiene dibujo usa la foto de la receta
+        _foto = _presentacion is null ? _receta?.FotoUrl : _presentacion.FotoUrl;
 
         _cargando = false;
     }

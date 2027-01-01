@@ -1,0 +1,9 @@
+.grupo { display: flex; flex-direction: column; gap: 10px; }
+.recetas { border: 2px solid var(--tinta); border-radius: 16px; background: var(--papel); box-shadow: 4px 4px 0 var(--tinta); overflow: hidden; }
+.recetas a { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; min-height: 52px; padding: 8px 14px; color: var(--tinta); text-decoration: none; }
+.recetas a + a { border-top: 2px solid var(--crema); }
+.recetas a:focus-visible { outline: 3px solid var(--tinta); outline-offset: -4px; }
+
+@media (hover: hover) {
+    .recetas a:hover { background: var(--mantequilla); }
+}

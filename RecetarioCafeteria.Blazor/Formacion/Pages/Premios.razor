@@ -1,0 +1,59 @@
+@page "/formacion/premios"
+@attribute [Authorize(Policy = AccesoFormacion.Politica)]
+@inject IServiceScopeFactory Scopes
+@inject TimeProvider Reloj
+
+<PageTitle>Premios</PageTitle>
+
+<MenuTrabajador/>
+<h1>Premios</h1>
+
+<p class="cierre">
+    @if (_dias == 0)
+    {
+        <span>Hoy se cierra el ranking del mes</span>
+    }
+    else
+    {
+        <strong>@_dias</strong>
+        <span>@(_dias == 1 ? "día" : "días") para cerrar el ranking del mes</span>
+    }
+</p>
+
+@if (_premios is null)
+{
+    <p class="nota">Cargando…</p>
+}
+else if (_premios.Count == 0)
+{
+    <p class="ficha">Todavía no hay premios. Cuando el encargado los ponga, los verás aquí.</p>
+}
+else
+{
+    @foreach (var grupo in _premios.GroupBy(p => p.Periodo).OrderBy(g => g.Key))
+    {
+        <section class="grupo" @key="grupo.Key">
+            <h2>@grupo.Key.Nombre()</h2>
+            <dl class="premios">
+                @foreach (var premio in grupo)
+                {
+                    <div>
+                        <dt>@premio.Titulo</dt>
+                        <dd>@premio.Descripcion</dd>
+                    </div>
+                }
+            </dl>
+        </section>
+    }
+}
+
+@code {
+    private int _dias;
+    private IReadOnlyList<PremioResponse>? _premios;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _dias = Reloj.DiasParaCerrarElMes();
+        _premios = await Scopes.ConAsync((IPremioService s) => s.GetAllAsync());
+    }
+}

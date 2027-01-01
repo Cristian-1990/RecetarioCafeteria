@@ -1,0 +1,32 @@
+.podio {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid var(--tinta);
+    border-radius: 16px;
+    background: var(--papel);
+    box-shadow: 4px 4px 0 var(--tinta);
+    list-style: none;
+}
+
+.podio li { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+.podio li + li { border-top: 2px solid var(--crema); }
+.podio b { flex: none; min-width: 34px; font-size: 22px; font-weight: 800; }
+.quien { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.podio strong, .mi-puesto strong { font-variant-numeric: tabular-nums; }
+.mio { background: var(--mantequilla); font-weight: 700; }
+
+.mi-puesto {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--tinta);
+    box-shadow: 4px 4px 0 var(--oro);
+}
+
+.mi-puesto h2 { color: var(--crema); }
+.mi-puesto p { margin-top: 4px; color: var(--mantequilla); font-size: 16px; }
+.mi-puesto strong { color: var(--oro); font-size: 36px; font-weight: 800; line-height: 1; }

@@ -1,0 +1,195 @@
+a.enlace.salir { align-self: flex-start; }
+
+/* Fijo bajo la barra de la app: en el móvil hay que bajar para leer la explicación, y el V60 se prepara justo
+   entonces. */
+.marcador {
+    position: sticky;
+    z-index: 1;
+    top: 64px;
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    padding: 8px;
+    border: 2px solid var(--tinta);
+    border-radius: 16px;
+    --barra: 34px;
+}
+
+.marcador ::deep .repisa { display: none; }
+
+.taza { flex: none; position: relative; width: 104px; }
+/* En el repaso, pequeño y en la misma fila que la salida: no quita sitio ni tapa las preguntas */
+.marcador.sin-datos { position: static; align-self: flex-end; margin-top: -60px; padding: 0; border: 0; }
+.taza.sola { width: 72px; }
+
+.datos {
+    position: relative;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: center;
+    gap: 6px 10px;
+    margin: 0;
+    padding: 8px 14px;
+    border: 2px solid var(--tinta);
+    border-radius: 12px;
+    background: var(--pizarra);
+}
+
+.datos dt { color: var(--mantequilla); font-size: 13px; font-weight: 700; }
+.datos dd { margin: 0; color: var(--papel); font-size: 26px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+/* La racha es lo que más se ve: una llama con los aciertos seguidos y por cuánto multiplican. Se enciende con
+   ×1,5 y arde con ×2 */
+.racha dd { position: relative; display: flex; align-items: center; gap: 4px; width: fit-content; margin-left: -8px; padding: 1px 8px 1px 5px; border: 2px solid var(--tinta); border-radius: 99px; background: var(--mantequilla); color: var(--tinta); }
+.datos .racha dd { font-size: 34px; }
+.racha svg { flex: none; width: 32px; height: 38px; overflow: visible; }
+.llama { fill: #A9A48F; stroke: var(--tinta); stroke-width: 3; stroke-linejoin: round; }
+.centro { fill: var(--papel); }
+.racha span { font-size: .68em; }
+.racha.encendida dd { background: linear-gradient(100deg, #FFE27A, #FFB62E); }
+.racha.ardiendo dd { background: linear-gradient(100deg, #FFF3A8, #FFC21F 45%, #FF8A3C); }
+:is(.encendida, .ardiendo) .llama { fill: #E4431B; }
+:is(.encendida, .ardiendo) .centro { fill: #FFD84A; }
+.racha:is(.encendida, .ardiendo) dd::before { content: ""; position: absolute; z-index: -1; inset: -14px; border-radius: 99px; background: radial-gradient(closest-side, rgba(255, 170, 40, .95), rgba(255, 120, 20, 0)); }
+.racha { position: relative; z-index: 0; }
+.marcador.encendida { box-shadow: 0 0 0 3px var(--oro); }
+.marcador.ardiendo { box-shadow: 0 0 0 4px #FF7A1F, 0 0 22px 4px rgba(255, 122, 31, .75); }
+
+.ganados {
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 0 10px;
+    border: 2px solid var(--tinta);
+    border-radius: 99px;
+    background: var(--oro);
+    font-size: 20px;
+    font-weight: 800;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.reloj { height: 12px; overflow: hidden; border: 2px solid var(--tinta); border-radius: 99px; background: var(--papel); }
+/* La duración la pone la página, con ReglasPuntos. Es información, no adorno: se mueve también con
+   "reducir movimiento". */
+.reloj i { display: block; height: 100%; background: var(--oro); transform-origin: 0 50%; animation: reloj linear both; }
+.reloj.parado i { animation-play-state: paused; }
+
+.comanda { overflow: hidden; border: 2px solid var(--tinta); border-radius: 16px 16px 4px 4px; background: #FFFDF6; box-shadow: 4px 4px 0 var(--tinta); }
+
+.cabecera {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 16px;
+    border-bottom: 2px dashed var(--tinta);
+    background: var(--teja);
+    color: var(--papel);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Que al saltar a la pregunta no quede debajo del marcador */
+.comanda h1 { scroll-margin-top: 280px; padding: 16px 16px 20px; font-size: 24px; line-height: 1.2; }
+
+.opciones { display: grid; gap: 10px; }
+
+.opcion {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    min-height: 56px;
+    padding: 10px 14px;
+    border: 2px solid var(--tinta);
+    border-radius: 14px;
+    background: var(--papel);
+    color: var(--tinta);
+    box-shadow: 3px 3px 0 var(--tinta);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform .1s ease-out, box-shadow .1s ease-out;
+}
+
+.opcion:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.opcion:active { transform: translate(3px, 3px); box-shadow: none; }
+.opcion:disabled { transform: translate(3px, 3px); box-shadow: none; cursor: default; }
+
+.letra {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 2px solid var(--tinta);
+    border-radius: 50%;
+    background: #F6D77A;
+    font-weight: 800;
+}
+
+.correcta { border-color: var(--bien); background: var(--bien-suave); }
+.opcion.opcion.correcta .letra { border-color: var(--bien); background: var(--bien); color: var(--papel); }
+.fallada { border-color: var(--mal); background: var(--mal-suave); }
+.opcion.opcion.fallada .letra { border-color: var(--mal); background: var(--mal); color: var(--papel); }
+.apagada { border-color: var(--gris); background: var(--crema); color: var(--gris); }
+.opcion.opcion.apagada .letra { border-color: var(--gris); background: none; }
+
+.correccion ::deep .leon { flex: none; align-self: flex-end; width: 84px; margin-bottom: -14px; }
+.correccion { display: flex; gap: 12px; padding: 14px 16px; border: 2px solid; border-radius: 14px; }
+.correccion h2 { margin-bottom: 4px; }
+.correccion p { color: var(--tinta); }
+.bien { border-color: var(--bien); background: var(--bien-suave); }
+.bien h2 { color: var(--bien); }
+.mal { border-color: var(--mal); background: var(--mal-suave); }
+.mal h2 { color: var(--mal); }
+
+/* En el móvil, todo en una fila baja: así se ven la pregunta y las cuatro respuestas sin desplazarse */
+@media (max-width: 480px) {
+    .marcador { gap: 6px; padding: 4px; border-radius: 14px; background: var(--pizarra); }
+    .marcador ::deep :is(.local, .rotulo) { display: none; }
+    .marcador.sin-datos { margin-top: -52px; background: none; }
+    .taza { width: 46px; }
+    .taza.sola { width: 52px; }
+    .datos { grid-template-columns: repeat(4, auto); justify-content: space-between; padding: 0 6px; border: 0; background: none; }
+    .datos dd { font-size: 20px; }
+    .datos .racha dd { gap: 2px; margin: 0; padding: 0 6px 0 3px; font-size: 22px; }
+    .racha svg { width: 20px; height: 24px; }
+    .cabecera { padding: 5px 12px; }
+    .comanda h1 { scroll-margin-top: 160px; padding: 10px 12px 12px; font-size: 21px; line-height: 1.15; }
+    .opciones { gap: 8px; }
+    .opcion { min-height: 50px; padding: 6px 10px; line-height: 1.25; }
+}
+
+/* En pantallas bajas taparía la pregunta o las respuestas */
+@media (max-height: 760px) {
+    /* Sin static: el fondo de azulejos se coloca respecto al marcador */
+    .marcador { position: relative; top: 0; }
+}
+
+@media (hover: hover) {
+    .opcion:not(:disabled):hover { background: var(--mantequilla); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .comanda, .correccion { animation: entra .35s cubic-bezier(.2, .8, .2, 1) both; }
+    /* Cada acierto cambia el número y vuelve a saltar */
+    .racha dd { animation: salta .5s cubic-bezier(.3, 1.6, .5, 1); }
+    :is(.encendida, .ardiendo) > dd > svg { transform-origin: 50% 100%; animation: arde .5s ease-in-out infinite alternate; }
+    .ardiendo > dd > svg { animation-duration: .24s; }
+    .racha:is(.encendida, .ardiendo) dd::before { animation: brilla .8s ease-in-out infinite alternate; }
+    .racha.ardiendo dd::before { animation-duration: .4s; }
+    .ganados { animation: sube 1.1s ease-out both; }
+    .correcta { animation: late .45s ease-out; }
+    .fallada { animation: tiembla .4s ease-out; }
+}
+
+@keyframes reloj { 0%, 69% { background: var(--oro); } 0% { transform: scaleX(1); } 70%, 100% { background: var(--mal); } 100% { transform: scaleX(0); } }
+@keyframes entra { from { opacity: 0; transform: translateY(12px); } }
+@keyframes sube { 0% { opacity: 0; transform: translateY(8px); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-30px); } }
+@keyframes salta { 0% { transform: scale(1); } 35% { transform: scale(1.35) rotate(-4deg); } }
+@keyframes arde { from { transform: scale(1, .92) rotate(-4deg); } to { transform: scale(1.06, 1.18) rotate(4deg); } }
+@keyframes brilla { from { opacity: .45; transform: scale(.94); } to { transform: scale(1.12); } }
+@keyframes late { 40% { transform: translate(3px, 3px) scale(1.03); } }
+@keyframes tiembla { 20% { transform: translate(-4px, 3px); } 50% { transform: translate(8px, 3px); } 80% { transform: translate(1px, 3px); } }

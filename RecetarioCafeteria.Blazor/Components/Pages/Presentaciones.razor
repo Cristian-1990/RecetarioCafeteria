@@ -1,4 +1,5 @@
 @page "/presentaciones"
+@using RecetarioCafeteria.Back.Animaciones
 @inject FotosLigeras Fotos
 @inject IPresentacionService PresentacionService
 @inject IRecetaService RecetaService
@@ -111,14 +112,14 @@ else
         {
             <MudItem xs="12" sm="6" md="4">
                 <MudCard Elevation="2" Style="height:100%; display:flex; flex-direction:column;">
-                    @if (RutaFoto.EsValida(item.Presentacion.FotoUrl))
+                    @if (RutaFoto.EsValida(item.Foto))
                     {
-                        <MudCardMedia Image="@Fotos.Ruta(item.Presentacion.FotoUrl)" Height="160"/>
+                        <MudCardMedia Image="@Fotos.Ruta(item.Foto!)" Height="160"/>
                     }
                     else
                     {
                         <div class="d-flex align-center justify-center" style="height:160px; background-color:var(--bg-panel, #F5F0EB);">
-                            <MudIcon Icon="@Icons.Material.Filled.AutoAwesome" Style="font-size:3rem; color:var(--text-muted, #6D4C41);"/>
+                            <MudIcon Icon="@IconosPropios.Presentacion" Style="font-size:3rem; color:var(--text-muted, #6D4C41);"/>
                         </div>
                     }
                     <MudCardContent Style="flex-grow:1;">
@@ -130,7 +131,7 @@ else
                                    Color="Color.Primary"
                                    FullWidth="true"
                                    EndIcon="@Icons.Material.Filled.ChevronRight"
-                                   Href="@($"/recetas/{item.Presentacion.RecetaId}/presentacion")">
+                                   Href="@($"/recetas/{item.Receta.Id}/presentacion")">
                             Ver presentación
                         </MudButton>
                     </MudCardActions>
@@ -161,9 +162,12 @@ else
         var presentaciones = await PresentacionService.GetAllAsync();
         var recetas = await RecetaService.GetAllAsync();
 
-        // Las recetas ya vienen por orden alfabético, y Join lo respeta
+        // Las recetas ya vienen por orden alfabético. Entran las que tienen presentación guardada y las que
+        // tienen una dibujada; las que solo tienen dibujo usan la foto de la receta
+        var guardadas = presentaciones.ToDictionary(p => p.RecetaId);
         _presentaciones = recetas
-            .Join(presentaciones, r => r.Id, p => p.RecetaId, (r, p) => new PresentacionConReceta(p, r))
+            .Where(r => guardadas.ContainsKey(r.Id) || PresentacionesDibujadas.De(r) is not null)
+            .Select(r => new PresentacionConReceta(guardadas.TryGetValue(r.Id, out var p) ? p.FotoUrl : r.FotoUrl, r))
             .ToList();
 
         _cargando = false;
@@ -185,5 +189,5 @@ else
         _tipoBebida = null;
     }
 
-    private sealed record PresentacionConReceta(Presentacion Presentacion, Receta Receta);
+    private sealed record PresentacionConReceta(string? Foto, Receta Receta);
 }

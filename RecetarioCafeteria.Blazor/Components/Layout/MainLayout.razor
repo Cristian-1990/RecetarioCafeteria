@@ -15,17 +15,10 @@
                        Color="Color.Inherit" Class="mr-2"
                        aria-label="@(_menuAbierto ? "Cerrar menú" : "Abrir menú")"
                        OnClick="@(() => _menuAbierto = !_menuAbierto)"/>
-        <MudIcon Icon="@Icons.Material.Filled.Coffee" Style="background-color:var(--text-on-dark, white); color:var(--bg-espresso, #3E2723); border-radius:50%; padding:6px; height:36px; width:36px; margin-right:12px;"/>
+        <span class="logo-empresa" role="img" aria-label="Café by Nero"></span>
         <MudText Typo="Typo.h5" Style="color:#FFFFFF;">Recetario</MudText>
         <MudSpacer/>
-        <AuthorizeView>
-            <form method="post" action="/acceso/salir">
-                <AntiforgeryToken/>
-                <MudButton ButtonType="ButtonType.Submit" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Lock">
-                    Bloquear edición
-                </MudButton>
-            </form>
-        </AuthorizeView>
+        <SesionCabecera/>
     </MudAppBar>
 
     <MudDrawer @bind-Open="_menuAbierto" Elevation="2" Variant="@DrawerVariant.Responsive"
@@ -33,7 +26,15 @@
         <MudNavMenu>
             <MudNavLink Href="" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Home">Inicio</MudNavLink>
             <MudNavLink Href="recetas" Icon="@Icons.Material.Filled.MenuBook">Recetas</MudNavLink>
-            <MudNavLink Href="presentaciones" Icon="@Icons.Material.Filled.AutoAwesome">Presentaciones</MudNavLink>
+            <MudNavLink Href="presentaciones" Icon="@IconosPropios.Presentacion">Presentaciones</MudNavLink>
+            <MudNavLink Href="alergenos" Icon="@Icons.Material.Filled.WarningAmber">Alérgenos</MudNavLink>
+            <MudNavLink Href="formacion" Icon="@Icons.Material.Filled.School">Formación</MudNavLink>
+            <AuthorizeView Policy="@Politicas.Encargado">
+                <MudNavLink Href="formacion/preguntas" Icon="@Icons.Material.Filled.Tune">Gestión</MudNavLink>
+            </AuthorizeView>
+            <AuthorizeView Policy="@Politicas.Admin">
+                <MudNavLink Href="formacion/trabajadores" Icon="@Icons.Material.Filled.ManageAccounts">Usuarios</MudNavLink>
+            </AuthorizeView>
         </MudNavMenu>
         <div class="menu-pie">
             @* Tema visual de este dispositivo: uno de TemaRecetario.Todos. Va plegado en una fila con el tema puesto

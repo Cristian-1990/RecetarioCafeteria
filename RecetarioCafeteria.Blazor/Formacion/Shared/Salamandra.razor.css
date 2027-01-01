@@ -1,0 +1,29 @@
+.salamandra { display: block; width: 100%; height: auto; overflow: visible; }
+.salamandra ::deep text { fill: #111111; font-family: inherit; font-size: 58px; font-weight: 800; }
+
+.miga { fill: #F3DFAE; animation-name: tueste; animation-timing-function: linear; animation-fill-mode: both; }
+.calor { opacity: 0; }
+.resistencia { stroke: #7A6A62; }
+.piloto { fill: #111111; }
+.humo { opacity: 0; }
+
+.tapa { transition: transform .25s ease-out; }
+.encendida .tapa { transform: translateY(52px); }
+.encendida .calor { opacity: .55; }
+.encendida .resistencia { stroke: #FF6A24; }
+.encendida .piloto { fill: #E2452A; }
+.humea .humo { opacity: .8; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .encendida .calor { animation: aviva 1s ease-in-out infinite alternate; }
+    .humea .humo path { animation: sube 1s ease-out infinite; }
+    .humea .humo path:nth-child(2) { animation-delay: .3s; }
+    .humea .humo path:nth-child(3) { animation-delay: .6s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tapa { transition: none; }
+}
+
+@keyframes aviva { from { opacity: .35; } to { opacity: .75; } }
+@keyframes sube { from { opacity: 0; transform: translateY(40px); } 40% { opacity: 1; } to { opacity: 0; transform: translateY(-20px); } }

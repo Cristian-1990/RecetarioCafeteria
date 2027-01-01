@@ -1,0 +1,156 @@
+.caja { display: flex; flex-direction: column; gap: 16px; }
+.caja > .salir { align-self: flex-start; }
+.caja ol.pasos { padding-left: 38px; gap: 8px; }
+
+/* Toda la partida cabe sin desplazarse: la estantería se queda con el alto que sobra. Lo que se
+   resta lo pone FormacionLayout. */
+.juego {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: calc(100dvh - var(--fuera-del-juego));
+    min-height: 480px;
+    max-height: 820px;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.juego button { font: inherit; color: inherit; cursor: pointer; }
+.juego :is(button, a):focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+
+.marcador { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 6px; border: 2px solid var(--tinta); border-radius: 14px; background: var(--pizarra); color: var(--crema); font-size: 14px; font-weight: 700; white-space: nowrap; }
+.marcador b { color: var(--oro); font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.marcador :is(a, button) { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--crema); text-decoration: none; font-size: 18px; }
+.marcador :is(a, button):focus-visible { outline-color: var(--oro); outline-offset: -4px; }
+.marcador svg { width: 24px; height: 24px; }
+
+@media (max-width: 480px) {
+    .marcador { gap: 3px; font-size: 13px; letter-spacing: -.01em; }
+    .marcador span { display: grid; justify-items: center; font-size: 13px; line-height: 1; }
+    .marcador b { font-size: 17px; }
+}
+
+/* Arriba, la comanda colgada; abajo, sobre la barra, el cliente, el plato y la salamandra */
+.escena { --barra: 40px; flex: none; position: relative; overflow: hidden; border: 2px solid var(--tinta); border-radius: 14px; }
+.comandas, .tostadoras { position: relative; }
+.comandas { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; min-height: 218px; }
+.tostadoras { position: absolute; right: 8px; bottom: 6px; display: flex; gap: 6px; }
+
+/* Con dos comandas o dos salamandras no caben al lado: las salamandras van en fila, delante de la barra */
+.escena.varias { --barra: 122px; }
+.escena.varias ::deep .repisa { display: none; }
+.varias .comandas { min-height: 0; }
+.varias .tostadoras { right: auto; bottom: auto; position: relative; justify-content: center; gap: 24px; padding: 0 6px 5px; }
+.varias .mostrador { padding: 4px 4px 0; }
+.varias .quien { width: 60px; margin: 0 -4px 0 -2px; }
+.varias .comanda.libre { min-height: 120px; padding-right: 0; }
+.varias .nota-comanda { margin: 0 4px; }
+.varias .nota-comanda h2 { padding: 5px 4px 2px; font-size: 14px; }
+.varias .receta { gap: 3px; }
+.varias .receta li { width: 27px; height: 27px; }
+.varias .receta li ::deep svg { width: 21px; height: 21px; }
+
+.comanda { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+.comanda.activa .nota-comanda { outline: 3px solid var(--teja); }
+.comanda.activa h2 { background: var(--pizarra); color: var(--papel); }
+/* La tostada acabada, sola en la barra: no hay nota que la tape */
+.comanda.servida { justify-content: flex-end; }
+.servida .mostrador { flex: none; }
+.servida .plato { position: relative; }
+.servida .plato::before { content: ""; position: absolute; inset: -30% 0 0; background: radial-gradient(closest-side, #FFF6C9, rgba(255, 215, 102, .75) 45%, rgba(255, 215, 102, 0)); }
+.servida .plato ::deep svg { position: relative; max-width: 260px; }
+
+.comanda.libre { justify-content: center; align-items: center; padding-right: 116px; font-weight: 700; }
+.comanda.libre span { padding: 6px 14px; text-align: center; border-radius: 99px; background: var(--papel); }
+
+.nota-comanda { display: flex; flex-direction: column; margin: 0 8px; border: 2px solid var(--tinta); border-top: 0; background: #FFFDF6; box-shadow: 0 4px 0 rgba(90, 50, 19, .3); }
+.nota-comanda h2 { padding: 7px 10px 3px; font-size: 17px; text-align: center; }
+.paciencia { height: 9px; border-top: 2px solid var(--tinta); background: #E8E4D8; }
+.paciencia i { display: block; height: 100%; transform-origin: 0 50%; animation: espera linear both; }
+
+.receta { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: 0; padding: 2px 4px 7px; list-style: none; }
+.receta li { display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid #A9A48F; border-radius: 9px; background: var(--papel); font-size: 15px; font-weight: 800; }
+.receta li ::deep svg { width: 25px; height: 25px; }
+.receta .toca { border-color: var(--tinta); background: var(--oro); }
+.receta .puesta { border-color: var(--bien); background: var(--bien-suave); color: var(--bien); }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.mostrador { flex: 1; display: flex; align-items: flex-end; gap: 2px; min-height: 0; padding: 6px 122px 4px 6px; }
+.quien { flex: none; align-self: flex-end; width: 92px; margin: 0 -6px 22px -4px; }
+.plato { flex: 1; min-width: 0; }
+.plato ::deep svg { display: block; width: 100%; max-width: 190px; margin: 0 auto; }
+
+.tostadora { position: relative; display: block; width: 112px; padding: 2px 2px 0; border: 0; border-radius: 12px; background: none; }
+.tostadora.suena { background: radial-gradient(closest-side, #FFD766, rgba(255, 215, 102, 0)); }
+.punto { position: relative; display: block; width: 100%; height: 13px; margin-top: 1px; border: 2px solid var(--tinta); border-radius: 99px; }
+.punto i { position: absolute; top: -4px; bottom: -4px; left: 0; width: 5px; margin-left: -2px; border-radius: 3px; background: var(--tinta); box-shadow: 0 0 0 2px var(--papel); animation: tuesta linear both; }
+
+/* Siempre el alto de dos líneas: si creciera con el texto, la mesa se movería justo al ir a tocar */
+.mensaje { flex: none; display: grid; place-items: center; min-height: 48px; padding: 4px 12px; border-radius: 12px; border: 2px solid var(--tinta); background: var(--pizarra); color: var(--crema); font-size: 15px; font-weight: 700; line-height: 1.15; text-align: center; }
+.mensaje.bien { background: var(--bien); color: var(--papel); }
+.mensaje.mal { background: var(--mal); color: var(--papel); }
+
+.pausa { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; border-radius: 14px; background: var(--crema); text-align: center; }
+.pausada i, .pausada ::deep :is(.miga, .contento, .serio, .enfadado) { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .tostadora.suena { animation: avisa .35s ease-in-out infinite alternate; }
+    .nota-comanda { animation: cuelga .35s ease-out backwards; transform-origin: 50% 0; }
+    .quien { animation: asoma .4s cubic-bezier(.3, 1.3, .5, 1) backwards; }
+    .servida .plato ::deep svg { animation: posa .45s cubic-bezier(.3, 1.4, .5, 1) backwards; }
+    .servida .plato::before { animation: destella .9s ease-out infinite alternate; }
+    .mensaje.mal span { animation: tiembla .4s ease-out; }
+}
+
+/* Estas dos barras son información, no adorno: se mueven también con "reducir movimiento" */
+@keyframes espera { 0%, 74% { background: var(--bien); } 75%, 100% { background: var(--mal); } 0% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes tuesta { from { left: 0; } to { left: 100%; } }
+@keyframes avisa { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg) scale(1.04); } }
+@keyframes cuelga { from { transform: translateY(-100%); } }
+@keyframes asoma { from { transform: translateY(80%); } }
+@keyframes posa { from { opacity: 0; transform: translateY(-46px) scale(.8); } }
+@keyframes destella { from { opacity: .55; transform: scale(.92); } }
+@keyframes tiembla { 20% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 80% { transform: translateX(-3px); } }
+
+/* En el móvil, las salamandras más pequeñas: el sitio es para los alimentos */
+@media (max-width: 480px) {
+    .escena.varias { --barra: 92px; }
+    .varias .tostadora { width: 80px; }
+}
+
+/* Con sitio, la comanda se aparta y deja ver el estante */
+@media (min-width: 560px) {
+    .escena:not(.varias) .nota-comanda { margin-right: 200px; }
+    .quien { width: 104px; }
+}
+
+/* Móviles bajos, o con las barras del navegador a la vista: el sitio es para los ingredientes, que es lo que se toca */
+@media (max-height: 760px) {
+    .juego { gap: 6px; }
+    .comandas { min-height: 158px; }
+    .nota-comanda h2 { padding: 3px 10px 1px; font-size: 14px; }
+    .receta { gap: 2px; padding-bottom: 4px; }
+    .receta li { width: 27px; height: 27px; }
+    .receta li ::deep svg { width: 21px; height: 21px; }
+    .mostrador { padding: 2px 108px 3px 6px; }
+    .escena { --barra: 30px; }
+    .quien { width: 70px; margin-bottom: 15px; }
+    .plato ::deep svg { max-width: 132px; }
+    .tostadora { width: 98px; }
+    .varias .tostadora { width: 58px; }
+    .escena.varias { --barra: 74px; }
+    .varias .quien { width: 46px; margin-bottom: 0; }
+    .varias .nota-comanda h2 { padding: 2px 2px 0; font-size: 12.5px; }
+    .varias .receta { gap: 1px; padding: 1px 1px 3px; }
+    .varias .receta li { width: 23px; height: 23px; border-radius: 6px; }
+    .varias .receta li ::deep svg { width: 18px; height: 18px; }
+    .varias .comanda.libre { min-height: 96px; }
+    .mensaje { min-height: 46px; padding-block: 2px; }
+
+    /* Con dos comandas hay hasta 20 alimentos: se quitan los huecos vacíos */
+    .varias ~ .estante { grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 6px 4px 14px; }
+    .varias ~ .estante > span { display: none; }
+    .varias ~ .estante ::deep svg { min-height: 26px; }
+}

@@ -125,9 +125,35 @@ Es de solo lectura y no pide PIN, igual que consultar recetas en la web. CafeSto
 
 Los tiempos son de la receta entera. El total es elaboración más horneado; la espera va aparte. Para la mano de obra cuenta solo `minutosElaboracion`: en el horno y en la espera (enfriar, reposar) nadie está trabajando.
 
+## Formación
+
+El juego de formación de los trabajadores está en las carpetas `Formacion` de cada proyecto. De momento tiene la entrada, la gestión de trabajadores, el test, el banco de preguntas, el ranking, el perfil, los premios, «El intruso» y «Servicio de tostadas».
+
+- **Trabajadores:** entran en `/formacion` con su nombre y su contraseña. Tras 5 fallos seguidos, la cuenta se bloquea 15 minutos.
+- **Roles:** cada usuario es Trabajador, Encargado o Admin (ver [Usuarios y roles](#usuarios-y-roles)). El Admin los gestiona en `/formacion/trabajadores`: añade usuarios, cambia su rol y su contraseña, los desactiva y los da de baja.
+- **Baja:** borra para siempre el perfil del trabajador, sus tests, sus respuestas, sus recetas completadas y sus partidas de tostadas. Los contadores sin nombre se conservan. En las copias de seguridad anteriores sigue estando hasta que se renuevan: si recuperas una, vuelve a darlo de baja.
+- **Test con puntos:** 10 preguntas al azar, 20 segundos cada una. Las reglas de los puntos están en `Formacion/Puntos/ReglasPuntos.cs`. El **repaso libre** no tiene tiempo ni puntos.
+- **Preguntas:** el encargado las cambia en `/formacion/preguntas`, y también sus categorías. Al arrancar se cargan una sola vez 83: 23 de ejemplo y 60 contrastadas, con sus fuentes en `docs/fuentes-formacion.md`. Una pregunta no se borra: se desmarca «Sale en los tests».
+- **Ranking y perfil:** el ranking cuenta el mejor test del mes de cada uno. Cada trabajador ve a los tres primeros y su propio puesto. Las insignias no se guardan: se calculan con lo jugado (`Formacion/Puntos/Insignias.cs`).
+- **Premios:** el encargado los escribe en `/formacion/premios/editar`: quién lo gana, qué se lleva y si es de cada mes o de cada trimestre. Los trabajadores los ven en `/formacion/premios`. La app no los reparte: los entrega el encargado.
+- **El intruso:** en `/formacion/intruso` el trabajador elige una categoría, o Experto para mezclarlas todas, y hace las recetas que pueda en 100 segundos (`PartidaIntruso`, con los valores de `ReglasIntruso`). Se tocan las cartas una a una, en cualquier orden, y con la última la receta está hecha. Una carta errónea resta puntos, quita 5 segundos y se da la vuelta; la partida sigue mientras quede tiempo. Al acertar se ve cómo se sirve, con el reloj parado. El cliente es el león de la cafetería (`ClienteLeon`), con sus posturas en `images/clientes`; la cafetería de fondo (`Local`, con los objetos en `images/local`) es la misma en todos los juegos; cada alimento es una carta, y con cada receta acertada sube el nivel y sale una carta errónea más (de 3 a 8). No suma para el ranking.
+- **Repasar una receta:** `/formacion/recetas/{id}` es la misma receta sin tiempo, y además se ordenan los pasos. Se llega desde el final de El intruso, con las que se han fallado.
+- **Recetas del juego:** el encargado escribe en `/formacion/recetas/editar` para qué sirve cada ingrediente, por qué va cada paso donde va, si el orden importa y qué intrusos salen. Hasta que guarda una receta, valen los textos de `Formacion/Recetas/ExplicacionesIniciales.cs` y 4 intrusos al azar de otras recetas. En El intruso salen primero los del encargado y, si el nivel pide más, otros al azar. El recetario solo se lee, siempre a través de `ILectorRecetas`.
+- **Servicio de tostadas:** en `/formacion/tostadas` llega una comanda, se tuesta el pan y se montan los ingredientes en orden. Un error resta 25 puntos y no acaba la partida: solo se acaba si el pan se quema o al cerrarla desde la pausa. La partida la lleva el servidor (`Formacion/Tostadas/PartidaTostadas.cs`) y se guardan las partidas terminadas. Cada tostada servida da 5 puntos, 20 al día como mucho, que se suman al mejor test del mes de quien haya hecho alguno (`Formacion/Puntos/ReglasTostadas.cs`).
+- **Tostadas del juego:** el encargado las cambia en `/formacion/tostadas/editar`, donde también ve cómo se está jugando, sin nombres. Al arrancar se cargan una sola vez las cinco de la carta (`Formacion/Seed/TostadasIniciales.cs`). Los tiempos están en la tabla de ajustes de `formacion.db`, todavía sin pantalla.
+- **Qué se guarda:** cada test, cada respuesta, cada receta completada y cada partida de tostadas terminada del trabajador, y aparte unos contadores por pregunta, receta o tostada y mes que no dicen quién fue.
+- **Permisos separados:** la entrada con usuario y la del PIN tienen cada una su cookie. Un Trabajador no puede editar recetas.
+- **Contraseñas:** las guarda ASP.NET Core Identity como una huella (hash) que no se puede deshacer. Como con el PIN, sirve la aplicación por HTTPS para que no viajen sin cifrar.
+
+Tiene su propia base de datos, `formacion.db`, junto a la del recetario. Se puede cambiar de sitio con `ConnectionStrings__FormacionDb`. Usa migraciones, que se aplican solas al arrancar. Para crear una:
+
+```bash
+dotnet ef migrations add NombreDelCambio --project RecetarioCafeteria.Back --context FormacionDbContext --output-dir Formacion/Migrations
+```
+
 ## Copias de seguridad
 
-La app guarda una copia de la base de datos **al arrancar y una vez al día**, y conserva las 14 últimas. Se llaman `recetario-2026-12-22.db` y están en la carpeta `copias-recetario`, junto a la base de datos (en Windows, `%LOCALAPPDATA%\copias-recetario`).
+La app guarda una copia de cada base de datos **al arrancar y una vez al día**, y conserva las 14 últimas. Se llaman `recetario-2026-12-22.db` y `formacion-2026-12-22.db`, y están en la carpeta `copias-recetario`, junto a la base de datos (en Windows, `%LOCALAPPDATA%\copias-recetario`).
 
 **Para que sirvan si se rompe el equipo, tienen que estar en otro disco**, por ejemplo un USB. La carpeta se cambia con la variable de entorno `Copias__Carpeta`, por ejemplo `Copias__Carpeta=/mnt/usb/recetario`.
 
@@ -154,13 +180,23 @@ dotnet test
 
 Cobertura actual: **22 tests** distribuidos entre repositorio, validador y servicio de recetas.
 
-## Nota de seguridad
+## Usuarios y roles
 
-Consultar recetas está abierto a cualquiera que llegue a la aplicación. Crear, editar y borrar recetas o presentaciones pide un **PIN de edición**:
+Consultar recetas, presentaciones y alérgenos está abierto a cualquiera que llegue a la aplicación. Para lo demás hay que entrar con un usuario, y lo que puede hacer depende de su rol. Son los mismos nombres que en CafeStock:
 
-- El PIN tiene que tener **6 caracteres o más**. Si no se configura, la edición queda cerrada para todos.
+| Rol | Puede |
+|---|---|
+| Trabajador | Jugar en la formación |
+| Encargado | Además, cambiar recetas, presentaciones y el contenido de la formación |
+| Admin | Además, gestionar los usuarios |
+
+Los permisos de cada página están en `Seguridad/Politicas.cs`. La app no deja quitar al último Admin, y al cambiar el rol de alguien se cierra su sesión.
+
+**PIN de emergencia.** En `/acceso`. Solo abre la gestión de usuarios: sirve para nombrar al primer Admin o para cambiar una contraseña olvidada.
+
+- El PIN tiene que tener **6 caracteres o más**. Si no se configura, esa entrada queda cerrada.
 - Se puede fallar 5 veces por minuto desde cada dispositivo.
-- La edición se bloquea sola a las 2 horas, o al pulsar **Bloquear edición** en la barra superior.
+- Se cierra solo a las 2 horas, o al pulsar **Cerrar PIN** en la barra superior.
 
 El PIN no se guarda en el repositorio. En el ordenador de desarrollo se configura con:
 

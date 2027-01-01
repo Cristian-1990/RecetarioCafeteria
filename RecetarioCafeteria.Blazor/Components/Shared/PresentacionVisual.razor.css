@@ -1,0 +1,65 @@
+.presentacion {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 24px;
+    overflow: clip;
+    background-color: var(--bg-surface);
+    border: 1px solid rgba(var(--rgb-borde), 0.16);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+.escena {
+    position: relative;
+    height: clamp(420px, 68vh, 760px);
+}
+
+.colocacion {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    margin: 0;
+    padding: 20px;
+    list-style: none;
+    counter-reset: colocacion;
+}
+
+.colocacion li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: clamp(1.125rem, 2.6vw, 1.375rem);
+    line-height: 1.3;
+    color: var(--text-primary);
+    counter-increment: colocacion;
+}
+
+.colocacion li::before {
+    content: counter(colocacion);
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    font-weight: 700;
+    color: var(--acento-sobre-oscuro);
+    background-color: var(--bg-espresso);
+    border-radius: var(--radius-pill);
+}
+
+/* Con sitio de sobra, el dibujo a un lado y la lista al otro */
+@media (min-width: 960px) {
+    .presentacion {
+        flex-direction: row;
+    }
+
+    .escena {
+        flex: 1 1 55%;
+    }
+
+    .colocacion {
+        flex: 1 1 45%;
+        padding: 32px;
+    }
+}

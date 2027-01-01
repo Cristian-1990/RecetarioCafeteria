@@ -1,6 +1,7 @@
 // Pone en marcha la animación de un paso. El bucle corre entero en el navegador: el servidor solo dice
 // qué paso toca. Si la tablet pide menos movimiento, sale una imagen fija y un botón para verla moverse.
 const SUELO = '<rect x="-2000" y="450" width="5000" height="600" fill="var(--animacion-suelo, #111)"/>';
+const CAJA = '0 0 800 520';
 const menosMovimiento = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // La pausa se mantiene al pasar de paso, pero no al abrir otra receta
@@ -10,11 +11,11 @@ let anda = true;
 const cargar = receta => import(`./${receta}.js`);
 
 export function montar(caja) {
-    caja.innerHTML = '<svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMax meet" role="img"></svg><button type="button"></button>';
+    caja.innerHTML = '<svg preserveAspectRatio="xMidYMax meet" role="img"></svg><button type="button"></button>';
     const [svg, boton] = caja.children;
     let paso = null, claveActual = null, segundos = 0, antes = 0, marco = 0;
 
-    const pintar = () => { svg.innerHTML = SUELO + paso.f((segundos % paso.seg) / paso.seg, segundos); };
+    const pintar = () => { svg.innerHTML = (paso.caja || caja.dataset.fondo ? '' : SUELO) + paso.f((segundos % paso.seg) / paso.seg, segundos); };
 
     function bucle(ahora) {
         if (!caja.isConnected) return parar();
@@ -44,7 +45,7 @@ export function montar(caja) {
         async poner(clave) {
             claveActual = clave;
             const [receta, nombre] = clave.split('/');
-            const { pasos } = await cargar(receta);
+            const { pasos, fondo } = await cargar(receta);
             // Mientras cargaba se ha pasado a otro paso o se ha salido
             if (claveActual !== clave) return;
 
@@ -54,6 +55,12 @@ export function montar(caja) {
             }
             paso = pasos[nombre];
             segundos = anda ? 0 : paso.quieto * paso.seg;
+            // Las recetas pintadas van sobre la mesa de madera del local, sin suelo (AnimacionPaso.razor.css)
+            if (fondo) caja.dataset.fondo = fondo;
+            else delete caja.dataset.fondo;
+            svg.setAttribute('preserveAspectRatio', `xMidY${fondo ? 'Mid' : 'Max'} meet`);
+            // Los dibujos vistos desde arriba traen su propia caja y no llevan suelo
+            svg.setAttribute('viewBox', paso.caja ?? CAJA);
             svg.setAttribute('aria-label', paso.a);
             pintar();
             seguir();

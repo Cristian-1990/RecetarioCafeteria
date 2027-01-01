@@ -1,0 +1,61 @@
+.despensa { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+
+.despensa button {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 108px;
+    padding: 8px 2px;
+    border: 2px solid var(--tinta);
+    border-radius: 14px;
+    background: var(--papel);
+    color: var(--tinta);
+    box-shadow: 3px 3px 0 var(--tinta);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition: transform .1s ease-out, box-shadow .1s ease-out;
+}
+
+.despensa svg { width: 68px; height: 68px; }
+.despensa svg ::deep text { font-family: 'Inter Dibujos', Helvetica, Arial, sans-serif; font-weight: 800; }
+.despensa button:active, .despensa button:disabled { transform: translate(3px, 3px); box-shadow: none; }
+.despensa button:disabled { cursor: default; }
+.despensa button:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+
+.despensa b { position: absolute; top: -8px; right: -4px; padding: 0 8px; border-radius: 99px; color: var(--papel); font-size: 13px; line-height: 22px; }
+.despensa .elegido { background: var(--oro); }
+.despensa .bien { border-color: var(--bien); background: var(--bien-suave); }
+.despensa .bien b { background: var(--bien); }
+.despensa .mal { border-color: var(--mal); background: var(--mal-suave); }
+.despensa .falta { border: 2px dashed var(--mal); }
+.despensa :is(.mal, .falta) b { background: var(--mal); }
+
+.producto-final { display: flex; flex-direction: column; height: 440px; }
+
+.correccion { padding: 14px 16px; border: 2px solid; border-radius: 14px; color: var(--tinta); }
+.correccion.mal { border-color: var(--mal); background: var(--mal-suave); }
+.correccion.mal h2 { color: var(--mal); }
+.correccion ul { display: grid; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 16px; }
+
+@media (min-width: 600px) {
+    .despensa button { font-size: 16px; }
+    .despensa { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .despensa svg { width: 80px; height: 80px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .despensa .mal { animation: tiembla .4s ease-out; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .despensa button { transition: none; }
+}
+
+@keyframes tiembla { 20% { transform: translateX(-4px); } 50% { transform: translateX(5px); } 80% { transform: translateX(-2px); } }

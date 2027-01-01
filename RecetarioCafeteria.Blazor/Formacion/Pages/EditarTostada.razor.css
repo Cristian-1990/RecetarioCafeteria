@@ -1,0 +1,10 @@
+.partes { display: flex; flex-direction: column; gap: 16px; }
+.capas { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.capas li { display: flex; align-items: center; gap: 6px; }
+.capas span { flex: 1; min-width: 0; font-weight: 700; }
+.capas button { flex: none; width: 44px; height: 44px; border: 2px solid var(--tinta); border-radius: 12px; background: var(--papel); color: var(--tinta); font: inherit; font-weight: 800; cursor: pointer; }
+.capas button:disabled { opacity: .35; cursor: default; }
+.capas button:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+.nuevo { display: flex; align-items: flex-end; gap: 10px; }
+.nuevo .campo { flex: 1; min-width: 0; }
+.nuevo .boton { width: auto; }

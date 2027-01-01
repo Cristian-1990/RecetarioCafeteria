@@ -1,0 +1,81 @@
+@* La tostada según se va montando. Los dibujos están en TostadaPintada: son textos fijos del programa, y aquí
+   solo se decide cuáles se ponen y dónde. *@
+@using RecetarioCafeteria.Back.Formacion.Tostadas
+
+<svg viewBox="8 8 304 188" aria-hidden="true">
+    @((MarkupString)(_bombay ? TostadaPintada.PlatoBlanco : TostadaPintada.PlatoNegro))
+    @if (Tueste is not null)
+    {
+        @if (_bombay && Puesta("tostadas-juego/aceite"))
+        {
+            <g class="capa">@((MarkupString)TostadaPintada.AceiteEnElPlato)</g>
+        }
+        <g transform="translate(160 86) scale(.96)">
+            @((MarkupString)Rebanada(Tueste.Value))
+            @for (var i = 0; i < Math.Min(Puestas, Capas.Count); i++)
+            {
+                @if (!EnElPlato(Capas[i].Dibujo))
+                {
+                    <g @key="Capas[i].Id" class="capa"><g transform="@Sitio(i)">@((MarkupString)Dibujo(Capas[i].Dibujo))</g></g>
+                }
+            }
+        </g>
+        @if (_bombay && Puesta("tostada-bombay/brotes"))
+        {
+            <g class="capa">@((MarkupString)TostadaPintada.BrotesEnElPlato)</g>
+        }
+    }
+</svg>
+
+@code {
+    /// <summary>El pan de masa madre del recetario (js/animaciones/tostada.js).</summary>
+    public const string Pan =
+        "M-130 10C-134 -24 -96 -50 -42 -56C22 -63 88 -55 118 -27C140 -5 132 31 94 46C42 63 -54 62 -98 47C-119 39 -129 27 -130 10Z";
+
+    // Los que cubren el pan entero y los que van en rodajas: dos iguales se taparían del todo
+    private static readonly string[] Untados =
+    [
+        "tostadas-juego/aguacate", "tostadas-juego/tomate", "tostadas-juego/mermelada", "tostadas-juego/mantequilla",
+        "tostada-hummus/hummus", "tostada-cacahuete/cacahuete", "tostada-bombay/crema"
+    ];
+    private static readonly string[] Rodajas = ["tostadas-juego/cherry", "tostada-cacahuete/platano"];
+
+    [Parameter] public PuntoPan? Tueste { get; set; }
+    [Parameter, EditorRequired] public IReadOnlyList<IngredienteTostadaResponse> Capas { get; set; } = [];
+
+    /// <summary>Cuántas capas lleva ya. Sin decirlo, están todas.</summary>
+    [Parameter] public int Puestas { get; set; } = int.MaxValue;
+
+    /// <summary>
+    /// La que lleva queso crema se monta como la Bombay: aguacate en láminas, tajín y sésamo en línea, y el aceite
+    /// y los brotes en el plato, que es blanco.
+    /// </summary>
+    private bool _bombay => Capas.Any(c => c.Dibujo == "tostada-bombay/crema");
+
+    private bool Puesta(string dibujo) => Capas.Take(Puestas).Any(c => c.Dibujo == dibujo);
+
+    private bool EnElPlato(string? dibujo) => _bombay && dibujo is ("tostadas-juego/aceite" or "tostada-bombay/brotes");
+
+    private string Dibujo(string? dibujo) =>
+        _bombay && TostadaPintada.EnLaBombay.TryGetValue(dibujo ?? string.Empty, out var propio)
+            ? propio
+            : TostadaPintada.Capas.GetValueOrDefault(dibujo ?? string.Empty, TostadaPintada.Generica);
+
+    // Lo segundo que se unta deja ver lo primero, y las segundas rodajas van en los huecos de las primeras
+    private string? Sitio(int capa)
+    {
+        if (Repite(Untados, capa))
+            return "scale(.82)";
+        return Repite(Rodajas, capa) ? "translate(20 16) scale(.86)" : null;
+    }
+
+    private bool Repite(string[] grupo, int capa) =>
+        grupo.Contains(Capas[capa].Dibujo) && Capas.Take(capa).Any(c => grupo.Contains(c.Dibujo));
+
+    private static string Rebanada(PuntoPan punto) => punto switch
+    {
+        PuntoPan.Palido => TostadaPintada.PanPalido,
+        PuntoPan.Dorado => TostadaPintada.PanDorado,
+        _ => TostadaPintada.PanPasado
+    };
+}

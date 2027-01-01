@@ -1,34 +1,173 @@
 @page "/"
+@inject IRecetaService RecetaService
+@inject FotosLigeras Fotos
+@inject NavigationManager Navegacion
+@inject IJSRuntime JS
 
 <PageTitle>Recetario Cafetería</PageTitle>
 
-<MudContainer Class="d-flex flex-column align-center justify-center" Style="min-height:70vh;">
-    <MudImage Src="images/Logo.png"
-              Alt="Café by Nero"
-              ObjectFit="ObjectFit.Cover"
-              Style="height:220px; width:220px; border-radius:50%;"
-              Class="mb-4"/>
-    <MudText Typo="Typo.h3" Align="Align.Center" Style="color:var(--text-espresso, #3E2723);" Class="mb-2">
-        Recetario Cafetería
-    </MudText>
-    <MudText Typo="Typo.subtitle1" Align="Align.Center" Style="color:var(--text-muted, #6D4C41);">
-        Cada receta, un ritual de calidad.
-    </MudText>
+<div class="inicio">
+    <section class="bienvenida">
+        <span class="logo" role="img" aria-label="Café by Nero"></span>
+        <div class="saludo">
+            <h1>Recetario Cafetería</h1>
+            <p>Cada receta, un ritual de calidad.</p>
+            @* Sin conexión todavía, el formulario va por su cuenta a la misma dirección *@
+            <form class="buscador" action="/recetas" role="search" @onsubmit="Buscar" @onsubmit:preventDefault>
+                <MudIcon Icon="@Icons.Material.Filled.Search"/>
+                <input type="search" name="buscar" placeholder="Buscar receta..." aria-label="Buscar receta" autocomplete="off" @bind="_busqueda" @bind:event="oninput"/>
+                <button type="submit">Buscar</button>
+            </form>
+        </div>
+        <img class="leon" src="/images/clientes/leon-contento.webp" alt=""/>
+    </section>
 
-    <div class="d-flex flex-wrap justify-center gap-3 mt-6">
-        <MudButton Variant="Variant.Filled"
-                   Color="Color.Primary"
-                   Size="Size.Large"
-                   StartIcon="@Icons.Material.Filled.MenuBook"
-                   Href="/recetas">
-            Ver recetas
-        </MudButton>
-        <MudButton Variant="Variant.Filled"
-                   Color="Color.Primary"
-                   Size="Size.Large"
-                   StartIcon="@Icons.Material.Filled.AutoAwesome"
-                   Href="/presentaciones">
-            Ver presentaciones
-        </MudButton>
+    @if (_aMedias.Count > 0)
+    {
+        <section>
+            <h2>Sigue donde lo dejaste</h2>
+            <ul class="a-medias">
+                @foreach (var (receta, paso) in _aMedias)
+                {
+                    <li @key="receta.Id">
+                        <a href="@($"/recetas/{receta.Id}")">
+                            <img src="@Fotos.Ruta(receta.FotoUrl)" alt=""/>
+                            <span><b>@receta.Titulo</b>Paso @(paso + 1) de @receta.Pasos.Count</span>
+                        </a>
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+
+    <section>
+        <h2>Recetas</h2>
+        <div class="categorias">
+            @foreach (var (categoria, nombre) in Categorias)
+            {
+                <a class="tarjeta" href="@($"/recetas?categoria={categoria.ToString().ToLowerInvariant()}")">
+                    <IconoCategoria Categoria="categoria"/>
+                    <b>@nombre</b>
+                    <small>@Cuantas(categoria)</small>
+                </a>
+            }
+        </div>
+        <div class="tarjeta lista alergenos">
+            <a href="/alergenos"><MudIcon Icon="@Icons.Material.Filled.WarningAmber"/><span><b>Alérgenos</b>Qué hay sin gluten, sin lácteos, sin huevo...</span></a>
+        </div>
+    </section>
+
+    <div class="columnas">
+        @if (_delDia is not null)
+        {
+            <section>
+                <h2>La receta de hoy</h2>
+                <a class="tarjeta con-foto" href="@($"/recetas/{_delDia.Id}")">
+                    <img src="@Fotos.Ruta(_delDia.FotoUrl)" alt=""/>
+                    <span class="pie">
+                        <b>@_delDia.Titulo</b>
+                        <small>@Tiempos.Texto(_delDia.TiempoMinutos) · @_delDia.Ingredientes.Count ingredientes</small>
+                        <span>Un repaso rápido para no olvidarla.</span>
+                    </span>
+                </a>
+            </section>
+        }
+
+        <section>
+            <h2>Cómo se sirve</h2>
+            <a class="tarjeta con-foto" href="/presentaciones">
+                <span class="fotos">
+                    @foreach (var foto in _servidas)
+                    {
+                        <img @key="foto" src="@Fotos.Ruta(foto)" alt=""/>
+                    }
+                </span>
+                <span class="pie">
+                    <b>Presentaciones</b>
+                    <small>El plato, el vaso y el toque final</small>
+                    <span>Míralo antes de llevarlo a la mesa.</span>
+                </span>
+            </a>
+        </section>
+
+        <section>
+            <h2>Formación</h2>
+            <div class="tarjeta lista">
+                @foreach (var (ruta, titulo, texto, icono) in Juegos)
+                {
+                    <a href="@ruta"><MudIcon Icon="@icono"/><span><b>@titulo</b>@texto</span></a>
+                }
+            </div>
+        </section>
+
+        @if (_conEspera.Count > 0)
+        {
+            <section>
+                <h2>Hazlo con antelación</h2>
+                <div class="tarjeta lista">
+                    @foreach (var receta in _conEspera)
+                    {
+                        <a href="@($"/recetas/{receta.Id}")" @key="receta.Id">
+                            <MudIcon Icon="@Icons.Material.Filled.HourglassBottom"/>
+                            <span><b>@receta.Titulo</b>Espera de @Tiempos.Texto(receta.MinutosEspera)</span>
+                        </a>
+                    }
+                </div>
+            </section>
+        }
     </div>
-</MudContainer>
+</div>
+
+@code {
+    private const int MaximoEnLista = 4;
+
+    private static readonly (CategoriaReceta, string)[] Categorias =
+        [(CategoriaReceta.Bebidas, "Bebidas"), (CategoriaReceta.Reposteria, "Repostería"), (CategoriaReceta.Salados, "Salados")];
+
+    private static readonly (string Ruta, string Titulo, string Texto, string Icono)[] Juegos =
+    [
+        ("/formacion/jugar/test", "Test con puntos", "10 preguntas contra reloj", Icons.Material.Filled.Quiz),
+        ("/formacion/intruso", "El intruso", "¿Qué lleva cada receta?", Icons.Material.Filled.Style),
+        ("/formacion/tostadas", "Servicio de tostadas", "Tuesta, monta y sirve", Icons.Material.Filled.BreakfastDining),
+        ("/formacion", "Mi formación", "Ranking, premios y perfil", Icons.Material.Filled.School)
+    ];
+
+    private IReadOnlyList<Receta> _recetas = [];
+    private List<(Receta Receta, int Paso)> _aMedias = [];
+    private List<Receta> _conEspera = [];
+    private List<string> _servidas = [];
+    private Receta? _delDia;
+    private string? _busqueda;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _recetas = (await RecetaService.GetAllAsync()).OrderBy(r => r.Titulo).ToList();
+        _conEspera = _recetas.Where(r => r.MinutosEspera > 0).OrderByDescending(r => r.MinutosEspera).Take(MaximoEnLista).ToList();
+        if (_recetas.Count == 0)
+            return;
+
+        // La misma todo el día en todas las tablets, sin guardar nada
+        _delDia = _recetas[DateOnly.FromDateTime(DateTime.Today).DayNumber % _recetas.Count];
+        _servidas = Categorias.Select(c => _recetas.FirstOrDefault(r => r.Categoria.Principal() == c.Item1 && r != _delDia)?.FotoUrl).OfType<string>().ToList();
+    }
+
+    // El progreso está en el navegador de cada tablet: solo se puede leer después de pintar
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+
+        var pasos = await Task.WhenAll(_recetas.Select(async r => (Receta: r, Paso: await JS.LeerProgresoAsync(r.Id))));
+        _aMedias = pasos.Where(p => p.Paso > 0 && p.Paso < p.Receta.Pasos.Count).Take(MaximoEnLista).ToList();
+        if (_aMedias.Count > 0)
+            StateHasChanged();
+    }
+
+    private string Cuantas(CategoriaReceta categoria) => _recetas.Count(r => r.Categoria.Principal() == categoria) switch
+    {
+        1 => "1 receta",
+        var n => $"{n} recetas"
+    };
+
+    private void Buscar() => Navegacion.NavigateTo($"/recetas?buscar={Uri.EscapeDataString(_busqueda ?? string.Empty)}");
+}

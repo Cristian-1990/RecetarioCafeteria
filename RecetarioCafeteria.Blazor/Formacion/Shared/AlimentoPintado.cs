@@ -1,0 +1,111 @@
+using RecetarioCafeteria.Back.Formacion.Dto;
+using RecetarioCafeteria.Back.Formacion.Recetas;
+
+namespace RecetarioCafeteria.Blazor.Formacion.Shared;
+
+/// <summary>
+/// El dibujo pintado de cada alimento en los juegos. Se busca por el nombre y no por el dibujo de la receta,
+/// porque en el recetario el mismo alimento está dibujado de una manera en cada receta.
+/// </summary>
+public static class AlimentoPintado
+{
+    private static readonly Dictionary<string, string> Dibujos = new (string Dibujo, string[] Nombres)[]
+        {
+            ("tostadas-pintadas/aceite", ["Aceite", "Aceite de girasol", "Aceite de oliva"]),
+            ("tostadas-pintadas/aguacate", ["Aguacate"]),
+            ("tostadas-pintadas/amapola", ["Amapola", "Semillas de amapola"]),
+            ("tostadas-pintadas/arandanos", ["Arándanos"]),
+            ("tostadas-pintadas/brotes", ["Brotes de micromezclum"]),
+            ("tostadas-pintadas/cacahuete", ["Crema de cacahuete"]),
+            ("tostadas-pintadas/cherry", ["Tomate cherry"]),
+            ("tostadas-pintadas/condensada", ["Leche condensada"]),
+            ("tostadas-pintadas/crema", ["Queso crema"]),
+            ("tostadas-pintadas/feta", ["Queso feta"]),
+            ("tostadas-pintadas/hummus", ["Hummus"]),
+            ("tostadas-pintadas/jamon", ["Jamón"]),
+            ("tostadas-pintadas/mantequilla", ["Mantequilla"]),
+            ("tostadas-pintadas/pan", ["Pan de masa madre"]),
+            ("tostadas-pintadas/pesto", ["Pesto rosso"]),
+            ("tostadas-pintadas/pimenton", ["Pimentón"]),
+            ("tostadas-pintadas/platano", ["Plátano"]),
+            ("tostadas-pintadas/queso", ["Queso"]),
+            ("tostadas-pintadas/rucula", ["Rúcula"]),
+            ("tostadas-pintadas/salsa", ["Salsa Bombay"]),
+            ("tostadas-pintadas/sesamo", ["Sésamo negro"]),
+            ("tostadas-pintadas/tajin", ["Tajín"]),
+            ("tostadas-pintadas/tomate", ["Tomate"]),
+            ("alimentos-pintados/agua", ["Agua"]),
+            ("alimentos-pintados/aguaCaliente", ["Agua caliente"]),
+            ("alimentos-pintados/atun", ["Atún"]),
+            ("alimentos-pintados/avena", ["Copos de avena"]),
+            ("alimentos-pintados/azucar", ["Azúcar", "Azúcar blanco"]),
+            ("alimentos-pintados/azucarGlas", ["Azúcar glas"]),
+            ("alimentos-pintados/azucarMoreno", ["Azúcar moreno"]),
+            ("alimentos-pintados/brandy", ["Brandy"]),
+            ("alimentos-pintados/cacao", ["Cacao en polvo"]),
+            ("alimentos-pintados/cafe", ["Café"]),
+            ("alimentos-pintados/canela", ["Canela"]),
+            ("alimentos-pintados/chocolate", ["Chocolate"]),
+            ("alimentos-pintados/chocolate70", ["Chocolate 70 %"]),
+            ("alimentos-pintados/chocolateRallado", ["Chocolate rallado"]),
+            ("alimentos-pintados/colacao", ["Colacao"]),
+            ("alimentos-pintados/croissant", ["Croissant"]),
+            ("alimentos-pintados/dobleEspresso", ["Doble espresso"]),
+            ("alimentos-pintados/dulce", ["Dulce de leche"]),
+            ("alimentos-pintados/fruta", ["Fruta de fresa y plátano"]),
+            ("alimentos-pintados/galletas", ["Galletas digestive"]),
+            ("alimentos-pintados/harina", ["Harina"]),
+            ("alimentos-pintados/harinaFuerza", ["Harina de fuerza"]),
+            ("alimentos-pintados/harinaTrigo", ["Harina de trigo"]),
+            ("alimentos-pintados/helado", ["Helado de nata"]),
+            ("alimentos-pintados/hielo", ["Hielo"]),
+            ("alimentos-pintados/huevos", ["Huevo"]),
+            ("alimentos-pintados/leche", ["Leche"]),
+            ("alimentos-pintados/lecheTemplada", ["Leche templada"]),
+            ("alimentos-pintados/levadura", ["Levadura"]),
+            ("alimentos-pintados/levaduraFresca", ["Levadura fresca"]),
+            ("alimentos-pintados/lima", ["Lima"]),
+            ("alimentos-pintados/limones", ["Limón"]),
+            ("alimentos-pintados/lino", ["Semillas de lino"]),
+            ("alimentos-pintados/manzanas", ["Manzana"]),
+            ("alimentos-pintados/matcha", ["Matcha", "Matcha ceremonial"]),
+            ("alimentos-pintados/mayonesa", ["Mayonesa"]),
+            ("alimentos-pintados/melocoton", ["Mermelada de melocotón"]),
+            ("alimentos-pintados/mollete", ["Mollete"]),
+            ("alimentos-pintados/naranja", ["Naranja"]),
+            ("alimentos-pintados/nata", ["Nata en spray"]),
+            ("alimentos-pintados/nataLiquida", ["Nata líquida"]),
+            ("alimentos-pintados/nueces", ["Nueces", "Nueces partidas"]),
+            ("alimentos-pintados/panela", ["Panela"]),
+            ("alimentos-pintados/pasas", ["Pasas"]),
+            ("alimentos-pintados/patatas", ["Patatas fritas de bolsa"]),
+            ("alimentos-pintados/pavo", ["Pavo"]),
+            ("alimentos-pintados/pielNaranja", ["Piel de naranja"]),
+            ("alimentos-pintados/platanos", ["Plátanos muy maduros"]),
+            ("alimentos-pintados/quesoUntar", ["Queso de untar", "Queso crema tipo Philadelphia"]),
+            ("alimentos-pintados/sal", ["Sal"]),
+            ("alimentos-pintados/salHimalaya", ["Sal del Himalaya"]),
+            ("alimentos-pintados/salmon", ["Salmón ahumado al vacío"]),
+            ("alimentos-pintados/siropeCaramelo", ["Saborizante salted caramel"]),
+            ("alimentos-pintados/siropeChai", ["Saborizante de chai"]),
+            ("alimentos-pintados/siropeChocolate", ["Saborizante de chocolate"]),
+            ("alimentos-pintados/siropeGalleta", ["Saborizante de galleta"]),
+            ("alimentos-pintados/siropeMatcha", ["Saborizante de matcha"]),
+            ("alimentos-pintados/siropeVainilla", ["Saborizante de vainilla"]),
+            ("alimentos-pintados/tartaletas", ["Tartaletas"]),
+            ("alimentos-pintados/tomateRallado", ["Tomate rallado"]),
+            ("alimentos-pintados/tonica", ["Tónica"]),
+            ("alimentos-pintados/vainilla", ["Vainilla", "Vainilla líquida"]),
+            ("alimentos-pintados/yogur", ["Yogur", "Yogur natural"]),
+            ("alimentos-pintados/york", ["Jamón york"]),
+            ("alimentos-pintados/zanahoria", ["Zanahoria"]),
+            ("alimentos-pintados/zumo", ["Zumo de fruta"]),
+            ("alimentos-pintados/zumoLimon", ["Zumo de limón"])
+        }
+        .SelectMany(a => a.Nombres.Select(n => (Clave: NombreIngrediente.Clave(n), a.Dibujo)))
+        .ToDictionary(a => a.Clave, a => a.Dibujo);
+
+    /// <summary>Su dibujo pintado. Si es un alimento nuevo que aún no lo tiene, el de la receta.</summary>
+    public static string? De(IngredienteJuego ingrediente) =>
+        Dibujos.GetValueOrDefault(NombreIngrediente.Clave(ingrediente.Nombre)) ?? ingrediente.Dibujo;
+}

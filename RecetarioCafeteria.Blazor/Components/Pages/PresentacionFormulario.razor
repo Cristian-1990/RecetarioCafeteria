@@ -1,5 +1,5 @@
 @page "/recetas/{RecetaId:int}/presentacion/editar"
-@attribute [Authorize]
+@attribute [Authorize(Policy = Politicas.Encargado)]
 @inject IRecetaService RecetaService
 @inject IPresentacionService PresentacionService
 @inject NavigationManager Navigation

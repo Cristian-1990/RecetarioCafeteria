@@ -678,6 +678,9 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible {
    MARCO DE LA APP — cabecera y menú lateral con el sistema de diseño.
    (Componentes de MudBlazor: se ajustan aquí, en la capa global.)
    ===================================================================== */
+/* El logo de la empresa, junto a "Recetario". Fondo blanco y aro dorado, como en Inicio */
+.logo-empresa { flex: none; width: 48px; height: 48px; margin-right: 12px; border: 2px solid var(--accent-gold); border-radius: 50%; background: url('/images/Logo-removebg-preview.png') 50% 48% / 126% no-repeat #FFFFFF; }
+
 .mud-appbar {
     background-color: var(--cabecera-fondo, var(--bg-espresso));
     box-shadow: 0 2px 12px rgba(var(--rgb-sombra), 0.25);
