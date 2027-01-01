@@ -120,6 +120,7 @@ public class AppDbContext : DbContext
         await EnsureColumnasTiemposAsync();
         await RenombrarSiropesAsync();
         await BananaBreadVeganoAsync();
+        await GlutenDelColacaoAsync();
     }
 
     /// <summary>
@@ -167,6 +168,28 @@ public class AppDbContext : DbContext
             UPDATE "Pasos" SET "Consejo" = 'Horno a 180 °C. Unta el molde rectangular con aceite y espolvorea harina.'
             WHERE "Animacion" = 'banana-bread/engrasar' AND "RecetaId" IN {{deAntes}};
             """, (int)UnidadMedida.Mililitros);
+    }
+
+    /// <summary>
+    /// El cacao del milkshake, el ice capuchino y el shakerato es ColaCao, que lleva gluten. Lo añade en las bases que
+    /// ya tenían las recetas, sin quitar los demás alérgenos. Pasa una única vez, y lo recuerda en user_version: así,
+    /// si se cambia de marca y se quita el gluten a mano, no vuelve a aparecer.
+    /// </summary>
+    private async Task GlutenDelColacaoAsync()
+    {
+        const string version = """SELECT user_version AS "Value" FROM pragma_user_version""";
+        if (await Database.SqlQueryRaw<int>(version).SingleAsync() >= 1)
+            return;
+
+        await Database.ExecuteSqlRawAsync("""
+            UPDATE "Recetas"
+            SET "Alergenos" = CASE WHEN "Alergenos" = '' THEN 'Gluten' ELSE 'Gluten,' || "Alergenos" END
+            WHERE "Alergenos" NOT LIKE '%Gluten%'
+              AND "Id" IN (SELECT "RecetaId" FROM "Pasos"
+                           WHERE "Animacion" IN ('milkshake/nata', 'ice-capuchino/servir', 'shakerato/servir'))
+              AND "Id" IN (SELECT "RecetaId" FROM "Ingredientes" WHERE "Nombre" = 'Cacao en polvo');
+            PRAGMA user_version = 1;
+            """);
     }
 
     /// <summary>

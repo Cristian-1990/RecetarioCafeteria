@@ -568,8 +568,8 @@ public static class RecetasAnimadas
         FotoUrl = "/images/milkshake.webp",
         MinutosElaboracion = 4,
         Raciones = 1,
-        // Falta mirar las etiquetas del helado y del sirope de chocolate, por si llevan algo más
-        Alergenos = [Alergeno.Lacteos],
+        // El cacao es ColaCao: lleva trigo y cebada. Falta mirar las etiquetas del helado y del sirope de chocolate
+        Alergenos = [Alergeno.Gluten, Alergeno.Lacteos],
         // Las cantidades de sirope de chocolate, nata y cacao son aproximadas: van a ojo y no se enseñan
         Ingredientes =
         [
@@ -619,8 +619,8 @@ public static class RecetasAnimadas
         FotoUrl = "/images/ice-capuchino.webp",
         MinutosElaboracion = 3,
         Raciones = 1,
-        // Falta mirar las etiquetas del sirope y del cacao, por si llevan algo más
-        Alergenos = [Alergeno.Lacteos],
+        // El cacao es ColaCao: lleva trigo y cebada. Falta mirar la etiqueta del sirope, por si lleva algo más
+        Alergenos = [Alergeno.Gluten, Alergeno.Lacteos],
         // Los 20 ml de sirope son los de la jarra: el de pintar la copa y el cacao van a ojo
         Ingredientes =
         [
@@ -840,8 +840,8 @@ public static class RecetasAnimadas
         FotoUrl = "/images/shakerato.webp",
         MinutosElaboracion = 3,
         Raciones = 1,
-        // Sin alérgenos a la vista. Falta mirar la etiqueta del cacao: sale como "Sin especificar"
-        Alergenos = [],
+        // El cacao es ColaCao: lleva trigo y cebada
+        Alergenos = [Alergeno.Gluten],
         Ingredientes =
         [
             new() { Nombre = "Hielos", Cantidad = 4, Unidad = UnidadMedida.Unidades },

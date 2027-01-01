@@ -151,7 +151,7 @@ public class RecetasAnimadasTest
         {
             new RecetaValidador().Validar(receta).IsSuccess.Should().BeTrue(receta.Titulo);
             // Estas están pendientes de mirar las etiquetas: salen como "Sin especificar"
-            if (receta.Titulo is not ("Smoothie" or "Espresso tonic" or "Shakerato"))
+            if (receta.Titulo is not ("Smoothie" or "Espresso tonic"))
                 receta.Alergenos.Should().NotBeEmpty(receta.Titulo);
             receta.Pasos.Should().OnlyContain(p => CatalogoAnimaciones.Existe(p.Animacion));
 

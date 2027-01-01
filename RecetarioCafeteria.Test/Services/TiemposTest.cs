@@ -140,6 +140,35 @@ public class TiemposTest
     }
 
     [Test]
+    public async Task BaseDeDatosAntigua_LasBebidasConColacaoLlevanGluten()
+    {
+        string[] conColacao = ["Milkshake", "Ice capuchino", "Shakerato"];
+        await using (var contexto = new AppDbContext(_connectionString))
+            await RecetaSeeder.SeedAsync(contexto);
+        // Como estaban antes, y con un alérgeno apuntado a mano en el ice capuchino
+        await EjecutarAsync("""
+            UPDATE Recetas SET Alergenos = 'Lacteos' WHERE Titulo = 'Milkshake';
+            UPDATE Recetas SET Alergenos = 'Lacteos,Soja' WHERE Titulo = 'Ice capuchino';
+            UPDATE Recetas SET Alergenos = '' WHERE Titulo = 'Shakerato';
+            PRAGMA user_version = 0;
+            """);
+
+        var repositorio = new RecetaEfRepository(_connectionString);
+        var recetas = (await repositorio.GetAllAsync()).ToList();
+
+        recetas.Single(r => r.Titulo == "Milkshake").Alergenos.Should().Equal(Alergeno.Gluten, Alergeno.Lacteos);
+        recetas.Single(r => r.Titulo == "Ice capuchino").Alergenos.Should().Equal(Alergeno.Gluten, Alergeno.Lacteos, Alergeno.Soja);
+        recetas.Single(r => r.Titulo == "Shakerato").Alergenos.Should().Equal(Alergeno.Gluten);
+        foreach (var esperada in RecetasAnimadas.Todas().Where(r => !conColacao.Contains(r.Titulo)))
+            recetas.Single(r => r.Titulo == esperada.Titulo).Alergenos.Should().Equal(esperada.Alergenos, esperada.Titulo);
+
+        // Si se cambia de marca y se quita a mano, no vuelve en el siguiente arranque
+        var milkshake = recetas.Single(r => r.Titulo == "Milkshake");
+        await repositorio.UpdateAsync(milkshake.Id, milkshake with { Alergenos = [Alergeno.Lacteos] });
+        (await new RecetaEfRepository(_connectionString).GetByIdAsync(milkshake.Id)).Value.Alergenos.Should().Equal(Alergeno.Lacteos);
+    }
+
+    [Test]
     public async Task BaseDeDatosAntigua_SeparaLosTiemposUnaSolaVez()
     {
         // Una base de antes: solo con el total, el cinnamon roll con sus textos viejos y una receta propia
