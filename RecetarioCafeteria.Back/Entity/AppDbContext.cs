@@ -41,17 +41,20 @@ public class AppDbContext : DbContext
             .HasForeignKey(p => p.RecetaId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        modelBuilder.Entity<RecetaEntity>()
-            .Property(r => r.Alergenos)
-            .HasConversion(
-                v => string.Join(',', v.Select(a => a.ToString())),
-                v => v.Length == 0
-                    ? new List<Alergeno>()
-                    : v.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(Enum.Parse<Alergeno>).ToList())
-            .Metadata.SetValueComparer(new ValueComparer<List<Alergeno>>(
-                (a, b) => a!.SequenceEqual(b!),
-                a => a.Aggregate(0, (hash, v) => HashCode.Combine(hash, v)),
-                a => a.ToList()));
+        foreach (var lista in new[] { nameof(RecetaEntity.Alergenos), nameof(RecetaEntity.Trazas) })
+        {
+            modelBuilder.Entity<RecetaEntity>()
+                .Property<List<Alergeno>>(lista)
+                .HasConversion(
+                    v => string.Join(',', v.Select(a => a.ToString())),
+                    v => v.Length == 0
+                        ? new List<Alergeno>()
+                        : v.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(Enum.Parse<Alergeno>).ToList())
+                .Metadata.SetValueComparer(new ValueComparer<List<Alergeno>>(
+                    (a, b) => a!.SequenceEqual(b!),
+                    a => a.Aggregate(0, (hash, v) => HashCode.Combine(hash, v)),
+                    a => a.ToList()));
+        }
 
         modelBuilder.Entity<RecetaEntity>()
             .Property(r => r.Utensilios)
@@ -74,6 +77,7 @@ public class AppDbContext : DbContext
                 a => a.ToList()));
 
         modelBuilder.Entity<RecetaEntity>().Property(r => r.RacionesModificables).HasDefaultValue(false);
+        modelBuilder.Entity<RecetaEntity>().Property(r => r.AlergenosRevisados).HasDefaultValue(false);
         modelBuilder.Entity<RecetaEntity>().Property(r => r.MinutosElaboracion).HasDefaultValue(0);
         modelBuilder.Entity<RecetaEntity>().Property(r => r.MinutosHorneado).HasDefaultValue(0);
         modelBuilder.Entity<RecetaEntity>().Property(r => r.MinutosEspera).HasDefaultValue(0);
@@ -117,9 +121,13 @@ public class AppDbContext : DbContext
         // Los pasos que ya había se quedan sin animación, es decir, como estaban
         await AñadirColumnaSiFaltaAsync("""ALTER TABLE "Pasos" ADD COLUMN "Animacion" TEXT NULL;""");
         await AñadirColumnaSiFaltaAsync("""ALTER TABLE "Recetas" ADD COLUMN "RacionesModificables" INTEGER NOT NULL DEFAULT 0;""");
+        await AñadirColumnaSiFaltaAsync("""ALTER TABLE "Recetas" ADD COLUMN "Trazas" TEXT NOT NULL DEFAULT '';""");
+        await AñadirColumnaSiFaltaAsync("""ALTER TABLE "Recetas" ADD COLUMN "AlergenosRevisados" INTEGER NOT NULL DEFAULT 0;""");
         await EnsureColumnasTiemposAsync();
         await RenombrarSiropesAsync();
         await BananaBreadVeganoAsync();
+        await GlutenDelColacaoAsync();
+        await TrazasYRevisadosAsync();
     }
 
     /// <summary>
@@ -168,6 +176,66 @@ public class AppDbContext : DbContext
             WHERE "Animacion" = 'banana-bread/engrasar' AND "RecetaId" IN {{deAntes}};
             """, (int)UnidadMedida.Mililitros);
     }
+
+    /// <summary>
+    /// El cacao del milkshake, el ice capuchino y el shakerato es ColaCao, que lleva gluten. Lo añade en las bases que
+    /// ya tenían las recetas, sin quitar los demás alérgenos. Pasa una única vez, y lo recuerda en user_version: así,
+    /// si se cambia de marca y se quita el gluten a mano, no vuelve a aparecer.
+    /// </summary>
+    private async Task GlutenDelColacaoAsync()
+    {
+        if (await VersionDeDatosAsync() >= 1)
+            return;
+
+        await Database.ExecuteSqlRawAsync("""
+            UPDATE "Recetas"
+            SET "Alergenos" = CASE WHEN "Alergenos" = '' THEN 'Gluten' ELSE 'Gluten,' || "Alergenos" END
+            WHERE "Alergenos" NOT LIKE '%Gluten%'
+              AND "Id" IN (SELECT "RecetaId" FROM "Pasos"
+                           WHERE "Animacion" IN ('milkshake/nata', 'ice-capuchino/servir', 'shakerato/servir'))
+              AND "Id" IN (SELECT "RecetaId" FROM "Ingredientes" WHERE "Nombre" = 'Cacao en polvo');
+            PRAGMA user_version = 1;
+            """);
+    }
+
+    /// <summary>
+    /// Apunta en las bases que ya tenían las recetas las trazas del ColaCao y del helado, y que el smoothie y el espresso
+    /// tonic están revisados y no llevan nada. Pasa una única vez: después manda lo que se edite en la app.
+    /// </summary>
+    private async Task TrazasYRevisadosAsync()
+    {
+        if (await VersionDeDatosAsync() >= 2)
+            return;
+
+        // Todo o nada: si se corta a medias, el próximo arranque vuelve a empezar
+        await using var transaccion = await Database.BeginTransactionAsync();
+        foreach (var receta in RecetasAnimadas.Todas().Where(r => r.Trazas.Count > 0))
+        {
+            await Database.ExecuteSqlAsync($"""
+                UPDATE "Recetas" SET "Trazas" = {string.Join(',', receta.Trazas)}
+                WHERE "Trazas" = '' AND "Id" IN (SELECT "RecetaId" FROM "Pasos" WHERE "Animacion" = {receta.Pasos[0].Animacion})
+                """);
+        }
+
+        // "No lleva ninguno" solo vale para los ingredientes que se miraron: si se ha añadido o cambiado alguno, no se marca
+        foreach (var receta in RecetasAnimadas.Todas().Where(r => r.AlergenosRevisados))
+        {
+            var mirados = JsonSerializer.Serialize(receta.Ingredientes.Select(i => i.Nombre));
+            await Database.ExecuteSqlAsync($"""
+                UPDATE "Recetas" SET "AlergenosRevisados" = 1
+                WHERE "Alergenos" = ''
+                  AND "Id" IN (SELECT "RecetaId" FROM "Pasos" WHERE "Animacion" = {receta.Pasos[0].Animacion})
+                  AND "Id" NOT IN (SELECT "RecetaId" FROM "Ingredientes" WHERE "Nombre" NOT IN (SELECT value FROM json_each({mirados})))
+                """);
+        }
+
+        await Database.ExecuteSqlRawAsync("PRAGMA user_version = 2;");
+        await transaccion.CommitAsync();
+    }
+
+    /// <summary>Cuántas puestas al día de una sola vez ha pasado ya esta base.</summary>
+    private Task<int> VersionDeDatosAsync() =>
+        Database.SqlQueryRaw<int>("""SELECT user_version AS "Value" FROM pragma_user_version""").SingleAsync();
 
     /// <summary>
     /// Separa el tiempo en elaboración, horneado y espera en las bases que solo tenían el total.

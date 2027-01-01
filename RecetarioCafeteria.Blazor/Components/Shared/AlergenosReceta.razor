@@ -1,13 +1,17 @@
-@* Alérgenos de una receta, siempre visibles. Compacto: solo los iconos, para las tarjetas del listado. Una lista vacía no significa "no lleva": puede que nadie los haya apuntado. *@
+@* Alérgenos de una receta, siempre visibles. Compacto: solo los iconos, para las tarjetas del listado. Una lista vacía solo significa "no lleva" si están revisados. *@
 
 @if (Compacto)
 {
     <div class="d-flex flex-wrap align-center mt-2 compacto">
         <MudIcon Icon="@Icons.Material.Filled.WarningAmber" Size="Size.Small" Class="flex-shrink-0"/>
-        <MudText Typo="Typo.body2"><strong>Alérgenos:</strong> @(Alergenos.Count == 0 ? "sin especificar" : null)</MudText>
-        @foreach (var alergeno in Alergenos.Order())
+        <MudText Typo="Typo.body2"><strong>Alérgenos:</strong> @(Receta.AlergenosSinEspecificar() ? "sin especificar" : Receta.Alergenos.Count == 0 ? "ninguno" : null)</MudText>
+        @foreach (var alergeno in Receta.Alergenos.Order())
         {
             <IconoAlergeno Alergeno="alergeno"/>
+        }
+        @if (Trazas.Count > 0)
+        {
+            <MudText Typo="Typo.body2">y posibles trazas</MudText>
         }
     </div>
 }
@@ -19,24 +23,34 @@ else
                 <MudIcon Icon="@Icons.Material.Filled.WarningAmber"/>
                 <h2 class="alergenos-titulo">Alérgenos</h2>
             </div>
-            @if (Alergenos.Count == 0)
+            @if (Receta.AlergenosSinEspecificar())
             {
                 <MudText>Sin especificar. Compruébalo antes de responder a un cliente.</MudText>
+            }
+            else if (Receta.Alergenos.Count == 0)
+            {
+                <MudText>Revisado: no lleva ninguno.</MudText>
             }
             else
             {
                 <div class="d-flex flex-wrap con-nombre">
-                    @foreach (var alergeno in Alergenos.Order())
+                    @foreach (var alergeno in Receta.Alergenos.Order())
                     {
                         <IconoAlergeno Alergeno="alergeno" ConNombre="true"/>
                     }
                 </div>
             }
         </div>
+        @if (Trazas.Count > 0)
+        {
+            <p class="trazas"><b>Puede tener trazas de:</b> @Trazas.EnTexto().</p>
+        }
     </MudPaper>
 }
 
 @code {
-    [Parameter, EditorRequired] public IReadOnlyList<Alergeno> Alergenos { get; set; } = [];
+    [Parameter, EditorRequired] public Receta Receta { get; set; } = null!;
     [Parameter] public bool Compacto { get; set; }
+
+    private IReadOnlyList<Alergeno> Trazas => Receta.SoloTrazas();
 }

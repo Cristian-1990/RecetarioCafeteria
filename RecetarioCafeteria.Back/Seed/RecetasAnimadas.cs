@@ -568,8 +568,10 @@ public static class RecetasAnimadas
         FotoUrl = "/images/milkshake.webp",
         MinutosElaboracion = 4,
         Raciones = 1,
-        // Falta mirar las etiquetas del helado y del sirope de chocolate, por si llevan algo más
-        Alergenos = [Alergeno.Lacteos],
+        // El cacao es ColaCao: lleva trigo y cebada, y puede tener trazas de soja y mostaza. El helado de nata es el
+        // bloque de Auchan: trazas de frutos de cáscara, huevo y cacahuetes. Falta mirar el sirope de chocolate
+        Alergenos = [Alergeno.Gluten, Alergeno.Lacteos],
+        Trazas = [Alergeno.Huevos, Alergeno.Cacahuetes, Alergeno.Soja, Alergeno.FrutosDeCascara, Alergeno.Mostaza],
         // Las cantidades de sirope de chocolate, nata y cacao son aproximadas: van a ojo y no se enseñan
         Ingredientes =
         [
@@ -597,8 +599,8 @@ public static class RecetasAnimadas
         FotoUrl = "/images/smoothie.webp",
         MinutosElaboracion = 2,
         Raciones = 1,
-        // Sin alérgenos a propósito: hay que mirar las etiquetas del zumo y de la bolsa de fruta.
-        // Mientras tanto, la app avisa de que no están especificados.
+        // No lleva ninguno con el néctar de manzana Juver y la fruta congelada sola. Si se cambia, hay que volver a mirarlo
+        AlergenosRevisados = true,
         Ingredientes =
         [
             new() { Nombre = "Zumo de fruta", Cantidad = 350, Unidad = UnidadMedida.Mililitros },
@@ -619,8 +621,9 @@ public static class RecetasAnimadas
         FotoUrl = "/images/ice-capuchino.webp",
         MinutosElaboracion = 3,
         Raciones = 1,
-        // Falta mirar las etiquetas del sirope y del cacao, por si llevan algo más
-        Alergenos = [Alergeno.Lacteos],
+        // El cacao es ColaCao: lleva trigo y cebada, y puede tener trazas de soja y mostaza. Falta mirar el sirope
+        Alergenos = [Alergeno.Gluten, Alergeno.Lacteos],
+        Trazas = [Alergeno.Soja, Alergeno.Mostaza],
         // Los 20 ml de sirope son los de la jarra: el de pintar la copa y el cacao van a ojo
         Ingredientes =
         [
@@ -746,8 +749,9 @@ public static class RecetasAnimadas
         FotoUrl = "/images/colacao-frio.webp",
         MinutosElaboracion = 3,
         Raciones = 1,
-        // El Colacao original lleva harina de trigo y malta de cebada. Falta mirar la etiqueta del que se use
+        // El Colacao original lleva harina de trigo y malta de cebada, y puede tener trazas de soja y mostaza
         Alergenos = [Alergeno.Gluten, Alergeno.Lacteos],
+        Trazas = [Alergeno.Soja, Alergeno.Mostaza],
         Ingredientes =
         [
             new() { Nombre = "Leche", Cantidad = 300, Unidad = UnidadMedida.Mililitros },
@@ -769,8 +773,9 @@ public static class RecetasAnimadas
         FotoUrl = "/images/matchashake.webp",
         MinutosElaboracion = 3,
         Raciones = 1,
-        // Falta mirar las etiquetas del helado y del sirope de matcha, por si llevan algo más
+        // El helado de nata es el bloque de Auchan, con esas trazas. Falta mirar el sirope de matcha
         Alergenos = [Alergeno.Lacteos],
+        Trazas = [Alergeno.Huevos, Alergeno.Cacahuetes, Alergeno.FrutosDeCascara],
         Ingredientes =
         [
             new() { Nombre = "Trozo de helado de nata", Cantidad = 1, Unidad = UnidadMedida.Unidades },
@@ -816,8 +821,8 @@ public static class RecetasAnimadas
         FotoUrl = "/images/espresso-tonic.webp",
         MinutosElaboracion = 3,
         Raciones = 1,
-        // Sin alérgenos a la vista. Falta mirar la etiqueta de la tónica: sale como "Sin especificar"
-        Alergenos = [],
+        // No lleva ninguno con la tónica Royal Bliss Signature. Si se cambia de marca, hay que volver a mirarlo
+        AlergenosRevisados = true,
         Ingredientes =
         [
             new() { Nombre = "Hielos", Cantidad = 4, Unidad = UnidadMedida.Unidades },
@@ -840,8 +845,9 @@ public static class RecetasAnimadas
         FotoUrl = "/images/shakerato.webp",
         MinutosElaboracion = 3,
         Raciones = 1,
-        // Sin alérgenos a la vista. Falta mirar la etiqueta del cacao: sale como "Sin especificar"
-        Alergenos = [],
+        // El cacao es ColaCao: lleva trigo y cebada, y puede tener trazas de soja y mostaza
+        Alergenos = [Alergeno.Gluten],
+        Trazas = [Alergeno.Soja, Alergeno.Mostaza],
         Ingredientes =
         [
             new() { Nombre = "Hielos", Cantidad = 4, Unidad = UnidadMedida.Unidades },

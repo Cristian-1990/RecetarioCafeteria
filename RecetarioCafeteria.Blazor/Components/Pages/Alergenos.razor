@@ -79,13 +79,35 @@
                                     {
                                         <li @key="alergeno"><IconoAlergeno Alergeno="alergeno"/></li>
                                     }
+                                    @if (receta.Alergenos.Count == 0)
+                                    {
+                                        <li>Ninguno</li>
+                                    }
                                 </ul>
+                                @if (receta.SoloTrazas().Count > 0)
+                                {
+                                    <p class="trazas">Puede tener trazas de @receta.SoloTrazas().EnTexto()</p>
+                                }
                             </td>
                         </tr>
                     }
                 </tbody>
             }
         </table>
+    }
+
+    @if (EnTrazas.Count > 0)
+    {
+        <section class="sin-apuntar">
+            <h2>Puede tener trazas</h2>
+            <p>No lo llevan, pero una etiqueta avisa de que puede haber restos. Díselo al cliente antes de servirlo.</p>
+            <ul>
+                @foreach (var receta in EnTrazas)
+                {
+                    <li @key="receta.Id"><a href="@($"/recetas/{receta.Id}")">@receta.Titulo</a>: @receta.Trazas.Intersect(_evitar).EnTexto()</li>
+                }
+            </ul>
+        </section>
     }
 
     @if (SinEspecificar.Count > 0)
@@ -118,6 +140,7 @@
 
     private bool Buscando => !string.IsNullOrWhiteSpace(_busqueda);
     private List<Receta> Visibles => Encontradas.Where(r => r.SinNinguno(_evitar)).ToList();
+    private List<Receta> EnTrazas => Encontradas.Where(r => r.SoloEnTrazas(_evitar)).ToList();
     private List<Receta> SinEspecificar => Encontradas.Where(r => r.AlergenosSinEspecificar()).ToList();
 
 
@@ -144,8 +167,8 @@
     protected override async Task OnInitializedAsync()
     {
         _recetas = (await RecetaService.GetAllAsync()).OrderBy(r => r.Titulo).ToList();
-        _apuntados = _recetas.SelectMany(r => r.Alergenos).Distinct().Order().ToList();
-        _noApuntados = string.Join(", ", Enum.GetValues<Alergeno>().Except(_apuntados).Select(a => a.Nombre().ToLower()));
+        _apuntados = _recetas.SelectMany(r => r.Alergenos.Concat(r.Trazas)).Distinct().Order().ToList();
+        _noApuntados = Enum.GetValues<Alergeno>().Except(_apuntados).EnTexto();
     }
 
     private void Elegir(bool bebida)

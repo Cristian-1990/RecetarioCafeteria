@@ -18,6 +18,10 @@ public record Receta
     public List<Ingrediente> Ingredientes { get; set; } = [];
     public List<Paso> Pasos { get; set; } = [];
     public List<Alergeno> Alergenos { get; set; } = [];
+    // Lo que avisan las etiquetas con "puede contener": no lo lleva, pero puede haber restos
+    public List<Alergeno> Trazas { get; set; } = [];
+    // Alguien ha mirado las etiquetas: si además no hay alérgenos apuntados, es que no lleva ninguno
+    public bool AlergenosRevisados { get; set; }
     public List<string> Utensilios { get; set; } = [];
     public List<string> MiseEnPlace { get; set; } = [];
     public string? NotaFinal { get; set; }

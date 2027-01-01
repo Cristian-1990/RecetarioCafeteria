@@ -60,7 +60,7 @@ else
 
         <MudTextField T="string" @bind-Value="_fotoUrl" Label="Ruta de la foto (opcional)" Variant="Variant.Outlined" Class="mb-4"/>
 
-        <MudSelect T="Alergeno" @bind-SelectedValues="_alergenosSeleccionados" MultiSelection="true"
+        <MudSelect T="Alergeno" @bind-SelectedValues="_alergenosSeleccionados" MultiSelection="true" ToStringFunc="a => a.Nombre()"
                    Label="Alérgenos" Variant="Variant.Outlined" Class="mb-4">
             <MudSelectItem T="Alergeno" Value="Alergeno.Gluten">Gluten</MudSelectItem>
             <MudSelectItem T="Alergeno" Value="Alergeno.Crustaceos">Crustáceos</MudSelectItem>
@@ -76,6 +76,19 @@ else
             <MudSelectItem T="Alergeno" Value="Alergeno.Sulfitos">Sulfitos</MudSelectItem>
             <MudSelectItem T="Alergeno" Value="Alergeno.Altramuces">Altramuces</MudSelectItem>
             <MudSelectItem T="Alergeno" Value="Alergeno.Moluscos">Moluscos</MudSelectItem>
+        </MudSelect>
+        @if (_alergenosSeleccionados.Count == 0)
+        {
+            <MudSwitch T="bool" @bind-Value="_alergenosRevisados" Color="Color.Primary" Class="mb-4" Style="min-height: 44px"
+                       Label="Revisado: no lleva ninguno (he mirado las etiquetas)"/>
+        }
+        <MudSelect T="Alergeno" @bind-SelectedValues="_trazasSeleccionadas" MultiSelection="true" ToStringFunc="a => a.Nombre()"
+                   Label="Puede tener trazas de" Variant="Variant.Outlined" Class="mb-4"
+                   HelperText="Lo que la etiqueta avisa con «puede contener»">
+            @foreach (var alergeno in Enum.GetValues<Alergeno>())
+            {
+                <MudSelectItem T="Alergeno" Value="alergeno" @key="alergeno">@alergeno.Nombre()</MudSelectItem>
+            }
         </MudSelect>
 
         <MudTextField T="string" @bind-Value="_notaFinal" Label="Nota de cierre (opcional)" Variant="Variant.Outlined" Lines="3"/>
@@ -221,6 +234,8 @@ else
     private bool _racionesModificables;
     private string _fotoUrl = string.Empty;
     private IReadOnlyCollection<Alergeno> _alergenosSeleccionados = [];
+    private IReadOnlyCollection<Alergeno> _trazasSeleccionadas = [];
+    private bool _alergenosRevisados;
     private string? _notaFinal;
     private int _version;
 
@@ -255,6 +270,8 @@ else
                 _racionesModificables = receta.RacionesModificables;
                 _fotoUrl = receta.FotoUrl;
                 _alergenosSeleccionados = receta.Alergenos;
+                _trazasSeleccionadas = receta.Trazas;
+                _alergenosRevisados = receta.AlergenosRevisados;
                 _notaFinal = receta.NotaFinal;
                 _version = receta.Version;
                 _filasIngredientes = receta.Ingredientes.Select(i => new FilaIngrediente { Valor = i }).ToList();
@@ -377,6 +394,8 @@ else
             Ingredientes = _filasIngredientes.Select(f => f.Valor).ToList(),
             Pasos = pasos,
             Alergenos = _alergenosSeleccionados.ToList(),
+            Trazas = _trazasSeleccionadas.Except(_alergenosSeleccionados).ToList(),
+            AlergenosRevisados = _alergenosRevisados && _alergenosSeleccionados.Count == 0,
             Utensilios = _filasUtensilios.Select(f => f.Valor).ToList(),
             MiseEnPlace = _filasMiseEnPlace.Select(f => f.Valor).ToList(),
             NotaFinal = _notaFinal,

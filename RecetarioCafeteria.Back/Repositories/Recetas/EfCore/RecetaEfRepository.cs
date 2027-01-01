@@ -97,6 +97,8 @@ public class RecetaEfRepository : IRecetaRepository
             entity.RacionesModificables = receta.RacionesModificables;
             entity.FotoUrl = receta.FotoUrl;
             entity.Alergenos = receta.Alergenos;
+            entity.Trazas = receta.Trazas;
+            entity.AlergenosRevisados = receta.AlergenosRevisados;
             entity.Utensilios = receta.Utensilios;
             entity.MiseEnPlace = receta.MiseEnPlace;
             entity.NotaFinal = receta.NotaFinal;
