@@ -11,6 +11,7 @@ import { pasos as matchashake } from './matchashake.js';
 import { pasos as colacao } from './colacao-frio.js';
 import { pasos as capuchino } from './ice-capuchino.js';
 import { pasos as chai } from './chai-latte-frio.js';
+import { presentacion as matchaLatte } from './matcha-latte.js';
 import { pasos as milkshake } from './milkshake.js';
 import { servir as smoothie } from './smoothie.js';
 
@@ -52,6 +53,7 @@ export const pasos={
  tonic:solo(tonic),
  shakerato:solo(shakerato,1),
  frappe:solo(frappe,1),
+ matchalatte:matchaLatte,
  matchashake:solo(matchashake,1),
  colacao:solo(colacao,1),
  capuchino:solo(capuchino,.6),

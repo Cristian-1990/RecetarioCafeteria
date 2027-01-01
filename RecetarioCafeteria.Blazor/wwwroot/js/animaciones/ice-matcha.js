@@ -21,7 +21,7 @@ const IC={
 
 /* ================= Piezas del ice matcha ================= */
 const VERDE=[124,160,54], ESPUMA=[176,203,98], TONO={arriba:VERDE,medio:[140,172,74],espuma:ESPUMA};
-const colador=(x,y,alto,o)=>o<=0?'':`<g opacity="${o}" transform="translate(${x} ${y})"><path d="M-92 0 Q-84 66 0 66 Q84 66 92 0Z" fill="#F4F7F8" fill-opacity=".8"/>${alto>1?`<path d="M${-50-alto*.5} ${58-alto*.6} Q0 ${20-alto} ${50+alto*.5} ${58-alto*.6} Q36 65 0 65 Q-36 65 ${-50-alto*.5} ${58-alto*.6}Z" fill="#7FA63C" stroke="#4F7024" stroke-width="3"/>`:''}${raya('M-92 0 Q-84 66 0 66 Q84 66 92 0 M-54 0 Q-48 44 -28 62 M0 0 V66 M54 0 Q48 44 28 62 M-86 22 H86 M-70 43 H70','#8C979D',3)}${raya('M112 0H184','#4A2412',22)}${raya('M112 0H183','#B97A3C',14)}${raya('M114 -3H176','#E3B277',4)}${raya('M-104 0H108','#4A2412',14)}${raya('M-103 0H107','#DCE2E5',7)}</g>`;
+export const colador=(x,y,alto,o)=>o<=0?'':`<g opacity="${o}" transform="translate(${x} ${y})"><path d="M-92 0 Q-84 66 0 66 Q84 66 92 0Z" fill="#F4F7F8" fill-opacity=".8"/>${alto>1?`<path d="M${-50-alto*.5} ${58-alto*.6} Q0 ${20-alto} ${50+alto*.5} ${58-alto*.6} Q36 65 0 65 Q-36 65 ${-50-alto*.5} ${58-alto*.6}Z" fill="#7FA63C" stroke="#4F7024" stroke-width="3"/>`:''}${raya('M-92 0 Q-84 66 0 66 Q84 66 92 0 M-54 0 Q-48 44 -28 62 M0 0 V66 M54 0 Q48 44 28 62 M-86 22 H86 M-70 43 H70','#8C979D',3)}${raya('M112 0H184','#4A2412',22)}${raya('M112 0H183','#B97A3C',14)}${raya('M114 -3H176','#E3B277',4)}${raya('M-104 0H108','#4A2412',14)}${raya('M-103 0H107','#DCE2E5',7)}</g>`;
 
 /* ================= Los 2 pasos ================= */
 // Todo en el bol: colar el matcha, agua caliente y a batir hasta que sale la crema
