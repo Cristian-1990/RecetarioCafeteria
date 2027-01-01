@@ -1,5 +1,5 @@
-// La taza y el plato amarillos, la jarra de acero y el cisne: lo que comparten las bebidas calientes.
-import { lin, tramo, mez, rep } from './comun.js';
+// La taza y el plato amarillos, la jarra de acero y la tulipa: lo que comparten las bebidas calientes.
+import { tramo, mez } from './comun.js';
 import { D, G, o } from './tostada-pintada.js';
 import { raya, forma, sombra, suelto } from './bebida-pintada.js';
 
@@ -20,12 +20,11 @@ export const tazaCorte=(cx,nivel,col,dentro='',subir=0)=>`${DEGRADADO}<g transfo
   <clipPath id="tz-hueco"><path transform="translate(${cx} 346)" d="${HUECO}"/></clipPath><g clip-path="url(#tz-hueco)">${nivel==null?'':`<rect x="${cx-180}" y="${nivel}" width="360" height="240" fill="${col}"/>`}${dentro}</g>${raya(`M${cx-165} 262Q${cx-162} 350 ${cx-126} 400`,'#fff',5,.75)}</g>`;
 
 /* ================= Taza vista desde arriba ================= */
-// Cisne mirando a la izquierda, en un círculo de radio 100. k de 0 a 1: primero el ala, después el cuerpo, el cuello y la cabeza
-const PLUMA='M0 0C-17 -30 -15 -76 7 -104C22 -72 20 -28 0 0Z';
-export const cisne=k=>k<=0?'':`<g transform="translate(9 5) scale(.86)" fill="${LECHE}">${rep(6,i=>{const q=tramo(k,i*.075,.16+i*.075);return q<=0?'':`<path d="${PLUMA}" transform="translate(${-16+i*5} ${48-i*1.5}) rotate(${-14+i*19}) scale(${(.72+.28*q)*q*(1.02-i*.055)})"/>`})}
-  <path d="M-46 34C-40 78 30 84 74 34C46 44 4 30 -22 30C-32 26 -44 24 -46 34Z" transform="translate(0 ${mez(12,0,tramo(k,.52,.62))})" opacity="${tramo(k,.5,.62)}"/>
-  ${k>.62?`<path d="M-34 42C-82 14 -66 -18 -44 -34C-24 -50 -30 -76 -50 -74" fill="none" ${o(LECHE,13)} pathLength="1" stroke-dasharray="${lin(k,.62,.9)} 2"/>`:''}
-  <path d="M-42 -85C-58 -88 -66 -78 -68 -68C-78 -62 -84 -56 -86 -50C-76 -52 -66 -54 -56 -60C-42 -62 -36 -78 -42 -85Z" opacity="${tramo(k,.88,.97)}"/></g>`;
+// Tulipa de 5, en un círculo de radio 100: cuatro capas de abajo arriba y un corazón. k de 0 a 1: cuánto lleva dibujado
+export const CAPAS=[[64,66],[39,62],[14,55],[-11,46],[-46,33]];        // [altura, ancho]
+const capa=w=>`M${-w} -15C${-w*.95} 14 ${-w*.4} 20 0 27C${w*.4} 20 ${w*.95} 14 ${w} -15C${w*.7} 1 ${w*.3} 4 0 11C${-w*.3} 4 ${-w*.7} 1 ${-w} -15Z`;
+const CORAZON='M0 32C-15 18 -35 6 -35 -12C-35 -32 -9 -34 0 -17C9 -34 35 -32 35 -12C35 6 15 18 0 32Z';
+export const tulipa=k=>k<=0?'':`<g fill="${LECHE}" ${o(LECHE,5)}>${CAPAS.map(([y,w],i)=>{const q=tramo(k,i*.19,i*.19+.17);return q<=0?'':`<path d="${i<4?capa(w):CORAZON}" transform="translate(0 ${y}) scale(${q})"/>`}).join('')}</g>`;
 // r: radio del borde. cafe: color de la bebida. dentro: lo que se dibuja encima, en un círculo de radio 100
 export const tazaArriba=(x,y,r,cafe,dentro='',lleno=1)=>`${DEGRADADO}<g transform="translate(${x} ${y}) scale(${r/118})"><ellipse cx="6" cy="10" rx="120" ry="120" fill="#2A1206" opacity=".35"/><g transform="rotate(24)">${raya('M112 0H158',D,34)}${raya('M112 0H158',AMARILLO,25)}${raya('M118 -6H156',LUZ,5)}</g>
   <circle r="118" fill="${PLATO}" ${o(D,4)}/><circle r="106" fill="${DENTRO}" ${o('#A86F08',2.5)}/><circle r="${mez(80,101,lleno)}" fill="${cafe}"/>${dentro}<path d="M-92 -58A110 110 0 0 1 -38 -104" fill="none" ${o('#fff',5)} opacity=".8"/></g>`;
@@ -36,7 +35,7 @@ export const servida=(cafe,cae=0,op=1)=>`${DEGRADADO}<ellipse cx="6" cy="2" rx="
   <path d="M-206 -28C-196 4 -110 18 0 18S196 4 206 -28Z" fill="${HONDO}" ${o(D,4.5)}/><ellipse cy="-30" rx="206" ry="48" fill="${PLATO}" ${o(D,4.5)}/><ellipse cy="-28" rx="122" ry="26" fill="none" ${o('#B87A08',4)} opacity=".65"/>${raya('M-180 -40Q-150 -64 -84 -71','#fff',5,.75)}
   ${op<=0?'':`<g opacity="${op}" transform="translate(0 ${-cae})"><ellipse cy="${-24+cae*.9}" rx="92" ry="17" fill="#2A1206" opacity="${.34-cae*.001}"/>${raya('M122 -150C204 -166 196 -58 98 -66',D,31)}${raya('M122 -150C204 -166 196 -58 98 -66',AMARILLO,21)}${raya('M132 -155C170 -160 180 -132 172 -112',LUZ,5)}
   ${forma('M-140 -182C-140 -104 -112 -50 -62 -38V-26Q0 -14 62 -26V-38C112 -50 140 -104 140 -182Z',LOZA,5)}${raya('M-118 -116Q-106 -74 -76 -56','#fff',8,.7)}
-  <ellipse cy="-182" rx="140" ry="76" fill="${PLATO}" ${o(D,5)}/><ellipse cy="-181" rx="127" ry="66" fill="${DENTRO}" ${o('#A86F08',2.5)}/><ellipse cy="-178" rx="121" ry="61" fill="${cafe}"/><g transform="translate(4 -180) scale(1.05 .6)">${cisne(1)}</g>${raya('M-112 -214Q-82 -240 -40 -248','#fff',5,.8)}</g>`}`;
+  <ellipse cy="-182" rx="140" ry="76" fill="${PLATO}" ${o(D,5)}/><ellipse cy="-181" rx="127" ry="66" fill="${DENTRO}" ${o('#A86F08',2.5)}/><ellipse cy="-178" rx="121" ry="61" fill="${cafe}"/><g transform="translate(4 -180) scale(1.05 .6)">${tulipa(1)}</g>${raya('M-112 -214Q-82 -240 -40 -248','#fff',5,.8)}</g>`}`;
 
 /* ================= Jarra de acero ================= */
 // Centro en 0,0; el pico a la izquierda

@@ -4,7 +4,7 @@ import { D, G, o } from './tostada-pintada.js';
 import { raya, forma, sombra, escena, letrero, lupa, crono, suelto, vapor, chorro, BRIK_LECHE } from './bebida-pintada.js';
 import { BATIDOR, removedor, ficha, cuenco, hervidor } from './bol.js';
 import { dibujos as ICE, colador } from './ice-matcha.js';
-import { BORDE, FONDO, tazaCorte, tazaArriba, servida, cisne, jarraCorte, jarraVierte, TAZA, PLATILLO, JARRA_ICONO } from './taza.js';
+import { BORDE, FONDO, tazaCorte, tazaArriba, CAPAS, servida, tulipa, jarraCorte, jarraVierte, TAZA, PLATILLO, JARRA_ICONO } from './taza.js';
 
 /* ================= Dibujos sueltos (caja de 128 x 128) ================= */
 const BAMBU=`${raya('M-34 44Q-44 30 -30 20L40 -50',D,15)}${raya('M-34 44Q-44 30 -30 20L40 -50','#E2BB78',9)}${raya('M-26 14L38 -50','#F9EBC8',2.5)}${raya('M2 -18l8 8','#8E6128',3)}`;
@@ -96,13 +96,13 @@ function integrar(t,s){
   return escena(`${tazaCorte(CX,niv,tinte,remolino+crema)}${on?chorro(`M${x} ${sy+4}V${niv+4}`,'#FFFBEF',mez(9,13,k)):''}${jarraVierte(x,sy+4,mez(30,58,k)*(1-fin),1.12,ap*(1-fin))}`,
   `<g opacity="${ap}">${tazaArriba(656,330,104,tinte,`${on?rep(16,i=>{const a=vuelta-i*.2;return `<circle cx="${Math.cos(a)*48}" cy="${Math.sin(a)*48}" r="${14-i*.7}" fill="#FFFBEF" opacity="${(1-i/16)*.6}"/>`}):''}${giro(0,0,72,72,s,'#3F6A0E')}`,mez(.3,.85,k))}</g>${letrero(656,82,'Desde arriba',ap,260,32)}${letrero(656,150,'En círculos',ap,260,32)}`,lin(t,.93,.97));
 }
-// El cisne aparece en la crema, sin rótulos, y al final se ve la taza terminada en su plato
+// La tulipa aparece en la crema, sin rótulos, y al final se ve la taza terminada en su plato
 function servir(v,s){
   const t=Math.min(1,v/.78),k=lin(t,.1,.88),ap=tramo(t,0,.07)*(1-tramo(t,.9,.96)),hecha=tramo(v,.8,.87);
-  // Por dónde va el pico: las plumas, el cuerpo, el cuello y la cabeza
-  const RUTA=[[0,8,10],[.5,70,-4],[.6,0,58],[.66,-38,40],[.76,-64,-8],[.84,-38,-44],[.9,-48,-74],[1,-84,-52]],i=Math.max(1,RUTA.findIndex(([m])=>m>=k)),[a,b]=[RUTA[i-1],RUTA[i]],q=lin(k,a[0],b[0]);
-  const esc=212/118*.86,x=400+(mez(a[1],b[1],q)+(k<.5&&k>0?Math.sin(s*13)*9:0))*esc,y=222+mez(a[2],b[2],q)*esc;
-  return `${escena(hecha>=1?'':`<g opacity="${1-hecha}">${tazaArriba(400,222,212,rgb(LATTE),`<circle r="99" fill="none" stroke="${rgb(VERDE)}" stroke-width="9" opacity=".55"/>${cisne(k)}`)}
+  // El pico baja a la crema una vez por capa, de abajo arriba
+  const n=Math.min(4,Math.floor(k/.19)),sig=Math.min(4,n+1),q=tramo(k,n*.19+.13,n*.19+.19);
+  const esc=212/118,x=400+(k>0&&k<1?Math.sin(s*13)*5:0),y=222+mez(CAPAS[n][0],CAPAS[sig][0],q)*esc;
+  return `${escena(hecha>=1?'':`<g opacity="${1-hecha}">${tazaArriba(400,222,212,rgb(LATTE),`<circle r="99" fill="none" stroke="${rgb(VERDE)}" stroke-width="9" opacity=".55"/>${tulipa(k)}`)}
   ${ap>0?`<g opacity="${ap}"><circle cx="${x}" cy="${y}" r="13" fill="#FFFBEF"/>${raya(`M${x+5} ${y-22}Q${x} ${y-12} ${x} ${y}`,'#FFFBEF',13)}</g>`:''}${jarraVierte(x+6,y-24,38,1,ap)}</g>`,'',lin(v,.93,.97))}${hecha>0?`<g opacity="${hecha}" transform="translate(400 456)">${enElPlato(0,s)}</g>`:''}`;
 }
 
@@ -123,6 +123,6 @@ export const pasos={
  batir:{f:batir,seg:12,quieto:.9,a:'El batidor se mueve rápido durante 30 segundos, rozando el fondo de la taza sin apretar. Después, otros 30 segundos despacio, hasta que las burbujas desaparecen y queda una crema espesa.'},
  cremar:{f:cremar,seg:11,quieto:.88,a:'Se echan 250 mililitros de leche fresca en la jarra y se crema con el vaporizador. Está lista cuando la jarra quema en la mano, entre 60 y 70 grados.'},
  integrar:{f:integrar,seg:9,quieto:.5,a:'El chorro de leche cae desde arriba para romper la crema y da vueltas en círculos hasta que todo se integra.'},
- servir:{f:servir,seg:12,quieto:.99,a:'En la crema aparece un cisne. Al final se ve la taza terminada en su plato.'}
+ servir:{f:servir,seg:12,quieto:.99,a:'En la crema aparece una tulipa de cinco capas. Al final se ve la taza terminada en su plato.'}
 };
 export const presentacion={f:presentar,seg:7,quieto:.98,caja:'70 -30 440 480',a:'La taza amarilla, ya terminada, se apoya en su plato amarillo.'};
