@@ -1,21 +1,21 @@
-import { lin, tramo, mez, color, rep, txt, sello } from './comun.js';
+import { lin, tramo, mez, color, rep } from './comun.js';
 import { dibujos as A } from './alimentos-pintados.js';
-import { D, G, o } from './tostada-pintada.js';
-import { raya, forma, sombra, escena, letrero, lupa, crono, suelto, vapor, chorro, BRIK_LECHE } from './bebida-pintada.js';
+import { D, o } from './tostada-pintada.js';
+import { raya, escena, letrero, lupa, crono, suelto, vapor, chorro } from './bebida-pintada.js';
 import { BATIDOR, removedor, ficha, cuenco, hervidor } from './bol.js';
 import { dibujos as ICE, colador } from './ice-matcha.js';
-import { BORDE, FONDO, tazaCorte, tazaArriba, CAPAS, servida, tulipa, jarraCorte, jarraVierte, TAZA, PLATILLO, JARRA_ICONO } from './taza.js';
+import { BORDE, FONDO, tazaCorte, TAZA, PLATILLO, JARRA_ICONO } from './taza.js';
+import { ALTO, BASCULA, bascula, cremar, integrar, servir, presentar, enElPlato, TULIPA } from './latte.js';
 
 /* ================= Dibujos sueltos (caja de 128 x 128) ================= */
 const BAMBU=`${raya('M-34 44Q-44 30 -30 20L40 -50',D,15)}${raya('M-34 44Q-44 30 -30 20L40 -50','#E2BB78',9)}${raya('M-26 14L38 -50','#F9EBC8',2.5)}${raya('M2 -18l8 8','#8E6128',3)}`;
-const BASCULA_NEGRA=suelto(`${forma('M-46 4H46L57 30H-57Z',G('negro'),3)}${forma('M-57 30H57V42Q57 50 50 50H-50Q-57 50 -57 42Z','#1D1A19',3)}${forma('M-44 -6H44V4H-44Z',G('chapa'),3)}<rect x="-28" y="11" width="56" height="25" rx="5" fill="#0E0D0C" ${o('#6F6964',2)}/>${txt(0,30,'1,2 g',17,'middle','#BFF26B')}`);
 const IC={
  matcha:A.matcha,
  agua:A.aguaCaliente,
  leche:A.leche,
  taza:TAZA,
  plato:PLATILLO,
- bascula:BASCULA_NEGRA,
+ bascula:BASCULA('1,2 g'),
  colador:ICE.colador,
  palito:suelto(BAMBU),
  batidor:BATIDOR,
@@ -25,15 +25,11 @@ const IC={
 /* ================= Piezas del matcha latte ================= */
 // Matcha ceremonial: un verde más vivo que el del ice matcha
 const POLVO='#6FA81C', BORDE_POLVO='#3F6A0E', VERDE=[92,152,24], CREMA=[150,196,62], LATTE=[136,186,50], AGUA=[143,205,226];
+const TONO={base:VERDE,latte:LATTE,crema:CREMA,claro:[178,212,104],giro:'#3F6A0E'};
 const CX=250, rgb=c=>`rgb(${c})`;
-// Báscula negra debajo de la taza
-const ALTO=58;
-const bascula=(cx,texto,op=1)=>`<g opacity="${op}">${sombra(cx,449,176,10)}${forma(`M${cx-112} 392H${cx+112}V404H${cx-112}Z`,G('chapa'),4)}${forma(`M${cx-150} 404H${cx+150}L${cx+170} 440Q${cx+170} 450 ${cx+160} 450H${cx-160}Q${cx-170} 450 ${cx-170} 440Z`,G('negro'),5)}<rect x="${cx-62}" y="409" width="124" height="36" rx="8" fill="#0E0D0C" ${o('#6F6964',2.5)}/>${txt(cx,437,texto,29,'middle','#BFF26B')}</g>`;
 const montoncito=(cx,k,op=1)=>k<=0||op<=0?'':`<path d="M${cx-30-k*44} ${FONDO+3}C${cx-34} ${FONDO-k*6} ${cx-26} ${FONDO-4-k*36} ${cx} ${FONDO-4-k*36}S${cx+34} ${FONDO-k*6} ${cx+30+k*44} ${FONDO+3}Z" fill="${POLVO}" stroke="${BORDE_POLVO}" stroke-width="3" opacity="${op}"/>`;
 const tamiz=(x,y,alto,op)=>op<=0?'':`<g transform="translate(${x} ${y}) scale(1.58 1.1)">${colador(0,0,alto,op).replaceAll('#7FA63C',POLVO).replaceAll('#4F7024',BORDE_POLVO)}</g>`;
 const palito=(x,y,g,lleno,op)=>op<=0?'':`<g opacity="${op}" transform="translate(${x} ${y}) rotate(${g})">${raya('M0 0Q16 12 34 2L210 -96',D,20)}${raya('M0 0Q16 12 34 2L210 -96','#E2BB78',13)}${raya('M40 -5L204 -96','#F9EBC8',3.5)}${raya('M118 -50l8 13','#8E6128',4)}${lleno>0?`<path d="M-10 2Q4 -26 32 -2Q16 12 -10 2Z" fill="${POLVO}" stroke="${BORDE_POLVO}" stroke-width="3" opacity="${lleno}"/>`:''}</g>`;
-// Flecha que da la vuelta: los movimientos circulares
-const giro=(x,y,rx,ry,s,c=D)=>`<g fill="none"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" ${o(c,5)} stroke-dasharray="16 12" stroke-dashoffset="${-s*50}" opacity=".8"/></g>`;
 // Burbujas de la superficie, de radio r
 const burbujas=(cx,y,ancho,r,s,n=14)=>rep(n,i=>`<circle cx="${cx-ancho+i*ancho*2/(n-1)+Math.sin(s*6+i)*4}" cy="${y+(i%3)*4}" r="${r*(.7+i%3*.2)}" fill="#DDF0A4" stroke="${BORDE_POLVO}" stroke-width="${Math.min(2.2,r*.3)}"/>`);
 
@@ -75,42 +71,6 @@ function batir(t,s){
   ${rapido?lupa(384,lin(t,.1,.15),'#FFF6D0',`<clipPath id="ml-lupa"><circle cx="530" cy="384" r="86"/></clipPath><g clip-path="url(#ml-lupa)"><rect x="430" y="352" width="200" height="74" fill="${tinte}"/>${rep(7,i=>raya(`M${500+i*10+Math.sin(s*19)*12} 290L${482+i*16+Math.sin(s*19)*16} 423`,i%2?'#B98744':'#F0CF92',8))}<rect x="430" y="426" width="200" height="60" fill="#F7C51E"/><path d="M430 426H630" ${o('#A86F08',4)}/></g>`,'Sin apretar','el fondo',0)
   :lupa(384,lin(t,.84,.89),rgb(CREMA),rep(60,i=>{const q=Math.sqrt((i+.5)/60)*76;return `<circle cx="${530+Math.cos(i*2.4)*q}" cy="${384+Math.sin(i*2.4)*q}" r="2.2" fill="#E3F3B4"/>`}),'Crema','espesa',0)}`);
 }
-// La mano en la jarra: cuando quema, está
-const MANO=`${raya('M-214 96L-122 50','#F0BE96',62)}${[[-30,0],[-6,10],[18,10],[41,0]].map(([y,x])=>raya(`M-112 ${y+10}Q-70 ${y-6} ${-22+x} ${y}`,'#9A5A34',29)+raya(`M-112 ${y+10}Q-70 ${y-6} ${-22+x} ${y}`,'#F6CBA6',22)).join('')}<path d="M-144 20Q-132 -34 -100 -30L-88 62Q-118 84 -146 62Z" fill="#F6CBA6"/>${raya('M-146 18Q-132 -38 -98 -36','#9A5A34',4)}${raya('M-240 72L-150 24M-206 128L-140 84Q-116 82 -96 66','#9A5A34',4)}`;
-function cremar(t,s){
-  const cx=330,y=322,e=1.7,echa=tramo(t,.02,.08)*(1-tramo(t,.3,.36)),a=lin(t,.1,.3),w=tramo(t,.36,.44)*(1-tramo(t,.86,.92)),c=lin(t,.45,.86),on=c>0&&c<1;
-  const niv=a>0?mez(65,4,a)-c*36:65,m=tramo(t,.58,.66),q=tramo(t,.78,.86);
-  const espuma=c>0?`<rect x="-80" y="${niv}" width="160" height="${4+c*18}" fill="#FFFFFF"/>${on?rep(9,i=>`<circle cx="${-46+i*11+Math.sin(s*9+i)*3}" cy="${niv+5+(i%3)*4}" r="${mez(5,1.2,c)}" fill="#fff" stroke="#D9C79C" stroke-width="1.2"/>`):''}${on?[0,1].map(i=>`<ellipse cx="${Math.sin(s*5)*3}" cy="${34+i*12}" rx="${30-i*8}" ry="7" fill="none" ${o('#DCC48E',3)} stroke-dasharray="24 16" stroke-dashoffset="${-s*90}"/>`).join(''):''}`:'';
-  const ty=mez(-330,0,w),tubo=`M${cx+30} ${-140+ty}V${150+ty}Q${cx+30} ${190+ty} ${cx+14} ${y+18+ty}`;
-  const lanza=w>0?raya(tubo,D,20)+raya(tubo,'#C9D1D5',13)+raya(tubo,'#fff',3.5,.8):'';
-  return escena(`${sombra(cx,449,116,10)}${jarraCorte(cx,y,e,niv,espuma)}${lanza}${on?rep(4,i=>{const v=(s*1.6+i*.25)%1;return `<circle cx="${cx+12+Math.sin(i*3+s*4)*20}" cy="${y+22+v*50}" r="${5-v*3}" fill="#fff" opacity="${1-v}"/>`}):''}
-  ${a>0&&a<1?chorro(`M${cx} 158V${y+niv*e}`,'#FFFDF4',15):''}${echa>0?`<g opacity="${echa}" transform="translate(${cx+96} 92) rotate(-78) scale(1.75)">${BRIK_LECHE}</g>`:''}
-  ${m>0?`<g opacity="${m}" transform="translate(${cx-8-(1-m)*120} ${y+20}) scale(1.02)">${MANO}</g>`:''}${vapor(cx-20,178,tramo(t,.7,.8),s)}`,
-  `${ficha(IC.leche,'250 ml','Fresca',tramo(t,.03,.09)*(1-tramo(t,.36,.42)))}${letrero(654,150,'Crema la leche',tramo(t,.44,.5)*(1-tramo(t,.7,.75)),270,30)}${letrero(654,214,'La jarra quema',q,270,30)}${letrero(654,284,'60-70 °C',q,250,38)}`,lin(t,.93,.97));
-}
-// El primer chorro cae desde arriba para romper la crema y da vueltas para que todo se integre.
-function integrar(t,s){
-  const ap=tramo(t,.02,.1),k=lin(t,.14,.86),on=k>0&&k<1,fin=tramo(t,.88,.94),vuelta=s*3.4,x=CX+4+Math.cos(vuelta)*46*(on?1:0),sy=mez(46,104,tramo(t,.55,.86)),niv=mez(374,288,k),tinte=color(VERDE,LATTE,Math.min(1,k*1.15));
-  const remolino=on?[0,1,2].map(i=>raya(`M${x-70+i*20} ${niv+34+i*22}q${40+Math.sin(s*4+i)*14} ${22-i*4} ${92-i*10} ${-4+i*6}`,'#FFFBEF',13-i*3,.5*(1-k*.6))).join(''):'';
-  const crema=`<rect x="${CX-180}" y="${niv}" width="360" height="${mez(20,15,k)}" fill="${color(CREMA,[178,212,104],k)}"/>${on?`<ellipse cx="${x}" cy="${niv+6}" rx="26" ry="11" fill="#FFFBEF"/>`:''}`;
-  return escena(`${tazaCorte(CX,niv,tinte,remolino+crema)}${on?chorro(`M${x} ${sy+4}V${niv+4}`,'#FFFBEF',mez(9,13,k)):''}${jarraVierte(x,sy+4,mez(30,58,k)*(1-fin),1.12,ap*(1-fin))}`,
-  `<g opacity="${ap}">${tazaArriba(656,330,104,tinte,`${on?rep(16,i=>{const a=vuelta-i*.2;return `<circle cx="${Math.cos(a)*48}" cy="${Math.sin(a)*48}" r="${14-i*.7}" fill="#FFFBEF" opacity="${(1-i/16)*.6}"/>`}):''}${giro(0,0,72,72,s,'#3F6A0E')}`,mez(.3,.85,k))}</g>${letrero(656,82,'Desde arriba',ap,260,32)}${letrero(656,150,'En círculos',ap,260,32)}`,lin(t,.93,.97));
-}
-// La tulipa aparece en la crema, sin rótulos, y al final se ve la taza terminada en su plato
-function servir(v,s){
-  const t=Math.min(1,v/.78),k=lin(t,.1,.88),ap=tramo(t,0,.07)*(1-tramo(t,.9,.96)),hecha=tramo(v,.8,.87);
-  // El pico baja a la crema una vez por capa, de abajo arriba
-  const n=Math.min(4,Math.floor(k/.19)),sig=Math.min(4,n+1),q=tramo(k,n*.19+.13,n*.19+.19);
-  const esc=212/118,x=400+(k>0&&k<1?Math.sin(s*13)*5:0),y=222+mez(CAPAS[n][0],CAPAS[sig][0],q)*esc;
-  return `${escena(hecha>=1?'':`<g opacity="${1-hecha}">${tazaArriba(400,222,212,rgb(LATTE),`<circle r="99" fill="none" stroke="${rgb(VERDE)}" stroke-width="9" opacity=".55"/>${tulipa(k)}`)}
-  ${ap>0?`<g opacity="${ap}"><circle cx="${x}" cy="${y}" r="13" fill="#FFFBEF"/>${raya(`M${x+5} ${y-22}Q${x} ${y-12} ${x} ${y}`,'#FFFBEF',13)}</g>`:''}${jarraVierte(x+6,y-24,38,1,ap)}</g>`,'',lin(v,.93,.97))}${hecha>0?`<g opacity="${hecha}" transform="translate(400 456)">${enElPlato(0,s)}</g>`:''}`;
-}
-
-/* ================= Presentación ================= */
-// La taza se apoya en su plato. También es la portada
-export const enElPlato=(cae,s,humo=1,op=1)=>`${servida(rgb(LATTE),cae,op)}${vapor(-10,-262-cae,humo,s)}`;
-const presentar=(t,s)=>{const op=tramo(t,.14,.24),cae=(1-tramo(t,.16,.46))*190;
-  return `<rect x="-1200" y="450" width="3000" height="600" fill="var(--animacion-suelo, #111)"/><g transform="translate(290 428)">${enElPlato(cae,s,tramo(t,.5,.6),op)}</g>${sello(458,30,lin(t,.9,.94))}`};
 
 /* ================= Lo que usa la app ================= */
 export const dibujos=IC;
@@ -121,8 +81,9 @@ export const pasos={
  pesar:{f:pesar,seg:12,quieto:.8,a:'La taza amarilla va sobre la báscula negra, con el colador encima. Se pone a cero. Con el palito de bambú se echan 1,2 gramos de matcha y se cuelan moviendo el colador.'},
  agua:{f:agua,seg:10,quieto:.85,a:'Se quita el colador y se añaden 20 mililitros de agua bien caliente. El batidor mezcla despacio hasta que no quedan grumos.'},
  batir:{f:batir,seg:12,quieto:.9,a:'El batidor se mueve rápido durante 30 segundos, rozando el fondo de la taza sin apretar. Después, otros 30 segundos despacio, hasta que las burbujas desaparecen y queda una crema espesa.'},
- cremar:{f:cremar,seg:11,quieto:.88,a:'Se echan 250 mililitros de leche fresca en la jarra y se crema con el vaporizador. Está lista cuando la jarra quema en la mano, entre 60 y 70 grados.'},
- integrar:{f:integrar,seg:9,quieto:.5,a:'El chorro de leche cae desde arriba para romper la crema y da vueltas en círculos hasta que todo se integra.'},
- servir:{f:servir,seg:12,quieto:.99,a:'En la crema aparece una tulipa de cinco capas. Al final se ve la taza terminada en su plato.'}
+ cremar:{f:cremar(250),seg:11,quieto:.88,a:'Se echan 250 mililitros de leche fresca en la jarra y se crema con el vaporizador. Está lista cuando la jarra quema en la mano, entre 60 y 70 grados.'},
+ integrar:{f:integrar(TONO),seg:9,quieto:.5,a:'El chorro de leche cae desde arriba para romper la crema y da vueltas en círculos hasta que todo se integra.'},
+ servir:{f:servir(TONO,TULIPA),seg:12,quieto:.99,a:'En la crema aparece una tulipa de cinco capas. Al final se ve la taza terminada en su plato.'}
 };
-export const presentacion={f:presentar,seg:7,quieto:.98,caja:'70 -30 440 480',a:'La taza amarilla, ya terminada, se apoya en su plato amarillo.'};
+export const presentacion=presentar(TONO,TULIPA);
+export const portada=s=>enElPlato(TONO,TULIPA)(0,s);
