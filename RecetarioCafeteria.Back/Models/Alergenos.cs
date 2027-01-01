@@ -12,10 +12,22 @@ public static class Alergenos
         _ => alergeno.ToString()
     };
 
-    /// <summary>Una lista vacía no significa "no lleva": puede que nadie los haya apuntado.</summary>
-    public static bool AlergenosSinEspecificar(this Receta receta) => receta.Alergenos.Count == 0;
+    /// <summary>Una lista vacía solo significa "no lleva" si alguien ha mirado las etiquetas.</summary>
+    public static bool AlergenosSinEspecificar(this Receta receta) => receta.Alergenos.Count == 0 && !receta.AlergenosRevisados;
 
-    /// <summary>Tiene los alérgenos apuntados y no está ninguno de los que se quieren evitar.</summary>
-    public static bool SinNinguno(this Receta receta, IEnumerable<Alergeno> evitar) =>
+    /// <summary>Las trazas que no están ya entre los alérgenos que lleva.</summary>
+    public static IReadOnlyList<Alergeno> SoloTrazas(this Receta receta) => receta.Trazas.Except(receta.Alergenos).Order().ToList();
+
+    /// <summary>Tiene los alérgenos apuntados y no está ninguno de los que se quieren evitar, ni como traza.</summary>
+    public static bool SinNinguno(this Receta receta, IReadOnlyCollection<Alergeno> evitar) =>
+        receta.NoLleva(evitar) && !receta.Trazas.Intersect(evitar).Any();
+
+    /// <summary>No lleva lo que se quiere evitar, pero puede tener trazas: no se puede dar por buena sin avisar.</summary>
+    public static bool SoloEnTrazas(this Receta receta, IReadOnlyCollection<Alergeno> evitar) =>
+        receta.NoLleva(evitar) && receta.Trazas.Intersect(evitar).Any();
+
+    public static string EnTexto(this IEnumerable<Alergeno> alergenos) => string.Join(", ", alergenos.Order().Select(a => a.Nombre().ToLower()));
+
+    private static bool NoLleva(this Receta receta, IEnumerable<Alergeno> evitar) =>
         !receta.AlergenosSinEspecificar() && !receta.Alergenos.Intersect(evitar).Any();
 }

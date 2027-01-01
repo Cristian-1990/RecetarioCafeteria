@@ -150,9 +150,8 @@ public class RecetasAnimadasTest
         foreach (var receta in RecetasAnimadas.Todas())
         {
             new RecetaValidador().Validar(receta).IsSuccess.Should().BeTrue(receta.Titulo);
-            // Estas están pendientes de mirar las etiquetas: salen como "Sin especificar"
-            if (receta.Titulo is not ("Smoothie" or "Espresso tonic"))
-                receta.Alergenos.Should().NotBeEmpty(receta.Titulo);
+            receta.AlergenosSinEspecificar().Should().BeFalse(receta.Titulo);
+            receta.Trazas.Should().NotIntersectWith(receta.Alergenos, receta.Titulo);
             receta.Pasos.Should().OnlyContain(p => CatalogoAnimaciones.Existe(p.Animacion));
 
             var clave = CatalogoAnimaciones.RecetaDe(receta.Pasos[0].Animacion);

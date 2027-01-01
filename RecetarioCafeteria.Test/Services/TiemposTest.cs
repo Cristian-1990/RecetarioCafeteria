@@ -169,6 +169,40 @@ public class TiemposTest
     }
 
     [Test]
+    public async Task BaseDeDatosAntigua_ApuntaTrazasYRevisadosUnaSolaVez()
+    {
+        await using (var contexto = new AppDbContext(_connectionString))
+            await RecetaSeeder.SeedAsync(contexto);
+        // Una base de antes, sin las columnas, y con un ingrediente añadido al smoothie que nadie ha mirado
+        await EjecutarAsync("""
+            ALTER TABLE Recetas DROP COLUMN Trazas;
+            ALTER TABLE Recetas DROP COLUMN AlergenosRevisados;
+            INSERT INTO Ingredientes (Nombre, Cantidad, Unidad, RecetaId) SELECT 'Yogur', 1, 0, Id FROM Recetas WHERE Titulo = 'Smoothie';
+            PRAGMA user_version = 1;
+            """);
+
+        var repositorio = new RecetaEfRepository(_connectionString);
+        var recetas = (await repositorio.GetAllAsync()).ToList();
+
+        foreach (var esperada in RecetasAnimadas.Todas())
+        {
+            var receta = recetas.Single(r => r.Titulo == esperada.Titulo);
+            receta.Trazas.Should().Equal(esperada.Trazas, esperada.Titulo);
+            receta.Alergenos.Should().Equal(esperada.Alergenos, esperada.Titulo);
+            receta.AlergenosRevisados.Should().Be(esperada.AlergenosRevisados && esperada.Titulo != "Smoothie", esperada.Titulo);
+        }
+
+        // Lo que se edite después se guarda y no se pisa en el siguiente arranque
+        var milkshake = recetas.Single(r => r.Titulo == "Milkshake");
+        var tonic = recetas.Single(r => r.Titulo == "Espresso tonic");
+        await repositorio.UpdateAsync(milkshake.Id, milkshake with { Trazas = [] });
+        await repositorio.UpdateAsync(tonic.Id, tonic with { AlergenosRevisados = false });
+        var despues = (await new RecetaEfRepository(_connectionString).GetAllAsync()).ToList();
+        despues.Single(r => r.Id == milkshake.Id).Trazas.Should().BeEmpty();
+        despues.Single(r => r.Id == tonic.Id).AlergenosRevisados.Should().BeFalse();
+    }
+
+    [Test]
     public async Task BaseDeDatosAntigua_SeparaLosTiemposUnaSolaVez()
     {
         // Una base de antes: solo con el total, el cinnamon roll con sus textos viejos y una receta propia

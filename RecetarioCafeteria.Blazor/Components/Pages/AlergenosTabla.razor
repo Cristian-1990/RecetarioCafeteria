@@ -9,7 +9,7 @@
 
     <p class="aviso">
         <MudIcon Icon="@Icons.Material.Filled.WarningAmber"/>
-        <span>El ✓ indica que lo lleva. Sale lo apuntado en cada receta: si hay alergia, <b>mira también las etiquetas</b>.</span>
+        <span><b>✓</b> lo lleva. <b class="marca-traza">T</b> puede tener trazas. Sale lo apuntado en cada receta: si hay alergia, <b>mira también las etiquetas</b>.</span>
     </p>
 
     @if (_grupos.Count > 0)
@@ -39,16 +39,24 @@
                                 <th scope="row" class="receta"><a href="@($"/recetas/{receta.Id}")">@receta.Titulo</a></th>
                                 @if (receta.AlergenosSinEspecificar())
                                 {
-                                    <td class="sin-apuntar" colspan="@Todos.Length"><span>Sin especificar. Compruébalo antes de responder.</span></td>
+                                    <td class="sin-apuntar" colspan="@Todos.Length"><span>Sin especificar. Compruébalo antes de responder.@(receta.Trazas.Count > 0 ? $" Puede tener trazas de {receta.Trazas.EnTexto()}." : null)</span></td>
+                                }
+                                else if (receta.Alergenos.Count == 0 && receta.Trazas.Count == 0)
+                                {
+                                    <td class="sin-apuntar" colspan="@Todos.Length"><span>Revisado: no lleva ninguno.</span></td>
                                 }
                                 else
                                 {
                                     @foreach (var alergeno in Todos)
                                     {
-                                        <td @key="alergeno" class="@(receta.Alergenos.Contains(alergeno) ? "lleva" : null)">
+                                        <td @key="alergeno" class="@(receta.Alergenos.Contains(alergeno) ? "lleva" : receta.Trazas.Contains(alergeno) ? "traza" : null)">
                                             @if (receta.Alergenos.Contains(alergeno))
                                             {
                                                 <span role="img" aria-label="@($"Lleva {alergeno.Nombre().ToLower()}")" title="@alergeno.Nombre()">✓</span>
+                                            }
+                                            else if (receta.Trazas.Contains(alergeno))
+                                            {
+                                                <span class="marca-traza" role="img" aria-label="@($"Puede tener trazas de {alergeno.Nombre().ToLower()}")" title="@($"Trazas de {alergeno.Nombre().ToLower()}")">T</span>
                                             }
                                         </td>
                                     }
